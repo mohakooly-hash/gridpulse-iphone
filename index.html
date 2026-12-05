@@ -5029,11 +5029,13 @@ body.fs-subwin-locked { overflow: hidden; }
   <div class="splash-stage">
     <div class="splash-aura"></div>
     <div class="splash-3d-rig">
-      <img class="splash-logo-depth splash-logo-depth-4" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-3" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-2" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-1" alt="" aria-hidden="true">
-      <img id="splashLogoImg" class="splash-logo-img" alt="GridPulse">
+      <!-- [MOD-73.1 START] Zero-Flash 1px Transparent Placeholder (Eliminates iOS Broken-Image Square) -->
+      <img class="splash-logo-depth splash-logo-depth-4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+      <img id="splashLogoImg" class="splash-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <!-- [MOD-73.1 END] -->
     </div>
     <div class="splash-floor-shadow"></div>
   </div>
@@ -5051,7 +5053,7 @@ body.fs-subwin-locked { overflow: hidden; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
       <div class="logo-3d-wrap">
-        <img id="headerLogoImg" class="header-logo-img" alt="GridPulse">
+        <img id="headerLogoImg" class="header-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       </div>
       <!-- [MOD-12.1 START] Topbar displays Station Name next to logo -->
       <div style="min-width:0;">
@@ -5085,7 +5087,7 @@ body.fs-subwin-locked { overflow: hidden; }
         <div class="home-live-clock" id="homeLiveClock">00:00:00</div>
       </div>
       <div class="logo-3d-wrap" style="position:relative;z-index:2;">
-        <img id="homeHeroLogoImg" class="home-hero-logo" alt="GridPulse">
+        <img id="homeHeroLogoImg" class="home-hero-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
       </div>
     </div>
 
@@ -6092,7 +6094,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v72</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v73</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -6235,7 +6237,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v72</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v73</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -6884,6 +6886,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-70.8: Added native Android Full-Screen Overlay Alarm (FullScreenAlarmActivity + USE_FULL_SCREEN_INTENT + showWhenLocked/turnScreenOn) inside patch_widgets.py so alarms wake the screen and require user confirmation even when the app is completely closed.
  * - MOD-71.1: Unified real NotoSansMono-Bold font across HTML preview & Android Neon Clock Widget, tucked Tajawal date directly beneath clock, rebuilt Android Square/Rect Info Widgets with high-DPI Canvas Bitmap rendering matching in-app preview 1:1, synchronously linked MainActivity.updateWidgetData, and upgraded AlarmManager to setAlarmClock() so background & full-screen overlay alarms fire reliably even when app is closed.
  * - MOD-72.1: Added SYSTEM_ALERT_WINDOW permission + 1-tap requestOverlayPermission() bridge & Settings button so Android 10-15 allows FullScreenAlarmActivity to pop up over any app or unlocked/locked screen even when GridPulse is completely closed.
+ * - MOD-73.1: Eliminated iOS/Android launch broken-image square & alt text flash on Splash/Header/Hero logos using 1x1 transparent GIF placeholders.
 - MOD-34.3: Fixed Time Wheel Picker ('الساعة' / 'الدقيقة') label overlap by moving column headers cleanly above the scrolling wheel stage
 - MOD-34.4: Replaced ALL remaining native <input type="time"> fields (Maintenance, Pending Restore, Peak Loads Window, Shift Alarm) with centered 24h HH:MM Wheel Picker fields
 - MOD-34.5: Fixed vertical & horizontal centering and proportional font sizing on ALL <input type="date"> fields across iOS Safari & Android Chrome
@@ -7094,7 +7097,7 @@ const COLOR_THEMES = [
   { id: 'bronze',     name: 'البرونزي الدافئ الفخم',      bgColor: '#FBF7F2', oddRowColor: '#E5D3BE', evenRowColor: '#FBF7F2', borderColor: '#2E1A0B', titleColor: '#78350F', textColor: '#231409' },
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' }
 ];
-const APP_VERSION = 'GridPulse v72';
+const APP_VERSION = 'GridPulse v73';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
