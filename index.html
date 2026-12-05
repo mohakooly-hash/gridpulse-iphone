@@ -5019,6 +5019,31 @@ body.fs-subwin-locked { overflow: hidden; }
 }
 
 /* === [MOD-68.1 END] === */
+
+/* === [MOD-74.1 START] iPhone PWA ONLY — Crisp Solid Topbar & Clean Safe-Area Under Dynamic Island (Zero Blur Haze) === */
+.topbar {
+  padding-top: max(env(safe-area-inset-top, 0px), 10px) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: #0B1120 !important;
+  border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
+}
+.topbar-inner {
+  padding-top: 6px !important;
+  padding-bottom: 8px !important;
+}
+#topViewTitle,
+#headerStationSub {
+  color: #F8FAFC !important;
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+}
+#headerStationSub {
+  color: #CBD5E1 !important;
+}
+/* === [MOD-74.1 END] === */
 </style>
 </head>
 <body>
@@ -6094,7 +6119,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v73</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v74</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -6237,7 +6262,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v73</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v74</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -7097,7 +7122,7 @@ const COLOR_THEMES = [
   { id: 'bronze',     name: 'البرونزي الدافئ الفخم',      bgColor: '#FBF7F2', oddRowColor: '#E5D3BE', evenRowColor: '#FBF7F2', borderColor: '#2E1A0B', titleColor: '#78350F', textColor: '#231409' },
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' }
 ];
-const APP_VERSION = 'GridPulse v73';
+const APP_VERSION = 'GridPulse v74';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
