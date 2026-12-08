@@ -1,5 +1,5 @@
 /* GridPulse iOS PWA Service Worker v74 (Network-First for HTML, Offline Fallback) */
-const CACHE_NAME = 'gridpulse-pwa-v95';
+const CACHE_NAME = 'gridpulse-pwa-v96';
 const ASSETS = [
   './',
   './index.html',

@@ -157,20 +157,19 @@
 :root[data-palette="wadaq"] { --rail: #072A30; --rail-2: #0D424B; --rail-line: #165B67; --gold: #0B7A75; --gold-bright: #00C2BA; --gold-soft: #DCF7F5; }
 :root[data-theme="dark"][data-palette="wadaq"] { --rail: #020A0C; --rail-2: #082026; --rail-line: #154C56; --gold: #2DD4BF; --gold-bright: #5EEAD4; --gold-soft: #0A2E2C; }
 
-/* === [MOD-55.1 START] Calm Zero-Tilt Serene Dissolve Splash Logo (No Aura, No Wobble) === */
+/* === [MOD-96.4 START] Zero-Stutter Clean Splash Logo (No Shadows, No Depth Ghosting, GPU Smooth) === */
 .splash-screen {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: radial-gradient(circle at 50% 48%, #0E1729 0%, #050914 62%, #020308 100%);
+  background: #060B16;
   display: flex;
   align-items: center;
   justify-content: center;
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, 0, 0);
-  will-change: opacity, transform;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
+  will-change: opacity;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s ease;
 }
 .splash-screen.done {
   opacity: 0;
@@ -182,68 +181,38 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 300px;
-  height: 300px;
-}
-.splash-aura {
-  display: none !important;
+  width: 240px;
+  height: 240px;
 }
 .splash-3d-rig {
   position: relative;
-  width: 244px;
-  height: 244px;
-  will-change: transform, opacity;
-  animation: gpSplashCalmFade 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-.splash-logo-depth {
-  position: absolute;
-  inset: 0;
-  width: 244px;
-  height: 244px;
-  object-fit: contain;
-  background: transparent;
-  border: none;
-  pointer-events: none;
-}
-.splash-logo-depth-1 { transform: translate3d(0, 1.5px, 0); filter: brightness(0.42) contrast(1.2); opacity: 0.85; }
-.splash-logo-depth-2 { transform: translate3d(0, 3px, 0);   filter: brightness(0.28) contrast(1.25); opacity: 0.72; }
-.splash-logo-depth-3 { transform: translate3d(0, 4.5px, 0); filter: brightness(0.18) contrast(1.3); opacity: 0.58; }
-.splash-logo-depth-4 { transform: translate3d(0, 6px, 0);   filter: brightness(0.12) contrast(1.35); opacity: 0.45; }
-.splash-logo-img {
-  position: relative;
-  z-index: 5;
-  width: 244px;
-  height: 244px;
-  object-fit: contain;
-  background: transparent;
-  border: none;
-  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.85)) drop-shadow(0 -1px 2px rgba(255, 255, 255, 0.18));
-}
-.splash-floor-shadow {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  width: 164px;
-  height: 20px;
-  margin-left: -82px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0) 100%);
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   opacity: 0;
-  will-change: opacity, transform;
-  animation: gpSplashCalmShadow 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform: translate3d(0, 6px, 0) scale(0.94);
+  will-change: transform, opacity;
+  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
-@keyframes gpSplashCalmFade {
-  0%   { opacity: 0;    transform: translate3d(0, 8px, 0) scale3d(0.92, 0.92, 1); }
-  38%  { opacity: 0.72; transform: translate3d(0, 2px, 0) scale3d(0.975, 0.975, 1); }
-  75%  { opacity: 1;    transform: translate3d(0, 0, 0)   scale3d(1, 1, 1); }
-  100% { opacity: 1;    transform: translate3d(0, 0, 0)   scale3d(1.01, 1.01, 1); }
+.splash-3d-rig.is-ready {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
-@keyframes gpSplashCalmShadow {
-  0%   { opacity: 0;    transform: scale3d(0.84, 0.84, 1); }
-  75%  { opacity: 0.82; transform: scale3d(1, 1, 1); }
-  100% { opacity: 0.84; transform: scale3d(1.01, 1.01, 1); }
+.splash-logo-img {
+  display: block;
+  width: 220px;
+  height: 220px;
+  object-fit: contain;
+  background: transparent;
+  border: none;
+  filter: none !important;
+  box-shadow: none !important;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
-/* === [MOD-55.1 END] === */
+/* === [MOD-96.4 END] === */
 
 /* TV-Channel Broadcast 3D Logo Animation (Every 10 Seconds) */
 .logo-3d-wrap { perspective: 650px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
@@ -5951,21 +5920,15 @@ html[data-theme="light"] .fs-qa-answer {
 <body>
 
 <!-- Crisp Zero-Flash Splash Screen -->
-<!-- [MOD-52.1 START] 3D Sculpted Multi-Layer Splash Stage -->
+<!-- [MOD-96.4 START] Clean Single-Layer Zero-Shadow Splash Stage -->
 <div id="splashScreen" class="splash-screen">
   <div class="splash-stage">
-    <div class="splash-aura"></div>
-    <div class="splash-3d-rig">
-      <img class="splash-logo-depth splash-logo-depth-4" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-3" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-2" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-1" alt="" aria-hidden="true">
-      <img id="splashLogoImg" class="splash-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+    <div class="splash-3d-rig" id="splashLogoRig">
+      <img id="splashLogoImg" class="splash-logo-img" decoding="async" fetchpriority="high" alt="GridPulse">
     </div>
-    <div class="splash-floor-shadow"></div>
   </div>
 </div>
-<!-- [MOD-52.1 END] -->
+<!-- [MOD-96.4 END] -->
 
 <canvas id="tableCanvas" style="display:none;"></canvas>
 <input type="file" id="restoreFileInput" accept=".json,application/json" style="display:none;">
@@ -6608,10 +6571,12 @@ html[data-theme="light"] .fs-qa-answer {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
         <span>السمة وألوان الجدول</span>
       </button>
-      <button type="button" class="set-tab-btn" data-spane="spane-ops">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
-        <span>سجل العمليات والتراجع</span>
+      <!-- [MOD-96.5 & MOD-96.6 START] Replaced Ops Undo with Dedicated Reset Operations Tab -->
+      <button type="button" class="set-tab-btn" data-spane="spane-reset-ops">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+        <span>تصفير العمليات</span>
       </button>
+      <!-- [MOD-96.5 & MOD-96.6 END] -->
       <!-- [MOD-30.13 START] Dedicated Widget Settings Tab -->
       <button type="button" class="set-tab-btn" data-spane="spane-widget">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
@@ -6956,21 +6921,66 @@ html[data-theme="light"] .fs-qa-answer {
       </div>
     </div>
 
-    <!-- Pane 7: سجل العمليات والتراجع -->
-    <div id="spane-ops" class="settings-pane">
-      <div class="card">
-        <!-- [MOD-62.7 START] Removed Clear Ops Log Button + Added 48-Hour Undo Notice -->
+    <!-- [MOD-96.6 START] Pane 7: تصفير العمليات (3-Step Strict Confirmation) -->
+    <div id="spane-reset-ops" class="settings-pane">
+      <div class="card" style="border-color:rgba(220,38,38,0.34);">
         <div class="card-head">
-          <h2 class="card-title"><span>سجل العمليات الأخيرة والتراجع</span></h2>
-          <span class="tag-pill tag-done">مهلة 48 ساعة</span>
+          <h2 class="card-title" style="color:var(--bad);">
+            <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>تصفير العمليات والسجلات</span>
+          </h2>
+          <span class="tag-pill tag-danger">إجراء حساس</span>
         </div>
-        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 12px;line-height:1.6;">
-          يحتفظ التطبيق تلقائياً بآخر 25 عملية، ويُسمح بالتراجع عن كل عملية خلال <strong>يومين (48 ساعة)</strong> فقط من وقت تنفيذها.
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 14px;line-height:1.65;">
+          يتيح لك هذا القسم تصفير سجلات التشغيل بشكل مستقل. نظراً لحساسية البيانات التشغيلية، سيتطلب كل إجراء تصفير <strong>ثلاث موافقات تحذيرية صارمة متتالية</strong> قبل المسح النهائي. يُنصح بأخذ نسخة احتياطية قبل التصفير.
         </p>
-        <!-- [MOD-62.7 END] -->
-        <div id="opsLogListContainer"></div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل الصيانات والأعطال</strong>
+                <span class="tag-pill num" id="resetMaintCountBadge">0 سجل</span>
+              </div>
+              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف جميع سجلات الصيانة والأعطال والـ Trip والخطورة المعلّقة والمنجزة نهائياً.</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" id="btnResetMaintOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
+              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <span>تصفير الصيانات</span>
+            </button>
+          </div>
+
+          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل القطع والإعادة</strong>
+                <span class="tag-pill num" id="resetCutCountBadge">0 سجل</span>
+              </div>
+              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف سجل عمليات القطع والإعادة اليومي والسنوي وجدولة المجموعات النشطة نهائياً.</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" id="btnResetCutOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
+              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <span>تصفير القطع والإعادة</span>
+            </button>
+          </div>
+
+          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
+                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل الأحمال</strong>
+                <span class="tag-pill num" id="resetLoadsCountBadge">0 سجل</span>
+              </div>
+              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف جميع جداول قراءات الأحمال المحفوظة في السجل التاريخي نهائياً.</div>
+            </div>
+            <button type="button" class="btn btn-bad btn-sm" id="btnResetLoadsOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
+              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+              <span>تصفير سجل الأحمال</span>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
+    <!-- [MOD-96.6 END] -->
   
     <!-- [MOD-31.2 START] Pane 8: Multi-Widget Manager & Customizer -->
     <div id="spane-widget" class="settings-pane">
@@ -7120,7 +7130,7 @@ html[data-theme="light"] .fs-qa-answer {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v95</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v96</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -7263,7 +7273,7 @@ html[data-theme="light"] .fs-qa-answer {
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v95</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v96</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -8208,9 +8218,10 @@ const COLOR_THEMES = [
   { id: 'olive-silk', name: 'الزيتوني الحريري',           bgColor: '#F7F9F2', oddRowColor: '#DCE4CE', evenRowColor: '#F7F9F2', borderColor: '#1E2A12', titleColor: '#3F6212', textColor: '#1A240F' },
   { id: 'bronze',     name: 'البرونزي الدافئ الفخم',      bgColor: '#FBF7F2', oddRowColor: '#E5D3BE', evenRowColor: '#FBF7F2', borderColor: '#2E1A0B', titleColor: '#78350F', textColor: '#231409' },
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' },
-  { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' } /* [MOD-88.5] */
+  { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' }, /* [MOD-88.5] */
+  { id: 'neon-day',   name: 'النيون النهاري المشرق',      bgColor: '#ECFEFF', oddRowColor: '#CFFAFE', evenRowColor: '#F5FEFF', borderColor: '#00A8C6', titleColor: '#0284C7', textColor: '#082F49' } /* [MOD-96.2] */
 ];
-const APP_VERSION = 'GridPulse v95';
+const APP_VERSION = 'GridPulse v96';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
@@ -8838,7 +8849,7 @@ function getFilteredFaults() {
 }
 
 /* === [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log + 48h Edit & Delete Synced Across Logs & PDFs === */
-const GP_MAINT_EDIT_MAX_MS = 48 * 60 * 60 * 1000;
+const GP_MAINT_EDIT_MAX_MS = 30 * 24 * 60 * 60 * 1000; /* [MOD-96.1] 30 Days */
 
 function gpGetFaultRecordTs(r) {
   if (!r) return 0;
@@ -8891,6 +8902,7 @@ function renderMaintShiftLogUI() {
     const ageMs = recTs > 0 ? Math.max(0, nowMs - recTs) : (GP_MAINT_EDIT_MAX_MS + 1);
     const canModify = ageMs <= GP_MAINT_EDIT_MAX_MS;
     const remHrs = canModify ? Math.max(1, Math.ceil((GP_MAINT_EDIT_MAX_MS - ageMs) / 3600000)) : 0;
+    const remLabel = canModify ? (remHrs >= 24 ? `متبقٍ ${Math.ceil(remHrs / 24)} يوم` : `متبقٍ ${remHrs} س`) : 'مقفل (+30 يوم)'; /* [MOD-96.1] */
     const isPending = r.status === 'pending';
     const row = document.createElement('div');
     row.className = 'ops-log-item';
@@ -8902,7 +8914,7 @@ function renderMaintShiftLogUI() {
           <span style="font-size:0.76rem;color:var(--muted);">${escapeHtml(r.category || '')} • ${escapeHtml(r.reason || '')}</span>
         </div>
         <div class="ops-log-meta num">إطفاء: ${escapeHtml(r.offTime || '—')}${r.onTime ? ` • إعادة: ${escapeHtml(r.onTime)} (${escapeHtml(r.duration || '')})` : ''} • ${escapeHtml(r.isoDate || '')}</div>
-        <div class="ops-log-meta">${escapeHtml(r.technician || '—')} • ${escapeHtml(r.sectorName || '—')}${r.notes ? ' — ' + escapeHtml(r.notes) : ''}${canModify ? ` • متبقٍ ${remHrs} س` : ' • مقفل (+48 س)'}</div>
+        <div class="ops-log-meta">${escapeHtml(r.technician || '—')} • ${escapeHtml(r.sectorName || '—')}${r.notes ? ' — ' + escapeHtml(r.notes) : ''} • ${remLabel}</div>
       </div>
       <div class="cut-log-actions-col">
         ${canModify
@@ -8926,7 +8938,7 @@ function gpOpenEditFaultModal(recId, opts) {
   const bypassWindow = !!(opts && opts.bypassWindow);
   const recTs = gpGetFaultRecordTs(rec);
   if (!bypassWindow && (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS)) {
-    showToast('لا يمكن تعديل هذه العملية بعد مرور 48 ساعة');
+    showToast('لا يمكن تعديل هذه العملية بعد مرور 30 يوماً');
     renderMaintShiftLogUI();
     return;
   } /* [MOD-95.1] */
@@ -8940,6 +8952,17 @@ function gpOpenEditFaultModal(recId, opts) {
   const isCompleted = rec.status === 'completed' || !!rec.onTime;
   const reasons = getReasonsForCategory(rec.category || 'صيانة');
   const reasonOpts = reasons.map(rs => `<option value="${escapeHtml(rs)}" ${rs === rec.reason ? 'selected' : ''}>${escapeHtml(rs)}</option>`).join('');
+  /* [MOD-96.3 START] Sector & Technician/Supervisor Selectors in Edit Maintenance Modal */
+  const allSectors = Array.isArray(state.sectors) ? state.sectors : [];
+  let matchedSectorId = '';
+  if (rec.sectorId && allSectors.some(s => s.id === rec.sectorId)) {
+    matchedSectorId = rec.sectorId;
+  } else if (rec.sectorName && rec.sectorName !== '—') {
+    const foundSec = allSectors.find(s => s.name === rec.sectorName);
+    if (foundSec) matchedSectorId = foundSec.id;
+  }
+  const sectorOpts = `<option value="">بدون تحديد (اختياري)</option>` + allSectors.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === matchedSectorId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`).join('');
+  const currentTechVal = (rec.technician && rec.technician !== '—') ? String(rec.technician).trim() : '';
   ov.innerHTML = `
     <div class="modal-box" style="width:100%;max-width:420px;margin:auto;position:relative;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
@@ -8953,6 +8976,16 @@ function gpOpenEditFaultModal(recId, opts) {
       <div class="field">
         <label for="gpEditFaultReasonSel">سبب العطل</label>
         <select id="gpEditFaultReasonSel" class="select">${reasonOpts}</select>
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="gpEditFaultSectorSel">القطاع</label>
+          <select id="gpEditFaultSectorSel" class="select">${sectorOpts}</select>
+        </div>
+        <div class="field">
+          <label for="gpEditFaultTechSel">الفني / الملاحظ المسؤول</label>
+          <select id="gpEditFaultTechSel" class="select"></select>
+        </div>
       </div>
       <div class="form-row-2">
         <div class="field">
@@ -8976,6 +9009,40 @@ function gpOpenEditFaultModal(recId, opts) {
     </div>
   `;
   document.body.appendChild(ov);
+  const secSel = ov.querySelector('#gpEditFaultSectorSel');
+  const techSel = ov.querySelector('#gpEditFaultTechSel');
+  const populateEditTechs = (desiredVal) => {
+    if (!techSel) return;
+    const chosenSec = secSel ? secSel.value : '';
+    techSel.innerHTML = '';
+    const noneOpt = document.createElement('option');
+    noneOpt.value = '';
+    noneOpt.textContent = 'بدون تحديد (اختياري)';
+    techSel.appendChild(noneOpt);
+    const filtered = (state.technicians || []).filter(t => !chosenSec || t.sectorId === chosenSec);
+    let matchedExisting = false;
+    filtered.forEach(t => {
+      const val = `${t.role || 'فني'}: ${t.name}`;
+      const opt = document.createElement('option');
+      opt.value = val;
+      opt.textContent = `${t.name} (${t.role || 'فني'})`;
+      if (desiredVal && (val === desiredVal || t.name === desiredVal)) {
+        opt.selected = true;
+        matchedExisting = true;
+      }
+      techSel.appendChild(opt);
+    });
+    if (desiredVal && !matchedExisting) {
+      const legacyOpt = document.createElement('option');
+      legacyOpt.value = desiredVal;
+      legacyOpt.textContent = desiredVal;
+      legacyOpt.selected = true;
+      techSel.appendChild(legacyOpt);
+    }
+  };
+  populateEditTechs(currentTechVal);
+  if (secSel) secSel.addEventListener('change', () => populateEditTechs(''));
+  /* [MOD-96.3 END] */
   const closeFn = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 160); };
   ov.querySelector('#gpEditFaultCloseBtn').addEventListener('click', closeFn);
   ov.querySelector('#gpEditFaultCancelBtn').addEventListener('click', closeFn);
@@ -8987,11 +9054,17 @@ function gpOpenEditFaultModal(recId, opts) {
 
   ov.querySelector('#gpEditFaultSaveBtn').addEventListener('click', () => {
     const newReason = ov.querySelector('#gpEditFaultReasonSel').value || rec.reason;
+    const newSecId = secSel ? secSel.value : '';
+    const newSecName = newSecId ? getSectorName(newSecId) : '—';
+    const newTech = (techSel ? techSel.value : '').trim() || '—';
     const newOff = (offInp ? offInp.value : rec.offTime).trim() || rec.offTime;
     const newOn = onInp ? onInp.value.trim() : rec.onTime;
     const newNotes = (ov.querySelector('#gpEditFaultNotesInp').value || '').trim();
     gpRecordOperation('تعديل عملية صيانة', `${rec.feederName} — ${newReason} (${newOff})`);
     rec.reason = newReason;
+    rec.sectorId = newSecId;
+    rec.sectorName = newSecName;
+    rec.technician = newTech;
     rec.offTime = newOff;
     if (isCompleted && newOn) {
       rec.onTime = newOn;
@@ -9006,6 +9079,7 @@ function gpOpenEditFaultModal(recId, opts) {
     updateHomeAndHeader();
     renderMaintenanceUI();
     renderFaultsLogUI();
+    if (typeof renderOpsSummaryUI === 'function') renderOpsSummaryUI();
     showToast('تم حفظ تعديل الصيانة وتحديث السجلات');
     closeFn();
   });
@@ -9016,7 +9090,7 @@ function gpDeleteFaultRecord(recId) {
   if (!rec) return;
   const recTs = gpGetFaultRecordTs(rec);
   if (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS) {
-    showToast('لا يمكن حذف هذه العملية بعد مرور 48 ساعة');
+    showToast('لا يمكن حذف هذه العملية بعد مرور 30 يوماً');
     renderMaintShiftLogUI();
     return;
   }
@@ -11062,7 +11136,7 @@ function switchSettingsPane(paneId) {
   activeSettingsPane = paneId;
   document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', p.id === paneId));
   document.querySelectorAll('.set-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.spane === paneId));
-  if (paneId === 'spane-ops') renderOpsLogUI();
+  if (paneId === 'spane-reset-ops' && typeof gpRefreshResetOpsCounts === 'function') gpRefreshResetOpsCounts(); /* [MOD-96.6] */
   if (paneId === 'spane-alerts') { gpRefreshNotifSettingsUI(); gpRefreshAllAlertSettings(); }
   if (paneId === 'spane-templates') gpRefreshTemplatesUI();
   if (paneId === 'spane-station') gpApplyHeaderLogo();
@@ -12572,7 +12646,7 @@ function gpBuildHorizontalCutPdfRows(rawLogs) {
 function gpOpenCutCellActionsModal(logId) {
   const rec = (state.cutRestoreLogs || []).find(x => x && x.id === logId);
   if (!rec) return;
-  const EDIT_WINDOW_MS = 24 * 60 * 60 * 1000;
+  const EDIT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; /* [MOD-96.1] 30 Days */
   const entryTs = gpGetCutLogEntryTs(rec);
   const canEdit = entryTs > 0 && (Date.now() - entryTs) <= EDIT_WINDOW_MS;
   const isOn = String(rec.action || '').includes('إعادة') || String(rec.action || '').includes('تشغيل');
@@ -12592,7 +12666,7 @@ function gpOpenCutCellActionsModal(logId) {
   actions.push({ label: 'إغلاق', className: 'btn-soft' });
   openConfirmModal(
     `${gpShortCutGroupName(rec.groupName)} — ${isOn ? 'إعادة تشغيل' : 'قطع (إطفاء)'}`,
-    `التاريخ: ${rec.isoDate} • الوقت: ${rec.time}${canEdit ? '' : ' (انتهت مهلة التعديل 24 ساعة)'}`,
+    `التاريخ: ${rec.isoDate} • الوقت: ${rec.time}${canEdit ? '' : ' (انتهت مهلة التعديل 30 يوماً)'}`,
     actions
   );
 }
@@ -13595,10 +13669,10 @@ function gpOpenEditCutLogModal(logId) {
   const list = state.cutRestoreLogs || [];
   const rec = list.find(x => x && x.id === logId);
   if (!rec) return;
-  const EDIT_WINDOW_MS = 24 * 60 * 60 * 1000;
+  const EDIT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; /* [MOD-96.1] 30 Days */
   const entryTs = gpGetCutLogEntryTs(rec);
   if (!entryTs || (Date.now() - entryTs) > EDIT_WINDOW_MS) {
-    showToast('لا يمكن تعديل هذا السجل بعد مرور أكثر من 24 ساعة');
+    showToast('لا يمكن تعديل هذا السجل بعد مرور أكثر من 30 يوماً');
     renderCutRestoreUI();
     return;
   }
@@ -15107,7 +15181,28 @@ function gpInitV30Events() {
 /* === [MOD-31.2 END] === */
 
 async function boot() {
-  try { const _sl = document.getElementById('splashLogoImg'); if (_sl && typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined') _sl.src = EMBEDDED_GRIDPULSE_LOGO; } catch(e){}
+  /* [MOD-96.4 START] Decode splash logo cleanly before revealing to eliminate launch stutter */
+  const splashRig = document.getElementById('splashLogoRig');
+  const splashElNow = document.getElementById('splashLogoImg');
+  const revealSplashSmooth = () => {
+    if (splashRig && !splashRig.classList.contains('is-ready')) {
+      requestAnimationFrame(() => requestAnimationFrame(() => splashRig.classList.add('is-ready')));
+    }
+  };
+  try {
+    if (splashElNow && typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined') {
+      splashElNow.src = EMBEDDED_GRIDPULSE_LOGO;
+      if (typeof splashElNow.decode === 'function') {
+        splashElNow.decode().then(revealSplashSmooth).catch(revealSplashSmooth);
+      } else {
+        splashElNow.onload = revealSplashSmooth;
+      }
+      setTimeout(revealSplashSmooth, 120);
+    } else {
+      revealSplashSmooth();
+    }
+  } catch (e) { revealSplashSmooth(); }
+  /* [MOD-96.4 END] */
   mountUnifiedLogos();
   applyUiTheme();
   updateHomeAndHeader();
@@ -15117,13 +15212,6 @@ async function boot() {
   renderLoadsUI();
   await recoverFromIndexedDBIfNeeded();
   try { await document.fonts.load("80px 'ArabicPoetry'"); await document.fonts.ready; } catch (e) {}
-  /* [MOD-52.1 START] Populate 3D depth layers for sculpted high-fps dissolve splash */
-  const splashElNow = document.getElementById('splashLogoImg');
-  if (typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined') {
-    if (splashElNow) splashElNow.src = EMBEDDED_GRIDPULSE_LOGO;
-    document.querySelectorAll('.splash-logo-depth').forEach(el => { el.src = EMBEDDED_GRIDPULSE_LOGO; });
-  }
-  /* [MOD-52.1 END] */
   setTimeout(() => {
     const splash = document.getElementById('splashScreen');
     if (splash) splash.classList.add('done');
@@ -15146,8 +15234,8 @@ async function boot() {
           }
         } catch (e) {}
       }
-    }, 560);
-  }, 2450);
+    }, 450);
+  }, 1350);
   setInterval(updateHomeAndHeader, 60000);
 }
 
@@ -18220,6 +18308,162 @@ function gpExportOpsSummaryA4Pdf() {
   if (pdfBtn) pdfBtn.addEventListener('click', gpExportOpsSummaryA4Pdf);
 })();
 /* === [MOD-91.2 END] === */
+
+/* === [MOD-96.6 START] Triple-Warning Strict Reset Operations Engine === */
+function gpRefreshResetOpsCounts() {
+  const mBadge = document.getElementById('resetMaintCountBadge');
+  const cBadge = document.getElementById('resetCutCountBadge');
+  const lBadge = document.getElementById('resetLoadsCountBadge');
+  const maintCnt = Array.isArray(state.faultRecords) ? state.faultRecords.length : 0;
+  const cutCnt = (Array.isArray(state.cutRestoreLogs) ? state.cutRestoreLogs.length : 0) + (Array.isArray(state.cutYearlyDutyLogs) ? state.cutYearlyDutyLogs.length : 0);
+  const loadsCnt = Array.isArray(state.historyRecords) ? state.historyRecords.length : 0;
+  if (mBadge) mBadge.textContent = `${maintCnt} سجل`;
+  if (cBadge) cBadge.textContent = `${cutCnt} سجل`;
+  if (lBadge) lBadge.textContent = `${loadsCnt} سجل`;
+}
+
+function gpExecuteOpsReset(targetKey) {
+  if (targetKey === 'maint') {
+    state.faultRecords = [];
+    const staleSheet = document.getElementById('faultsA4PrintSheet');
+    if (staleSheet) staleSheet.innerHTML = '';
+    saveState(true);
+    if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+    if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+    updateHomeAndHeader();
+    renderMaintenanceUI();
+    renderFaultsLogUI();
+    if (typeof renderOpsSummaryUI === 'function') renderOpsSummaryUI();
+    gpRefreshResetOpsCounts();
+    showToast('تم تصفير سجل الصيانات والأعطال نهائياً');
+  } else if (targetKey === 'cut') {
+    state.cutRestoreLogs = [];
+    state.cutYearlyDutyLogs = [];
+    state.cutPendingSchedules = {};
+    state.cutGroupStates = {};
+    saveState(true);
+    if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+    if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+    updateHomeAndHeader();
+    if (typeof renderCutRestoreUI === 'function') renderCutRestoreUI();
+    if (typeof renderOpsSummaryUI === 'function') renderOpsSummaryUI();
+    gpRefreshResetOpsCounts();
+    showToast('تم تصفير سجل القطع والإعادة نهائياً');
+  } else if (targetKey === 'loads') {
+    state.historyRecords = [];
+    saveState(true);
+    if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+    updateHomeAndHeader();
+    if (typeof renderHistoryUI === 'function') renderHistoryUI();
+    if (typeof renderOpsSummaryUI === 'function') renderOpsSummaryUI();
+    gpRefreshResetOpsCounts();
+    showToast('تم تصفير سجل الأحمال نهائياً');
+  }
+}
+
+function gpOpenTripleResetModal(targetKey) {
+  const metaMap = {
+    maint: {
+      name: 'سجل الصيانات والأعطال',
+      count: Array.isArray(state.faultRecords) ? state.faultRecords.length : 0
+    },
+    cut: {
+      name: 'سجل القطع والإعادة',
+      count: (Array.isArray(state.cutRestoreLogs) ? state.cutRestoreLogs.length : 0) + (Array.isArray(state.cutYearlyDutyLogs) ? state.cutYearlyDutyLogs.length : 0)
+    },
+    loads: {
+      name: 'سجل الأحمال',
+      count: Array.isArray(state.historyRecords) ? state.historyRecords.length : 0
+    }
+  };
+  const info = metaMap[targetKey];
+  if (!info) return;
+  if (info.count === 0 && targetKey !== 'cut') {
+    showToast(`${info.name} فارغ بالفعل`);
+    return;
+  }
+
+  const steps = [
+    {
+      badge: 'التحذير الصارم 1 من 3',
+      title: `تحذير أول: تصفير ${info.name}`,
+      body: `أنت على وشك مسح جميع بيانات <strong>${escapeHtml(info.name)}</strong> (${info.count} سجل). هذه بيانات تشغيلية حساسة، وتصفيرها سيؤدي إلى فقدانها بالكامل ولا يمكن التراجع عن ذلك. يُنصح بشدة بأخذ نسخة احتياطية قبل المتابعة.`,
+      confirmLabel: 'أدرك الخطورة — الانتقال للتحذير الثاني (1/3)'
+    },
+    {
+      badge: 'التحذير الصارم 2 من 3',
+      title: `تأكيد ثانٍ: فقدان دائم للبيانات الحساسة`,
+      body: `سيتم حذف كافة السجلات داخل <strong>${escapeHtml(info.name)}</strong> نهائياً من ذاكرة التطبيق وملخص العمليات وتقارير الـ PDF والودجت، ولن يمكن استرجاعها إلا إذا كنت تملك ملف نسخة احتياطية محفوظاً مسبقاً. هل أنت متأكد تماماً من الاستمرار؟`,
+      confirmLabel: 'نعم، متأكد من المسح — التحذير الأخير (2/3)'
+    },
+    {
+      badge: 'التحذير النهائي الصارم 3 من 3',
+      title: `التحذير الأخير والنهائي قبل الحذف`,
+      body: `هذا هو <strong>التحذير الثالث والأخير</strong>! بالضغط على زر التصفير أدناه سيتم مسح جميع بيانات <strong>${escapeHtml(info.name)}</strong> فوراً وبشكل نهائي لا رجعة فيه. هل توافق نهائياً على تنفيذ التصفير الآن؟`,
+      confirmLabel: `تأكيد نهائي وتصفير ${info.name} الآن (3/3)`
+    }
+  ];
+
+  const modalId = 'gpTripleResetModal';
+  let currentStep = 0;
+
+  const renderStep = () => {
+    const old = document.getElementById(modalId);
+    if (old) old.remove();
+    const st = steps[currentStep];
+    const ov = document.createElement('div');
+    ov.id = modalId;
+    ov.className = 'modal-backdrop open';
+    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,2,4,0.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9700;overflow-y:auto;');
+    const stepDots = [0, 1, 2].map(i => `<span style="flex:1;height:5px;border-radius:99px;background:${i <= currentStep ? '#DC2626' : 'rgba(220,38,38,0.22)'};"></span>`).join('');
+    ov.innerHTML = `
+      <div class="modal-box" style="width:100%;max-width:420px;margin:auto;position:relative;border-radius:22px;padding:20px;border:1.5px solid rgba(220,38,38,0.55);box-shadow:0 24px 60px rgba(0,0,0,0.65);">
+        <div style="display:flex;gap:6px;margin-bottom:14px;">${stepDots}</div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:rgba(220,38,38,0.14);color:#DC2626;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </div>
+          <div>
+            <div style="font-size:0.74rem;font-weight:800;color:#DC2626;margin-bottom:2px;">${st.badge}</div>
+            <h3 style="margin:0;font-size:0.98rem;font-weight:800;color:var(--ink);line-height:1.35;">${st.title}</h3>
+          </div>
+        </div>
+        <div style="font-size:0.84rem;color:var(--muted);line-height:1.7;padding:12px;border-radius:12px;background:rgba(220,38,38,0.07);border:1px solid rgba(220,38,38,0.22);margin-bottom:16px;">
+          ${st.body}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn btn-bad" id="gpTripleResetNextBtn" style="width:100%;min-height:42px;font-weight:800;">${st.confirmLabel}</button>
+          <button type="button" class="btn btn-soft" id="gpTripleResetCancelBtn" style="width:100%;min-height:40px;">إلغاء وتراجع</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+    const closeModal = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 140); };
+    ov.querySelector('#gpTripleResetCancelBtn').addEventListener('click', closeModal);
+    ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(); });
+    ov.querySelector('#gpTripleResetNextBtn').addEventListener('click', () => {
+      if (currentStep < 2) {
+        currentStep += 1;
+        renderStep();
+      } else {
+        closeModal();
+        gpExecuteOpsReset(targetKey);
+      }
+    });
+  };
+  renderStep();
+}
+
+(function bindResetOpsEvents() {
+  const bMaint = document.getElementById('btnResetMaintOps');
+  const bCut = document.getElementById('btnResetCutOps');
+  const bLoads = document.getElementById('btnResetLoadsOps');
+  if (bMaint) bMaint.addEventListener('click', () => gpOpenTripleResetModal('maint'));
+  if (bCut) bCut.addEventListener('click', () => gpOpenTripleResetModal('cut'));
+  if (bLoads) bLoads.addEventListener('click', () => gpOpenTripleResetModal('loads'));
+  gpRefreshResetOpsCounts();
+})();
+/* === [MOD-96.6 END] === */
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
