@@ -4,17 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<!-- [MOD-74.2] Solid iOS Status Bar (Removes Native iOS Frosted Blur Over Topbar) -->
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0B1120">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-<!-- [MOD-72.2 START] iOS PWA Manifest, Static Apple Touch Icon & Offline Service Worker -->
 <meta name="apple-mobile-web-app-title" content="GridPulse">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link id="dynamicAppleIcon" rel="apple-touch-icon" href="./icon-180.png">
-<!-- [MOD-72.2 END] -->
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -3879,6 +3876,46 @@ body.gp-modal-open {
   cursor: pointer;
   transition: border-color .18s ease, transform .15s ease;
 }
+.gp-ico-sm {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.cut-log-actions-col .btn,
+.gp-btn-ico-row {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+}
+.gp-shift-window-banner {
+  font-size: 0.78rem;
+  color: var(--muted);
+  background: rgba(15, 23, 42, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cut-log-actions-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 78px;
+}
+.cut-log-actions-col .btn {
+  width: 100%;
+  min-height: 32px !important;
+  padding: 5px 10px !important;
+  font-size: 0.78rem !important;
+}
 .cut-log-editable:active {
   transform: scale(0.99);
 }
@@ -5021,30 +5058,9 @@ body.fs-subwin-locked { overflow: hidden; }
 
 /* === [MOD-68.1 END] === */
 
-/* === [MOD-74.1 START] iPhone PWA ONLY — Crisp Solid Topbar & Clean Safe-Area Under Dynamic Island (Zero Blur Haze) === */
-.topbar {
-  padding-top: 8px !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  background: #0B1120 !important;
-  border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28) !important;
-}
-.topbar-inner {
-  padding-top: 6px !important;
-  padding-bottom: 8px !important;
-}
-#topViewTitle,
-#headerStationSub {
-  color: #F8FAFC !important;
-  opacity: 1 !important;
-  filter: none !important;
-  -webkit-font-smoothing: antialiased !important;
-}
-#headerStationSub {
-  color: #CBD5E1 !important;
-}
-/* === [MOD-74.1 END] === */
+.topbar { padding-top: 8px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0B1120 !important; border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important; }
+#topViewTitle { color: #F8FAFC !important; opacity: 1 !important; filter: none !important; }
+#headerStationSub { color: #CBD5E1 !important; opacity: 1 !important; filter: none !important; }
 </style>
 </head>
 <body>
@@ -5055,13 +5071,11 @@ body.fs-subwin-locked { overflow: hidden; }
   <div class="splash-stage">
     <div class="splash-aura"></div>
     <div class="splash-3d-rig">
-      <!-- [MOD-73.1 START] Zero-Flash 1px Transparent Placeholder (Eliminates iOS Broken-Image Square) -->
-      <img class="splash-logo-depth splash-logo-depth-4" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-3" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-2" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
-      <img class="splash-logo-depth splash-logo-depth-1" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-4" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-3" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-2" alt="" aria-hidden="true">
+      <img class="splash-logo-depth splash-logo-depth-1" alt="" aria-hidden="true">
       <img id="splashLogoImg" class="splash-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
-      <!-- [MOD-73.1 END] -->
     </div>
     <div class="splash-floor-shadow"></div>
   </div>
@@ -5079,7 +5093,7 @@ body.fs-subwin-locked { overflow: hidden; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
       </button>
       <div class="logo-3d-wrap">
-        <img id="headerLogoImg" class="header-logo-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <img id="headerLogoImg" class="header-logo-img" alt="GridPulse">
       </div>
       <!-- [MOD-12.1 START] Topbar displays Station Name next to logo -->
       <div style="min-width:0;">
@@ -5113,7 +5127,7 @@ body.fs-subwin-locked { overflow: hidden; }
         <div class="home-live-clock" id="homeLiveClock">00:00:00</div>
       </div>
       <div class="logo-3d-wrap" style="position:relative;z-index:2;">
-        <img id="homeHeroLogoImg" class="home-hero-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+        <img id="homeHeroLogoImg" class="home-hero-logo" alt="GridPulse">
       </div>
     </div>
 
@@ -5462,6 +5476,17 @@ body.fs-subwin-locked { overflow: hidden; }
         <span>تسجيل الإطفاء والتعليق</span>
       </button>
     </div>
+  
+    <!-- [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log (Editable & Deletable Within 48 Hours) -->
+    <div class="card" id="maintShiftLogCard">
+      <div class="card-head">
+        <h2 class="card-title"><span>سجل صيانات يوم التشغيل (08:00 ← 08:00)</span></h2>
+        <span class="tag-pill num" id="maintShiftCountBadge">0 عملية</span>
+      </div>
+      <div id="maintShiftWindowBanner" class="gp-shift-window-banner"></div>
+      <div id="maintShiftLogContainer"></div>
+    </div>
+    <!-- [MOD-78.1 END] -->
   </section>
 
   <!-- VIEW 4: 1-YEAR FAULTS LOG & A4 PDF -->
@@ -6120,7 +6145,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v75</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v78</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -6263,7 +6288,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v75</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v78</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -6912,7 +6937,14 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-70.8: Added native Android Full-Screen Overlay Alarm (FullScreenAlarmActivity + USE_FULL_SCREEN_INTENT + showWhenLocked/turnScreenOn) inside patch_widgets.py so alarms wake the screen and require user confirmation even when the app is completely closed.
  * - MOD-71.1: Unified real NotoSansMono-Bold font across HTML preview & Android Neon Clock Widget, tucked Tajawal date directly beneath clock, rebuilt Android Square/Rect Info Widgets with high-DPI Canvas Bitmap rendering matching in-app preview 1:1, synchronously linked MainActivity.updateWidgetData, and upgraded AlarmManager to setAlarmClock() so background & full-screen overlay alarms fire reliably even when app is closed.
  * - MOD-72.1: Added SYSTEM_ALERT_WINDOW permission + 1-tap requestOverlayPermission() bridge & Settings button so Android 10-15 allows FullScreenAlarmActivity to pop up over any app or unlocked/locked screen even when GridPulse is completely closed.
- * - MOD-73.1: Eliminated iOS/Android launch broken-image square & alt text flash on Splash/Header/Hero logos using 1x1 transparent GIF placeholders.
+ * - MOD-76.1: Manual Cut & Restore mode (no_prog) now directly opens 24h Time Wheel on Cut/Restore click and immediately logs the operation without needing a schedule or Master Apply.
+ * - MOD-76.2: Added Delete button directly below Edit button on every Cut & Restore log entry (synced deletion across daily & yearly logs + state recompute).
+ * - MOD-76.3: Hid upcoming 24h timeline, alternating banner, and Master Apply button whenever Cut & Restore program is set to Manual (no_prog).
+ * - MOD-76.4 + MOD-76.6: Fixed Undo rollback so all newer rolled-back ops are removed cleanly (preventing resurrection), refreshed Cut/Restore daily & yearly logs, cleared stale print DOM, and deduplicated Save+Export+Clear undo entries.
+ * - MOD-76.5: Enforced strict chronological sorting by (isoDate, time) in Cut & Restore logs and exported A4 PDFs, and recomputed group status strictly from the chronologically latest entry (backdated entries never overwrite newer status).
+ * - MOD-77.1: Replaced emoji action glyphs (🗑, ✎, 🔒, ↺) with crisp luxury inline vector SVG icons matching GridPulse's UI identity.
+ * - MOD-77.2: Scoped Cut & Restore daily log and PDF export to the 24-hour operational shift day (08:00 -> 08:00 next day) with a clear shift-window banner and toggle for all days.
+ * - MOD-78.1: Added 08:00->08:00 operational shift-day Maintenance Log inside #view-maintenance with Edit & Delete controls (locked after 48 hours), luxury SVG icons, full sync across Faults Log, Home badges, Widgets, and A4 PDF exports so deleted records never appear.
 - MOD-34.3: Fixed Time Wheel Picker ('الساعة' / 'الدقيقة') label overlap by moving column headers cleanly above the scrolling wheel stage
 - MOD-34.4: Replaced ALL remaining native <input type="time"> fields (Maintenance, Pending Restore, Peak Loads Window, Shift Alarm) with centered 24h HH:MM Wheel Picker fields
 - MOD-34.5: Fixed vertical & horizontal centering and proportional font sizing on ALL <input type="date"> fields across iOS Safari & Android Chrome
@@ -7123,7 +7155,7 @@ const COLOR_THEMES = [
   { id: 'bronze',     name: 'البرونزي الدافئ الفخم',      bgColor: '#FBF7F2', oddRowColor: '#E5D3BE', evenRowColor: '#FBF7F2', borderColor: '#2E1A0B', titleColor: '#78350F', textColor: '#231409' },
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' }
 ];
-const APP_VERSION = 'GridPulse v75';
+const APP_VERSION = 'GridPulse v78';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
@@ -7743,7 +7775,218 @@ function getFilteredFaults() {
   if (cat && cat !== 'ALL') list = list.filter(r => r.category === cat);
   if (month) list = list.filter(r => (r.isoDate || '').startsWith(month));
   return list;
+  /* [MOD-78.1] */ try { renderMaintShiftLogUI(); } catch (e) {}
 }
+
+/* === [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log + 48h Edit & Delete Synced Across Logs & PDFs === */
+const GP_MAINT_EDIT_MAX_MS = 48 * 60 * 60 * 1000;
+
+function gpGetFaultRecordTs(r) {
+  if (!r) return 0;
+  if (Number.isFinite(Number(r.timestamp)) && Number(r.timestamp) > 1000000000000) return Number(r.timestamp);
+  if (r.isoDate && r.offTime) {
+    const mD = String(r.isoDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const mT = String(r.offTime).match(/^(\d{1,2}):(\d{2})/);
+    if (mD && mT) return new Date(Number(mD[1]), Number(mD[2]) - 1, Number(mD[3]), Number(mT[1]), Number(mT[2]), 0).getTime();
+  }
+  return 0;
+}
+
+function gpFilterFaultsByShiftDay(arr, anchorIso) {
+  const nextIso = gpAddDaysIso(anchorIso, 1);
+  const startM = 8 * 60; // 08:00
+  const filtered = (arr || []).filter(r => {
+    if (!r || !r.isoDate) return false;
+    const mins = gpCutTimeToMins(r.offTime);
+    if (r.isoDate === anchorIso) return mins < 0 ? true : (mins >= startM);
+    if (r.isoDate === nextIso) return mins >= 0 && mins < startM;
+    return false;
+  });
+  return filtered.sort((a, b) => {
+    const da = String(a.isoDate || '');
+    const db = String(b.isoDate || '');
+    if (da !== db) return da.localeCompare(db);
+    return gpCutTimeToMins(a.offTime) - gpCutTimeToMins(b.offTime);
+  });
+}
+
+function renderMaintShiftLogUI() {
+  const cont = document.getElementById('maintShiftLogContainer');
+  const banner = document.getElementById('maintShiftWindowBanner');
+  const badge = document.getElementById('maintShiftCountBadge');
+  if (!cont) return;
+  const anchorIso = gpGetOperationalShiftStartIso(new Date());
+  const nextIso = gpAddDaysIso(anchorIso, 1);
+  if (banner) {
+    banner.innerHTML = `<span>نطاق يوم التشغيل (24 ساعة):</span><strong class="num" style="color:var(--ink);">${escapeHtml(anchorIso)} (08:00) ← ${escapeHtml(nextIso)} (08:00)</strong>`;
+  }
+  const list = gpFilterFaultsByShiftDay(state.faultRecords || [], anchorIso);
+  if (badge) badge.textContent = `${list.length} عملية`;
+  cont.innerHTML = '';
+  if (list.length === 0) {
+    cont.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.84rem;">لا توجد عمليات صيانة أو أعطال مسجّلة ضمن يوم التشغيل الحالي (08:00 ← 08:00).</div>';
+    return;
+  }
+  const nowMs = Date.now();
+  list.forEach(r => {
+    const recTs = gpGetFaultRecordTs(r);
+    const ageMs = recTs > 0 ? Math.max(0, nowMs - recTs) : (GP_MAINT_EDIT_MAX_MS + 1);
+    const canModify = ageMs <= GP_MAINT_EDIT_MAX_MS;
+    const remHrs = canModify ? Math.max(1, Math.ceil((GP_MAINT_EDIT_MAX_MS - ageMs) / 3600000)) : 0;
+    const isPending = r.status === 'pending';
+    const row = document.createElement('div');
+    row.className = 'ops-log-item';
+    row.innerHTML = `
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+          <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.feederName || '')}</strong>
+          <span class="tag-pill ${isPending ? 'tag-danger' : 'tag-done'}" style="font-size:0.7rem;padding:2px 7px;">${isPending ? 'معلّقة' : 'مُعادة ✓'}</span>
+          <span style="font-size:0.76rem;color:var(--muted);">${escapeHtml(r.category || '')} • ${escapeHtml(r.reason || '')}</span>
+        </div>
+        <div class="ops-log-meta num">إطفاء: ${escapeHtml(r.offTime || '—')}${r.onTime ? ` • إعادة: ${escapeHtml(r.onTime)} (${escapeHtml(r.duration || '')})` : ''} • ${escapeHtml(r.isoDate || '')}</div>
+        <div class="ops-log-meta">${escapeHtml(r.technician || '—')} • ${escapeHtml(r.sectorName || '—')}${r.notes ? ' — ' + escapeHtml(r.notes) : ''}${canModify ? ` • متبقٍ ${remHrs} س` : ' • مقفل (+48 س)'}</div>
+      </div>
+      <div class="cut-log-actions-col">
+        ${canModify
+          ? `<button type="button" class="btn btn-soft btn-sm" data-edit-fault="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>تعديل</span></button>
+             <button type="button" class="btn btn-bad btn-sm" data-del-fault="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>حذف</span></button>`
+          : `<span class="tag-pill gp-btn-ico-row" style="text-align:center;opacity:0.65;font-size:0.7rem;"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>مقفل</span></span>`
+        }
+      </div>
+    `;
+    const eBtn = row.querySelector('[data-edit-fault]');
+    if (eBtn && canModify) eBtn.addEventListener('click', (ev) => { ev.stopPropagation(); gpOpenEditFaultModal(r.id); });
+    const dBtn = row.querySelector('[data-del-fault]');
+    if (dBtn && canModify) dBtn.addEventListener('click', (ev) => { ev.stopPropagation(); gpDeleteFaultRecord(r.id); });
+    cont.appendChild(row);
+  });
+}
+
+function gpOpenEditFaultModal(recId) {
+  const rec = (state.faultRecords || []).find(x => x && x.id === recId);
+  if (!rec) return;
+  const recTs = gpGetFaultRecordTs(rec);
+  if (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS) {
+    showToast('لا يمكن تعديل هذه العملية بعد مرور 48 ساعة');
+    renderMaintShiftLogUI();
+    return;
+  }
+  const modalId = 'gpEditFaultDynamicModal';
+  let old = document.getElementById(modalId);
+  if (old) old.remove();
+  const ov = document.createElement('div');
+  ov.id = modalId;
+  ov.className = 'modal-backdrop open';
+  ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9500;overflow-y:auto;');
+  const isCompleted = rec.status === 'completed' || !!rec.onTime;
+  const reasons = getReasonsForCategory(rec.category || 'صيانة');
+  const reasonOpts = reasons.map(rs => `<option value="${escapeHtml(rs)}" ${rs === rec.reason ? 'selected' : ''}>${escapeHtml(rs)}</option>`).join('');
+  ov.innerHTML = `
+    <div class="modal-box" style="width:100%;max-width:420px;margin:auto;position:relative;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:1.03rem;font-weight:800;color:var(--ink);">تعديل عملية الصيانة</h3>
+        <button type="button" class="btn btn-soft btn-sm" id="gpEditFaultCloseBtn" aria-label="إغلاق" style="min-width:34px;height:34px;padding:0 10px;font-weight:800;">✕</button>
+      </div>
+      <div style="padding:9px 12px;border-radius:12px;background:rgba(15,23,42,0.14);border:1px solid var(--border);margin-bottom:12px;font-size:0.83rem;line-height:1.55;">
+        <div><strong>المغذي / القاطع:</strong> ${escapeHtml(rec.feederName || '')} (${escapeHtml(rec.category || '')})</div>
+        <div class="num"><strong>التاريخ:</strong> ${escapeHtml(rec.isoDate || '')}</div>
+      </div>
+      <div class="field">
+        <label for="gpEditFaultReasonSel">سبب العطل</label>
+        <select id="gpEditFaultReasonSel" class="select">${reasonOpts}</select>
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="gpEditFaultOffInp">وقت الإطفاء (24 س)</label>
+          <input type="text" readonly id="gpEditFaultOffInp" class="input num gp-wheel-time-field" value="${escapeHtml(rec.offTime || '')}" style="text-align:center;font-weight:800;cursor:pointer;">
+        </div>
+        ${isCompleted ? `
+        <div class="field">
+          <label for="gpEditFaultOnInp">وقت الإعادة (24 س)</label>
+          <input type="text" readonly id="gpEditFaultOnInp" class="input num gp-wheel-time-field" value="${escapeHtml(rec.onTime || '')}" style="text-align:center;font-weight:800;cursor:pointer;">
+        </div>` : ''}
+      </div>
+      <div class="field">
+        <label for="gpEditFaultNotesInp">الملاحظات</label>
+        <input type="text" id="gpEditFaultNotesInp" class="input" value="${escapeHtml(rec.notes || '')}" placeholder="ملاحظات اختيارية...">
+      </div>
+      <div class="actions-grid" style="margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="gpEditFaultSaveBtn">حفظ التعديل</button>
+        <button type="button" class="btn btn-soft" id="gpEditFaultCancelBtn">إلغاء</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(ov);
+  const closeFn = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 160); };
+  ov.querySelector('#gpEditFaultCloseBtn').addEventListener('click', closeFn);
+  ov.querySelector('#gpEditFaultCancelBtn').addEventListener('click', closeFn);
+  ov.addEventListener('click', (e) => { if (e.target === ov) closeFn(); });
+  const offInp = ov.querySelector('#gpEditFaultOffInp');
+  if (offInp) offInp.addEventListener('click', () => gpOpenTimeWheel('تعديل وقت الإطفاء (24 ساعة)', offInp.value || '08:00', (p) => { offInp.value = p; }));
+  const onInp = ov.querySelector('#gpEditFaultOnInp');
+  if (onInp) onInp.addEventListener('click', () => gpOpenTimeWheel('تعديل وقت الإعادة (24 ساعة)', onInp.value || '09:00', (p) => { onInp.value = p; }));
+
+  ov.querySelector('#gpEditFaultSaveBtn').addEventListener('click', () => {
+    const newReason = ov.querySelector('#gpEditFaultReasonSel').value || rec.reason;
+    const newOff = (offInp ? offInp.value : rec.offTime).trim() || rec.offTime;
+    const newOn = onInp ? onInp.value.trim() : rec.onTime;
+    const newNotes = (ov.querySelector('#gpEditFaultNotesInp').value || '').trim();
+    gpRecordOperation('تعديل عملية صيانة', `${rec.feederName} — ${newReason} (${newOff})`);
+    rec.reason = newReason;
+    rec.offTime = newOff;
+    if (isCompleted && newOn) {
+      rec.onTime = newOn;
+      rec.duration = calcDurationText(newOff, newOn);
+    }
+    rec.notes = newNotes;
+    const staleSheet = document.getElementById('faultsA4PrintSheet');
+    if (staleSheet) staleSheet.innerHTML = '';
+    saveState(true);
+    if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+    if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+    updateHomeAndHeader();
+    renderMaintenanceUI();
+    renderFaultsLogUI();
+    showToast('تم حفظ تعديل الصيانة وتحديث السجلات ✓');
+    closeFn();
+  });
+}
+
+function gpDeleteFaultRecord(recId) {
+  const rec = (state.faultRecords || []).find(x => x && x.id === recId);
+  if (!rec) return;
+  const recTs = gpGetFaultRecordTs(rec);
+  if (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS) {
+    showToast('لا يمكن حذف هذه العملية بعد مرور 48 ساعة');
+    renderMaintShiftLogUI();
+    return;
+  }
+  openConfirmModal(
+    'تأكيد حذف عملية الصيانة',
+    `هل تريد حذف عملية الصيانة للمغذي «${rec.feederName}» (${rec.isoDate} الساعة ${rec.offTime})؟ سيتم حذفها نهائياً من السجل وملفات التصدير.`,
+    [
+      {
+        label: 'نعم، حذف العملية',
+        className: 'btn-bad',
+        onClick: () => {
+          gpRecordOperation('حذف عملية صيانة/عطل', `${rec.feederName} — ${rec.reason} (${rec.offTime})`);
+          state.faultRecords = (state.faultRecords || []).filter(x => x && x.id !== rec.id);
+          const staleSheet = document.getElementById('faultsA4PrintSheet');
+          if (staleSheet) staleSheet.innerHTML = '';
+          saveState(true);
+          if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+          if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+          updateHomeAndHeader();
+          renderMaintenanceUI();
+          renderFaultsLogUI();
+          showToast('تم حذف عملية الصيانة من السجل والتصدير ✓');
+        }
+      },
+      { label: 'إلغاء', className: 'btn-soft' }
+    ]
+  );
+}
+/* === [MOD-78.1 END] === */
 
 function renderFaultsLogUI() {
   const list = getFilteredFaults();
@@ -7855,7 +8098,7 @@ function exportFaultsA4Pdf() {
 }
 
 /* === 6-Month Loads History === */
-function recordPrintedHistorySnapshot() {
+function recordPrintedHistorySnapshot(skipOpsLog) {
   if (previewSourceRecord) return;
   const filledCount = state.feeders.filter(f => String(f.load || '').trim() !== '').length;
   if (filledCount === 0) return;
@@ -7877,7 +8120,7 @@ function recordPrintedHistorySnapshot() {
   const sig = JSON.stringify(snapshot.feeders.map(f => f.load));
   const latest = state.historyRecords[0];
   if (latest && latest.isoDate === isoDate && latest.timeStr === timeStr && JSON.stringify(latest.feeders.map(f => f.load)) === sig) return;
-  /* [MOD-63.4] */ gpRecordOperation('حفظ قراءة الأحمال في السجل', `${isoDate} الساعة ${timeStr} (${filledCount} مغذي)`);
+  /* [MOD-76.6] */ if (!skipOpsLog) gpRecordOperation('حفظ قراءة الأحمال في السجل', `${isoDate} الساعة ${timeStr} (${filledCount} مغذي)`);
   state.historyRecords.unshift(snapshot);
   state.historyRecords = pruneOldHistory(state.historyRecords);
   saveState(true); updateHomeAndHeader();
@@ -8099,7 +8342,7 @@ function renderOpsLogUI() {
         <div class="ops-log-meta num">${escapeHtml(op.dateStr)} • ${escapeHtml(op.timeStr)}${canUndo ? '' : ' • مرّت 48 ساعة'}</div>
       </div>
       ${canUndo
-        ? `<button type="button" class="btn btn-soft btn-sm" data-undo-op="${escapeHtml(op.id)}" style="flex-shrink:0;">تراجع ↺</button>`
+        ? `<button type="button" class="btn btn-soft btn-sm gp-btn-ico-row" data-undo-op="${escapeHtml(op.id)}" style="flex-shrink:0;"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"></polyline><path d="M20 20v-7a4 4 0 0 0-4-4H4"></path></svg><span>تراجع</span></button>`
         : `<span class="tag-pill" style="flex-shrink:0;opacity:0.65;font-size:0.72rem;">مقفل (+48 س)</span>`
       }
     `;
@@ -8120,14 +8363,21 @@ function renderOpsLogUI() {
               label: 'نعم، تراجع واستعادة',
               className: 'btn-primary',
               onClick: () => {
+                /* === [MOD-76.4 + MOD-76.6 START] Complete State Rollback + Remove All Rolled-Back Ops + Full UI/PDF/Widget Sync === */
                 const restored = normalizeState(JSON.parse(JSON.stringify(op.snapshot)));
                 if (!restored) { showToast('تعذر استعادة هذه النقطة'); return; }
-                // Remove the undone operation (and do NOT record recursive 'قبل التراجع عن:')
-                const updatedLog = gpLoadOpsLog().filter(item => item && item.id !== op.id && !String(item.title || '').startsWith('قبل التراجع عن:'));
+                const curLog = gpLoadOpsLog().filter(item => item && !String(item.title || '').startsWith('قبل التراجع عن:'));
+                const opIdx = curLog.findIndex(item => item.id === op.id);
+                // Remove the undone op AND every newer op above it (index <= opIdx) that was rolled back by restoring op.snapshot
+                const updatedLog = (opIdx >= 0) ? curLog.slice(opIdx + 1) : curLog.filter(item => item.id !== op.id);
                 gpSaveOpsLog(updatedLog);
                 state = restored;
+                window.__gpCutDraft = {};
                 settingsDirty = false;
                 settingsDraft = null;
+                const staleSheet = document.getElementById('faultsA4PrintSheet');
+                if (staleSheet) staleSheet.innerHTML = '';
+                if (typeof gpRecomputeCutGroupStatesFromLogs === 'function') gpRecomputeCutGroupStatesFromLogs();
                 saveState(true);
                 applyUiTheme();
                 updateHomeAndHeader();
@@ -8135,10 +8385,15 @@ function renderOpsLogUI() {
                 renderHistoryUI();
                 renderFaultsLogUI();
                 renderMaintenanceUI();
+                if (typeof renderCutRestoreUI === 'function') renderCutRestoreUI();
+                if (typeof renderCutYearlyHistoryUI === 'function') renderCutYearlyHistoryUI();
+                if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+                if (typeof gpScheduleAllBackgroundAlarms === 'function') gpScheduleAllBackgroundAlarms();
                 initSettingsDraft();
                 renderSettingsUI();
                 renderOpsLogUI();
                 showToast(`تم التراجع عن «${op.title}» بنجاح ✓`);
+                /* === [MOD-76.4 + MOD-76.6 END] === */
               }
             },
             { label: 'إلغاء', className: 'btn-soft' }
@@ -10146,7 +10401,7 @@ function initEvents() {
             previewSourceOverride = null;
             gpRecordOperation('حفظ وتصدير وتفريغ الأحمال', `${filled.length} مغذي`);
             renderTableCanvas();
-            recordPrintedHistorySnapshot();
+            recordPrintedHistorySnapshot(true);
             try { await saveToDevice(); } catch (e) {}
             state.feeders.forEach(f => { f.load = ''; });
             saveState();
@@ -10931,7 +11186,7 @@ function renderCutYearlyHistoryUI() {
 
 function gpExportCutYearlyPdf() {
   gpPruneCutYearlyLogs();
-  const { logs, rangeLabel } = gpGetFilteredCutYearlyLogs();
+  const _yrRes = gpGetFilteredCutYearlyLogs(); const logs = gpSortCutLogsChronological(_yrRes.logs || []); const rangeLabel = _yrRes.rangeLabel;
   if (!logs.length) { showToast('لا توجد سجلات لتصديرها'); return; }
   const sheet = document.getElementById('faultsA4PrintSheet');
   if (!sheet) return;
@@ -11244,6 +11499,140 @@ function gpScheduleAllBackgroundAlarms() {
 
 window.__gpCutDraft = window.__gpCutDraft || {};
 
+/* === [MOD-76.5 START] Chronological Cut & Restore Sorting & Latest-Time State Resolution === */
+function gpCutTimeToMins(tStr) {
+  const m = String(tStr || '').trim().match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return -1;
+  return (parseInt(m[1], 10) * 60) + parseInt(m[2], 10);
+}
+
+/* === [MOD-77.2 START] 08:00 -> 08:00 Next-Day Operational Shift Window Helpers === */
+window.__gpCutShowAllDays = false;
+
+function gpGetOperationalShiftStartIso(refDate) {
+  const d = refDate ? new Date(refDate.getTime()) : new Date();
+  // Before 08:00 belongs to the shift that started yesterday at 08:00
+  if (d.getHours() < 8) d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+function gpAddDaysIso(isoStr, days) {
+  const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return isoStr;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + days);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+}
+
+function gpFilterCutLogsByShiftDay(arr, anchorIso) {
+  if (!anchorIso) return gpSortCutLogsChronological(arr || []);
+  const nextIso = gpAddDaysIso(anchorIso, 1);
+  const startM = 8 * 60; // 08:00
+  return gpSortCutLogsChronological(arr || []).filter(r => {
+    if (!r || !r.isoDate) return false;
+    const mins = gpCutTimeToMins(r.time);
+    if (r.isoDate === anchorIso) return mins < 0 ? true : (mins >= startM);
+    if (r.isoDate === nextIso) return mins >= 0 && mins < startM;
+    return false;
+  });
+}
+/* === [MOD-77.2 END] === */
+
+function gpSortCutLogsChronological(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.slice().sort((a, b) => {
+    const da = String((a && a.isoDate) || '');
+    const db = String((b && b.isoDate) || '');
+    if (da !== db) return da.localeCompare(db);
+    const ma = gpCutTimeToMins(a && a.time);
+    const mb = gpCutTimeToMins(b && b.time);
+    if (ma !== mb) return ma - mb;
+    return (Number(a && a.createdAt) || 0) - (Number(b && b.createdAt) || 0);
+  });
+}
+
+function gpSortCutLogsInPlace() {
+  if (Array.isArray(state.cutRestoreLogs)) {
+    state.cutRestoreLogs = gpSortCutLogsChronological(state.cutRestoreLogs);
+  }
+  if (Array.isArray(state.cutYearlyDutyLogs)) {
+    state.cutYearlyDutyLogs = gpSortCutLogsChronological(state.cutYearlyDutyLogs);
+  }
+}
+
+function gpRecomputeCutGroupStatesFromLogs() {
+  if (!state.cutGroupStates) state.cutGroupStates = {};
+  const sorted = gpSortCutLogsChronological(state.cutRestoreLogs || []);
+  const groups = gpGetCutRestoreGroups();
+  groups.forEach(g => {
+    // Find chronologically latest entry for this group (or an ALL_RESET newer than it)
+    let latest = null;
+    for (let i = sorted.length - 1; i >= 0; i--) {
+      const r = sorted[i];
+      if (!r) continue;
+      if (r.groupId === 'ALL_RESET') {
+        if (!latest) {
+          state.cutGroupStates[g.id] = { status: 'off', lastTime: '--:--', lastTs: 0 };
+        }
+        break;
+      }
+      if (r.groupId === g.id) {
+        latest = r;
+        break;
+      }
+    }
+    if (latest) {
+      const isOn = String(latest.action || '').includes('إعادة') || String(latest.action || '').includes('تشغيل');
+      const mD = String(latest.isoDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const mT = String(latest.time || '').match(/^(\d{1,2}):(\d{2})/);
+      const ts = (mD && mT)
+        ? new Date(Number(mD[1]), Number(mD[2]) - 1, Number(mD[3]), Number(mT[1]), Number(mT[2]), 0).getTime()
+        : (Number(latest.createdAt) || Date.now());
+      state.cutGroupStates[g.id] = {
+        status: isOn ? 'on' : 'off',
+        lastTime: latest.time || '--:--',
+        lastTs: ts
+      };
+    }
+  });
+}
+
+function gpDeleteCutLogEntry(logId) {
+  const list = state.cutRestoreLogs || [];
+  const rec = list.find(x => x && x.id === logId);
+  if (!rec) return;
+  openConfirmModal(
+    'تأكيد حذف العملية',
+    `هل تريد حذف عملية «${rec.groupName} — ${rec.action}» (${rec.isoDate} الساعة ${rec.time}) من سجل القطع والإعادة والسجل السنوي نهائياً؟`,
+    [
+      {
+        label: 'نعم، حذف العملية',
+        className: 'btn-bad',
+        onClick: () => {
+          gpRecordOperation('حذف عملية قطع/إعادة', `${rec.groupName} — ${rec.action} (${rec.time})`);
+          state.cutRestoreLogs = (state.cutRestoreLogs || []).filter(x => x && x.id !== rec.id);
+          state.cutYearlyDutyLogs = (state.cutYearlyDutyLogs || []).filter(y => {
+            if (!y) return false;
+            if (y.id === rec.id) return false;
+            if (y.groupId === rec.groupId && y.isoDate === rec.isoDate && y.time === rec.time && y.action === rec.action) return false;
+            return true;
+          });
+          gpSortCutLogsInPlace();
+          gpRecomputeCutGroupStatesFromLogs();
+          saveState(true);
+          gpScheduleAllBackgroundAlarms();
+          gpSyncWidgetData();
+          updateHomeAndHeader();
+          renderCutRestoreUI();
+          if (typeof renderCutYearlyHistoryUI === 'function') renderCutYearlyHistoryUI();
+          showToast('تم حذف العملية وتحديث السجل والحالة ✓');
+        }
+      },
+      { label: 'إلغاء', className: 'btn-soft' }
+    ]
+  );
+}
+/* === [MOD-76.5 END] === */
+
 function renderCutRestoreUI() {
   const progKey = state.cutProgram || '2_2';
   const prog = CUT_PROGRAMS[progKey] || CUT_PROGRAMS['2_2'];
@@ -11256,9 +11645,23 @@ function renderCutRestoreUI() {
     btn.classList.toggle('active', btn.dataset.cutprog === progKey);
   });
 
+  const isManualProg = (progKey === 'no_prog');
   if (!state.cutPendingSchedules) state.cutPendingSchedules = {};
-  try { gpDetectAlternatingGroups(); } catch (e) {}
-  try { renderCut24hTimeline(); } catch (e) {}
+  /* === [MOD-76.3 START] Hide Upcoming Operations Sequence, Banner & Apply Button in Manual Mode === */
+  const applyWrapEl = document.querySelector('.gp-cut-apply-wrap');
+  const tlWrapEl = document.getElementById('cut24hTimelineWrap');
+  const altBanEl = document.getElementById('cutAlternateBanner');
+  if (isManualProg) {
+    if (applyWrapEl) applyWrapEl.style.display = 'none';
+    if (tlWrapEl) { tlWrapEl.style.display = 'none'; tlWrapEl.innerHTML = ''; }
+    if (altBanEl) altBanEl.style.display = 'none';
+  } else {
+    if (applyWrapEl) applyWrapEl.style.display = '';
+    try { gpDetectAlternatingGroups(); } catch (e) {}
+    try { renderCut24hTimeline(); } catch (e) {}
+  }
+  /* === [MOD-76.3 END] === */
+  gpRecomputeCutGroupStatesFromLogs();
   const grpCont = document.getElementById('cutGroupsContainer');
   if (grpCont) {
     grpCont.innerHTML = '';
@@ -11266,11 +11669,11 @@ function renderCutRestoreUI() {
       if (!state.cutGroupStates) state.cutGroupStates = {};
       const gs = state.cutGroupStates[g.id] || { status: 'off', lastTime: '--:--', lastTs: 0 };
       const isOn = gs.status === 'on';
-      const draft = window.__gpCutDraft[g.id] || state.cutPendingSchedules[g.id] || null;
-      const autoNxt = gpComputeNextCutSwitch(gs);
+      const draft = isManualProg ? null : (window.__gpCutDraft[g.id] || state.cutPendingSchedules[g.id] || null);
+      const autoNxt = isManualProg ? null : gpComputeNextCutSwitch(gs);
       const selAct = draft ? draft.action : null;
-      const effectiveIsOn = selAct ? (selAct === 'off') : isOn;
-      const selTime = draft ? draft.time : (autoNxt ? autoNxt.nextTimeStr : '--:--');
+      const effectiveIsOn = isManualProg ? isOn : (selAct ? (selAct === 'off') : isOn);
+      const selTime = isManualProg ? (gs.lastTime || '--:--') : (draft ? draft.time : (autoNxt ? autoNxt.nextTimeStr : '--:--'));
       const isDraftPending = !!(window.__gpCutDraft[g.id] && !window.__gpCutDraft[g.id].applied);
 
       let nextLabelHtml = '<span class="gp-cut-next-pill">غير محددة</span>';
@@ -11294,7 +11697,7 @@ function renderCutRestoreUI() {
         </div>
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
           <span>آخر عملية: <strong class="num" style="color:var(--ink);">${escapeHtml(gs.lastTime || '--:--')}</strong></span>
-          <span>العملية القادمة: ${nextLabelHtml}</span>
+          ${isManualProg ? '<span class="gp-cut-next-pill">تحكم يدوي مباشر</span>' : `<span>العملية القادمة: ${nextLabelHtml}</span>`}
         </div>
         <!-- [MOD-39.1 START] Upcoming Operation Choice Buttons (إعادة / إطفاء) + Time Wheel Picker -->
         <div class="cut-action-row">
@@ -11305,11 +11708,41 @@ function renderCutRestoreUI() {
         <!-- [MOD-39.1 END] -->
       `;
 
+      /* === [MOD-76.1 + MOD-76.5 START] Manual Mode Instant Cut/Restore with Time Wheel & Chronological Ordering === */
       const openChoiceWheel = (chosenAct) => {
-        const currentVal = (selTime && selTime !== '--:--') ? selTime : formatTime24(new Date());
+        const nowD = new Date();
+        const currentVal = isManualProg ? formatTime24(nowD) : ((selTime && selTime !== '--:--') ? selTime : formatTime24(nowD));
         const actionWord = chosenAct === 'on' ? 'إعادة' : 'إطفاء';
         if (typeof gpOpenTimeWheel === 'function') {
           gpOpenTimeWheel(`${actionWord} ${g.name}`, currentVal, (picked) => {
+            if (isManualProg) {
+              const isoToday = `${nowD.getFullYear()}-${pad2(nowD.getMonth()+1)}-${pad2(nowD.getDate())}`;
+              const actLabel = chosenAct === 'on' ? 'إعادة تشغيل (يدوي)' : 'قطع إطفاء (يدوي)';
+              gpRecordOperation(`${actLabel} — ${g.name}`, `الساعة ${picked} (${isoToday})`);
+              if (!Array.isArray(state.cutRestoreLogs)) state.cutRestoreLogs = [];
+              const manualEntry = {
+                id: uid('cut'),
+                createdAt: Date.now(),
+                isoDate: isoToday,
+                time: picked,
+                groupId: g.id,
+                groupName: g.name,
+                action: actLabel,
+                program: prog.label
+              };
+              state.cutRestoreLogs.push(manualEntry);
+              gpRecordYearlyDutyCutLog(manualEntry, nowD);
+              gpSortCutLogsInPlace();
+              if (state.cutRestoreLogs.length > 500) state.cutRestoreLogs = state.cutRestoreLogs.slice(-500);
+              gpRecomputeCutGroupStatesFromLogs();
+              saveState(true);
+              gpSyncWidgetData();
+              updateHomeAndHeader();
+              renderCutRestoreUI();
+              if (typeof renderCutYearlyHistoryUI === 'function') renderCutYearlyHistoryUI();
+              showToast(`تم تسجيل ${actLabel} لـ ${g.name} الساعة ${picked} ✓`);
+              return;
+            }
             window.__gpCutDraft = window.__gpCutDraft || {};
             window.__gpCutDraft[g.id] = { action: chosenAct, time: picked, applied: false };
             const inpEl = card.querySelector('.cut-time-centered-inp');
@@ -11319,6 +11752,7 @@ function renderCutRestoreUI() {
           });
         }
       };
+      /* === [MOD-76.1 + MOD-76.5 END] === */
 
       card.querySelectorAll('[data-cut-choice]').forEach(b => {
         b.addEventListener('click', () => openChoiceWheel(b.dataset.cutChoice));
@@ -11380,7 +11814,9 @@ function renderCutRestoreUI() {
           gpRecordYearlyDutyCutLog(logEntry, nowApply);
         }
       });
-      if (state.cutRestoreLogs.length > 500) state.cutRestoreLogs = state.cutRestoreLogs.slice(0, 500);
+      gpSortCutLogsInPlace();
+      if (state.cutRestoreLogs.length > 500) state.cutRestoreLogs = state.cutRestoreLogs.slice(-500);
+      gpRecomputeCutGroupStatesFromLogs();
       saveState(true);
       gpScheduleAllBackgroundAlarms();
       gpSyncWidgetData();
@@ -11398,19 +11834,37 @@ function renderCutRestoreUI() {
     });
   }
 
-  /* === [MOD-62.6 + MOD-62.9 START] Editable Cut & Restore Log (Locked After 24 Hours) === */
+  /* === [MOD-77.1 + MOD-77.2 START] 08:00->08:00 Shift-Day Cut & Restore Log + Luxury SVG Action Icons === */
   const logCont = document.getElementById('cutLogListContainer');
   if (logCont) {
-    const fDate = (document.getElementById('cutLogDateFilter') || {}).value || '';
-    const logs = (state.cutRestoreLogs || []).filter(r => !fDate || r.isoDate === fDate);
+    const fDateInp = document.getElementById('cutLogDateFilter');
+    const fDate = fDateInp ? (fDateInp.value || '') : '';
+    const activeShiftIso = fDate || (window.__gpCutShowAllDays ? '' : gpGetOperationalShiftStartIso(new Date()));
+    const logs = activeShiftIso
+      ? gpFilterCutLogsByShiftDay(state.cutRestoreLogs || [], activeShiftIso)
+      : gpSortCutLogsChronological(state.cutRestoreLogs || []);
+    const clearBtn = document.getElementById('clearCutDateFilterBtn');
+    if (clearBtn) {
+      clearBtn.textContent = (!fDate && window.__gpCutShowAllDays) ? 'عرض يوم التشغيل الحالي' : 'عرض جميع الأيام';
+    }
     logCont.innerHTML = '';
+    if (activeShiftIso) {
+      const nextShiftIso = gpAddDaysIso(activeShiftIso, 1);
+      const banner = document.createElement('div');
+      banner.className = 'gp-shift-window-banner';
+      banner.innerHTML = `<span>نطاق يوم التشغيل (24 ساعة):</span><strong class="num" style="color:var(--ink);">${escapeHtml(activeShiftIso)} (08:00) ← ${escapeHtml(nextShiftIso)} (08:00)</strong>`;
+      logCont.appendChild(banner);
+    }
     if (logs.length === 0) {
-      logCont.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.84rem;">لا توجد عمليات قطع أو إعادة مدوّنة لهذا التاريخ.</div>';
+      const emptyDiv = document.createElement('div');
+      emptyDiv.style.cssText = 'text-align:center;padding:18px;color:var(--muted);font-size:0.84rem;';
+      emptyDiv.textContent = activeShiftIso ? 'لا توجد عمليات قطع أو إعادة ضمن يوم التشغيل هذا (08:00 ← 08:00).' : 'لا توجد عمليات قطع أو إعادة مدوّنة.';
+      logCont.appendChild(emptyDiv);
     } else {
       const nowMs = Date.now();
       const EDIT_WINDOW_MS = 24 * 60 * 60 * 1000;
-      logs.slice(0, 60).forEach(r => {
-        const isOn = String(r.action || '').includes('إعادة');
+      logs.slice(-80).forEach(r => {
+        const isOn = String(r.action || '').includes('إعادة') || String(r.action || '').includes('تشغيل');
         const entryTs = gpGetCutLogEntryTs(r);
         const ageMs = entryTs > 0 ? Math.max(0, nowMs - entryTs) : (EDIT_WINDOW_MS + 1);
         const canEdit = ageMs <= EDIT_WINDOW_MS;
@@ -11422,20 +11876,27 @@ function renderCutRestoreUI() {
             <div style="font-weight:800;font-size:0.88rem;">${escapeHtml(r.groupName)} — <span style="color:${isOn ? '#10B981' : '#EF4444'};">${escapeHtml(r.action)}</span></div>
             <div class="ops-log-meta num">${escapeHtml(r.isoDate)} • الساعة ${escapeHtml(r.time)} | ${escapeHtml(r.program || '')}${canEdit ? ` • قابل للتعديل (${remHrs} س)` : ' • مقفل (+24 س)'}</div>
           </div>
-          ${canEdit
-            ? `<button type="button" class="btn btn-soft btn-sm" data-edit-cutlog="${escapeHtml(r.id)}" style="flex-shrink:0;">تعديل ✎</button>`
-            : `<span class="tag-pill" style="flex-shrink:0;opacity:0.62;font-size:0.7rem;">مقفل 🔒</span>`
-          }
+          <div class="cut-log-actions-col">
+            ${canEdit
+              ? `<button type="button" class="btn btn-soft btn-sm" data-edit-cutlog="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>تعديل</span></button>`
+              : `<span class="tag-pill gp-btn-ico-row" style="text-align:center;opacity:0.65;font-size:0.7rem;"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>مقفل</span></span>`
+            }
+            <button type="button" class="btn btn-bad btn-sm" data-del-cutlog="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>حذف</span></button>
+          </div>
         `;
-        if (canEdit) {
-          const openEdit = () => gpOpenEditCutLogModal(r.id);
-          row.addEventListener('click', openEdit);
+        const editBtn = row.querySelector('[data-edit-cutlog]');
+        if (editBtn && canEdit) {
+          editBtn.addEventListener('click', (ev) => { ev.stopPropagation(); gpOpenEditCutLogModal(r.id); });
+        }
+        const delBtn = row.querySelector('[data-del-cutlog]');
+        if (delBtn) {
+          delBtn.addEventListener('click', (ev) => { ev.stopPropagation(); gpDeleteCutLogEntry(r.id); });
         }
         logCont.appendChild(row);
       });
     }
   }
-  /* === [MOD-62.6 + MOD-62.9 END] === */
+  /* === [MOD-77.1 + MOD-77.2 END] === */
 }
 
 /* === [MOD-62.6 + MOD-62.9 START] Cut & Restore 24-Hour Edit Engine & Modal === */
@@ -11519,6 +11980,8 @@ function gpOpenEditCutLogModal(logId) {
       const ym = yLogs.find(y => y && (y.id === rec.id || (y.groupId === rec.groupId && y.isoDate === rec.isoDate && y.time === oldTime)));
       if (ym) ym.time = newTime;
     } catch (e) {}
+    gpSortCutLogsInPlace();
+    gpRecomputeCutGroupStatesFromLogs();
     saveState(true);
     gpSyncWidgetData();
     renderCutRestoreUI();
@@ -11532,7 +11995,9 @@ function gpOpenEditCutLogModal(logId) {
 
 function exportCutRestoreA4Pdf() {
   const fDate = (document.getElementById('cutLogDateFilter') || {}).value || '';
-  const logs = (state.cutRestoreLogs || []).filter(r => !fDate || r.isoDate === fDate);
+  const activeShiftIso = fDate || (window.__gpCutShowAllDays ? '' : gpGetOperationalShiftStartIso(new Date()));
+  const logs = activeShiftIso ? gpFilterCutLogsByShiftDay(state.cutRestoreLogs || [], activeShiftIso) : gpSortCutLogsChronological(state.cutRestoreLogs || []);
+  const shiftLabelPdf = activeShiftIso ? `${activeShiftIso} (08:00) ← ${gpAddDaysIso(activeShiftIso, 1)} (08:00)` : 'جميع السجلات';
   if (logs.length === 0) { showToast('لا توجد سجلات قطع وإعادة لتصديرها'); return; }
   const now = new Date();
   const rowsHtml = logs.map((r, i) => `
@@ -11552,7 +12017,7 @@ function exportCutRestoreA4Pdf() {
       <div class="a4-header">
         <div>
           <h1 class="a4-title">جدول القطع والإعادة اليومي — ${escapeHtml(getCleanStationName(state.stationTitle))}</h1>
-          <div class="a4-sub">التاريخ: ${fDate || 'جميع السجلات'} | تاريخ التصدير: ${formatArabicDateLine(now)} (${formatTime24(now)})</div>
+          <div class="a4-sub">يوم التشغيل: ${shiftLabelPdf} | تاريخ التصدير: ${formatArabicDateLine(now)} (${formatTime24(now)})</div>
         </div>
         <img class="a4-logo" src="${EMBEDDED_GRIDPULSE_LOGO}" alt="GridPulse">
       </div>
@@ -15277,13 +15742,9 @@ boot();
 
 /* === [MOD-68.1 END] === */
 
-/* === [MOD-72.2 START] Register Offline Service Worker for iOS/Safari PWA === */
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
 }
-/* === [MOD-72.2 END] === */
 </script>
 
 
