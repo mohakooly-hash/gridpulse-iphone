@@ -5815,6 +5815,134 @@ html[data-theme="light"] .gp-ops-sec-head.is-loads { color: #047857; background:
 }
 /* === [MOD-91.2 END] === */
 
+/* === [MOD-93.3 START] Substation Q&A Self-Test Hub Card & Sub-Window Styles === */
+.fs-hub-btn.qa-btn .fs-hub-icon {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.44);
+  color: #10B981;
+}
+.fs-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fs-qa-card {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+html[data-theme="light"] .fs-qa-card {
+  background: #FFFFFF;
+  border-color: rgba(148, 163, 184, 0.32);
+}
+.fs-qa-card.is-open {
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.10);
+}
+.fs-qa-q-btn {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 13px 14px;
+  text-align: right;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: inherit;
+}
+.fs-qa-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.fs-qa-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.fs-qa-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34D399;
+}
+html[data-theme="light"] .fs-qa-num {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+.fs-qa-cat {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: var(--fs-muted, var(--muted));
+}
+.fs-qa-q-text {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.fs-qa-hint {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #38BDF8;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+html[data-theme="light"] .fs-qa-hint { color: #0284C7; }
+.fs-qa-card.is-open .fs-qa-hint { color: #10B981; }
+.fs-qa-chev {
+  transition: transform 0.2s ease;
+  color: var(--fs-muted, var(--muted));
+  flex-shrink: 0;
+}
+.fs-qa-card.is-open .fs-qa-chev {
+  transform: rotate(180deg);
+  color: #10B981;
+}
+.fs-qa-answer {
+  display: none;
+  padding: 12px 14px 14px;
+  border-top: 1px dashed rgba(16, 185, 129, 0.35);
+  background: rgba(16, 185, 129, 0.06);
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+html[data-theme="light"] .fs-qa-answer {
+  background: rgba(16, 185, 129, 0.05);
+}
+.fs-qa-card.is-open .fs-qa-answer {
+  display: block;
+}
+.fs-qa-rule {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border-right: 3px solid #F59E0B;
+  background: rgba(245, 158, 11, 0.10);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+/* === [MOD-93.3 END] === */
+
 .topbar { padding-top: 8px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0B1120 !important; border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important; }
 #topViewTitle { color: #F8FAFC !important; opacity: 1 !important; filter: none !important; }
 #headerStationSub { color: #CBD5E1 !important; opacity: 1 !important; filter: none !important; }
@@ -6117,6 +6245,18 @@ html[data-theme="light"] .gp-ops-sec-head.is-loads { color: #047857; background:
         <h2>مكونات المحطة</h2>
         <p>أشرطة أفقية متحركة وتفاعلية تشرح بالتفصيل مسار الطاقة من خطوط 33kV وحتى مغذيات 11kV، شاملة منظم الجهد التلقائي AVR، منظومة DC والشاحنات والبطاريات، الحماية و SCADA.</p>
         <span class="fs-hub-cta">استعراض مكونات المحطة ←</span>
+      </button>
+
+      <button type="button" class="fs-hub-btn qa-btn" id="fsOpenQaBtn">
+        <div class="fs-hub-btn-top">
+          <div class="fs-hub-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </div>
+          <span class="fs-hub-pill">اختبار معرفي • 30 سؤالاً وجواباً</span>
+        </div>
+        <h2>أسئلة وأجوبة</h2>
+        <p>بنك أسئلة وأجوبة شامل حول آلية عمل المحطة 33/11 kV، التداخلات، الحمايات، المناورات، السلامة، وكل ما يجب على المراقب معرفته — الإجابات مخفية وتظهر عند النقر لاختبار معلوماتك.</p>
+        <span class="fs-hub-cta">فتح أسئلة وأجوبة المحطة ←</span>
       </button>
     </div>
   </section>
@@ -6980,7 +7120,7 @@ html[data-theme="light"] .gp-ops-sec-head.is-loads { color: #047857; background:
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v92</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v95</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -7123,7 +7263,7 @@ html[data-theme="light"] .gp-ops-sec-head.is-loads { color: #047857; background:
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v92</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v95</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -7426,6 +7566,39 @@ html[data-theme="light"] .gp-ops-sec-head.is-loads { color: #047857; background:
   </div>
 </div>
 <!-- === [MOD-17.1 END] === -->
+
+<!-- === [MOD-93.3 START] ISOLATED WINDOW 3: أسئلة وأجوبة مراقب المحطة (33/11 kV) === -->
+<div class="fs-subwin" id="fsQaWindow" aria-hidden="true">
+  <div class="fs-subwin-bar">
+    <div class="fs-subwin-title-wrap">
+      <button type="button" class="fs-back-btn" id="fsCloseQaBtn">→ رجوع</button>
+      <div>
+        <h2 class="fs-subwin-title">أسئلة وأجوبة مراقب المحطة (33/11 kV)</h2>
+        <div class="fs-subwin-sub">اختبر معلوماتك التشغيلية — اضغط على أي سؤال لإظهار الإجابة التفصيلية</div>
+      </div>
+    </div>
+  </div>
+  <div class="fs-subwin-body" id="fsQaScrollBody">
+    <div class="fs-subwin-inner">
+      <div class="fs-comp-toolbar">
+        <div class="fs-comp-filters" id="fsQaFilters">
+          <button type="button" class="fs-comp-filter active" data-qacat="all">الكل (30)</button>
+          <button type="button" class="fs-comp-filter" data-qacat="interlock">القواطع والتداخلات</button>
+          <button type="button" class="fs-comp-filter" data-qacat="xfmr">المحولات والحمايات</button>
+          <button type="button" class="fs-comp-filter" data-qacat="ops">المناورات والأعطال</button>
+          <button type="button" class="fs-comp-filter" data-qacat="safety">المساعدات والسلامة</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;width:100%;">
+          <span id="fsQaProgressText" style="font-size:11.5px;font-weight:800;color:var(--fs-muted);">اضغط على أي سؤال لإظهار جوابه</span>
+          <button type="button" class="fs-btn" id="fsQaToggleAllBtn" style="min-height:32px;padding:4px 10px;font-size:0.76rem;">إظهار جميع الإجابات</button>
+        </div>
+      </div>
+      <div class="fs-qa-list" id="fsQaList"></div>
+    </div>
+  </div>
+</div>
+<!-- === [MOD-93.3 END] === -->
+
 
 <!-- MAGNIFIED AUTHENTIC SCHNEIDER GMA CONTROL MODAL -->
 <div class="fs-zoom-backdrop" id="fsZoomModal">
@@ -7973,11 +8146,13 @@ let startupDraftPromptShown = false;
 let selectedMaintCategory = 'صيانة';
 let selectedMaintReason = 'صيانة شبكة';
 
+/* === [MOD-94.1 START] Updated Fault Reasons across صيانة, Trip & خطورة === */
 const DEFAULT_FAULT_REASONS = {
-  'صيانة': ['صيانة شبكة', 'صيانة محولة', 'نقص فيز', 'إعادة قاطع', 'تبديل أسلاك', 'تنصيب أعمدة', 'استبدال محولة'],
-  'Trip': ['بسبب الأحوال الجوية', 'لم يقبل الإعادة', 'بسبب الأمطار', 'ارتفاع الحمل'],
-  'خطورة': ['حريق', 'سقوط أسلاك', 'سقوط عمود', 'تماس عمود']
+  'صيانة': ['صيانة شبكة', 'صيانة محولة', 'نقص فيز', 'إعادة قاطع', 'تبديل أسلاك', 'تنصيب أعمدة', 'استبدال محولة', 'حدوث سبارك (شرارة)', 'حملة جباية'],
+  'Trip': ['الأحوال الجوية', 'لم يقبل الإعادة', 'الأمطار', 'ارتفاع الحمل', 'غير معروف', 'O.C', 'E.F', 'أخرى'],
+  'خطورة': ['حريق', 'سقوط أسلاك', 'سقوط عمود', 'تماس عمود', 'حادث']
 };
+/* === [MOD-94.1 END] === */
 
 const VIEW_TITLES = {
   'view-home': 'GridPulse',
@@ -8035,7 +8210,7 @@ const COLOR_THEMES = [
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' },
   { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' } /* [MOD-88.5] */
 ];
-const APP_VERSION = 'GridPulse v92';
+const APP_VERSION = 'GridPulse v95';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
@@ -8456,6 +8631,7 @@ function calcDurationText(offTimeStr, onTimeStr) {
 }
 
 /* === [MOD-64.1 START] Technicians Restricted Strictly to Settings -> القطاعات والفنيون (No Manual Entry) === */
+/* === [MOD-94.2 START] Optional Sector & Technician Selection === */
 function populateMaintTechDropdown() {
   const secSel = document.getElementById('maintSectorSelect');
   const secVal = secSel ? secSel.value : '';
@@ -8464,24 +8640,22 @@ function populateMaintTechDropdown() {
   const prevTech = techSel.value;
   techSel.innerHTML = '';
 
+  const noneOpt = document.createElement('option');
+  noneOpt.value = '';
+  noneOpt.textContent = 'بدون تحديد (اختياري)';
+  techSel.appendChild(noneOpt);
+
   const filtered = (state.technicians || []).filter(t => !secVal || t.sectorId === secVal);
-  if (filtered.length === 0) {
-    const emptyOpt = document.createElement('option');
-    emptyOpt.value = '';
-    emptyOpt.disabled = true;
-    emptyOpt.selected = true;
-    emptyOpt.textContent = 'لا يوجد فنيون في هذا القطاع (أضفهم من الإعدادات)';
-    techSel.appendChild(emptyOpt);
-  } else {
-    filtered.forEach(t => {
-      const opt = document.createElement('option');
-      opt.value = `${t.role || 'فني'}: ${t.name}`;
-      opt.textContent = `${t.name} (${t.role || 'فني'})`;
-      techSel.appendChild(opt);
-    });
-    if (prevTech && [...techSel.options].some(o => o.value === prevTech)) techSel.value = prevTech;
-  }
+  filtered.forEach(t => {
+    const opt = document.createElement('option');
+    opt.value = `${t.role || 'فني'}: ${t.name}`;
+    opt.textContent = `${t.name} (${t.role || 'فني'})`;
+    techSel.appendChild(opt);
+  });
+  if (prevTech && [...techSel.options].some(o => o.value === prevTech)) techSel.value = prevTech;
+  else techSel.value = '';
 }
+/* === [MOD-94.2 END] === */
 /* === [MOD-64.1 END] === */
 
 function renderMaintenanceUI() {
@@ -8523,6 +8697,10 @@ function renderMaintenanceUI() {
   const secSel = document.getElementById('maintSectorSelect');
   const prevSec = secSel.value;
   secSel.innerHTML = '';
+  const noneSecOpt = document.createElement('option');
+  noneSecOpt.value = '';
+  noneSecOpt.textContent = 'بدون تحديد (اختياري)';
+  secSel.appendChild(noneSecOpt);
   const validSectors = (state.sectors || []).filter(s => s && s.id !== 'ALL' && String(s.name || '').trim() !== 'جميع القطاعات');
   validSectors.forEach(s => {
     const opt = document.createElement('option');
@@ -8530,6 +8708,7 @@ function renderMaintenanceUI() {
     secSel.appendChild(opt);
   });
   if (prevSec && [...secSel.options].some(o => o.value === prevSec)) secSel.value = prevSec;
+  else secSel.value = ''; /* [MOD-94.2] */
 
   /* [MOD-70.7] Removed dead #maintCustomSectorSelect sync */
   populateMaintTechDropdown();
@@ -8741,15 +8920,16 @@ function renderMaintShiftLogUI() {
   });
 }
 
-function gpOpenEditFaultModal(recId) {
+function gpOpenEditFaultModal(recId, opts) {
   const rec = (state.faultRecords || []).find(x => x && x.id === recId);
   if (!rec) return;
+  const bypassWindow = !!(opts && opts.bypassWindow);
   const recTs = gpGetFaultRecordTs(rec);
-  if (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS) {
+  if (!bypassWindow && (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS)) {
     showToast('لا يمكن تعديل هذه العملية بعد مرور 48 ساعة');
     renderMaintShiftLogUI();
     return;
-  }
+  } /* [MOD-95.1] */
   const modalId = 'gpEditFaultDynamicModal';
   let old = document.getElementById(modalId);
   if (old) old.remove();
@@ -8764,7 +8944,7 @@ function gpOpenEditFaultModal(recId) {
     <div class="modal-box" style="width:100%;max-width:420px;margin:auto;position:relative;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
         <h3 style="margin:0;font-size:1.03rem;font-weight:800;color:var(--ink);">تعديل عملية الصيانة</h3>
-        <button type="button" class="btn btn-soft btn-sm" id="gpEditFaultCloseBtn" aria-label="إغلاق" style="min-width:34px;height:34px;padding:0 10px;font-weight:800;">✕</button>
+        <button type="button" class="btn btn-soft btn-sm" id="gpEditFaultCloseBtn" aria-label="إغلاق" style="min-width:34px;height:34px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
       </div>
       <div style="padding:9px 12px;border-radius:12px;background:rgba(15,23,42,0.14);border:1px solid var(--border);margin-bottom:12px;font-size:0.83rem;line-height:1.55;">
         <div><strong>المغذي / القاطع:</strong> ${escapeHtml(rec.feederName || '')} (${escapeHtml(rec.category || '')})</div>
@@ -8879,7 +9059,7 @@ function renderFaultsLogUI() {
   list.forEach(rec => {
     const tagCls = rec.category === 'خطورة' ? 'tag-danger' : (rec.category === 'Trip' ? 'tag-trip' : 'tag-maint');
     const stCls = rec.status === 'pending' ? 'tag-danger' : 'tag-done';
-    const stTxt = rec.status === 'pending' ? 'معلّق (منطفئ)' : 'تمت الإعادة ✓';
+    const stTxt = rec.status === 'pending' ? 'معلّق (منطفئ)' : 'تمت الإعادة';
     const card = document.createElement('div'); card.className = 'fault-log-card';
     card.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
@@ -8895,11 +9075,27 @@ function renderFaultsLogUI() {
       <div class="fault-meta-grid">
         <div>التاريخ: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.isoDate)}</strong></div>
         <div>القطاع: <strong style="color:var(--ink);">${escapeHtml(rec.sectorName || '—')}</strong></div>
-        <div>الفني: <strong style="color:var(--ink);">${escapeHtml(rec.technician)}</strong></div>
+        <div>الفني: <strong style="color:var(--ink);">${escapeHtml(rec.technician || '—')}</strong></div>
         <div>الإطفاء: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.offTime)}</strong> | الإعادة: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.onTime || 'معلّق')}</strong> (${escapeHtml(rec.duration || '—')})</div>
       </div>
       ${rec.notes ? `<div style="margin-top:6px;font-size:0.78rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:5px;">ملاحظات: ${escapeHtml(rec.notes)}</div>` : ''}
+      <!-- [MOD-95.1 START] Direct Edit & Delete Actions inside Faults & Maintenance Log -->
+      <div style="display:flex;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);">
+        <button type="button" class="btn btn-soft btn-sm" data-fltlog-edit="${escapeHtml(rec.id)}" style="flex:1;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;">
+          <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          <span>تعديل</span>
+        </button>
+        <button type="button" class="btn btn-bad btn-sm" data-fltlog-del="${escapeHtml(rec.id)}" style="flex:1;min-height:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;">
+          <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg>
+          <span>حذف</span>
+        </button>
+      </div>
+      <!-- [MOD-95.1 END] -->
     `;
+    const eBtn = card.querySelector('[data-fltlog-edit]');
+    if (eBtn) eBtn.addEventListener('click', () => gpOpenEditFaultModal(rec.id, { bypassWindow: true }));
+    const dBtn = card.querySelector('[data-fltlog-del]');
+    if (dBtn) dBtn.addEventListener('click', () => gpDeleteFaultRecord(rec.id));
     container.appendChild(card);
   });
 }
@@ -11240,23 +11436,49 @@ function initEvents() {
     /* [MOD-64.1] manual wrap removed */
   });
 
-  function gpHandleAddCustomReason() {
+  /* === [MOD-93.2 START] Direct Settings Custom Fault Reason Binding & Save Activation === */
+  function gpHandleAddCustomReason(silentEmpty) {
     const inp = document.getElementById('newCustomReasonInput');
     const catSel = document.getElementById('customReasonCatSelect');
     const targetCat = (catSel && catSel.value) ? catSel.value : selectedMaintCategory;
     const val = (inp ? inp.value : '').trim();
-    if (!val) { showToast('اكتب سبب العطل أولاً'); return; }
+    if (!val) { if (!silentEmpty) showToast('اكتب سبب العطل أولاً'); return false; }
     if (!state.customFaultReasons) state.customFaultReasons = { 'صيانة': [], 'Trip': [], 'خطورة': [] };
     if (!Array.isArray(state.customFaultReasons[targetCat])) state.customFaultReasons[targetCat] = [];
-    /* [MOD-63.4] */ gpRecordOperation('إضافة سبب عطل مخصّص', `${val} (${targetCat})`);
+    gpRecordOperation('إضافة سبب عطل مخصّص', `${val} (${targetCat})`);
     if (!getReasonsForCategory(targetCat).includes(val)) state.customFaultReasons[targetCat].push(val);
     selectedMaintCategory = targetCat;
     selectedMaintReason = val;
     if (inp) inp.value = '';
     saveState(true);
+    if (typeof markSettingsDirty === 'function') markSettingsDirty();
     renderMaintenanceUI();
     showToast(`تمت إضافة "${val}" إلى ${targetCat}`);
+    return true;
   }
+
+  const _addReasonDirectBtn = document.getElementById('addCustomReasonBtn');
+  if (_addReasonDirectBtn && !_addReasonDirectBtn.dataset.boundV93) {
+    _addReasonDirectBtn.dataset.boundV93 = '1';
+    _addReasonDirectBtn.addEventListener('click', (ev) => {
+      ev.preventDefault();
+      gpHandleAddCustomReason(false);
+    });
+  }
+  const _newReasonDirectInp = document.getElementById('newCustomReasonInput');
+  if (_newReasonDirectInp && !_newReasonDirectInp.dataset.boundV93) {
+    _newReasonDirectInp.dataset.boundV93 = '1';
+    _newReasonDirectInp.addEventListener('input', () => {
+      if (_newReasonDirectInp.value.trim() && typeof markSettingsDirty === 'function') {
+        if (!settingsDraft && typeof initSettingsDraft === 'function') initSettingsDraft();
+        markSettingsDirty();
+      }
+    });
+    _newReasonDirectInp.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') { ev.preventDefault(); gpHandleAddCustomReason(false); }
+    });
+  }
+  /* === [MOD-93.2 END] === */
 
   function gpHandleStartOutage() {
     try {
@@ -11277,15 +11499,10 @@ function initEvents() {
         const list = getReasonsForCategory(selectedMaintCategory);
         selectedMaintReason = list[0] || 'صيانة';
       }
-      if (!technician) {
-        showToast('يرجى إضافة فني أو ملاحظ لهذا القطاع من الإعدادات ← القطاعات والفنيون');
-
-        return;
-      }
-
-      let sectorName = secId === 'ALL' ? '—' : getSectorName(secId);
-      if (secId === 'ALL') {
-        const found = (state.technicians || []).find(t => `${t.role || 'فني'}: ${t.name}` === techVal);
+      /* [MOD-94.2] Sector and Technician/Supervisor are completely optional */
+      let sectorName = (!secId || secId === 'ALL') ? '' : getSectorName(secId);
+      if (!sectorName && technician) {
+        const found = (state.technicians || []).find(t => `${t.role || 'فني'}: ${t.name}` === technician);
         if (found) sectorName = getSectorName(found.sectorId);
       }
 
@@ -13300,16 +13517,7 @@ function renderCutRestoreUI() {
     if (clearBtn) {
       clearBtn.textContent = (!fDate && window.__gpCutShowAllDays) ? 'عرض يوم التشغيل الحالي' : 'عرض جميع الأيام';
     }
-    logCont.innerHTML = `
-      <div class="gp-official-log-hdr">
-        <div class="gp-official-log-right">
-          <div>الشركة العامة لتوزيع كهرباء الجنوب</div>
-          <div>فرع المثنى</div>
-          <div>قسم السيطرة والاتصالات</div>
-        </div>
-        <div class="gp-official-log-center">${escapeHtml(getCleanStationName(state.stationTitle))}</div>
-        <div style="display:flex;justify-content:flex-end;"><img class="gp-official-log-logo" src="${EMBEDDED_GRIDPULSE_LOGO}" alt="GridPulse"></div>
-      </div>`;
+    logCont.innerHTML = ''; /* [MOD-93.1] Official header appears in PDF exports only */
     if (activeShiftIso) {
       const nextShiftIso = gpAddDaysIso(activeShiftIso, 1);
       const banner = document.createElement('div');
@@ -17231,6 +17439,210 @@ boot();
   if (btnCloseDiag) btnCloseDiag.onclick = () => closeSubWindow('fsDiagramWindow');
   if (btnOpenComp) btnOpenComp.onclick = () => openSubWindow('fsComponentsWindow');
   if (btnCloseComp) btnCloseComp.onclick = () => closeSubWindow('fsComponentsWindow');
+
+  /* === [MOD-93.3 START] Comprehensive 30-Item Substation Q&A Knowledge Bank === */
+  const SUBSTATION_QA_BANK = [
+    // 1. القواطع والتداخلات (8)
+    { id: 1, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'لماذا يُمنع تماماً تشغيل المحولتين على التوازي عبر رابط القضبان (BS-11) في محطات التوزيع 33/11 kV؟',
+      a: 'لأن ربط المحولتين على التوازي يضاعف تيار القصر (Short-Circuit Current) على قضبان 11 kV بشكل قد يتجاوز قدرة القطع لقواطع مغذيات الأحياء، كما يؤدي إلى تيارات دوّارة (Circulating Currents) بين المحولتين عند اختلاف خطوة مبدل الجهد (OLTC).',
+      rule: 'قاعدة إلزامية: لا يجوز غلق BS-11 إلا بعد فصل وعزل أحد قاطعي الدخول T11-1 أو T11-2.' },
+    { id: 2, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'ما هو شرط تدوير المربع الأصفر (سكينة العزل 3-Position Disconnector) في خلايا Schneider GMA؟',
+      a: 'لا يمكن تدوير سكينة العزل من وضع التوصيل العمودي (|) إلى وضع العزل الأفقي (—) أو العكس إلا عندما يكون القاطع الرئيسي للخلية مفصولاً تماماً (OFF / O)، لأن السكينة غير مصممة لقطع تيار الحمل وتسبب قوساً كهربائياً مدمراً تحت الحمل.',
+      rule: 'تسلسل العزل: افصل القاطع (O) أولاً ← ثم دوّر السكينة إلى الأفقي (—).' },
+    { id: 3, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'ما الفرق بين القاطع (Circuit Breaker) وسكينة العزل (Disconnector) وسكينة التأريض (Earthing Switch)؟',
+      a: 'القاطع يقطع ويوصل تيارات الحمل وتيارات الأعطال بأمان داخل غرفة إطفاء القوس؛ سكينة العزل توفر عزلاً فيزيائياً ظاهراً للصيانة وتُشغّل بدون حمل فقط؛ سكينة التأريض تُفرّغ الشحنات وتؤرّض القابلو أو القضبان بعد التأكد التام من انعدام الجهد.',
+      rule: 'السكينة لا تقطع حملاً، والتأريض لا يُغلق إلا بعد التأكد من غياب الجهد (VPIS مطفأ).' },
+    { id: 4, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'ماذا تعني إشارات مؤشر الجهد الحي (VPIS) الثلاث على واجهة خلية GMA؟',
+      a: 'تعرض وجود الجهد الكهربائي على الأطوار الثلاثة (L1, L2, L3) جهة القابلو. إضاءتها تعني وجود جهد حي وخطر صعق مباشر حتى لو كان القاطع مفصولاً؛ وانطفاؤها الكامل شرط أساسي قبل التأريض أو فتح أغطية الصيانة.',
+      rule: 'لا تعتمد على لون زر القاطع وحده — تحقق دائماً من مؤشر VPIS.' },
+    { id: 5, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'ما هي مستويات إنذار انخفاض ضغط غاز SF6 في خلايا 33 kV وما الإجراء المطلوب عند كل مستوى؟',
+      a: 'المستوى الأول (إنذار Stage 1 — المنطقة الصفراء): يسمح ببقاء الخلية في الخدمة مؤقتاً مع تبليغ الصيانة فوراً لمعالجة التسرب. المستوى الثاني (إقفال Stage 2 — المنطقة الحمراء): يُقفل القاطع تلقائياً ويُمنع تشغيله أو فصله لتجنب فشل إطفاء القوس، ويجب عزله من المصدر الأعلى.',
+      rule: 'عند وصول ضغط SF6 للمنطقة الحمراء يُمنع تماماً إجراء مناورة فصل أو وصل على القاطع.' },
+    { id: 6, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'متى يُسمح بغلق رابط القضبان 33 kV (BS-33) وما هو شرطه الأساسي؟',
+      a: 'يُغلق BS-33 عند فقدان أحد خطي 33 kV الداخلين أو إخراجه للصيانة لتغذية المحولتين من الخط السليم، بشرط أن يكون قاطع الخط المفقود مفصولاً ومعزولاً تماماً (O و —) لمنع التغذية العكسية أو التوازي غير المتزامن بين مصدرين.',
+      rule: 'شرط BS-33: فصل وعزل الخط المفقود أولاً ← ثم غلق سكينتي BS-33 ← ثم غلق قاطع BS-33.' },
+    { id: 7, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'ما فائدة مؤشر شحن النابض (Spring Charged / Discharged) على واجهة القاطع؟',
+      a: 'يدل على أن آلية التشغيل الميكانيكية (النابض) مشحونة وجاهزة لتنفيذ عملية الوصل (ON) أو الفصل الفوري. إذا بقي النابض غير مشحون (Discharged) فلن يستجيب القاطع لأمر التشغيل ويجب فحص قاطع محرك الشحن (MCB) وتغذية الـ DC.',
+      rule: 'يمكن شحن النابض يدوياً بالعتلة المخصصة في حالات الطوارئ عند فقدان تغذية محرك الشحن.' },
+    { id: 8, cat: 'interlock', catAr: 'القواطع والتداخلات',
+      q: 'كيف يتم التبديل بين وضع التحكم المحلي (Local) والتحكم عن بُعد (Remote / SCADA)؟',
+      a: 'عبر مفتاح الاختيار (Local / Remote) على واجهة الخلية: في وضع Remote يُسمح للسيطرة المركزية (SCADA) بالتشغيل والفصل، بينما في وضع Local يُحصر التحكم بواجهة القاطع داخل المحطة فقط ويُمنع أي أمر عن بُعد أثناء الصيانة.',
+      rule: 'أثناء صيانة أي مغذي أو محولة، حوّل المفتاح إلى Local وثبّت علامة التحذير (LOTO).' },
+
+    // 2. المحولات والحمايات (8)
+    { id: 9, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما الفرق بين إنذار البوخلز (Buchholz Alarm) وفصل البوخلز (Buchholz Trip) في المحولة 31.5 MVA؟',
+      a: 'الإنذار (Alarm) يحدث عند تجمع كمية بطيئة من الغازات في أعلى الخزان أو انخفاض طفيف في مستوى الزيت، ويتطلب فحصاً عاجلاً دون فصل فوري. أما الفصل (Trip) فيحدث عند اندفاع عنيف للزيت نتيجة عطل داخلي خطير (قوس أو قصر بالملفات) ويفصل قاطعي 33 kV و 11 kV فوراً.',
+      rule: 'ممنوع منعاً باتاً إعادة تشغيل محولة فصلت على Buchholz Trip قبل فحص الغاز والزيت من قبل فرقة الصيانة المختصة.' },
+    { id: 10, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما الفرق بين حماية 87T (التفاضلية) وحماية 50/51 (زيادة التيار) وحماية 50N/51N (العطل الأرضي)؟',
+      a: 'الحماية التفاضلية (87T) تقارن التيار الداخل والخارج من المحولة وتفصل لحظياً عند أي عطل داخلي داخل نطاق المحولة؛ 50/51 تحمي من زيادة التيار والقصر بين الأطوار (50 لحظي و 51 زمني)؛ و 50N/51N تكتشف تسرب التيار إلى الأرض (Earth Fault).',
+      rule: 'فصل 87T أو REF (64R) يعني عطلاً داخلياً خطيراً — يُمنع التجريب وإعادة التشغيل نهائياً.' },
+    { id: 11, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما هي حدود درجات حرارة الزيت (OTI) والملفات (WTI) التحذيرية وحدود الفصل في المحولات؟',
+      a: 'تشغيل مراوح التبريد يبدأ عادةً حول 55°C–65°C؛ إنذار ارتفاع الحرارة (Alarm) يظهر قرابة 85°C للزيت و 95°C للملفات؛ أما الفصل التلقائي (Trip) لحماية العزل فيكون حول 95°C–100°C للزيت و 105°C–115°C للملفات (حسب ضبط المصنع).',
+      rule: 'عند ظهور إنذار الحرارة: تحقق فوراً من عمل جميع المراوح ومن قيمة الحمل وأبلغ السيطرة لتخفيف الحمل.' },
+    { id: 12, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما وظيفة مبدل الجهد تحت الحمل (OLTC) ومنظم الجهد التلقائي (AVR)؟',
+      a: 'يقوم OLTC بتغيير نسبة التحويل (عدد اللفات) أثناء وجود المحولة في الخدمة لتثبيت جهد الخرج حول 11 kV رغم تغير جهد الدخول 33 kV أو تغير الأحمال، بينما يراقب جهاز AVR الجهد ويصدر أوامر الرفع (Raise) والخفض (Lower) تلقائياً.',
+      rule: 'يجب مراقبة عداد خطوات OLTC وعدم تجاوز الجهد 11.5 kV أو انخفاضه عن 10.5 kV.' },
+    { id: 13, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما دلالة تغيّر لون حبيبات السيليكا جل (Silica Gel Breather) في المحولة؟',
+      a: 'السيليكا جل تمتص الرطوبة من الهواء الداخل إلى خزان التمدد (Conservator) أثناء تنفس المحولة. اللون الأزرق (أو البرتقالي حسب النوع) يعني أنها جافة وفعّالة، وتحولها إلى الوردي (أو الأخضر/الشفاف) يعني تشبعها بالرطوبة ووجوب استبدالها فوراً لحماية عزل الزيت.',
+      rule: 'تفقد لون السيليكا جل ومستوى الزيت (MOG) ضمن جولة الفحص اليومية في كل نوبة.' },
+    { id: 14, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'كم تبلغ القدرة الاسمية والتيار الأقصى التقريبي لمحولة 31.5 MVA على جانب 11 kV؟',
+      a: 'التيار الاسمي الكامل لمحولة 31.5 MVA على جهد 11 kV يساوي تقريباً 1653 أمبير (I = S / (√3 × V)). ويُراعى عملياً عدم تجاوز 80%–85% من الحمل الاسمي لفترات طويلة خصوصاً في ذروة الصيف الحار.',
+      rule: 'راقب مجموع أحمال مغذيات كل محولة وأبلغ السيطرة فور اقترابها من الحد التشغيلي الآمن.' },
+    { id: 15, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'ما وظيفة صمام تنفيس الضغط (PRD — Pressure Relief Device) على المحولة؟',
+      a: 'صمام ميكانيكي أمان يفتح فوراً لتنفيس الضغط الداخلي الهائل الناتج عن قوس كهربائي داخل خزان الزيت منعاً لانفجار جسم المحولة، ويرسل إشارة Trip فورية لفصل المحولة.',
+      rule: 'أي تفعيل لصمام PRD يُعامل كعطل داخلي جسيم ويُمنع إعادة التغذية قبل الفحص الكامل.' },
+    { id: 16, cat: 'xfmr', catAr: 'المحولات والحمايات',
+      q: 'لماذا يُحظر استخدام أجهزة قراءات المحولة (CT) مع دائرة ثانوية مفتوحة؟',
+      a: 'لأن فتح الدائرة الثانوية لمحولة التيار (CT) أثناء مرور تيار في الابتدائي يولّد جهداً عالياً جداً وخطيراً للغاية على أطراف الثانوي قد يؤدي لتلف العزل واحتراق المحولة وصعق العاملين.',
+      rule: 'يجب قصر أطراف محولة التيار (Shorting Link) دائماً قبل فك أي جهاز قياس أو ريليه حماية.' },
+
+    // 3. المناورات والأعطال (7)
+    { id: 17, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'ما هي الخطوات الصحيحة التي يقوم بها المراقب فور حدوث Trip على أحد مغذيات 11 kV؟',
+      a: '1) قراءة وتدوين إشارة الحماية من الريليه بدقة (50/51، 51N، تيار العطل والطور المصاب) قبل تصفيرها. 2) تسجيل وقت الفصل في السجل. 3) تبليغ السيطرة المركزية وانتظار التوجيه بإجراء تجربة إعادة (Trial Reclose) واحدة فقط إذا كان العطل عابراً، أو إبقاء المغذي مفصولاً مع وضع علامة تحذير وإبلاغ الصيانة إذا تكرر الفصل أو كان العطل دائماً.',
+      rule: 'لا تصفّر إشارات الريليه (Flags) قبل قراءتها وتدوينها بدقة في السجل.' },
+    { id: 18, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'ما الحد الأقصى القياسي لتحميل مغذي 11 kV ومتى يُعتبر المغذي في حالة حرجة؟',
+      a: 'المغذيات القياسية 11 kV تُصنّف في حالة حرجة ابتداءً من 300 A، ويكون الحد الأقصى الحرج 320 A (حسب مقطع القابلو والخط). تجاوز ذلك يعرّض القابلو والمفاصل للتلف والاحتراق ويجب تبليغ السيطرة فوراً للتخفيف أو المناقلة.',
+      rule: 'تطبيق GridPulse ينبهك تلقائياً عند بلوغ أي مغذي 300 A أو أكثر لتسريع التبليغ.' },
+    { id: 19, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'كيف تتصرف عند فقدان أحد خطي الدخول 33 kV وانقطاع التغذية عن المحولة المرتبطة به؟',
+      a: '1) التأكد من انعدام الجهد على الخط المفقود وتبليغ السيطرة. 2) فصل قاطع الخط المفقود (O) وتدوير سكينته للعزل الأفقي (—). 3) بعد أخذ موافقة السيطرة، غلق سكينتي رابط القضبان BS-33 ثم غلق قاطع BS-33 لتعويض التغذية للمحولة الثانية من الخط السليم مع مراقبة حمل الخط المغذّي.',
+      rule: 'تأكد من سعة الخط السليم قبل نقل حمل المحولتين إليه بالكامل.' },
+    { id: 20, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'كيف تتصرف عند خروج المحولة الأولى (TR-1) من الخدمة والحاجة لتغذية مغذياتها عبر المحولة الثانية؟',
+      a: '1) فصل قاطعي المحولة المتضررة (T33-1 و T11-1) وعزل سكينة T11-1 أفقياً (—). 2) فصل المغذيات الزائدة أو تخفيف الحمل لتجنب تحميل المحولة السليمة فوق طاقتها. 3) غلق سكينتي BS-11 ثم غلق قاطع BS-11 لتعويض قضبان 11 kV الأولى بأمان.',
+      rule: 'لا تنسَ تخفيف الأحمال قبل التعويض عبر BS-11 حتى لا تفصل المحولة السليمة بحمل زائد.' },
+    { id: 21, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'ما التسلسل الصحيح لإعادة المحطة للعمل بعد إطفاء عام (Total Blackout)؟',
+      a: '1) فصل جميع قواطع مغذيات 11 kV وقواطع المحولات (تصفير الأحمال) مع إبقاء منظومة الـ DC تعمل من البطاريات. 2) التأكد من عودة جهد 33 kV واستقراره بأمر السيطرة. 3) توصيل المحولة من جهة 33 kV أولاً (T33) ثم جهة 11 kV (T11) ومراقبة الجهد. 4) إعادة مغذيات 11 kV تدريجياً واحداً تلو الآخر بموافقة السيطرة لتجنب تيار البدء العالي (Cold Load Pickup).',
+      rule: 'دائماً: عند التشغيل نبدأ بالجهد الأعلى (33 kV ← 11 kV ← المغذيات)، وعند الإطفاء نبدأ بالعكس.' },
+    { id: 22, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'ما هي الأوقات الحرجة لأخذ قراءات الأحمال وما فائدتها؟',
+      a: 'تُؤخذ القراءات الدورية كل ساعة أو حسب توجيه السيطرة، وتكتسب فترة الذروة المسائية (17:00 – 21:00) وذروة الظهيرة في الصيف أهمية قصوى لرصد أعلى حمل على كل مغذي ومحولة، ومنع حدوث فصل مفاجئ بسبب زيادة الحمل.',
+      rule: 'توثيق وقت القراءة لكل مجموعة بدقة يضمن مقارنة عادلة ودقيقة للأحمال.' },
+    { id: 23, cat: 'ops', catAr: 'المناورات والأعطال',
+      q: 'ما هي خطوات تسليم واستلام النوبة (08:00 – 08:00) بين المراقبين؟',
+      a: '1) جولة ميدانية مشتركة لفحص قواطع 33/11 kV، درجات حرارة المحولات، ضغط SF6، وشاحنات DC. 2) مراجعة المغذيات المطفأة حالياً للصيانة أو الأعطال وأسماء الفنيين المستلمين للخطوط. 3) مراجعة برنامج القطع والإعادة النشط وآخر عملية نُفّذت. 4) التوقيع في السجل الرسمي وإبلاغ السيطرة بتبديل النوبة.',
+      rule: 'لا تغادر المحطة قبل إبلاغ المراقب المستلم بأي مغذي معلّق عليه علامة صيانة أو خطر.' },
+
+    // 4. المساعدات والسلامة (7)
+    { id: 24, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'لماذا تُعد منظومة البطاريات والشاحنات (110V DC) قلب المحطة الثانوية؟',
+      a: 'لأنها تغذي جميع دوائر الحماية (Relays) وملفات الفصل والوصل للقواطع (Trip/Close Coils) وأجهزة SCADA والإنارة الاضطرارية. عند انقطاع كهرباء المحطة بالكامل (Blackout)، تبقى منظومة DC هي المصدر الوحيد الذي يمكّن القواطع من الفصل التلقائي وحماية المعدات.',
+      rule: 'راقب جهد الشاحن (حوالي 110V–121V DC) وخلوّه من إنذار العطل الأرضي (DC Earth Fault) يومياً.' },
+    { id: 25, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'ما هي وظيفة المحولة المساعدة (Auxiliary Transformer 11/0.4 kV)؟',
+      a: 'تخفض الجهد من 11 kV إلى 400/230 V لتغذية الأحمال الداخلية للمحطة مثل: شاحنات البطاريات DC، مراوح تبريد المحولات، محركات شحن نوابض القواطع ومبدل OLTC، التكييف، والإنارة الاعتيادية.',
+      rule: 'تفقّد قواطع لوحة الـ AC المساعدة (ACDB) عند توقف المراوح أو الشاحنات عن العمل.' },
+    { id: 26, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'أي نوع من مطافئ الحريق يُستخدم في حرائق المعدات الكهربائية وأيها ممنوع نهائياً؟',
+      a: 'يُستخدم ثاني أكسيد الكربون (CO2 — الشريط الأسود) كخيار أول داخل غرف القواطع لأنه لا يترك بقايا تتلف الإلكترونيات، تليه البودرة الجافة (DCP — الشريط الأزرق) للحرائق الخارجية والزيت. أما مطفأة الماء (الأحمر) والفوم فممنوعة نهائياً على الكهرباء لخطر الصعق القاتل.',
+      rule: 'الأولوية داخل غرفة القواطع دائماً لمطفأة CO2 مع فصل المصدر الكهربائي إن أمكن.' },
+    { id: 27, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'ما معنى إجراء العزل والتأمين (LOTO — Lockout / Tagout) ومتى يُطبّق؟',
+      a: 'هو إقفال آلية القاطع ميكانيكياً ووضع بطاقة تحذير واضحة تحمل اسم الفني وسبب العمل والوقت عند تسليم أي مغذي أو معدة للصيانة، لمنع إعادة تشغيلها بالخطأ أثناء وجود الفنيين على الخط.',
+      rule: 'لا تُرفع علامة الصيانة ولا يُعاد المغذي للعمل إلا بتبليغ صريح من نفس الفني أو مسؤول الصيانة المستلم.' },
+    { id: 28, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'ما هي معدات الوقاية الشخصية (PPE) الأساسية لمراقب المحطة أثناء المناورات؟',
+      a: 'حذاء عازل للكهرباء (Dielectric Safety Boots)، قفازات عازلة مفحوصة تناسب مستوى الجهد، خوذة أمان عازلة، ملابس عمل قطنية غير قابلة للانصهار، والوقوف على الحصيرة العازلة (Insulating Mat) أمام الخلايا أثناء المناورة اليدوية.',
+      rule: 'يُمنع استخدام الهاتف المحمول أو ارتداء الخواتم والساعات المعدنية أثناء المناورات المباشرة.' },
+    { id: 29, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'ما هي أهمية غرفة البطاريات وتهويتها (Ex-Proof Fan)؟',
+      a: 'أثناء شحن البطاريات قد يتصاعد غاز الهيدروجين (H2) القابل للاشتعال؛ لذلك تُجهّز غرفة البطاريات بمروحة سحب مقاومة للشرر (Ex-Proof) وتكييف للحفاظ على حرارة مثالية (20°C–25°C) لإطالة عمر البطاريات ومنع تراكم الغازات.',
+      rule: 'يُمنع منعاً باتاً التدخين أو إشعال أي مصدر شرر داخل أو قرب غرفة البطاريات.' },
+    { id: 30, cat: 'safety', catAr: 'المساعدات والسلامة',
+      q: 'ما هي القاعدة الذهبية عند الشك في أي مناورة أو وجود قراءة غير طبيعية داخل المحطة؟',
+      a: 'التوقف الفوري عن التنفيذ، مراجعة المخطط الأحادي (SLD) وحالة القواطع ومؤشرات الجهد (VPIS)، والتواصل المباشر مع مهندس السيطرة المركزية لتأكيد الخطوة قبل لمس أي قاطع؛ فالتريث لثوانٍ يحمي الأرواح ومعدات بملايين الدولارات.',
+      rule: 'السلامة أولاً: لا تنفيذ لأي مناورة غير واضحة أو دون توجيه وتوثيق رسمي.' }
+  ];
+
+  let activeQaCat = 'all';
+  const openedQaIds = new Set();
+
+  function renderSubstationQa(cat) {
+    activeQaCat = cat || 'all';
+    const listEl = document.getElementById('fsQaList');
+    if (!listEl) return;
+    document.querySelectorAll('#fsQaFilters .fs-comp-filter').forEach(b => {
+      b.classList.toggle('active', b.dataset.qacat === activeQaCat);
+    });
+    const rows = activeQaCat === 'all' ? SUBSTATION_QA_BANK : SUBSTATION_QA_BANK.filter(x => x.cat === activeQaCat);
+    const chevSvg = '<svg class="fs-qa-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+    listEl.innerHTML = rows.map(item => {
+      const isOpen = openedQaIds.has(item.id);
+      return `
+        <div class="fs-qa-card ${isOpen ? 'is-open' : ''}" data-qa-id="${item.id}">
+          <button type="button" class="fs-qa-q-btn" data-qa-toggle="${item.id}" aria-expanded="${isOpen ? 'true' : 'false'}">
+            <div class="fs-qa-top-row">
+              <div class="fs-qa-badges">
+                <span class="fs-qa-num num">${String(item.id).padStart(2, '0')}</span>
+                <span class="fs-qa-cat">${item.catAr}</span>
+              </div>
+              ${chevSvg}
+            </div>
+            <div class="fs-qa-q-text">${item.q}</div>
+            <div class="fs-qa-hint">${isOpen ? 'إخفاء الإجابة' : 'اضغط لإظهار الإجابة واختبار معلوماتك'}</div>
+          </button>
+          <div class="fs-qa-answer">
+            <div>${item.a}</div>
+            ${item.rule ? `<div class="fs-qa-rule">${item.rule}</div>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+
+    listEl.querySelectorAll('[data-qa-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qid = Number(btn.dataset.qaToggle);
+        if (openedQaIds.has(qid)) openedQaIds.delete(qid);
+        else openedQaIds.add(qid);
+        renderSubstationQa(activeQaCat);
+      });
+    });
+
+    const progEl = document.getElementById('fsQaProgressText');
+    if (progEl) {
+      progEl.textContent = `الإجابات المكشوفة: ${openedQaIds.size} من ${SUBSTATION_QA_BANK.length} سؤال`;
+    }
+    const togAllBtn = document.getElementById('fsQaToggleAllBtn');
+    if (togAllBtn) {
+      const allShown = rows.length > 0 && rows.every(r => openedQaIds.has(r.id));
+      togAllBtn.textContent = allShown ? 'إخفاء جميع الإجابات' : 'إظهار جميع الإجابات';
+    }
+  }
+
+  document.querySelectorAll('#fsQaFilters .fs-comp-filter').forEach(btn => {
+    btn.addEventListener('click', () => renderSubstationQa(btn.dataset.qacat || 'all'));
+  });
+  const btnQaToggleAll = document.getElementById('fsQaToggleAllBtn');
+  if (btnQaToggleAll) {
+    btnQaToggleAll.addEventListener('click', () => {
+      const rows = activeQaCat === 'all' ? SUBSTATION_QA_BANK : SUBSTATION_QA_BANK.filter(x => x.cat === activeQaCat);
+      const allShown = rows.length > 0 && rows.every(r => openedQaIds.has(r.id));
+      rows.forEach(r => { if (allShown) openedQaIds.delete(r.id); else openedQaIds.add(r.id); });
+      renderSubstationQa(activeQaCat);
+    });
+  }
+  const btnOpenQa = document.getElementById('fsOpenQaBtn');
+  const btnCloseQa = document.getElementById('fsCloseQaBtn');
+  if (btnOpenQa) btnOpenQa.onclick = () => { renderSubstationQa(activeQaCat); openSubWindow('fsQaWindow'); };
+  if (btnCloseQa) btnCloseQa.onclick = () => closeSubWindow('fsQaWindow');
+  /* === [MOD-93.3 END] === */
+
 
   const compListEl = document.getElementById('fsCompList');
   if (compListEl) {
