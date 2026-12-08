@@ -5480,7 +5480,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <!-- [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log (Editable & Deletable Within 48 Hours) -->
     <div class="card" id="maintShiftLogCard">
       <div class="card-head">
-        <h2 class="card-title"><span>سجل صيانات يوم التشغيل (08:00 ← 08:00)</span></h2>
+        <h2 class="card-title"><span>عمليات الصيانة (آخر 24 ساعة)</span></h2>
         <span class="tag-pill num" id="maintShiftCountBadge">0 عملية</span>
       </div>
       <div id="maintShiftWindowBanner" class="gp-shift-window-banner"></div>
@@ -6145,7 +6145,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v78</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v79</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -6288,7 +6288,7 @@ body.fs-subwin-locked { overflow: hidden; }
     <div class="card support-backup-card">
       <div class="card-head">
         <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v78</span>
+        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v79</span>
       </div>
       <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
       <!-- [MOD-34.1 + MOD-34.2 END] -->
@@ -6945,6 +6945,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-77.1: Replaced emoji action glyphs (🗑, ✎, 🔒, ↺) with crisp luxury inline vector SVG icons matching GridPulse's UI identity.
  * - MOD-77.2: Scoped Cut & Restore daily log and PDF export to the 24-hour operational shift day (08:00 -> 08:00 next day) with a clear shift-window banner and toggle for all days.
  * - MOD-78.1: Added 08:00->08:00 operational shift-day Maintenance Log inside #view-maintenance with Edit & Delete controls (locked after 48 hours), luxury SVG icons, full sync across Faults Log, Home badges, Widgets, and A4 PDF exports so deleted records never appear.
+ * - MOD-79.1: Fixed renderMaintShiftLogUI() invocation placement inside renderMaintenanceUI() and scoped #maintShiftLogCard to display the last 24 hours of maintenance operations (while keeping the full 1-year archive inside Records -> Faults Log).
 - MOD-34.3: Fixed Time Wheel Picker ('الساعة' / 'الدقيقة') label overlap by moving column headers cleanly above the scrolling wheel stage
 - MOD-34.4: Replaced ALL remaining native <input type="time"> fields (Maintenance, Pending Restore, Peak Loads Window, Shift Alarm) with centered 24h HH:MM Wheel Picker fields
 - MOD-34.5: Fixed vertical & horizontal centering and proportional font sizing on ALL <input type="date"> fields across iOS Safari & Android Chrome
@@ -7155,7 +7156,7 @@ const COLOR_THEMES = [
   { id: 'bronze',     name: 'البرونزي الدافئ الفخم',      bgColor: '#FBF7F2', oddRowColor: '#E5D3BE', evenRowColor: '#FBF7F2', borderColor: '#2E1A0B', titleColor: '#78350F', textColor: '#231409' },
   { id: 'platinum',   name: 'الأردوازي البلاتيني',        bgColor: '#F5F7FA', oddRowColor: '#D8E0EA', evenRowColor: '#F5F7FA', borderColor: '#0F172A', titleColor: '#334155', textColor: '#0F172A' }
 ];
-const APP_VERSION = 'GridPulse v78';
+const APP_VERSION = 'GridPulse v79';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم اطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث Trip على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وابلاغ صيانة {sector}',
@@ -7766,6 +7767,7 @@ function renderMaintenanceUI() {
       pList.appendChild(box);
     });
   }
+  /* [MOD-79.1] */ try { renderMaintShiftLogUI(); } catch (e) {}
 }
 
 function getFilteredFaults() {
@@ -7775,7 +7777,6 @@ function getFilteredFaults() {
   if (cat && cat !== 'ALL') list = list.filter(r => r.category === cat);
   if (month) list = list.filter(r => (r.isoDate || '').startsWith(month));
   return list;
-  /* [MOD-78.1] */ try { renderMaintShiftLogUI(); } catch (e) {}
 }
 
 /* === [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log + 48h Edit & Delete Synced Across Logs & PDFs === */
@@ -7792,15 +7793,15 @@ function gpGetFaultRecordTs(r) {
   return 0;
 }
 
-function gpFilterFaultsByShiftDay(arr, anchorIso) {
-  const nextIso = gpAddDaysIso(anchorIso, 1);
-  const startM = 8 * 60; // 08:00
+/* === [MOD-79.1 START] Last 24 Hours Maintenance Log Filter & Render Inside #view-maintenance === */
+function gpFilterFaultsLast24h(arr) {
+  const nowMs = Date.now();
+  const WIN_24H = 24 * 60 * 60 * 1000;
   const filtered = (arr || []).filter(r => {
-    if (!r || !r.isoDate) return false;
-    const mins = gpCutTimeToMins(r.offTime);
-    if (r.isoDate === anchorIso) return mins < 0 ? true : (mins >= startM);
-    if (r.isoDate === nextIso) return mins >= 0 && mins < startM;
-    return false;
+    if (!r) return false;
+    if (r.status === 'pending') return true;
+    const ts = gpGetFaultRecordTs(r);
+    return ts > 0 && (nowMs - ts) <= WIN_24H;
   });
   return filtered.sort((a, b) => {
     const da = String(a.isoDate || '');
@@ -7815,18 +7816,17 @@ function renderMaintShiftLogUI() {
   const banner = document.getElementById('maintShiftWindowBanner');
   const badge = document.getElementById('maintShiftCountBadge');
   if (!cont) return;
-  const anchorIso = gpGetOperationalShiftStartIso(new Date());
-  const nextIso = gpAddDaysIso(anchorIso, 1);
   if (banner) {
-    banner.innerHTML = `<span>نطاق يوم التشغيل (24 ساعة):</span><strong class="num" style="color:var(--ink);">${escapeHtml(anchorIso)} (08:00) ← ${escapeHtml(nextIso)} (08:00)</strong>`;
+    banner.innerHTML = '<span>نطاق العرض هنا:</span><strong style="color:var(--ink);">عمليات آخر 24 ساعة (والأرشيف الكامل في السجلات)</strong>';
   }
-  const list = gpFilterFaultsByShiftDay(state.faultRecords || [], anchorIso);
+  const list = gpFilterFaultsLast24h(state.faultRecords || []);
   if (badge) badge.textContent = `${list.length} عملية`;
   cont.innerHTML = '';
   if (list.length === 0) {
-    cont.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.84rem;">لا توجد عمليات صيانة أو أعطال مسجّلة ضمن يوم التشغيل الحالي (08:00 ← 08:00).</div>';
+    cont.innerHTML = '<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.84rem;">لا توجد عمليات صيانة أو أعطال خلال آخر 24 ساعة.</div>';
     return;
   }
+  /* === [MOD-79.1 END] === */
   const nowMs = Date.now();
   list.forEach(r => {
     const recTs = gpGetFaultRecordTs(r);
