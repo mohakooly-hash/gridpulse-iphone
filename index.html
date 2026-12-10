@@ -2,7 +2,281 @@
 <html lang="ar" dir="rtl" data-theme="dark" data-palette="luxury_gold" class="gp-booting">
 <head>
 <meta charset="UTF-8">
-<style id="gpZeroFlashStyle">html.gp-booting,html.gp-booting body{background:#060B16 !important;margin:0 !important;overflow:hidden !important;}html.gp-booting #splashScreen{position:fixed;inset:0;z-index:9999;background:#060B16;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;}</style>
+<style id="gpZeroFlashStyle">html.gp-booting,html.gp-booting body{background:#060B16 !important;margin:0 !important;overflow:hidden !important;}html.gp-booting #splashScreen{position:fixed;inset:0;z-index:9999;background:#060B16;display:flex;align-items:center;justify-content:center;opacity:1;visibility:visible;}
+
+/* === [MOD-110.1 START] Support_Contact_Window_v2 Exact Design Adapted to GridPulse Theme === */
+#view-support.gp-sup-v2 {
+  --gp-sup-accent: var(--gold);
+  --gp-sup-accent-glow: var(--gold-bright);
+  --gp-sup-ok: #157A46;
+  --gp-sup-ok-soft: rgba(21, 122, 70, 0.16);
+  --gp-sup-ok-rgb: 21, 122, 70;
+  --gp-sup-border: color-mix(in srgb, var(--ink) 18%, transparent);
+  --gp-sup-border-strong: color-mix(in srgb, var(--gp-sup-accent) 44%, transparent);
+  --gp-sup-shadow: 0 6px 20px rgba(11, 17, 30, 0.10);
+  --gp-sup-shadow-sm: 0 2px 8px rgba(11, 17, 30, 0.08);
+  position: relative;
+  min-height: calc(100dvh - 110px);
+}
+:root[data-theme="dark"] #view-support.gp-sup-v2 {
+  --gp-sup-accent: var(--gold-bright);
+  --gp-sup-accent-glow: var(--gold-bright);
+  --gp-sup-ok: #36C078;
+  --gp-sup-ok-soft: rgba(54, 192, 120, 0.16);
+  --gp-sup-ok-rgb: 54, 192, 120;
+  --gp-sup-border: rgba(255, 255, 255, 0.11);
+  --gp-sup-border-strong: color-mix(in srgb, var(--gold-bright) 38%, transparent);
+  --gp-sup-shadow: 0 12px 30px rgba(0, 0, 0, 0.44);
+  --gp-sup-shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.30);
+}
+.gp-sup-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  display: none;
+}
+#view-support.gp-sup-v2.active .gp-sup-canvas {
+  display: block !important;
+}
+.gp-sup-inner {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  position: relative;
+  z-index: 3;
+}
+.gp-sup-dev-hero {
+  border-radius: 24px !important;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--gp-sup-accent) 14%, transparent) 0%, var(--surface) 58%, color-mix(in srgb, var(--gp-sup-accent-glow) 9%, transparent) 100%) !important;
+  border: 1px solid var(--gp-sup-border-strong) !important;
+  box-shadow: var(--gp-sup-shadow) !important;
+  padding: 28px 18px 24px !important;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.gp-sup-dev-hero::before {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--gp-sup-accent) 24%, transparent), color-mix(in srgb, var(--gp-sup-accent-glow) 9%, transparent) 42%, transparent 70%);
+  animation: gpSupHeroPulse 5.5s ease-in-out infinite;
+}
+@keyframes gpSupHeroPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.78; }
+  50% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+}
+.gp-sup-logo-stage {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  animation: gpSupLogoFloat 4.2s ease-in-out infinite;
+}
+@keyframes gpSupLogoFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
+.gp-sup-logo-themed {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  background: linear-gradient(125deg, var(--ink) 0%, var(--gp-sup-accent) 42%, var(--gp-sup-accent-glow) 62%, var(--ink) 100%) !important;
+  background-size: 220% 220% !important;
+  animation: gpSupLogoShimmer 6s ease-in-out infinite !important;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 6px 18px color-mix(in srgb, var(--gp-sup-accent) 28%, transparent));
+}
+@keyframes gpSupLogoShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.gp-sup-logo-stage:active .gp-sup-logo-themed {
+  transform: scale(1.07);
+}
+.gp-sup-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gp-sup-contact-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px !important;
+  border-radius: 16px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--gp-sup-border) !important;
+  box-shadow: var(--gp-sup-shadow-sm) !important;
+  color: var(--ink) !important;
+  text-decoration: none;
+}
+.gp-sup-contact-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.gp-sup-contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px !important;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: color-mix(in srgb, var(--gp-sup-accent) 15%, transparent);
+  color: var(--gp-sup-accent);
+  border: 1px solid var(--gp-sup-border-strong);
+}
+.gp-sup-contact-icon.wa {
+  background: var(--gp-sup-ok-soft);
+  color: var(--gp-sup-ok);
+  border-color: rgba(var(--gp-sup-ok-rgb), 0.32);
+}
+.gp-sup-contact-icon svg {
+  width: 21px;
+  height: 21px;
+}
+.gp-sup-contact-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.gp-sup-contact-val {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  direction: ltr;
+  text-align: right;
+}
+.gp-sup-panel-card {
+  border-radius: 18px !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--gp-sup-border) !important;
+  box-shadow: var(--gp-sup-shadow) !important;
+  padding: 16px 15px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  position: relative;
+  overflow: hidden;
+}
+.gp-sup-panel-title {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gp-sup-panel-title-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gp-sup-panel-title-main svg {
+  width: 19px;
+  height: 19px;
+  color: var(--gp-sup-accent);
+  flex-shrink: 0;
+}
+.gp-sup-count-pill {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px !important;
+  background: var(--surface2);
+  border: 1px solid var(--gp-sup-border);
+  color: var(--ink);
+}
+.gp-sup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 46px;
+  padding: 0 15px;
+  border-radius: 13px !important;
+  border: 1px solid var(--gp-sup-border) !important;
+  background: var(--surface2) !important;
+  color: var(--ink) !important;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+.gp-sup-btn.ok {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.06) 100%), var(--gp-sup-ok) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(var(--gp-sup-ok-rgb), 0.28) !important;
+}
+/* Tactile Micro-Float Touch Feedback (from Support_Contact_Window_v2 MOD-32.3) */
+.gp-sup-btn, .gp-sup-contact-tile, .gp-sup-panel-card, .gp-sup-dev-hero {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              background-color 0.22s ease,
+              filter 0.2s ease;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .gp-sup-btn:not(:disabled):hover,
+  .gp-sup-contact-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px color-mix(in srgb, var(--gp-sup-accent) 18%, transparent), var(--gp-sup-shadow-sm) !important;
+  }
+}
+.gp-sup-btn:not(:disabled):active,
+.gp-sup-btn.gp-sup-touch-float:not(:disabled),
+.gp-sup-contact-tile:active,
+.gp-sup-contact-tile.gp-sup-touch-float {
+  transform: translateY(-2.5px) scale(1.012);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--gp-sup-accent) 22%, transparent), var(--gp-sup-shadow-sm) !important;
+  filter: brightness(1.03);
+}
+.gp-sup-panel-card.gp-sup-touch-float,
+.gp-sup-dev-hero.gp-sup-touch-float {
+  transform: translateY(-2px) scale(1.004);
+  box-shadow: 0 9px 22px color-mix(in srgb, var(--gp-sup-accent) 15%, transparent), var(--gp-sup-shadow) !important;
+  border-color: var(--gp-sup-border-strong) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gp-sup-btn, .gp-sup-contact-tile, .gp-sup-panel-card, .gp-sup-dev-hero {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+/* === [MOD-110.1 END] === */
+
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -5971,12 +6245,431 @@ html[data-theme="light"] .fs-qa-answer {
 }
 /* === [MOD-14.2 & MOD-14.3 END] === */
 
+/* === [MOD-103.1 START] Fix Sector & Worker Row Alignment & Prevent iOS Select Overlap === */
+#maintSectorTechRow {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  align-items: end !important;
+  width: 100% !important;
+  margin-bottom: 12px !important;
+}
+#maintSectorTechRow > .field {
+  margin-bottom: 0 !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+#maintSectorTechRow > .field > label {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+#maintSectorTechRow select.select {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  padding-inline-start: 10px !important;
+  padding-inline-end: 26px !important;
+}
+@media (max-width: 390px) {
+  #maintSectorTechRow { grid-template-columns: 1fr !important; }
+}
+/* === [MOD-103.1 END] === */
+
+/* === [MOD-103.2 START] Exclusive Collapsible Accordion for All Settings Tabs === */
+#view-settings .settings-pane > .card.gp-acc-card > .card-head {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: margin-bottom 0.18s ease;
+}
+/* [MOD-104.1] Remove stray bottom border/padding when Settings card is collapsed */
+#view-settings .settings-pane > .card.gp-acc-card.gp-acc-collapsed > .card-head {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  border-bottom: none !important;
+}
+#view-settings .settings-pane > .card.gp-acc-card.gp-acc-collapsed > :not(.card-head) {
+  display: none !important;
+}
+#view-settings .settings-pane > .card.gp-acc-card.gp-acc-collapsed > .card-head > button {
+  display: none !important;
+}
+.gp-acc-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--muted);
+  transition: transform 0.22s ease;
+  margin-inline-start: 6px;
+}
+#view-settings .settings-pane > .card.gp-acc-card:not(.gp-acc-collapsed) .gp-acc-chevron {
+  transform: rotate(180deg);
+  color: var(--gold-bright, #D4AF37);
+}
+/* === [MOD-103.2 END] === */
+
+/* === [MOD-105.2 START] Reduced Corner Roundness Across Fields, Buttons & Boxes App-Wide === */
+:root {
+  --radius-lg: 10px !important;
+  --radius-md: 8px !important;
+}
+.card,
+.dash-card,
+.modal-box,
+.gp-select-sheet,
+.settings-save-bar,
+.duty-hero-card,
+.pending-outage-card,
+.contact-row-card,
+.fault-log-card,
+.history-card,
+.slim-strip-row,
+.settings-item,
+.backup-red-dashed-box,
+.gp-shift-window-banner,
+.preview-box,
+.ringtone-row,
+.theme-card,
+.pal-card,
+.contact-tile,
+.faq-item,
+.gp-floating-save-bar {
+  border-radius: 9px !important;
+}
+.input,
+.select,
+.textarea,
+.load-input,
+.maint-reason-picker-bar,
+.gp-select-trigger,
+.gp-wheel-time-field,
+.gp-date-picker-field {
+  border-radius: 7px !important;
+}
+.btn,
+.icon-btn,
+.back-btn,
+.set-tab-btn,
+.em-cat-btn,
+.cat-tab,
+.reason-chip,
+.cut-prog-btn,
+.gp-select-opt,
+.mini-status-btn,
+.group-pill,
+.btn-sq {
+  border-radius: 7px !important;
+}
+/* === [MOD-105.2 END] === */
+
+/* === [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Background Developer Watermark & Subtle Global Bottom Metadata === */
+.app-shell {
+  position: relative;
+  z-index: 2;
+  padding-bottom: 52px !important;
+}
+#gpGlobalBgFooter {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: max(6px, env(safe-area-inset-bottom));
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 6px;
+  direction: rtl;
+  user-select: none;
+}
+#gpFooterLastBackup {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.62;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#gpBgDevWatermark {
+  width: 82px;
+  height: 36px;
+  margin: 0 auto;
+  background: var(--ink);
+  opacity: 0.13;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+:root[data-theme="dark"] #gpBgDevWatermark {
+  background: var(--gold-bright, #F5D77F);
+  opacity: 0.15;
+}
+#gpFooterAppVersion {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--muted);
+  opacity: 0.62;
+  text-align: left;
+  direction: ltr;
+  white-space: nowrap;
+}
+/* === [MOD-106.1 + MOD-106.2 + MOD-106.3 END] === */
+
+/* === [MOD-106.4 START] Settings Accordion Header Controls Grouped Next to Chevron === */
+#view-settings .settings-pane > .card.gp-acc-card > .card-head {
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
+}
+#view-settings .settings-pane > .card.gp-acc-card > .card-head > .card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.gp-acc-head-end {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+#view-settings .settings-pane > .card.gp-acc-card.gp-acc-collapsed .gp-acc-head-end > button {
+  display: none !important;
+}
+/* === [MOD-106.4 END] === */
+
+/* === [MOD-106.8 START] Hide Settings Save Bar Completely When No Unsaved Changes Exist === */
+#view-settings .settings-save-bar:not(.gp-has-changes) {
+  display: none !important;
+}
+/* === [MOD-106.8 END] === */
+
+/* === [MOD-106.9 START] Compact Clean Developer Logo Card in Support View === */
+#view-support .dev-hero-card {
+  padding: 12px 14px !important;
+  min-height: 0 !important;
+}
+#view-support .dev-logo-stage {
+  margin: 0 auto !important;
+}
+#view-support .dev-logo-themed {
+  width: min(62%, 210px) !important;
+  aspect-ratio: 16 / 9 !important;
+}
+/* === [MOD-106.9 END] === */
+
+/* === [MOD-106.10 START] Slightly Tighter Balanced Spacing App-Wide === */
+.card {
+  padding: 11px 12px !important;
+  margin-bottom: 9px !important;
+}
+.card-head {
+  margin-bottom: 9px !important;
+  padding-bottom: 6px !important;
+}
+.field {
+  margin-bottom: 8px !important;
+}
+.field label {
+  margin-bottom: 4px !important;
+}
+.form-row-2 {
+  gap: 8px !important;
+}
+.actions-grid {
+  gap: 8px !important;
+  margin-top: 8px !important;
+}
+.dash-grid {
+  gap: 9px !important;
+}
+.settings-tabs-grid {
+  gap: 8px !important;
+  margin-bottom: 10px !important;
+}
+.em-cats-grid,
+.cat-tabs {
+  gap: 7px !important;
+}
+/* === [MOD-106.10 END] === */
+
+/* === [MOD-107.1 START] Calm Eye-Comfortable Onboarding Styles === */
+.gp-onboard-backdrop.gp-ob-calm {
+  background: rgba(15, 23, 42, 0.56) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-card {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow: 0 18px 46px rgba(15, 23, 42, 0.18) !important;
+  border-radius: 12px !important;
+  padding: 18px 18px 16px !important;
+  max-width: 368px !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-card {
+  background: #161B22 !important;
+  color: #E6EDF3 !important;
+  border: 1px solid rgba(240, 246, 252, 0.10) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.52) !important;
+}
+.gp-ob-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.gp-ob-brand {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+:root[data-theme="dark"] .gp-ob-brand { color: #8B949E; }
+.gp-ob-skip-link {
+  background: transparent !important;
+  border: none !important;
+  color: #64748B !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 4px 8px !important;
+  cursor: pointer;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-art {
+  background: #F4F7FA !important;
+  border: 1px solid rgba(15, 23, 42, 0.07) !important;
+  box-shadow: none !important;
+  border-radius: 10px !important;
+  height: 112px !important;
+  margin-bottom: 14px !important;
+  color: #2563EB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-art {
+  background: #0F141B !important;
+  border-color: rgba(240, 246, 252, 0.08) !important;
+  color: #60A5FA !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-art svg {
+  width: 118px !important;
+  height: 82px !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-kicker {
+  color: #2563EB !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 5px !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-kicker {
+  color: #60A5FA !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-title {
+  color: #0F172A !important;
+  font-size: 1.06rem !important;
+  font-weight: 800 !important;
+  margin-bottom: 7px !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-title {
+  color: #F0F6FC !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-desc {
+  color: #475569 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.65 !important;
+  margin-bottom: 16px !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-desc {
+  color: #9AA4B2 !important;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-dots span {
+  width: 7px !important;
+  height: 7px !important;
+  background: rgba(100, 116, 139, 0.28) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+.gp-onboard-backdrop.gp-ob-calm .gp-onboard-dots span.active {
+  width: 22px !important;
+  background: #2563EB !important;
+  box-shadow: none !important;
+}
+:root[data-theme="dark"] .gp-onboard-backdrop.gp-ob-calm .gp-onboard-dots span.active {
+  background: #60A5FA !important;
+}
+/* === [MOD-107.1 END] === */
+
+/* === [MOD-107.2 START] Keep Bottom Floating Save Bar Only Inside Settings === */
+#view-settings .settings-save-bar {
+  display: none !important;
+}
+/* === [MOD-107.2 END] === */
+
+/* === [MOD-107.4 START] Calm Radial Light Diffusion Wave on Theme Switch === */
+#gpThemeLightWave {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+#gpThemeLightWave.to-light {
+  background: radial-gradient(circle at var(--wave-x, 14%) var(--wave-y, 30px), rgba(255, 252, 240, 0.44) 0%, rgba(255, 250, 235, 0.18) 38%, transparent 72%);
+}
+#gpThemeLightWave.to-dark {
+  background: radial-gradient(circle at var(--wave-x, 14%) var(--wave-y, 30px), rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.20) 38%, transparent 72%);
+}
+#gpThemeLightWave.active {
+  animation: gpCalmLightDiffuse 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes gpCalmLightDiffuse {
+  0%   { opacity: 0.92; transform: scale(0.35); transform-origin: var(--wave-x, 14%) var(--wave-y, 30px); }
+  45%  { opacity: 0.55; transform: scale(1.15); transform-origin: var(--wave-x, 14%) var(--wave-y, 30px); }
+  100% { opacity: 0;    transform: scale(1.85); transform-origin: var(--wave-x, 14%) var(--wave-y, 30px); }
+}
+/* === [MOD-107.4 END] === */
+
+/* === [MOD-107.5 START] Slightly Enlarged Background Developer Watermark === */
+.app-shell {
+  padding-bottom: 62px !important;
+}
+#gpBgDevWatermark {
+  width: 112px !important;
+  height: 48px !important;
+  opacity: 0.15 !important;
+}
+:root[data-theme="dark"] #gpBgDevWatermark {
+  opacity: 0.17 !important;
+}
+/* === [MOD-107.5 END] === */
+
 .topbar { padding-top: 8px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0B1120 !important; border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important; }
 #topViewTitle { color: #F8FAFC !important; opacity: 1 !important; filter: none !important; }
 #headerStationSub { color: #CBD5E1 !important; opacity: 1 !important; filter: none !important; }
 </style>
 </head>
 <body>
+<!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Global Background Watermark & Bottom Metadata -->
+<div id="gpThemeLightWave" aria-hidden="true"></div>
+<div id="gpGlobalBgFooter" aria-hidden="true">
+  <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
+  <div id="gpBgDevWatermark"></div>
+  <span id="gpFooterAppVersion">© GridPulse v110</span>
+</div>
+<!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
 <!-- Crisp Zero-Flash Splash Screen -->
 <!-- [MOD-96.4 START] Clean Single-Layer Zero-Shadow Splash Stage -->
@@ -6435,12 +7128,12 @@ html[data-theme="light"] .fs-qa-answer {
           <button type="button" class="cat-tab active-maint" data-cat="صيانة">صيانة</button>
           <button type="button" class="cat-tab" data-cat="Trip">Trip</button>
           <button type="button" class="cat-tab" data-cat="خطورة">خطورة</button>
-          <button type="button" class="cat-tab" data-cat="صيانة المحطات">صيانة المحطات</button>
+          <button type="button" class="cat-tab" data-cat="صيانة داخل المحطة">صيانة داخل المحطة</button>
         </div>
       </div>
 
       <!-- [MOD-66.1 START] Compact Selected Reason Display (Full List Opens in Floating Modal) -->
-      <div class="field">
+      <div class="field" id="maintReasonPickerField">
         <label>سبب العطل المختار</label>
         <button type="button" id="maintSelectedReasonBar" class="maint-reason-picker-bar">
           <span id="maintSelectedReasonText" style="font-weight:800;font-size:0.92rem;">صيانة شبكة</span>
@@ -6448,14 +7141,21 @@ html[data-theme="light"] .fs-qa-answer {
         </button>
       </div>
       <!-- [MOD-66.1 END] -->
+      <!-- [MOD-103.6 START] Free-text input for Station Maintenance (صيانة داخل المحطة) -->
+      <div class="field" id="maintStationCustomReasonField" style="display:none;">
+        <label for="maintStationReasonInput">اسم الصيانة أو العطل داخل المحطة</label>
+        <input type="text" id="maintStationReasonInput" class="input" placeholder="اكتب اسم الصيانة أو العطل داخل المحطة...">
+      </div>
+      <!-- [MOD-103.6 END] -->
 
-      <div class="form-row-2 stack-xs">
+      <!-- [MOD-103.1] Fixed Sector & Worker Row -->
+      <div class="form-row-2" id="maintSectorTechRow">
         <div class="field">
           <label for="maintSectorSelect">القطاع</label>
           <select id="maintSectorSelect" class="select"></select>
         </div>
         <div class="field">
-          <label for="maintTechSelect">المسؤول (فني / ملاحظ / مهندس)</label>
+          <label for="maintTechSelect">القائم بالعمل</label>
           <select id="maintTechSelect" class="select"></select>
         </div>
       </div>
@@ -6508,7 +7208,7 @@ html[data-theme="light"] .fs-qa-answer {
             <option value="صيانة">صيانة</option>
             <option value="Trip">Trip</option>
             <option value="خطورة">خطورة</option>
-            <option value="صيانة المحطات">صيانة المحطات</option>
+            <option value="صيانة داخل المحطة">صيانة داخل المحطة</option>
           </select>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -6518,7 +7218,7 @@ html[data-theme="light"] .fs-qa-answer {
       </div>
       <!-- [MOD-98.3 START] Instant Live Search in Faults & Maintenance Log -->
       <div class="field" style="margin-bottom:10px;">
-        <input type="search" id="faultFilterSearch" class="input" placeholder="بحث سريع باسم المغذي، المسؤول (فني/ملاحظ/مهندس)، القطاع أو السبب..." autocomplete="off">
+        <input type="search" id="faultFilterSearch" class="input" placeholder="بحث سريع باسم المغذي، القائم بالعمل، القطاع أو السبب..." autocomplete="off">
       </div>
       <!-- [MOD-98.3 END] -->
 
@@ -6813,32 +7513,31 @@ html[data-theme="light"] .fs-qa-answer {
 
     <!-- Pane 2: بيانات المحطة والمراقبين -->
     <div id="spane-station" class="settings-pane">
-      <div class="card">
-        <div class="card-head"><h2 class="card-title"><span>هوية المحطة الثانوية</span></h2></div>
-        <div class="field" style="margin-bottom:0;">
+      <!-- [MOD-104.2 START] Merged Station Identity & Logo Collapsible Card -->
+      <div class="card" id="stationIdentityAndLogoCard">
+        <div class="card-head"><h2 class="card-title"><span>هوية وشعار المحطة</span></h2></div>
+        <div class="field" style="margin-bottom:12px;">
           <label for="stationTitleInput">اسم المحطة (يظهر في الشاشة الرئيسية والتقارير)</label>
           <input type="text" id="stationTitleInput" class="input" placeholder="مثال: محطة الكفاءات الثانوية">
         </div>
-      </div>
-      
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title"><span>شعار المحطة (يظهر في الشريط العلوي فقط)</span></h2>
-        </div>
-        <p style="font-size:0.79rem;color:var(--muted);margin:0 0 10px;line-height:1.55;">
-          يستبدل الشعار الصغير في الشريط العلوي فقط (ويبقى شعار التطبيق الكبير المتحرك في الشاشة الرئيسية ثابتاً). يدعم الصور المفرّغة (PNG شفافة).
-        </p>
-        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <div style="width:56px;height:56px;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
-            <img id="stationLogoPreviewImg" alt="شعار المحطة" style="width:46px;height:46px;object-fit:contain;background:transparent;">
-          </div>
-          <div style="display:flex;gap:8px;flex:1;flex-wrap:wrap;">
-            <input type="file" id="stationLogoFileInput" accept="image/png,image/webp,image/jpeg,image/*" style="display:none;">
-            <button type="button" class="btn btn-primary btn-sm" id="uploadStationLogoBtn" style="flex:1;min-height:40px;">اختيار شعار المحطة</button>
-            <button type="button" class="btn btn-bad btn-sm" id="deleteStationLogoBtn" style="min-height:40px;">حذف الشعار</button>
+        <div style="border-top:1px solid var(--line);padding-top:12px;">
+          <div style="font-size:0.83rem;font-weight:800;margin-bottom:4px;">شعار المحطة (الشريط العلوي)</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;line-height:1.55;">
+            يستبدل الشعار الصغير في الشريط العلوي فقط (ويبقى شعار التطبيق الكبير المتحرك في الشاشة الرئيسية ثابتاً). يدعم الصور المفرّغة (PNG شفافة).
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div style="width:56px;height:56px;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+              <img id="stationLogoPreviewImg" alt="شعار المحطة" style="width:46px;height:46px;object-fit:contain;background:transparent;">
+            </div>
+            <div style="display:flex;gap:8px;flex:1;flex-wrap:wrap;">
+              <input type="file" id="stationLogoFileInput" accept="image/png,image/webp,image/jpeg,image/*" style="display:none;">
+              <button type="button" class="btn btn-primary btn-sm" id="uploadStationLogoBtn" style="flex:1;min-height:40px;">اختيار شعار المحطة</button>
+              <button type="button" class="btn btn-bad btn-sm" id="deleteStationLogoBtn" style="min-height:40px;">حذف الشعار</button>
+            </div>
           </div>
         </div>
       </div>
+      <!-- [MOD-104.2 END] -->
       <div class="card">
         <div class="card-head">
           <h2 class="card-title"><span>مراقبو المحطة</span></h2>
@@ -6926,7 +7625,7 @@ html[data-theme="light"] .fs-qa-answer {
             <option value="صيانة">صيانة</option>
             <option value="Trip">Trip</option>
             <option value="خطورة">خطورة</option>
-            <option value="صيانة المحطات">صيانة المحطات (فنيو ومهندسو المحطات)</option>
+            <option value="صيانة داخل المحطة">صيانة داخل المحطة (فنيو ومهندسو المحطات)</option>
           </select>
         </div>
         <div class="inline-add-row">
@@ -7209,7 +7908,7 @@ html[data-theme="light"] .fs-qa-answer {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v102</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v110</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -7301,66 +8000,59 @@ html[data-theme="light"] .fs-qa-answer {
   </section>
 
   <!-- VIEW 9: SUPPORT & DEVELOPER SHOWCASE (MOD-13.3) -->
-  <section id="view-support" class="view-panel">
-    <div class="dev-hero-card">
-      <div class="dev-logo-stage" id="devLogoStage" title="اضغط للتفاعل">
-        <div id="devLogoThemed" class="dev-logo-themed" role="img" aria-label="Mohannad Software Logo"></div>
-      </div>
-      <h2 class="dev-title">تطوير وبرمجة النظم الذكية</h2>
-
-      <!-- [MOD-13.3 START] Frameless Non-Clickable Kinetic Showcase Phrases -->
-      <div class="dev-showcase-strip" aria-label="مزايا التطوير">
-        <div class="dev-showcase-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-          <span class="dev-showcase-text">هندسة برمجيات دقيقة</span>
-        </div>
-        <div class="dev-showcase-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
-          <span class="dev-showcase-text">أمان وموثوقية عالية</span>
-        </div>
-        <div class="dev-showcase-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
-          <span class="dev-showcase-text">واجهات عصرية متفاعلة</span>
-        </div>
-        <div class="dev-showcase-item">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          <span class="dev-showcase-text">أداء فائق وميداني</span>
+  <section id="view-support" class="view-panel gp-sup-v2">
+    <!-- [MOD-110.1 START] Exact Support_Contact_Window_v2 Layout & Theme-Adaptive Interactive Particles -->
+    <canvas id="gpSupportCanvas" class="gp-sup-canvas" aria-hidden="true"></canvas>
+    <div class="gp-sup-inner">
+      <div class="gp-sup-dev-hero" id="gpDevHeroBox">
+        <div class="gp-sup-logo-stage" id="devLogoStage" title="Mohannad Software">
+          <div id="devLogoThemed" class="gp-sup-logo-themed" role="img" aria-label="Mohannad Software Logo"></div>
         </div>
       </div>
-      <!-- [MOD-13.3 END] -->
-    </div>
 
-    <div class="contact-grid">
-      <a class="contact-tile support-royal-card whatsapp" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">
-        <div class="contact-left">
-          <div class="contact-icon wa"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
-          <div style="min-width:0;"><div class="contact-label">تواصل مباشر عبر واتساب</div><div class="contact-value">@mrat9</div></div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold-bright);flex-shrink:0;"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </a>
+      <div class="gp-sup-contact-list">
+        <a class="gp-sup-contact-tile" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">
+          <div class="gp-sup-contact-left">
+            <div class="gp-sup-contact-icon wa">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </div>
+            <div>
+              <div class="gp-sup-contact-lbl">تواصل مباشر عبر واتساب</div>
+              <div class="gp-sup-contact-val">@mrat9</div>
+            </div>
+          </div>
+          <svg class="gp-sup-contact-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--gp-sup-accent); flex-shrink:0;"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
 
-      <a class="contact-tile support-royal-card email" href="mailto:moh.akooly@gmail.com?subject=GridPulse%20Support">
-        <div class="contact-left">
-          <div class="contact-icon mail"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></div>
-          <div style="min-width:0;"><div class="contact-label">البريد الإلكتروني للدعم</div><div class="contact-value">moh.akooly@gmail.com</div></div>
-        </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold-bright);flex-shrink:0;"><polyline points="15 18 9 12 15 6"></polyline></svg>
-      </a>
-    </div>
-
-    <!-- [MOD-34.1 + MOD-34.2 START] Support Backup Card High-Contrast Light/Dark + Dynamic Version Badge -->
-    <div class="card support-backup-card">
-      <div class="card-head">
-        <h2 class="card-title"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="res-badge" id="supportBackupVersionBadge">GridPulse v102</span>
+        <a class="gp-sup-contact-tile" id="gpSupportEmailLink" href="mailto:moh.akooly@gmail.com?subject=GridPulse%20Support">
+          <div class="gp-sup-contact-left">
+            <div class="gp-sup-contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <div class="gp-sup-contact-lbl">البريد الإلكتروني للدعم</div>
+              <div class="gp-sup-contact-val">moh.akooly@gmail.com</div>
+            </div>
+          </div>
+          <svg class="gp-sup-contact-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" style="color:var(--gp-sup-accent); flex-shrink:0;"><polyline points="15 18 9 12 15 6"/></svg>
+        </a>
       </div>
-      <p class="support-backup-desc">احفظ نسخة كاملة من إعدادات المحطة، المغذيات، قواطع 33kV، أرقام الطوارئ وسجلات الأحمال والأعطال في ملفات جهازك.</p>
-      <!-- [MOD-34.1 + MOD-34.2 END] -->
-      <div class="actions-grid" style="margin-top:0;">
-        <button type="button" class="btn btn-primary" id="exportBackupBtn2">تصدير نسخة</button>
-        <button type="button" class="btn btn-rail" id="importBackupBtn2">استيراد نسخة</button>
+
+      <div class="gp-sup-panel-card">
+        <div class="gp-sup-panel-title">
+          <span class="gp-sup-panel-title-main">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>نسخة احتياطية سريعة</span>
+          </span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v110</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
+          <button type="button" class="gp-sup-btn" id="importBackupBtn2">استيراد نسخة</button>
+        </div>
       </div>
     </div>
+    <!-- [MOD-110.1 END] -->
   </section>
 
 
@@ -7940,62 +8632,76 @@ html[data-theme="light"] .fs-qa-answer {
 </div>
 <!-- [MOD-41.1 END] -->
 
-<!-- [MOD-30.12 START] First-Launch 3-Slide Neon Onboarding Wizard -->
-<div id="gpOnboardingOverlay" class="gp-onboard-backdrop" role="dialog" aria-modal="true">
+<!-- [MOD-107.1 START] Calm Redesigned 4-Slide First-Launch Onboarding Tour -->
+<div id="gpOnboardingOverlay" class="gp-onboard-backdrop gp-ob-calm" role="dialog" aria-modal="true">
   <div class="gp-onboard-card">
+    <div class="gp-ob-top-row">
+      <span class="gp-ob-brand">GridPulse</span>
+      <button type="button" class="gp-ob-skip-link" id="gpOnboardSkipBtn">تخطي</button>
+    </div>
     <div class="gp-onboard-slides">
       <div class="gp-onboard-slide active" data-ob-idx="0">
-        <div class="gp-onboard-art art-cyan">
-          <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="18" width="140" height="84" rx="16" stroke="#22D3EE" stroke-width="2.2" fill="rgba(34,211,238,0.08)"/>
-            <path d="M46 76 L68 50 L86 64 L112 36 L134 52" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="68" cy="50" r="4.5" fill="#22D3EE"/>
-            <circle cx="112" cy="36" r="5" fill="#FBBF24"/>
-            <rect x="42" y="84" width="96" height="6" rx="3" fill="rgba(34,211,238,0.35)"/>
-            <path d="M88 24 L82 36 H92 L86 48" stroke="#FBBF24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="gp-onboard-art">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="12" width="92" height="60" rx="8" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.32"/>
+            <path d="M28 54 L46 38 L62 46 L78 28 L92 36" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="38" r="2.8" fill="currentColor"/>
+            <circle cx="78" cy="28" r="2.8" fill="currentColor"/>
+            <line x1="28" y1="62" x2="92" y2="62" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.28" stroke-linecap="round"/>
           </svg>
         </div>
-        <div class="gp-onboard-kicker">1 / 3 • أحمال المحطة 33/11kV</div>
-        <h2 class="gp-onboard-title">تدوين الأحمال بلمسة واحدة</h2>
-        <p class="gp-onboard-desc">سجّل قراءات المغذيات بسرعة مع أزرار الحالة الفورية (صفر، صيانة، تخفيض)، وتنبيه ذكي عند وصول الحمل إلى 300 أمبير، وتصدير جدول احترافي بجودة JPEG.</p>
+        <div class="gp-onboard-kicker">1 من 4 • الأحمال اليومية 33/11kV</div>
+        <h2 class="gp-onboard-title">تدوين وتصدير الأحمال بسلاسة</h2>
+        <p class="gp-onboard-desc">أدخل قراءات المغذيات بسرعة مع حالات فورية (صفر، صيانة، تخفيض)، وتنبيه ارتفاع الحمل، وتصدير جدول منسّق جاهز للطباعة والمشاركة.</p>
       </div>
       <div class="gp-onboard-slide" data-ob-idx="1">
-        <div class="gp-onboard-art art-emerald">
-          <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="24" y="20" width="132" height="80" rx="16" stroke="#34D399" stroke-width="2.2" fill="rgba(52,211,153,0.08)"/>
-            <circle cx="60" cy="60" r="20" stroke="#FBBF24" stroke-width="2.4" fill="rgba(251,191,36,0.10)"/>
-            <path d="M60 49 V60 L68 65" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="92" y="42" width="48" height="12" rx="6" stroke="#34D399" stroke-width="1.8" fill="rgba(52,211,153,0.18)"/>
-            <rect x="92" y="64" width="48" height="12" rx="6" stroke="#FB7185" stroke-width="1.8" fill="rgba(251,113,133,0.18)"/>
+        <div class="gp-onboard-art">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="18" y="14" width="84" height="56" rx="8" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.32"/>
+            <path d="M34 32 H68 M34 44 H86 M34 56 H58" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="82" cy="32" r="5" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M80 32 L81.6 33.6 L84.5 30.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div class="gp-onboard-kicker">2 / 3 • الصيانة والقطع والإعادة</div>
-        <h2 class="gp-onboard-title">سيطرة كاملة وتنبيهات دقيقة</h2>
-        <p class="gp-onboard-desc">وثّق أعطال الصيانة وTrip والخطورة مع رسائل واتساب جاهزة للسيطرة، وأدِر برامج القطع والإعادة مع تنبيهات خلفية تلقائية وتقارير PDF مقاس A4.</p>
+        <div class="gp-onboard-kicker">2 من 4 • الصيانات والأعطال</div>
+        <h2 class="gp-onboard-title">توثيق الأعطال ورسائل السيطرة</h2>
+        <p class="gp-onboard-desc">سجّل الصيانات وحالات Trip والخطورة وصيانة داخل المحطة مع صياغة تلقائية لرسائل السيطرة وأرشيف منظم لمدة سنة كاملة.</p>
       </div>
       <div class="gp-onboard-slide" data-ob-idx="2">
-        <div class="gp-onboard-art art-violet">
-          <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="30" y="18" width="120" height="84" rx="18" stroke="#A78BFA" stroke-width="2.2" fill="rgba(167,139,250,0.08)"/>
-            <path d="M90 32 L114 42 V60 C114 75 103 86 90 91 C77 86 66 75 66 60 V42 L90 32 Z" stroke="#38BDF8" stroke-width="2.3" fill="rgba(56,189,248,0.12)"/>
-            <path d="M81 60 L88 67 L101 52" stroke="#34D399" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <div class="gp-onboard-art">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="46" cy="42" r="20" stroke="currentColor" stroke-width="1.7" stroke-opacity="0.85"/>
+            <path d="M46 31 V42 L53 46" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="74" y="28" width="28" height="10" rx="4" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.5"/>
+            <rect x="74" y="46" width="28" height="10" rx="4" stroke="currentColor" stroke-width="1.5" stroke-opacity="0.85"/>
           </svg>
         </div>
-        <div class="gp-onboard-kicker">3 / 3 • الأمان والودجت والتخصيص</div>
-        <h2 class="gp-onboard-title">حفظ دائم وودجت على شاشتك</h2>
-        <p class="gp-onboard-desc">بياناتك محمية بالنسخ السحابي على Gmail وذاكرة الهاتف، مع ثيمات فخمة ونيون مضيء وودجت قابل للتخصيص مباشرة على الشاشة الرئيسية.</p>
+        <div class="gp-onboard-kicker">3 من 4 • التشغيل والطوارئ</div>
+        <h2 class="gp-onboard-title">برامج القطع وأرقام الطوارئ</h2>
+        <p class="gp-onboard-desc">تابع جداول القطع والإعادة وتنبيهاتها بدقة، مع وصول سريع لأرقام الطوارئ والمجموعات وجدول مناوبات صيانة المحطات.</p>
+      </div>
+      <div class="gp-onboard-slide" data-ob-idx="3">
+        <div class="gp-onboard-art">
+          <svg viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 14 L84 23 V42 C84 56 73 66 60 71 C47 66 36 56 36 42 V23 L60 14 Z" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M51 42 L57.5 48.5 L70 35.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="gp-onboard-kicker">4 من 4 • الاستقلالية والأمان</div>
+        <h2 class="gp-onboard-title">عمل كامل أوفلاين وحفظ آمن</h2>
+        <p class="gp-onboard-desc">بيانات محطتك محفوظة محلياً وتعمل دون الحاجة للإنترنت، مع نسخ احتياطي واستعادة سريعة وإعدادات منظمة تناسب عملك اليومي.</p>
       </div>
     </div>
     <div class="gp-onboard-dots" id="gpOnboardDots">
-      <span class="active"></span><span></span><span></span>
+      <span class="active" data-ob-dot="0"></span><span data-ob-dot="1"></span><span data-ob-dot="2"></span><span data-ob-dot="3"></span>
     </div>
     <div class="gp-onboard-actions">
-      <button type="button" class="btn btn-soft btn-sm" id="gpOnboardSkipBtn">تخطي</button>
+      <button type="button" class="btn btn-soft btn-sm" id="gpOnboardPrevBtn" style="display:none;">السابق</button>
       <button type="button" class="btn btn-primary" id="gpOnboardNextBtn" style="flex:1;">التالي</button>
     </div>
   </div>
 </div>
-<!-- [MOD-30.12 END] -->
+<!-- [MOD-107.1 END] -->
 
 <div id="waMsgModal" role="dialog" aria-modal="true">
   <div class="wa-msg-box">
@@ -8218,11 +8924,13 @@ function mountUnifiedLogos() {
   ['splashLogoImg', 'homeHeroLogoImg'].forEach(id => {
     const el = document.getElementById(id); if (el) el.src = EMBEDDED_GRIDPULSE_LOGO;
   });
-  const devEl = document.getElementById('devLogoThemed');
-  if (devEl) {
-    devEl.style.webkitMaskImage = `url("${EMBEDDED_DEV_LOGO}")`;
-    devEl.style.maskImage = `url("${EMBEDDED_DEV_LOGO}")`;
-  }
+  ['devLogoThemed', 'gpBgDevWatermark'].forEach(id => { /* [MOD-106.1] */
+    const devEl = document.getElementById(id);
+    if (devEl) {
+      devEl.style.webkitMaskImage = `url("${EMBEDDED_DEV_LOGO}")`;
+      devEl.style.maskImage = `url("${EMBEDDED_DEV_LOGO}")`;
+    }
+  });
   const fav = document.getElementById('dynamicFavicon');
   const apple = document.getElementById('dynamicAppleIcon');
   if (fav) fav.href = EMBEDDED_GRIDPULSE_LOGO;
@@ -8251,9 +8959,10 @@ let selectedMaintReason = 'صيانة شبكة';
 /* === [MOD-94.1 START] Updated Fault Reasons across صيانة, Trip & خطورة === */
 const DEFAULT_FAULT_REASONS = {
   'صيانة': ['صيانة شبكة', 'صيانة محولة', 'نقص فيز', 'إعادة قاطع', 'تبديل أسلاك', 'تنصيب أعمدة', 'استبدال محولة', 'حدوث سبارك (شرارة)', 'حملة جباية'],
-  'Trip': ['الأحوال الجوية', 'لم يقبل الإعادة', 'الأمطار', 'ارتفاع الحمل', 'غير معروف', 'O.C', 'E.F', 'أخرى'],
+  'Trip': ['الأحوال الجوية', 'لم يقبل الإعادة', 'الأمطار', 'ارتفاع الحمل', 'غير معروف', 'O.C ارتفاع الحمل', 'E.F ارضي', 'أخرى'], /* [MOD-103.4] */
   'خطورة': ['حريق', 'سقوط أسلاك', 'سقوط عمود', 'تماس عمود', 'حادث'],
-  'صيانة المحطات': ['صيانة عامة في المحطة'] /* [MOD-97.4] */
+  'صيانة داخل المحطة': ['صيانة عامة في المحطة'], /* [MOD-103.5] */
+  'صيانة المحطات': ['صيانة عامة في المحطة'] /* [MOD-97.4] backwards-compat */
 };
 /* === [MOD-94.1 END] === */
 
@@ -8274,29 +8983,18 @@ const VIEW_TITLES = {
   'view-support': 'الدعم والتواصل'
 };
 
+/* === [MOD-106.5 START] Streamlined Distinct UI Palettes (Gold, Silver, Neon + 5 Core Colors) === */
 const UI_PALETTES = [
-  /* === [MOD-26.2 START] === */
-  { id: 'luxury_gold',   name: 'ذهبي داكن', rail: '#110F0B', accent: '#D4AF37' },
-  { id: 'luxury_silver', name: 'فضي داكن',  rail: '#10141B', accent: '#CBD5E1' },
-  /* === [MOD-30.11 START] === */
-  { id: 'neon_cyber',    name: 'ثيم النيون',     rail: '#050816', accent: '#22D3EE' },
-  /* === [MOD-30.11 END] === */
-  /* === [MOD-26.2 END] === */
-  { id: 'navy',     name: 'كحلي ملكي',    rail: '#14213D', accent: '#D4A024' },
-  { id: 'wadaq',    name: 'أكوا كهربائي',   rail: '#072A30', accent: '#00C2BA' },
-  { id: 'emerald',  name: 'زمردي',        rail: '#0D3329', accent: '#D4A024' },
-  { id: 'burgundy', name: 'عنابي ملكي',   rail: '#421121', accent: '#D4A024' },
-  { id: 'teal',     name: 'فيروزي داكن',  rail: '#0F353E', accent: '#D4A024' },
-  { id: 'slate',    name: 'أردوازي',      rail: '#1E293B', accent: '#D4A024' },
-  { id: 'plum',     name: 'بنفسجي ملكي',  rail: '#2A123B', accent: '#D4A024' },
-  { id: 'bronze',        name: 'برونزي دافئ',      rail: '#2E2019', accent: '#D4A024' },
-  { id: 'obsidian',      name: 'أوبسيديان ذهبي',   rail: '#0D0D12', accent: '#F59E0B' },
-  { id: 'sapphire',      name: 'ياقوتي ملكي',      rail: '#0B1F4D', accent: '#38BDF8' },
-  { id: 'crimson-gold',  name: 'قرمزي ذهبي',       rail: '#4A0E17', accent: '#FBBF24' },
-  { id: 'forest-jade',   name: 'يشم زمردي',        rail: '#0A2E23', accent: '#34D399' },
-  { id: 'midnight-cyan', name: 'سماوي ليلي',       rail: '#081B2C', accent: '#22D3EE' },
-  { id: 'copper-royal',  name: 'نحاسي عتيق',       rail: '#361B12', accent: '#F59E0B' }
+  { id: 'luxury_gold',   name: 'ذهبي داكن',    rail: '#110F0B', accent: '#D4AF37' },
+  { id: 'luxury_silver', name: 'فضي داكن',     rail: '#10141B', accent: '#CBD5E1' },
+  { id: 'neon_cyber',    name: 'ثيم النيون',    rail: '#050816', accent: '#22D3EE' },
+  { id: 'navy',          name: 'كحلي ملكي',    rail: '#14213D', accent: '#D4A024' },
+  { id: 'wadaq',         name: 'أكوا كهربائي', rail: '#072A30', accent: '#00C2BA' },
+  { id: 'emerald',       name: 'زمردي',        rail: '#0D3329', accent: '#D4A024' },
+  { id: 'burgundy',      name: 'عنابي ملكي',   rail: '#421121', accent: '#D4A024' },
+  { id: 'plum',          name: 'بنفسجي ملكي',  rail: '#2A123B', accent: '#D4A024' }
 ];
+/* === [MOD-106.5 END] === */
 
 const COLOR_THEMES = [
   { id: 'classic',    name: 'الكلاسيكي الدافئ (الأساسي)', bgColor: '#FFEEDA', oddRowColor: '#DFBBA3', evenRowColor: '#FFEEDA', borderColor: '#000000', titleColor: '#982330', textColor: '#000000' },
@@ -8314,7 +9012,7 @@ const COLOR_THEMES = [
   { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' }, /* [MOD-88.5] */
   { id: 'neon-day',   name: 'النيون النهاري المشرق',      bgColor: '#ECFEFF', oddRowColor: '#CFFAFE', evenRowColor: '#F5FEFF', borderColor: '#00A8C6', titleColor: '#0284C7', textColor: '#082F49' } /* [MOD-96.2] */
 ];
-const APP_VERSION = 'GridPulse v102';
+const APP_VERSION = 'GridPulse v110';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -8619,8 +9317,8 @@ function normalizeState(parsed) {
     });
   }
   /* === [MOD-12.2 + MOD-12.6 END] === */
-  if (!parsed.customFaultReasons) parsed.customFaultReasons = { 'صيانة': [], 'Trip': [], 'خطورة': [], 'صيانة المحطات': [] };
-  ['صيانة', 'Trip', 'خطورة', 'صيانة المحطات'].forEach(k => { if (!Array.isArray(parsed.customFaultReasons[k])) parsed.customFaultReasons[k] = []; });
+  if (!parsed.customFaultReasons) parsed.customFaultReasons = { 'صيانة': [], 'Trip': [], 'خطورة': [], 'صيانة داخل المحطة': [], 'صيانة المحطات': [] };
+  ['صيانة', 'Trip', 'خطورة', 'صيانة داخل المحطة', 'صيانة المحطات'].forEach(k => { if (!Array.isArray(parsed.customFaultReasons[k])) parsed.customFaultReasons[k] = []; });
   return parsed;
 }
 
@@ -8837,13 +9535,20 @@ function renderMaintenanceUI() {
   if (!offInp.value) offInp.value = formatTime24(new Date());
 
   // Category tabs
+  const isStationMaint = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
   document.querySelectorAll('.cat-tab').forEach(tab => {
     tab.classList.remove('active-maint', 'active-trip', 'active-danger', 'active-station');
     if (tab.dataset.cat === selectedMaintCategory) {
-      const cls = selectedMaintCategory === 'صيانة' ? 'active-maint' : (selectedMaintCategory === 'Trip' ? 'active-trip' : (selectedMaintCategory === 'صيانة المحطات' ? 'active-station' : 'active-danger'));
+      const cls = selectedMaintCategory === 'صيانة' ? 'active-maint' : (selectedMaintCategory === 'Trip' ? 'active-trip' : (isStationMaint ? 'active-station' : 'active-danger'));
       tab.classList.add(cls);
     }
   });
+  /* === [MOD-103.6 START] Toggle Free-Text Station Maintenance Input vs Reason Picker === */
+  const reasonPickerFld = document.getElementById('maintReasonPickerField');
+  const stationReasonFld = document.getElementById('maintStationCustomReasonField');
+  if (reasonPickerFld) reasonPickerFld.style.display = isStationMaint ? 'none' : '';
+  if (stationReasonFld) stationReasonFld.style.display = isStationMaint ? '' : 'none';
+  /* === [MOD-103.6 END] === */
 
   /* === [MOD-66.1 START] Render Fault Reason Chips Inside Floating Modal + Sync Summary Bar === */
   const reasons = getReasonsForCategory(selectedMaintCategory);
@@ -8953,7 +9658,7 @@ function getFilteredFaults() {
   const qEl = document.getElementById('faultFilterSearch');
   const q = qEl ? String(qEl.value || '').trim().toLowerCase() : '';
   let list = pruneOldFaults(state.faultRecords || []);
-  if (cat && cat !== 'ALL') list = list.filter(r => r.category === cat);
+  if (cat && cat !== 'ALL') list = list.filter(r => (cat === 'صيانة داخل المحطة') ? (r.category === 'صيانة داخل المحطة' || r.category === 'صيانة المحطات') : (r.category === cat)); /* [MOD-103.5] */
   if (month) list = list.filter(r => (r.isoDate || '').startsWith(month));
   if (q) {
     list = list.filter(r => {
@@ -10893,15 +11598,41 @@ function applyUiTheme() {
   if (metaTheme) metaTheme.setAttribute('content', mode === 'dark' ? '#06080D' : palObj.rail);
 }
 
+/* === [MOD-107.4 START] Calm Radial Light Diffusion Wave on Dark/Light Toggle === */
+function gpTriggerThemeLightWave(originEl, targetDark) {
+  const wave = document.getElementById('gpThemeLightWave');
+  if (!wave) return;
+  let cx = window.innerWidth * 0.14;
+  let cy = 30;
+  if (originEl && typeof originEl.getBoundingClientRect === 'function') {
+    const r = originEl.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0) {
+      cx = r.left + r.width / 2;
+      cy = r.top + r.height / 2;
+    }
+  }
+  wave.style.setProperty('--wave-x', Math.round(cx) + 'px');
+  wave.style.setProperty('--wave-y', Math.round(cy) + 'px');
+  wave.classList.remove('active', 'to-dark', 'to-light');
+  void wave.offsetWidth;
+  wave.classList.add(targetDark ? 'to-dark' : 'to-light', 'active');
+  clearTimeout(window.__gpWaveTimer);
+  window.__gpWaveTimer = setTimeout(() => {
+    wave.classList.remove('active', 'to-dark', 'to-light');
+  }, 620);
+}
+/* === [MOD-107.4 END] === */
+
 /* === [MOD-51.3 START] Preserve Active Palette Across Dark/Light Toggle === */
-function toggleDarkModeDirect() {
+function toggleDarkModeDirect(ev) {
   if (settingsDraft && settingsDraft.uiPalette) {
     state.uiPalette = settingsDraft.uiPalette;
   }
   state.uiTheme = state.uiTheme === 'dark' ? 'light' : 'dark';
   if (settingsDraft) settingsDraft.uiTheme = state.uiTheme;
+  gpTriggerThemeLightWave((ev && ev.currentTarget) || document.getElementById('themeToggleBtn'), state.uiTheme === 'dark'); /* [MOD-107.4] */
   applyUiTheme(); saveState(true);
-  showToast(state.uiTheme === 'dark' ? 'تم تفعيل الوضع الليلي OLED' : 'تم تفعيل الوضع النهاري');
+  showToast(state.uiTheme === 'dark' ? 'تم تفعيل الوضع الليلي' : 'تم تفعيل الوضع النهاري');
 }
 /* === [MOD-51.3 END] === */
 
@@ -11306,20 +12037,42 @@ function cloneForSettingsDraft() {
     /* [MOD-102.1 END] */
   };
 }
-function initSettingsDraft() { settingsDraft = cloneForSettingsDraft(); settingsDirty = false; updateSettingsDirtyUI(); }
-function markSettingsDirty() { settingsDirty = true; updateSettingsDirtyUI(); }
+/* === [MOD-106.7 + MOD-106.8 START] Exact Diff-Based Settings Dirty Check & Auto-Hide Save Controls === */
+let settingsBaselineJson = '';
+let settingsExternalDirty = false;
+function initSettingsDraft() {
+  settingsDraft = cloneForSettingsDraft();
+  try { settingsBaselineJson = JSON.stringify(settingsDraft); } catch (e) { settingsBaselineJson = ''; }
+  settingsExternalDirty = false;
+  settingsDirty = false;
+  updateSettingsDirtyUI();
+}
+function markSettingsDirty(forceExternal = false) {
+  if (forceExternal === true) settingsExternalDirty = true;
+  let draftChanged = false;
+  if (settingsDraft && settingsBaselineJson) {
+    try { draftChanged = (JSON.stringify(settingsDraft) !== settingsBaselineJson); } catch (e) { draftChanged = true; }
+  } else {
+    draftChanged = true;
+  }
+  settingsDirty = !!(draftChanged || settingsExternalDirty);
+  updateSettingsDirtyUI();
+}
 function updateSettingsDirtyUI() {
   const badge = document.getElementById('settingsDirtyBadge'); const txt = document.getElementById('settingsDirtyText');
   const saveBtn = document.getElementById('saveSettingsBtn'); const discardBtn = document.getElementById('discardSettingsBtn');
-  if (!badge || !txt || !saveBtn || !discardBtn) return;
-  badge.classList.toggle('dirty', settingsDirty);
-  txt.textContent = settingsDirty ? 'توجد تعديلات غير محفوظة' : 'الإعدادات محفوظة';
-  saveBtn.disabled = !settingsDirty; discardBtn.disabled = !settingsDirty;
-  /* [MOD-14.3 START] Sync floating bottom save bar */
+  const topBar = document.querySelector('#view-settings .settings-save-bar');
+  if (topBar) topBar.classList.toggle('gp-has-changes', !!settingsDirty);
+  if (badge && txt && saveBtn && discardBtn) {
+    badge.classList.toggle('dirty', settingsDirty);
+    txt.textContent = settingsDirty ? 'توجد تعديلات غير محفوظة' : 'الإعدادات محفوظة';
+    saveBtn.disabled = !settingsDirty; discardBtn.disabled = !settingsDirty;
+  }
+  /* [MOD-14.3 + MOD-106.8] Show floating bottom save bar ONLY when real unsaved changes exist inside Settings */
   const fBar = document.getElementById('gpFloatingSaveBar');
   if (fBar) fBar.classList.toggle('show', !!(settingsDirty && currentViewId === 'view-settings'));
-  /* [MOD-14.3 END] */
 }
+/* === [MOD-106.7 + MOD-106.8 END] === */
 
 function commitSettingsDraft() {
   gpRecordOperation('حفظ تعديلات الإعدادات', 'تحديث بيانات المحطة أو المغذيات أو الفنيين');
@@ -11347,8 +12100,8 @@ function commitSettingsDraft() {
   if (!state.groupTimes) state.groupTimes = {};
   state.groups.forEach(g => { if (!state.groupTimes[g.id]) state.groupTimes[g.id] = formatTime24(new Date()); });
   if (activeGroupFilter !== 'ALL' && !state.groups.some(g => g.id === activeGroupFilter)) activeGroupFilter = 'ALL';
-  settingsDirty = false;
-  saveState(); applyUiTheme(); updateHomeAndHeader(); renderLoadsUI(); if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); updateSettingsDirtyUI();
+  settingsDirty = false; settingsExternalDirty = false;
+  saveState(); applyUiTheme(); updateHomeAndHeader(); renderLoadsUI(); if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); initSettingsDraft(); /* [MOD-106.7] */
   showToast('تم حفظ وتطبيق الإعدادات بنجاح');
 }
 
@@ -11359,12 +12112,57 @@ const SETTINGS_GROUPS_14_1 = {
   'grp-alerts':  ['spane-alerts', 'spane-templates', 'spane-widget'],
   'grp-system':  ['spane-theme', 'spane-reset-ops']
 };
+/* === [MOD-103.2 START] Exclusive Accordion Controller for All Settings Cards === */
+function gpInitSettingsAccordions(collapseAll = true) {
+  const cards = document.querySelectorAll('#view-settings .settings-pane > .card');
+  cards.forEach(card => {
+    const head = card.querySelector(':scope > .card-head');
+    if (!head) return;
+    card.classList.add('gp-acc-card');
+    if (collapseAll) card.classList.add('gp-acc-collapsed');
+    if (!head.dataset.gpAccBound) {
+      head.dataset.gpAccBound = '1';
+      /* [MOD-106.4] Group controls/badges/numbers right next to the accordion chevron */
+      const endWrap = document.createElement('div');
+      endWrap.className = 'gp-acc-head-end';
+      Array.from(head.children).forEach(ch => {
+        if (!ch.classList.contains('card-title')) endWrap.appendChild(ch);
+      });
+      const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      chev.setAttribute('viewBox', '0 0 24 24');
+      chev.setAttribute('fill', 'none');
+      chev.setAttribute('stroke', 'currentColor');
+      chev.setAttribute('stroke-width', '2.3');
+      chev.setAttribute('stroke-linecap', 'round');
+      chev.setAttribute('stroke-linejoin', 'round');
+      chev.classList.add('gp-acc-chevron');
+      chev.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
+      endWrap.appendChild(chev);
+      head.appendChild(endWrap);
+
+      head.addEventListener('click', (ev) => {
+        if (ev.target && ev.target.closest('button, a, input, label, select')) return;
+        const wasCollapsed = card.classList.contains('gp-acc-collapsed');
+        document.querySelectorAll('#view-settings .settings-pane > .card.gp-acc-card').forEach(c => {
+          c.classList.add('gp-acc-collapsed');
+        });
+        if (wasCollapsed) {
+          card.classList.remove('gp-acc-collapsed');
+        }
+      });
+    }
+  });
+}
+/* === [MOD-103.2 END] === */
+
 function switchSettingsPane(paneId) {
   if (!paneId) return;
+  const isChangingTab = (activeSettingsPane !== paneId); /* [MOD-105.1] Only collapse cards when actually switching tabs */
   const panesToShow = SETTINGS_GROUPS_14_1[paneId] || [paneId];
   activeSettingsPane = paneId;
   document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', panesToShow.includes(p.id)));
   document.querySelectorAll('.set-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.spane === paneId));
+  if (typeof gpInitSettingsAccordions === 'function') gpInitSettingsAccordions(isChangingTab); /* [MOD-105.1] */
   if (panesToShow.includes('spane-reset-ops') && typeof gpRefreshResetOpsCounts === 'function') gpRefreshResetOpsCounts();
   if (panesToShow.includes('spane-alerts')) { gpRefreshNotifSettingsUI(); gpRefreshAllAlertSettings(); }
   if (panesToShow.includes('spane-templates')) gpRefreshTemplatesUI();
@@ -11384,7 +12182,7 @@ function renderSettingsUI() {
     btn.className = 'pal-card' + ((d.uiPalette || 'luxury_gold') === p.id ? ' active' : '');
     btn.innerHTML = `<div class="pal-dots"><span class="pal-dot" style="background:${p.rail};"></span><span class="pal-dot" style="background:${p.accent};"></span></div><div>${escapeHtml(p.name)}</div>`;
     /* === [MOD-28.1 START] Live Palette Preview + Activate Save Settings Button === */
-    btn.addEventListener('click', () => { d.uiPalette = p.id; if (p.id === 'neon_cyber') { d.uiTheme = 'dark'; document.documentElement.setAttribute('data-theme', 'dark'); showToast('ثيم النيون يعمل في الوضع المظلم تلقائياً'); } document.documentElement.setAttribute('data-palette', p.id); markSettingsDirty(); renderSettingsUI(); });
+    btn.addEventListener('click', () => { d.uiPalette = p.id; document.documentElement.setAttribute('data-palette', p.id); markSettingsDirty(); renderSettingsUI(); }); /* [MOD-106.6] */
     /* === [MOD-28.1 END] === */
     palGrid.appendChild(btn);
   });
@@ -11804,6 +12602,8 @@ function renderSettingsEmergencyManager() {
   }
 })();
 /* === [MOD-102.1 END] === */
+try { if (typeof gpInitSettingsAccordions === "function") gpInitSettingsAccordions(true); } catch (e) {} /* [MOD-103.2] */
+try { if (typeof gpRefreshBackupUI === "function") gpRefreshBackupUI(); } catch (e) {} /* [MOD-106.3] */
 
 /* === [MOD-58.3 START] Hardened escapeHtml (includes single-quote &#39; escaping) === */
 function escapeHtml(str) { return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
@@ -11988,7 +12788,7 @@ function initEvents() {
   document.getElementById('goPreviewBottomBtn').addEventListener('click', () => { previewSourceRecord = null; performViewSwitch('view-preview'); });
 
   document.getElementById('themeToggleBtn').addEventListener('click', toggleDarkModeDirect);
-  document.getElementById('settingsDarkToggleBtn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); settingsDraft.uiTheme = settingsDraft.uiTheme === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', settingsDraft.uiTheme); markSettingsDirty(); renderSettingsUI(); });
+  document.getElementById('settingsDarkToggleBtn').addEventListener('click', (ev) => { if (!settingsDraft) initSettingsDraft(); settingsDraft.uiTheme = settingsDraft.uiTheme === 'dark' ? 'light' : 'dark'; gpTriggerThemeLightWave(ev.currentTarget, settingsDraft.uiTheme === 'dark'); document.documentElement.setAttribute('data-theme', settingsDraft.uiTheme); markSettingsDirty(); renderSettingsUI(); }); /* [MOD-107.4] */
 
   // Settings 4-tab switcher
   document.querySelectorAll('.set-tab-btn').forEach(btn => btn.addEventListener('click', () => switchSettingsPane(btn.dataset.spane)));
@@ -12066,10 +12866,22 @@ function initEvents() {
       const offTime = document.getElementById('maintOffTimeInput').value || formatTime24(new Date());
       const notes = document.getElementById('maintNotesInput').value.trim();
 
-      if (!selectedMaintReason) {
+      /* === [MOD-103.6 START] Use Free-Text Reason for Station Maintenance === */
+      const isStationMaintCat = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+      let finalMaintReason = selectedMaintReason;
+      if (isStationMaintCat) {
+        const stInp = document.getElementById('maintStationReasonInput');
+        finalMaintReason = stInp ? stInp.value.trim() : '';
+        if (!finalMaintReason) {
+          showToast('يرجى كتابة اسم الصيانة أو العطل داخل المحطة');
+          if (stInp) stInp.focus();
+          return;
+        }
+      } else if (!finalMaintReason) {
         const list = getReasonsForCategory(selectedMaintCategory);
-        selectedMaintReason = list[0] || 'صيانة';
+        finalMaintReason = list[0] || 'صيانة';
       }
+      /* === [MOD-103.6 END] === */
       /* [MOD-94.2] Sector and Technician/Supervisor are completely optional */
       let sectorName = (!secId || secId === 'ALL') ? '' : getSectorName(secId);
       if (!sectorName && technician) {
@@ -12084,17 +12896,19 @@ function initEvents() {
       state.faultRecords.unshift({
         id: uid('flt'), timestamp: now.getTime(), isoDate,
         feederName: feederObj.name, voltage: feederObj.voltage || '11kV',
-        category: selectedMaintCategory, reason: selectedMaintReason,
+        category: selectedMaintCategory, reason: finalMaintReason,
         sectorName, technician, offTime, onTime: '', duration: '', notes, status: 'pending'
       });
 
       document.getElementById('maintNotesInput').value = '';
+      const _stInpClr = document.getElementById('maintStationReasonInput');
+      if (_stInpClr) _stInpClr.value = '';
       saveState(true);
       updateHomeAndHeader();
       renderMaintenanceUI();
       showToast(`تم تسجيل إطفاء ${feederObj.name} وتعليق الصيانة `);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: selectedMaintCategory, time: offTime, feeder: feederObj.name, tech: technician, reason: selectedMaintReason, sector: sectorName });
+      if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: selectedMaintCategory, time: offTime, feeder: feederObj.name, tech: technician, reason: finalMaintReason, sector: sectorName });
     } catch (err) {
       showToast('تعذر التسجيل: ' + (err && err.message ? err.message : 'خطأ غير متوقع'));
     }
@@ -12110,11 +12924,19 @@ function initEvents() {
     if (catTab && catTab.dataset.cat) {
       e.preventDefault();
       selectedMaintCategory = catTab.dataset.cat;
-      const rList = getReasonsForCategory(selectedMaintCategory);
-      if (!rList.includes(selectedMaintReason)) selectedMaintReason = rList[0] || '';
+      const isStCat = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+      if (!isStCat) {
+        const rList = getReasonsForCategory(selectedMaintCategory);
+        if (!rList.includes(selectedMaintReason)) selectedMaintReason = rList[0] || '';
+      }
       renderMaintenanceUI();
-      const rm = document.getElementById('maintReasonsModal');
-      if (rm) rm.classList.add('open');
+      if (isStCat) {
+        const stInp = document.getElementById('maintStationReasonInput');
+        if (stInp) setTimeout(() => stInp.focus(), 60);
+      } else {
+        const rm = document.getElementById('maintReasonsModal');
+        if (rm) rm.classList.add('open');
+      }
       return;
     }
     const reasonBar = e.target.closest('#maintSelectedReasonBar');
@@ -12206,7 +13028,7 @@ function initEvents() {
 
   // Settings Add buttons
   document.getElementById('stationTitleInput').addEventListener('input', (e) => { if (!settingsDraft) initSettingsDraft(); settingsDraft.stationTitle = e.target.value; markSettingsDirty(); });
-  document.getElementById('addOperatorBtn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); settingsDraft.operators.push(''); markSettingsDirty(); renderSettingsUI(); });
+  document.getElementById('addOperatorBtn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); settingsDraft.operators.push(''); markSettingsDirty(); renderSettingsUI(); const _inps = document.querySelectorAll('#operatorsSettingsList input'); if (_inps.length) { const _last = _inps[_inps.length - 1]; _last.focus(); _last.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }); /* [MOD-105.1] */
   document.getElementById('addGroupBtn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); const num = settingsDraft.groups.length + 1; settingsDraft.groups.push({ id: uid('g'), name: `المجموعة ${num}`, shortName: `${num}`, color: '#0F6B70', showInFooter: true }); markSettingsDirty(); renderSettingsUI(); });
   document.getElementById('addFeederBtn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); const defaultGroupId = settingsDraft.groups[0] ? settingsDraft.groups[0].id : 'g1'; const defaultSecId = (settingsDraft.sectors && settingsDraft.sectors[0]) ? settingsDraft.sectors[0].id : ''; settingsDraft.feeders.push({ id: uid('f'), name: `مغذي جديد ${settingsDraft.feeders.length + 1}`, groupId: defaultGroupId, sectorId: defaultSecId, load: '' }); markSettingsDirty(); renderSettingsUI(); });
   document.getElementById('addBreaker33Btn').addEventListener('click', () => { if (!settingsDraft) initSettingsDraft(); if (!Array.isArray(settingsDraft.breakers33kv)) settingsDraft.breakers33kv = []; settingsDraft.breakers33kv.push({ id: uid('b33'), name: `قاطع 33kV جديد ${settingsDraft.breakers33kv.length + 1}` }); markSettingsDirty(); renderSettingsUI(); });
@@ -12272,6 +13094,241 @@ function initEvents() {
     });
   }
   document.getElementById('devLogoStage').addEventListener('click', () => showToast('GridPulse — تطوير وبرمجة النظم الذكية'));
+
+/* === [MOD-110.1 START] Support_Contact_Window_v2 Exact Interactive Particles & Micro-Float Engine === */
+(function initGridPulseSupportV2() {
+  const supView = document.getElementById('view-support');
+  const canvas = document.getElementById('gpSupportCanvas');
+  if (!supView || !canvas) return;
+
+  let supAnimId = null;
+  let supParticles = [];
+  let supAccentRgb = [223, 186, 98];
+  let supIsDark = true;
+  const supPointer = { x: -999, y: -999, active: false };
+
+  function refreshParticleAccentRgb() {
+    try {
+      supIsDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      const cs = getComputedStyle(document.documentElement);
+      const raw = (cs.getPropertyValue(supIsDark ? '--gold-bright' : '--gold') || '#D4A024').trim();
+      const probe = document.createElement('span');
+      probe.style.color = raw;
+      probe.style.display = 'none';
+      document.body.appendChild(probe);
+      const computed = getComputedStyle(probe).color;
+      probe.remove();
+      const m = computed.match(/\d+/g);
+      if (m && m.length >= 3) {
+        supAccentRgb = [parseInt(m[0], 10), parseInt(m[1], 10), parseInt(m[2], 10)];
+      }
+    } catch (e) {}
+  }
+
+  function makeParticle(w, h, burstX, burstY) {
+    const isBurst = burstX != null;
+    const angle = Math.random() * Math.PI * 2;
+    const speed = isBurst ? (1.2 + Math.random() * 2.8) : (0.18 + Math.random() * 0.45);
+    return {
+      x: isBurst ? burstX : Math.random() * w,
+      y: isBurst ? burstY : Math.random() * h,
+      vx: isBurst ? Math.cos(angle) * speed : (Math.random() - 0.5) * 0.35,
+      vy: isBurst ? Math.sin(angle) * speed : -(0.18 + Math.random() * 0.42),
+      size: isBurst ? (2.5 + Math.random() * 4.5) : (2.2 + Math.random() * 5.2),
+      phase: Math.random() * Math.PI * 2,
+      phaseSpd: 0.02 + Math.random() * 0.035,
+      mixGold: Math.random(),
+      kind: Math.random() > 0.38 ? 'diamond' : 'orb',
+      life: isBurst ? 1.0 : -1
+    };
+  }
+
+  function drawDiamondCrystal(ctx, x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 1.45);
+    ctx.quadraticCurveTo(r * 0.25, -r * 0.25, r * 1.45, 0);
+    ctx.quadraticCurveTo(r * 0.25, r * 0.25, 0, r * 1.45);
+    ctx.quadraticCurveTo(-r * 0.25, r * 0.25, -r * 1.45, 0);
+    ctx.quadraticCurveTo(-r * 0.25, -r * 0.25, 0, -r * 1.45);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function stopSupportParticles() {
+    if (supAnimId) {
+      cancelAnimationFrame(supAnimId);
+      supAnimId = null;
+    }
+  }
+
+  function startSupportParticles() {
+    if (!supView.classList.contains('active') || document.hidden) return;
+    stopSupportParticles();
+    refreshParticleAccentRgb();
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let w = window.innerWidth || 390;
+    let h = window.innerHeight || 800;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    supParticles = [];
+    for (let i = 0; i < 36; i++) supParticles.push(makeParticle(w, h));
+
+    function tick() {
+      if (!supView.classList.contains('active') || document.hidden) {
+        stopSupportParticles();
+        return;
+      }
+      const nw = window.innerWidth || 390;
+      const nh = window.innerHeight || 800;
+      if (Math.abs(nw - w) > 2 || Math.abs(nh - h) > 2) {
+        w = nw; h = nh;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      ctx.clearRect(0, 0, w, h);
+
+      const gold = supIsDark ? [246, 209, 108] : [206, 154, 42];
+      const acc = supAccentRgb;
+
+      for (let i = supParticles.length - 1; i >= 0; i--) {
+        const p = supParticles[i];
+        p.phase += p.phaseSpd;
+        p.x += p.vx + Math.sin(p.phase * 0.7) * 0.16;
+        p.y += p.vy;
+
+        if (supPointer.active) {
+          const dx = supPointer.x - p.x;
+          const dy = supPointer.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 8 && dist < 130) {
+            p.x += (dx / dist) * 0.55;
+            p.y += (dy / dist) * 0.55;
+          }
+        }
+
+        if (p.life > 0) {
+          p.life -= 0.022;
+          p.vx *= 0.96; p.vy *= 0.96;
+          if (p.life <= 0) { supParticles.splice(i, 1); continue; }
+        } else {
+          if (p.y < -18) { p.y = h + 14; p.x = Math.random() * w; }
+          if (p.x < -18) p.x = w + 14;
+          if (p.x > w + 18) p.x = -14;
+        }
+
+        const r = Math.round(gold[0] * (0.45 + p.mixGold * 0.25) + acc[0] * (0.55 - p.mixGold * 0.25));
+        const g = Math.round(gold[1] * (0.45 + p.mixGold * 0.25) + acc[1] * (0.55 - p.mixGold * 0.25));
+        const b = Math.round(gold[2] * (0.45 + p.mixGold * 0.25) + acc[2] * (0.55 - p.mixGold * 0.25));
+
+        const shimmer = 0.42 + 0.58 * (0.5 + 0.5 * Math.sin(p.phase));
+        const alpha = (p.life > 0 ? p.life : 1) * shimmer * (supIsDark ? 0.78 : 0.62);
+
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size * 3.1);
+        grad.addColorStop(0, `rgba(${r},${g},${b},${(alpha * 0.65).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size * 3.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(${Math.min(255, r + 30)},${Math.min(255, g + 26)},${Math.min(255, b + 20)},${alpha.toFixed(3)})`;
+        if (p.kind === 'diamond') {
+          drawDiamondCrystal(ctx, p.x, p.y, p.size * (0.75 + 0.25 * shimmer), p.phase * 0.35);
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * 0.68, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      supAnimId = requestAnimationFrame(tick);
+    }
+    supAnimId = requestAnimationFrame(tick);
+  }
+
+  function spawnSupportBurst(clientX, clientY) {
+    if (!supView.classList.contains('active')) return;
+    const w = window.innerWidth || 390;
+    const h = window.innerHeight || 800;
+    for (let i = 0; i < 12; i++) {
+      if (supParticles.length < 90) supParticles.push(makeParticle(w, h, clientX, clientY));
+    }
+  }
+
+  // Pointer interaction on whole support view
+  document.addEventListener('pointermove', (e) => {
+    if (!supView.classList.contains('active')) return;
+    supPointer.x = e.clientX;
+    supPointer.y = e.clientY;
+    supPointer.active = true;
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => { supPointer.active = false; }, { passive: true });
+  supView.addEventListener('pointerdown', (e) => {
+    spawnSupportBurst(e.clientX, e.clientY);
+  }, { passive: true });
+
+  // Tactile micro-float touch feedback inside #view-support
+  const FLOAT_SELECTOR = '.gp-sup-btn, .gp-sup-contact-tile, .gp-sup-panel-card, .gp-sup-dev-hero';
+  const timers = new WeakMap();
+  let activeFloatEl = null;
+  function releaseFloat(el, immediate) {
+    if (!el) return;
+    const prev = timers.get(el);
+    if (prev) clearTimeout(prev);
+    timers.set(el, setTimeout(() => {
+      el.classList.remove('gp-sup-touch-float');
+      if (activeFloatEl === el) activeFloatEl = null;
+    }, immediate ? 0 : 170));
+  }
+  supView.addEventListener('pointerdown', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest(FLOAT_SELECTOR) : null;
+    if (!target || target.disabled) return;
+    if (activeFloatEl && activeFloatEl !== target) releaseFloat(activeFloatEl, true);
+    const prev = timers.get(target);
+    if (prev) clearTimeout(prev);
+    target.classList.add('gp-sup-touch-float');
+    activeFloatEl = target;
+  }, { passive: true });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (activeFloatEl) releaseFloat(activeFloatEl, false);
+    }, { passive: true });
+  });
+
+  // Watch #view-support active state
+  const viewObs = new MutationObserver(() => {
+    if (supView.classList.contains('active')) {
+      setTimeout(startSupportParticles, 25);
+    } else {
+      stopSupportParticles();
+    }
+  });
+  viewObs.observe(supView, { attributes: true, attributeFilter: ['class'] });
+
+  // Watch theme / palette changes on <html> so particles immediately adapt
+  const themeObs = new MutationObserver(() => {
+    refreshParticleAccentRgb();
+  });
+  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-palette', 'style'] });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopSupportParticles();
+    else if (supView.classList.contains('active')) startSupportParticles();
+  });
+
+  if (supView.classList.contains('active')) startSupportParticles();
+})();
+/* === [MOD-110.1 END] === */
+
   document.querySelectorAll('.faq-trigger').forEach(btn => btn.addEventListener('click', () => btn.closest('.faq-item').classList.toggle('open')));
   document.getElementById('addEmContactBtn').addEventListener('click', promptAddEmergencyContact);
   document.getElementById('addEmergencyDeptBtn').addEventListener('click', promptAddEmergencyDept);
@@ -12404,14 +13461,17 @@ function gpRefreshBackupUI() {
   const fInp = document.getElementById('backupFolderInput');
   if (fInp) fInp.value = state.backupFolder || 'GridPulse/النسخ الاحتياطي';
   const badge = document.getElementById('lastBackupBadge');
-  if (badge) {
-    if (state.lastBackupTs && state.lastBackupTs > 0) {
-      const d = new Date(state.lastBackupTs);
-      badge.textContent = `آخر نسخة: ${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())} ${formatTime24(d)}`;
-    } else {
-      badge.textContent = 'لم يتم النسخ بعد';
-    }
+  const fBk = document.getElementById('gpFooterLastBackup'); /* [MOD-106.3] */
+  let bkTextShort = 'آخر نسخ: لم يتم بعد';
+  if (state.lastBackupTs && state.lastBackupTs > 0) {
+    const d = new Date(state.lastBackupTs);
+    const stamp = `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())} ${formatTime24(d)}`;
+    if (badge) badge.textContent = `آخر نسخة: ${stamp}`;
+    bkTextShort = `آخر نسخ: ${stamp}`;
+  } else {
+    if (badge) badge.textContent = 'لم يتم النسخ بعد';
   }
+  if (fBk) fBk.textContent = bkTextShort;
 }
 
 function gpCheck24hBackupReminder() {
@@ -12444,19 +13504,51 @@ function gpGetControlWhatsAppUrl() {
   return 'https://chat.whatsapp.com/BKTZVxGdtHX9VwJbhevSHb?s=cl&p=i&iam=2';
 }
 
-/* === [MOD-62.11 START] Replace 'لغرض' with 'بسبب' ONLY when reason is 'نقص فيز' + Role Sync === */
+/* === [MOD-103.3 + MOD-103.7 + MOD-103.8 START] Control Message Rules (لغرض/بسبب + صيانة داخل المحطة) === */
+function gpNormReasonAr(s) {
+  return String(s || '').trim().replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').toLowerCase();
+}
+const GP_PURPOSE_REASONS_103 = new Set([
+  'صيانة شبكة', 'صيانة محولة', 'اعادة قاطع', 'تبديل اسلاك', 'تنصيب اعمدة', 'استبدال محولة', 'حملة جباية'
+]);
+const GP_CAUSE_REASONS_103 = new Set([
+  'نقص فيز', 'حدوث سبارك (شرارة)', 'الاحوال الجوية', 'الامطار', 'ارتفاع الحمل', 'غير معروف',
+  'o.c', 'o.c ارتفاع الحمل', 'e.f', 'e.f ارضي', 'حريق', 'سقوط اسلاك', 'سقوط عمود', 'تماس عمود', 'حادث'
+]);
+
 function gpFormatControlMessage(info) {
+  const isStCat = (v) => v === 'صيانة داخل المحطة' || v === 'صيانة المحطات';
+  const rawReason = String(info.reason || '—').trim();
+  const rawTech = String(info.tech || '');
+  const cleanTech = rawTech.replace(/^\s*(?:فني|ملاحظ|مهندس)\s*[:\-–]\s*/i, '').trim();
+  const timeVal = info.time || formatTime24(new Date());
+
+  /* [MOD-103.8] Completion message for Station Maintenance */
+  if (info.type === 'restore' && isStCat(info.category)) {
+    return 'تم اكمال الصيانة';
+  }
+  /* [MOD-103.7] Initial report message for Station Maintenance */
+  if (isStCat(info.type)) {
+    const techPart = cleanTech && cleanTech !== '—' ? ` ${cleanTech}` : '';
+    return `في تمام الساعة ${timeVal} حدث عطل في ${rawReason} وتم ابلاغ صيانة المحطات${techPart}`;
+  }
+
   const tpls = { ...DEFAULT_MSG_TEMPLATES, ...(state.msgTemplates || {}) };
   let tpl = tpls.maint;
   if (info.type === 'Trip') tpl = tpls.trip;
   else if (info.type === 'خطورة') tpl = tpls.danger;
   else if (info.type === 'restore') tpl = tpls.restore;
 
-  const rawReason = String(info.reason || '—').trim();
-  if ((!info.type || info.type === 'صيانة') && rawReason === 'نقص فيز') {
-    tpl = tpl.replace(/لغرض/g, 'بسبب');
+  /* [MOD-103.3] Exact لغرض vs بسبب rule based on reason */
+  if (info.type !== 'restore') {
+    const normR = gpNormReasonAr(rawReason);
+    if (GP_PURPOSE_REASONS_103.has(normR)) {
+      tpl = tpl.replace(/بسبب/g, 'لغرض');
+    } else if (GP_CAUSE_REASONS_103.has(normR)) {
+      tpl = tpl.replace(/لغرض/g, 'بسبب');
+    }
   }
-  const rawTech = String(info.tech || '—');
+
   if (/^\s*ملاحظ\s*[:\-–]/i.test(rawTech)) {
     tpl = tpl.replace(/الفني\s*\{tech\}/g, 'الملاحظ {tech}');
   } else if (/^\s*مهندس\s*[:\-–]/i.test(rawTech)) {
@@ -12464,22 +13556,23 @@ function gpFormatControlMessage(info) {
   }
 
   return tpl
-    .replace(/\{time\}/g, info.time || formatTime24(new Date()))
+    .replace(/\{time\}/g, timeVal)
     .replace(/\{feeder\}/g, info.feeder || '—')
-    .replace(/\{tech\}/g, rawTech.replace(/^\s*(?:فني|ملاحظ|مهندس)\s*[:\-–]\s*/i, '').trim() || '—')
+    .replace(/\{tech\}/g, cleanTech || '—')
     .replace(/\{reason\}/g, rawReason || '—')
     .replace(/\{sector\}/g, info.sector || '—')
     .replace(/\{category\}/g, info.category || 'الصيانة')
     .replace(/\{duration\}/g, info.duration || '—');
 }
-/* === [MOD-62.11 END] === */
+/* === [MOD-103.3 + MOD-103.7 + MOD-103.8 END] === */
 
 function gpOpenControlMsgModal(info) {
   const modal = document.getElementById('waMsgModal');
   const titleEl = document.getElementById('waMsgModalTitle');
   const txtEl = document.getElementById('waMsgPreviewText');
   if (!modal || !txtEl) return;
-  titleEl.textContent = info.type === 'restore' ? 'رسالة إعادة المغذي للسيطرة' : `رسالة إبلاغ السيطرة (${info.type})`;
+  const isStRestore = info.type === 'restore' && (info.category === 'صيانة داخل المحطة' || info.category === 'صيانة المحطات');
+  titleEl.textContent = isStRestore ? 'رسالة إكمال صيانة داخل المحطة' : (info.type === 'restore' ? 'رسالة إعادة المغذي للسيطرة' : `رسالة إبلاغ السيطرة (${info.type})`);
   txtEl.value = gpFormatControlMessage(info);
   modal.classList.add('open');
 }
@@ -12502,7 +13595,7 @@ window.gpOnRingtonePickedFor = function(category, title) {
   if (lbl && title) lbl.textContent = title;
   if (typeof settingsDraft !== 'undefined') {
     if (!settingsDraft) initSettingsDraft();
-    markSettingsDirty();
+    markSettingsDirty(true);
   }
   showToast(`تم اختيار النغمة: ${title || 'مخصصة'}`);
 };
@@ -14693,17 +15786,20 @@ function gpOpenTimeWheel(title, currentHHMM, onConfirm) {
 }
 /* === [MOD-41.1 END] === */
 
-/* === [MOD-30.12 START] First-Launch 3-Slide Neon Onboarding === */
+/* === [MOD-107.1 START] Calm 4-Slide Onboarding Controller === */
 let _gpObIdx = 0;
+const _gpObTotal = 4;
 function gpShowOnboardingSlide(idx) {
-  _gpObIdx = Math.max(0, Math.min(2, idx));
+  _gpObIdx = Math.max(0, Math.min(_gpObTotal - 1, idx));
   document.querySelectorAll('.gp-onboard-slide').forEach(s => {
     s.classList.toggle('active', Number(s.dataset.obIdx) === _gpObIdx);
   });
   const dots = document.querySelectorAll('#gpOnboardDots span');
   dots.forEach((d, i) => d.classList.toggle('active', i === _gpObIdx));
   const nextBtn = document.getElementById('gpOnboardNextBtn');
-  if (nextBtn) nextBtn.textContent = _gpObIdx === 2 ? 'البدء' : 'التالي';
+  if (nextBtn) nextBtn.textContent = _gpObIdx === (_gpObTotal - 1) ? 'ابدأ الآن' : 'التالي';
+  const prevBtn = document.getElementById('gpOnboardPrevBtn');
+  if (prevBtn) prevBtn.style.display = _gpObIdx > 0 ? '' : 'none';
 }
 function gpCloseOnboarding() {
   const ov = document.getElementById('gpOnboardingOverlay');
@@ -15095,14 +16191,21 @@ function gpInitV30Events() {
     if (cb) cb(picked);
   });
 
-  // MOD-30.12: Onboarding Wizard navigation
+  // MOD-107.1: Calm 4-Slide Onboarding Navigation
   const obNext = document.getElementById('gpOnboardNextBtn');
+  const obPrev = document.getElementById('gpOnboardPrevBtn');
   const obSkip = document.getElementById('gpOnboardSkipBtn');
   if (obNext) obNext.addEventListener('click', () => {
-    if (_gpObIdx < 2) gpShowOnboardingSlide(_gpObIdx + 1);
+    if (_gpObIdx < _gpObTotal - 1) gpShowOnboardingSlide(_gpObIdx + 1);
     else gpCloseOnboarding();
   });
+  if (obPrev) obPrev.addEventListener('click', () => {
+    if (_gpObIdx > 0) gpShowOnboardingSlide(_gpObIdx - 1);
+  });
   if (obSkip) obSkip.addEventListener('click', gpCloseOnboarding);
+  document.querySelectorAll('#gpOnboardDots span').forEach((dot, i) => {
+    dot.addEventListener('click', () => gpShowOnboardingSlide(i));
+  });
 
   // MOD-31.2: Multi-Widget Settings bindings
   function ensureActiveWidgetDraft() {
