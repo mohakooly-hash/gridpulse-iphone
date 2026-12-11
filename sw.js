@@ -1,5 +1,4 @@
-/* GridPulse iOS PWA Service Worker v74 (Network-First for HTML, Offline Fallback) */
-const CACHE_NAME = 'gridpulse-pwa-v13.3';
+const CACHE_NAME = 'gridpulse-v13-9';
 const ASSETS = [
   './',
   './index.html',
@@ -23,20 +22,8 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const isDoc = event.request.mode === 'navigate' || (event.request.url || '').endsWith('.html');
-  if (isDoc) {
-    event.respondWith(
-      fetch(event.request).then((resp) => {
-        if (resp && resp.status === 200) {
-          const clone = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', clone));
-        }
-        return resp;
-      }).catch(() => caches.match('./index.html'))
-    );
-    return;
-  }
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );

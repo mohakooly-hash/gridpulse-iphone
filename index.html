@@ -280,13 +280,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GridPulse">
+<meta name="theme-color" content="#14213D">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-<meta name="theme-color" content="#14213D">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GridPulse">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-<link id="dynamicAppleIcon" rel="apple-touch-icon" href="./icon-180.png">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -7813,6 +7815,203 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
   font-size: 13px; font-weight: 700; cursor: pointer;
 }
 /* === [MOD-131.1 + MOD-131.2 END] === */
+
+/* === [MOD-134.2 START] Cloud Sync Settings Card & Topbar Sync Status Pill === */
+.gp-sync-top-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.09);
+  color: #F8FAFC;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.gp-sync-top-btn.visible { display: inline-flex; }
+.gp-sync-top-btn:active { transform: scale(0.96); }
+.gp-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #94A3B8;
+  flex-shrink: 0;
+}
+.gp-sync-top-btn.synced .gp-sync-dot { background: #10B981; box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+.gp-sync-top-btn.syncing .gp-sync-dot { background: #F59E0B; box-shadow: 0 0 0 3px rgba(245,158,11,0.25); animation: gpSyncPulse 1s infinite; }
+.gp-sync-top-btn.offline .gp-sync-dot { background: #EF4444; box-shadow: 0 0 0 3px rgba(239,68,68,0.2); }
+@keyframes gpSyncPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (max-width: 480px) {
+  .gp-sync-top-btn { padding: 0 8px; height: 34px; }
+  .gp-sync-top-label { display: none; }
+}
+.gp-sync-status-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.gp-sync-meta-line {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.gp-sync-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+@media (max-width: 420px) {
+  .gp-sync-actions-row { grid-template-columns: 1fr; }
+}
+/* === [MOD-134.2 END] === */
+
+/* === [MOD-135.3 + MOD-135.4 START] Notifications Bell, Modal & Top Settings Dual Bar (Backup + Cloud Sync) === */
+.gp-notif-bell-btn {
+  position: relative;
+}
+.gp-notif-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #EF4444;
+  color: #FFFFFF;
+  font-size: 0.65rem;
+  font-weight: 900;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(239,68,68,0.45);
+  pointer-events: none;
+}
+.gp-settings-dual-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.gp-dual-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: right;
+  transition: transform 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+}
+.gp-dual-tile:active { transform: scale(0.98); }
+.gp-dual-tile.backup-tile {
+  border-color: rgba(239,68,68,0.38);
+  border-style: dashed;
+}
+.gp-dual-tile.sync-tile {
+  border-color: rgba(16,185,129,0.42);
+}
+.gp-dual-tile.active {
+  box-shadow: 0 6px 18px rgba(15,23,42,0.14);
+  border-style: solid;
+  border-width: 2px;
+}
+.gp-dual-tile-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+.gp-dual-tile-head svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.gp-dual-tile.backup-tile .gp-dual-tile-head { color: #EF4444; }
+.gp-dual-tile.sync-tile .gp-dual-tile-head { color: #10B981; }
+.gp-dual-tile-sub {
+  font-size: 0.71rem;
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.gp-dual-panel-wrap {
+  display: none;
+  margin-bottom: 12px;
+}
+.gp-dual-panel-wrap.open {
+  display: block;
+  animation: gpFadeIn 0.18s ease;
+}
+.gp-notif-item {
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface2);
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.gp-notif-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gp-notif-cat {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 800;
+}
+.gp-notif-cat.maint { background: rgba(245,158,11,0.18); color: #D97706; }
+.gp-notif-cat.trip { background: rgba(239,68,68,0.18); color: #EF4444; }
+.gp-notif-cat.restore { background: rgba(16,185,129,0.18); color: #10B981; }
+.gp-notif-cat.cut { background: rgba(59,130,246,0.18); color: #3B82F6; }
+.gp-notif-cat.comp { background: rgba(168,85,247,0.18); color: #A855F7; }
+.gp-notif-cat.loads { background: rgba(14,165,233,0.18); color: #0284C7; }
+.gp-notif-cat.general { background: rgba(148,163,184,0.2); color: var(--muted); }
+.gp-notif-del-btn {
+  border: none;
+  background: rgba(239,68,68,0.12);
+  color: #EF4444;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gp-notif-del-btn:active { transform: scale(0.95); }
+/* === [MOD-135.3 + MOD-135.4 END] === */
 </style>
 </head>
 <body>
@@ -7821,7 +8020,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v13.3</span>
+  <span id="gpFooterAppVersion">© GridPulse v13.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -7858,6 +8057,18 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     </div>
     <div class="top-digital-clock" id="topDigitalClock" aria-label="الساعة الرقمية">00:00:00</div>
     <div class="top-actions">
+      <!-- [MOD-134.2 START] Topbar Live Cloud Sync Status Button -->
+      <button type="button" class="gp-sync-top-btn" id="gpCloudSyncTopBtn" title="حالة المزامنة السحابية" aria-label="حالة المزامنة السحابية">
+        <span class="gp-sync-dot"></span>
+        <span class="gp-sync-top-label" id="gpCloudSyncTopLabel">متزامن</span>
+      </button>
+      <!-- [MOD-134.2 END] -->
+      <!-- [MOD-135.3 START] Observer Operations Notifications Bell Button -->
+      <button type="button" class="icon-btn gp-notif-bell-btn" id="gpSyncNotifBellBtn" title="إشعارات عمليات المراقبين" aria-label="إشعارات عمليات المراقبين">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        <span class="gp-notif-badge" id="gpSyncNotifBadge" style="display:none;">0</span>
+      </button>
+      <!-- [MOD-135.3 END] -->
       <button type="button" class="icon-btn" id="topSettingsBtn" title="الإعدادات والتنظيم" aria-label="الإعدادات والتنظيم">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
@@ -8535,6 +8746,109 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </div>
     </div>
 
+    <!-- [MOD-135.4 START] Side-by-Side Backup & Cloud Sync Quick Access at Top of Settings -->
+    <div class="gp-settings-dual-bar" id="gpSettingsTopDualBar">
+      <button type="button" class="gp-dual-tile backup-tile" id="gpDualBackupTileBtn" aria-expanded="false">
+        <div class="gp-dual-tile-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>النسخ الاحتياطي</span>
+        </div>
+        <span class="gp-dual-tile-sub" id="gpDualBackupSub">تصدير واستعادة البيانات</span>
+      </button>
+      <button type="button" class="gp-dual-tile sync-tile" id="gpDualSyncTileBtn" aria-expanded="false">
+        <div class="gp-dual-tile-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          <span>المزامنة السحابية</span>
+        </div>
+        <span class="gp-dual-tile-sub" id="gpDualSyncSub">غير مفعّلة</span>
+      </button>
+    </div>
+    <div class="gp-dual-panel-wrap" id="gpDualBackupPanel">
+    <!-- Req 15 & 14: Permanent Red-Dashed Backup Box always visible in Settings -->
+    <div class="backup-red-dashed-box">
+      <div class="card-head">
+        <h2 class="card-title" style="color:#EF4444;"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
+        <span class="tag-pill num" id="lastBackupBadge">لم يتم النسخ بعد</span>
+      </div>
+      <!-- [MOD-36.3 START] Backup Save Folder Input + Native Folder Picker Button -->
+      <div class="field" style="margin-bottom:10px;">
+        <label for="backupFolderInput">مجلد الحفظ الافتراضي</label>
+        <div class="inline-add-row">
+          <input type="text" id="backupFolderInput" class="input" placeholder="GridPulse/النسخ الاحتياطي" value="GridPulse/النسخ الاحتياطي" style="flex:1;">
+          <button type="button" class="btn btn-soft btn-sm" id="pickBackupFolderBtn" style="min-height:40px;white-space:nowrap;">اختيار المجلد</button>
+        </div>
+      </div>
+      <!-- [MOD-36.3 END] -->
+      <div class="actions-grid" style="margin-top:0;margin-bottom:8px;">
+        <button type="button" class="btn btn-primary" id="exportBackupBtn1">تصدير نسخة</button>
+        <button type="button" class="btn btn-soft" id="importBackupBtn1">استيراد نسخة</button>
+      </div>
+      <!-- [MOD-35.5 END] -->
+      <!-- [MOD-51.2] resetDefaultBtn removed per user request -->
+    </div>
+    </div>
+    <div class="gp-dual-panel-wrap" id="gpDualSyncPanel">
+      <!-- [MOD-134.2 START] Cloud Sync Settings Card for Multi-Observer Real-Time Sync -->
+      <div class="card" id="gpCloudSyncSettingsCard">
+        <div class="card-head">
+          <h2 class="card-title"><span>المزامنة السحابية للمراقبين</span></h2>
+          <span class="tag-pill" id="gpCloudSyncStatusBadge">غير مفعّلة</span>
+        </div>
+        <p style="font-size:0.79rem;color:var(--muted);margin:0 0 12px;line-height:1.55;">
+          تتيح مزامنة الأحمال وأعمال الصيانة وحالات المغذيات وسجل التعويضات تلقائياً بين جميع مراقبي المحطة عبر قاعدة بيانات Firebase الخاصة بك، مع حفظ التعديلات محلياً عند انقطاع الإنترنت ورفعها فور عودة الشبكة.
+        </p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <strong style="font-size:0.86rem;">تفعيل المزامنة السحابية التلقائية</strong>
+          <label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label>
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="gpCloudSyncUrlInput">رمز الربط القصير أو رابط قاعدة البيانات</label>
+          <input type="text" id="gpCloudSyncUrlInput" class="input" dir="ltr" style="text-align:center;font-weight:800;" placeholder="مثال: GP1-31a31 أو رابط Firebase">
+        </div>
+        <div class="field" style="margin-bottom:10px;">
+          <label for="gpCloudSyncCodeInput">رمز المحطة المشترك (4 أحرف أو أرقام على الأقل)</label>
+          <input type="text" id="gpCloudSyncCodeInput" class="input" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:0.6px;" placeholder="مثال: SAMAWA-3311">
+        </div>
+        <div class="field" style="margin-bottom:12px;">
+          <label for="gpCloudSyncObserverInput">اسم المراقب على هذا الجهاز</label>
+          <input type="text" id="gpCloudSyncObserverInput" class="input" list="gpCloudSyncObserversDatalist" placeholder="اختر اسمك أو اكتبه هنا">
+          <datalist id="gpCloudSyncObserversDatalist"></datalist>
+        </div>
+        <!-- [MOD-136.2 START] Per-Observer Secret PIN Input -->
+        <div class="field" style="margin-bottom:12px;">
+          <label for="gpCloudSyncPinInput">الرمز السري الخاص بالمراقب (4 أرقام على الأقل)</label>
+          <input type="password" inputmode="numeric" maxlength="8" id="gpCloudSyncPinInput" class="input num" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
+          <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;line-height:1.45;">
+            يُحفظ رمزك تلقائياً عند أول تسجيل لاسمك، ويُطلب نفس الرمز عند الدخول باسمك من أي جهاز آخر لحماية سجلاتك.
+          </div>
+        </div>
+        <!-- [MOD-136.2 END] -->
+        <div class="gp-sync-status-box">
+          <div>
+            <div style="font-weight:800;" id="gpCloudSyncStateText">المزامنة متوقفة حالياً</div>
+            <div class="gp-sync-meta-line" id="gpCloudSyncMetaText">لم تتم أي مزامنة بعد</div>
+          </div>
+          <span class="tag-pill num" id="gpCloudSyncPendingBadge" style="display:none;background:rgba(245,158,11,0.16);color:#D97706;">تعديلات بانتظار الشبكة</span>
+        </div>
+        <button type="button" class="btn btn-primary" id="gpCloudSyncSaveTestBtn" style="width:100%;min-height:42px;">حفظ وفحص الاتصال وبدء المزامنة</button>
+        <div class="gp-sync-actions-row">
+          <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncNowBtn" style="min-height:40px;">مزامنة الآن (سحب وإرسال)</button>
+          <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncPushInitBtn" style="min-height:40px;">رفع بياناتي الحالية للسحابة</button>
+        </div>
+        <!-- [MOD-136.2 START] Supervisor Observer PIN Management Button -->
+        <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncSupervisorBtn" style="width:100%;min-height:38px;margin-top:8px;">إدارة رموز المراقبين (للمشرف)</button>
+        <!-- [MOD-136.2 END] -->
+        <!-- [MOD-137.2 START] Local-Only Disconnect & Wipe Button (Zero Impact on Cloud or Other Observers) -->
+        <button type="button" class="btn btn-bad btn-sm" id="gpCloudSyncLocalWipeBtn" style="width:100%;min-height:40px;margin-top:8px;">حذف بيانات المزامنة وتصفير التطبيق محلياً</button>
+        <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;line-height:1.45;text-align:center;">
+          يحذف الرابط ورمز المحطة ويصفّر بيانات التطبيق على جهازك فقط دون أي تأثير على بقية المراقبين أو العمليات المعلّقة.
+        </div>
+        <!-- [MOD-137.2 END] -->
+      </div>
+      <!-- [MOD-134.2 END] -->
+    </div>
+    <!-- [MOD-135.4 END] -->
+
     <!-- [MOD-14.1 START] Reversible 4-Section Organized Settings Navigation Grid -->
     <div class="settings-tabs-grid" id="settingsNavGrid">
       <button type="button" class="set-tab-btn" data-spane="grp-station">
@@ -8764,6 +9078,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         </div>
         <div id="operatorsSettingsList"></div>
       </div>
+
     </div>
 
     <!-- Pane 3: المجاميع والمغذيات والقواطع -->
@@ -9062,28 +9377,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <!-- [MOD-66.4 END] -->
     <!-- [MOD-31.2 END] -->
 
-    <!-- Req 15 & 14: Permanent Red-Dashed Backup Box always visible in Settings -->
-    <div class="backup-red-dashed-box">
-      <div class="card-head">
-        <h2 class="card-title" style="color:#EF4444;"><span>النسخ الاحتياطي واستعادة البيانات</span></h2>
-        <span class="tag-pill num" id="lastBackupBadge">لم يتم النسخ بعد</span>
-      </div>
-      <!-- [MOD-36.3 START] Backup Save Folder Input + Native Folder Picker Button -->
-      <div class="field" style="margin-bottom:10px;">
-        <label for="backupFolderInput">مجلد الحفظ الافتراضي</label>
-        <div class="inline-add-row">
-          <input type="text" id="backupFolderInput" class="input" placeholder="GridPulse/النسخ الاحتياطي" value="GridPulse/النسخ الاحتياطي" style="flex:1;">
-          <button type="button" class="btn btn-soft btn-sm" id="pickBackupFolderBtn" style="min-height:40px;white-space:nowrap;">اختيار المجلد</button>
-        </div>
-      </div>
-      <!-- [MOD-36.3 END] -->
-      <div class="actions-grid" style="margin-top:0;margin-bottom:8px;">
-        <button type="button" class="btn btn-primary" id="exportBackupBtn1">تصدير نسخة</button>
-        <button type="button" class="btn btn-soft" id="importBackupBtn1">استيراد نسخة</button>
-      </div>
-      <!-- [MOD-35.5 END] -->
-      <!-- [MOD-51.2] resetDefaultBtn removed per user request -->
-    </div>
+
   </section>
 
   <!-- VIEW 7: 6-MONTH LOADS HISTORY -->
@@ -9153,7 +9447,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v13.3</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v13.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9321,7 +9615,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v13.3</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v13.9</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10432,7 +10726,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v13.3';
+const APP_VERSION = 'GridPulse v13.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -10760,6 +11054,8 @@ function saveState(silentBadge = false) {
     const txt = document.getElementById('autoSaveText'); if (txt) txt.textContent = `محفوظ تلقائياً ✓ (${state.lastSavedAt})`;
     const elTime = document.getElementById('statLastTime'); if (elTime) elTime.textContent = state.lastSavedAt;
   }
+  /* [MOD-134.1] Notify Cloud Sync Engine on local state save */
+  try { if (typeof window.gpCloudSyncNotifyLocalSave === 'function') window.gpCloudSyncNotifyLocalSave(); } catch (e) {}
 }
 
 window.addEventListener('pagehide', () => saveState(true));
@@ -11271,6 +11567,11 @@ function renderMaintShiftLogUI() {
 function gpOpenEditFaultModal(recId, opts) {
   const rec = (state.faultRecords || []).find(x => x && x.id === recId);
   if (!rec) return;
+  /* [MOD-135.1] Ownership check: pending maintenances shared; completed records owner-only */
+  if (typeof window.gpCloudCanModifyRecord === 'function') {
+    const _ownChk = window.gpCloudCanModifyRecord(rec, { allowPending: true });
+    if (!_ownChk.allowed) { showToast(`لا يمكن تعديل هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+  }
   const bypassWindow = !!(opts && opts.bypassWindow);
   const recTs = gpGetFaultRecordTs(rec);
   if (!bypassWindow && (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS)) {
@@ -11425,6 +11726,11 @@ function gpOpenEditFaultModal(recId, opts) {
 function gpDeleteFaultRecord(recId) {
   const rec = (state.faultRecords || []).find(x => x && x.id === recId);
   if (!rec) return;
+  /* [MOD-135.1] Ownership check: only creator observer can delete their record */
+  if (typeof window.gpCloudCanModifyRecord === 'function') {
+    const _ownChk = window.gpCloudCanModifyRecord(rec, { allowPending: true }); /* [MOD-137.1] Pending maintenances freely actionable */
+    if (!_ownChk.allowed) { showToast(`لا يمكن حذف هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+  }
   const recTs = gpGetFaultRecordTs(rec);
   if (!recTs || (Date.now() - recTs) > GP_MAINT_EDIT_MAX_MS) {
     showToast('لا يمكن حذف هذه العملية بعد مرور 30 يوماً');
@@ -11629,6 +11935,11 @@ function renderHistoryUI() {
     `;
     item.querySelector(`[data-open="${rec.id}"]`).addEventListener('click', () => { previewSourceRecord = rec; performViewSwitch('view-preview'); showToast(`تم تطبيق بيانات ${rec.isoDate}`); });
     item.querySelector(`[data-del="${rec.id}"]`).addEventListener('click', () => {
+      /* [MOD-135.1] Ownership check */
+      if (typeof window.gpCloudCanModifyRecord === 'function') {
+        const _ownChk = window.gpCloudCanModifyRecord(rec, { allowPending: false });
+        if (!_ownChk.allowed) { showToast(`لا يمكن حذف هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+      }
       openConfirmModal('تحذير: حذف سجل أحمال', `سجل تاريخ ${rec.isoDate} جزء من أرشيف المحطة. هل أنت متأكد من رغبتك في حذفه؟`, [
         {
           label: 'متابعة للحذف...',
@@ -17536,6 +17847,11 @@ function gpDeleteCutLogEntry(logId) {
   const list = state.cutRestoreLogs || [];
   const rec = list.find(x => x && x.id === logId);
   if (!rec) return;
+  /* [MOD-135.1] Ownership check */
+  if (typeof window.gpCloudCanModifyRecord === 'function') {
+    const _ownChk = window.gpCloudCanModifyRecord(rec, { allowPending: false });
+    if (!_ownChk.allowed) { showToast(`لا يمكن حذف هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+  }
   openConfirmModal(
     'تأكيد حذف العملية',
     `هل تريد حذف عملية «${rec.groupName} — ${rec.action}» (${rec.isoDate} الساعة ${rec.time}) من سجل القطع والإعادة والسجل السنوي نهائياً؟`,
@@ -18095,6 +18411,11 @@ function gpOpenEditCutLogModal(logId) {
   const list = state.cutRestoreLogs || [];
   const rec = list.find(x => x && x.id === logId);
   if (!rec) return;
+  /* [MOD-135.1] Ownership check */
+  if (typeof window.gpCloudCanModifyRecord === 'function') {
+    const _ownChk = window.gpCloudCanModifyRecord(rec, { allowPending: false });
+    if (!_ownChk.allowed) { showToast(`لا يمكن تعديل هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+  }
   const EDIT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; /* [MOD-96.1] 30 Days */
   const entryTs = gpGetCutLogEntryTs(rec);
   if (!entryTs || (Date.now() - entryTs) > EDIT_WINDOW_MS) {
@@ -26166,6 +26487,11 @@ function renderCompensationLogUI() {
       </div>
     `;
     card.querySelector(`[data-del-comp="${r.id}"]`).addEventListener('click', () => {
+      /* [MOD-135.1] Ownership check */
+      if (typeof window.gpCloudCanModifyRecord === 'function') {
+        const _ownChk = window.gpCloudCanModifyRecord(r, { allowPending: false });
+        if (!_ownChk.allowed) { showToast(`لا يمكن حذف هذا السجل؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+      }
       openConfirmModal('تأكيد حذف سجل تعويض', `هل تريد حذف سجل تعويض المغذي «${r.feederName}» (${r.isoDate}) نهائياً؟`, [
         {
           label: 'نعم، حذف',
@@ -26667,7 +26993,1987 @@ setInterval(() => { try { gpCheckShiftBackupReminder(); } catch (e) {} }, 15 * 6
 
 
 
-if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
+/* === [MOD-138.1 START] Short Link Code Resolver (GP1/GP2/GP3/GPE/GPA/GPU/GPB -> Firebase RTDB URL) === */
+window.gpResolveFirebaseDbUrl = function (raw) {
+  let u = String(raw || '').trim();
+  if (!u) return '';
+  const up = u.toUpperCase();
+  if (up.startsWith('GP1-')) {
+    const suf = u.slice(4).trim().toLowerCase();
+    return suf ? `https://gridpulse-${suf}-default-rtdb.europe-west1.firebasedatabase.app` : '';
+  }
+  if (up.startsWith('GP2-')) {
+    const suf = u.slice(4).trim().toLowerCase();
+    return suf ? `https://gridpulse-${suf}-default-rtdb.asia-southeast1.firebasedatabase.app` : '';
+  }
+  if (up.startsWith('GP3-')) {
+    const suf = u.slice(4).trim().toLowerCase();
+    return suf ? `https://gridpulse-${suf}-default-rtdb.firebaseio.com` : '';
+  }
+  if (up.startsWith('GPE-')) {
+    const proj = u.slice(4).trim().toLowerCase();
+    return proj ? `https://${proj}-default-rtdb.europe-west1.firebasedatabase.app` : '';
+  }
+  if (up.startsWith('GPA-')) {
+    const proj = u.slice(4).trim().toLowerCase();
+    return proj ? `https://${proj}-default-rtdb.asia-southeast1.firebasedatabase.app` : '';
+  }
+  if (up.startsWith('GPU-')) {
+    const proj = u.slice(4).trim().toLowerCase();
+    return proj ? `https://${proj}-default-rtdb.firebaseio.com` : '';
+  }
+  if (up.startsWith('GPB-')) {
+    try {
+      const b64 = u.slice(4).trim().replace(/-/g, '+').replace(/_/g, '/');
+      const pad = b64.length % 4 ? '='.repeat(4 - (b64.length % 4)) : '';
+      const decoded = atob(b64 + pad).trim();
+      if (/^https?:\/\//i.test(decoded)) return decoded.replace(/\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+    } catch (e) { return ''; }
+  }
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  return u.replace(/\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+};
+window._gpAdminBlocked = false;
+/* === [MOD-138.1 END] === */
+
+/* === [MOD-134.1 START] Cloud Sync Engine (Firebase Realtime Database REST + Live SSE + Offline Queue) === */
+(function initGridPulseCloudSync() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+  const LOCAL_ONLY_KEYS = new Set([
+    'uiTheme', 'uiPalette', 'uiFontScale',
+    'v26LuxuryDefaultApplied', 'v27LuxuryDefaultApplied', 'v121SilverLightDefaultApplied',
+    'widgetConfig', 'widgets', 'activeWidgetId',
+    'reminderEnabled', 'reminderDelayMin', 'periodicAlarm',
+    'loadsAlertEnabled', 'loadsWindowStart', 'loadsWindowEnd', 'loadsAlertLeadMin',
+    'shiftAlarmEnabled', 'shiftPattern', 'shiftAnchorDate', 'shiftWakeTime',
+    'backupFolder', 'lastBackupTs', 'themeId', 'tableTemplate'
+  ]);
+  const UNION_LOG_KEYS = ['historyRecords', 'faultRecords', 'cutRestoreLogs', 'cutYearlyDutyLogs', 'compensationRecords'];
+
+  let _applyingRemote = false;
+  let _pushTimer = null;
+  let _pollTimer = null;
+  let _sse = null;
+  let _sseReconnectTimer = null;
+  let _syncBusy = false;
+  let _currentStatus = 'off'; // 'off' | 'synced' | 'syncing' | 'offline' | 'error'
+
+  function genDeviceId() {
+    return 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+  }
+
+  function loadCfg() {
+    let raw = null;
+    try { raw = localStorage.getItem(CFG_KEY); } catch (e) {}
+    if (!raw) { try { raw = sessionStorage.getItem(CFG_KEY); } catch (e) {} }
+    let parsed = null;
+    try { parsed = raw ? JSON.parse(raw) : null; } catch (e) {}
+    const cfg = Object.assign({
+      enabled: false,
+      dbUrl: '',
+      stationCode: '',
+      observerName: '',
+      deviceId: genDeviceId(),
+      lastSyncAt: 0,
+      lastSyncBy: '',
+      lastAppliedSyncTs: 0,
+      pendingPush: false
+    }, parsed || {});
+    if (!cfg.deviceId) cfg.deviceId = genDeviceId();
+    return cfg;
+  }
+
+  let cfg = loadCfg();
+
+  function saveCfg() {
+    const str = JSON.stringify(cfg);
+    try { localStorage.setItem(CFG_KEY, str); } catch (e) {}
+    try { sessionStorage.setItem(CFG_KEY, str); } catch (e) {}
+  }
+
+  function normalizeDbUrl(raw) {
+    if (typeof window.gpResolveFirebaseDbUrl === 'function') return window.gpResolveFirebaseDbUrl(raw);
+    let u = String(raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u.replace(/\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+  }
+
+  function sanitizeStationCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+
+  function getEndpoints() {
+    const base = normalizeDbUrl(cfg.dbUrl);
+    const code = sanitizeStationCode(cfg.stationCode);
+    if (!base || code.length < 4) return null;
+    const encoded = encodeURIComponent(code);
+    return {
+      meta: `${base}/stations/${encoded}/syncMeta.json`,
+      payload: `${base}/stations/${encoded}/payload.json`,
+      stationRoot: `${base}/stations/${encoded}.json`
+    };
+  }
+
+  function formatSyncClock(ts) {
+    if (!ts) return 'لم تتم أي مزامنة بعد';
+    try {
+      const d = new Date(ts);
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const ss = String(d.getSeconds()).padStart(2, '0');
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} • ${hh}:${mm}:${ss}`;
+    } catch (e) { return '--:--'; }
+  }
+
+  function refreshObserverDatalist() {
+    const dl = document.getElementById('gpCloudSyncObserversDatalist');
+    if (!dl || !state || !Array.isArray(state.operators)) return;
+    dl.innerHTML = '';
+    state.operators.forEach(op => {
+      const name = typeof op === 'string' ? op : (op && op.name ? op.name : '');
+      if (!name) return;
+      const opt = document.createElement('option');
+      opt.value = name;
+      dl.appendChild(opt);
+    });
+  }
+
+  function updateSyncUI(status, customText) {
+    if (status) _currentStatus = status;
+    const badge = document.getElementById('gpCloudSyncStatusBadge');
+    const stateTxt = document.getElementById('gpCloudSyncStateText');
+    const metaTxt = document.getElementById('gpCloudSyncMetaText');
+    const pendBadge = document.getElementById('gpCloudSyncPendingBadge');
+    const topBtn = document.getElementById('gpCloudSyncTopBtn');
+    const topLabel = document.getElementById('gpCloudSyncTopLabel');
+
+    const map = {
+      off:     { pill: 'غير مفعّلة', text: 'المزامنة متوقفة حالياً', top: 'متوقف', cls: '' },
+      synced:  { pill: 'متصل ومتزامن ✓', text: 'المزامنة التلقائية نشطة ومتصلة', top: 'متزامن', cls: 'synced' },
+      syncing: { pill: 'جاري المزامنة...', text: 'جاري تبادل البيانات مع السحابة...', top: 'مزامنة...', cls: 'syncing' },
+      offline: { pill: 'دون إنترنت', text: 'لا يوجد اتصال — تُحفظ التعديلات محلياً وتُرفع تلقائياً عند عودة الشبكة', top: 'دون نت', cls: 'offline' },
+      error:   { pill: 'تعذر الاتصال', text: 'تحقق من رابط قاعدة البيانات وقواعد الأمان ورمز المحطة', top: 'تنبيه', cls: 'offline' }
+    };
+    const info = map[_currentStatus] || map.off;
+
+    if (badge) badge.textContent = info.pill;
+    if (stateTxt) stateTxt.textContent = customText || info.text;
+    if (metaTxt) {
+      if (cfg.lastSyncAt) {
+        const byPart = cfg.lastSyncBy ? ` — بواسطة: ${cfg.lastSyncBy}` : '';
+        metaTxt.textContent = `آخر مزامنة: ${formatSyncClock(cfg.lastSyncAt)}${byPart}`;
+      } else {
+        metaTxt.textContent = 'لم تتم أي مزامنة بعد';
+      }
+    }
+    if (pendBadge) pendBadge.style.display = (cfg.enabled && cfg.pendingPush) ? 'inline-flex' : 'none';
+
+    if (topBtn) {
+      topBtn.classList.toggle('visible', !!cfg.enabled);
+      topBtn.classList.remove('synced', 'syncing', 'offline');
+      if (info.cls) topBtn.classList.add(info.cls);
+      topBtn.title = customText || info.text;
+    }
+    if (topLabel) topLabel.textContent = info.top;
+  }
+
+  function populateSettingsInputs() {
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const urlInp = document.getElementById('gpCloudSyncUrlInput');
+    const codeInp = document.getElementById('gpCloudSyncCodeInput');
+    const obsInp = document.getElementById('gpCloudSyncObserverInput');
+    if (tg) tg.checked = !!cfg.enabled;
+    if (urlInp) urlInp.value = cfg.dbUrl || '';
+    if (codeInp) codeInp.value = cfg.stationCode || '';
+    if (obsInp) obsInp.value = cfg.observerName || '';
+    refreshObserverDatalist();
+    updateSyncUI(cfg.enabled ? (navigator.onLine ? _currentStatus === 'off' ? 'syncing' : _currentStatus : 'offline') : 'off');
+  }
+
+  function extractSharedPayload(srcState) {
+    const out = {};
+    if (!srcState || typeof srcState !== 'object') return out;
+    Object.keys(srcState).forEach(k => {
+      if (!LOCAL_ONLY_KEYS.has(k)) out[k] = srcState[k];
+    });
+    return out;
+  }
+
+  function mergeLogArrays(localArr, remoteArr) {
+    const a = Array.isArray(localArr) ? localArr : [];
+    const b = Array.isArray(remoteArr) ? remoteArr : [];
+    const seen = new Map();
+    const keyOf = (item) => {
+      if (!item || typeof item !== 'object') return String(item);
+      if (item.id) return 'id:' + item.id;
+      if (item.ts && item.feederId) return 'tf:' + item.ts + ':' + item.feederId;
+      if (item.timestamp && item.feeder) return 'tsf:' + item.timestamp + ':' + item.feeder;
+      try { return 'j:' + JSON.stringify(item); } catch (e) { return Math.random().toString(36); }
+    };
+    b.forEach(item => seen.set(keyOf(item), item));
+    a.forEach(item => {
+      const k = keyOf(item);
+      if (!seen.has(k)) seen.set(k, item);
+    });
+    return Array.from(seen.values());
+  }
+
+  function refreshAllAppViewsAfterSync() {
+    try { if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader(); } catch (e) {}
+    try { if (typeof renderLoadsUI === 'function') renderLoadsUI(); } catch (e) {}
+    try { if (typeof renderMaintenanceUI === 'function') renderMaintenanceUI(); } catch (e) {}
+    try { if (typeof renderMaintShiftLogUI === 'function') renderMaintShiftLogUI(); } catch (e) {}
+    try { if (typeof renderFaultsLogUI === 'function') renderFaultsLogUI(); } catch (e) {}
+    try { if (typeof renderHistoryUI === 'function') renderHistoryUI(); } catch (e) {}
+    try { if (typeof renderOpsLogUI === 'function') renderOpsLogUI(); } catch (e) {}
+    try { if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); } catch (e) {}
+    try { if (typeof renderCut24hTimeline === 'function') renderCut24hTimeline(); } catch (e) {}
+    try { if (typeof renderCompensationRecordsUI === 'function') renderCompensationRecordsUI(); } catch (e) {}
+    try { if (typeof renderGroupTimesUI === 'function') renderGroupTimesUI(); } catch (e) {}
+    try {
+      const activePanel = document.querySelector('.view-panel.active');
+      if (activePanel && activePanel.id === 'view-settings' && typeof settingsDirty !== 'undefined' && !settingsDirty) {
+        if (typeof initSettingsDraft === 'function') initSettingsDraft();
+        if (typeof renderSettingsUI === 'function') renderSettingsUI();
+      }
+    } catch (e) {}
+    refreshObserverDatalist();
+  }
+
+  function applyRemotePayload(remotePayload, meta, unionLogs) {
+    if (!remotePayload || typeof remotePayload !== 'object') return false;
+    const preservedLocal = {};
+    LOCAL_ONLY_KEYS.forEach(k => {
+      if (state && Object.prototype.hasOwnProperty.call(state, k)) preservedLocal[k] = state[k];
+    });
+    const mergedRaw = Object.assign({}, preservedLocal, remotePayload);
+    if (unionLogs && state) {
+      UNION_LOG_KEYS.forEach(k => {
+        if (Array.isArray(state[k]) || Array.isArray(remotePayload[k])) {
+          mergedRaw[k] = mergeLogArrays(state[k], remotePayload[k]);
+        }
+      });
+    }
+    const norm = (typeof normalizeState === 'function') ? normalizeState(mergedRaw) : mergedRaw;
+    if (!norm) return false;
+    LOCAL_ONLY_KEYS.forEach(k => {
+      if (Object.prototype.hasOwnProperty.call(preservedLocal, k)) norm[k] = preservedLocal[k];
+    });
+    if ((norm.feeders && norm.feeders.length > 0) || (norm.stationTitle && norm.stationTitle.trim())) {
+      norm.setupCompleted = true;
+      try { const wiz = document.getElementById('gpFirstRunWizard'); if (wiz) wiz.classList.remove('open'); } catch (e) {}
+    }
+
+    _applyingRemote = true;
+    try {
+      state = norm;
+      saveState(true);
+    } finally {
+      _applyingRemote = false;
+    }
+
+    const updatedAt = (meta && Number(meta.updatedAt)) || Date.now();
+    cfg.lastAppliedSyncTs = Math.max(cfg.lastAppliedSyncTs || 0, updatedAt);
+    cfg.lastSyncAt = Date.now();
+    cfg.lastSyncBy = (meta && meta.updatedBy) ? String(meta.updatedBy) : 'مراقب آخر';
+    saveCfg();
+
+    refreshAllAppViewsAfterSync();
+    updateSyncUI('synced');
+    if (typeof showToast === 'function') {
+      showToast(`تمت المزامنة تلقائياً — تحديث بواسطة: ${cfg.lastSyncBy}`);
+    }
+    return true;
+  }
+
+  async function fetchJson(url, opts) {
+    const res = await fetch(url, Object.assign({ cache: 'no-store' }, opts || {}));
+    if (!res.ok) {
+      const err = new Error('HTTP ' + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    const txt = await res.text();
+    if (!txt || txt === 'null') return null;
+    return JSON.parse(txt);
+  }
+
+  async function pushLocalState(forceNow) {
+    if (!cfg.enabled || window._gpAdminBlocked) return false;
+    const ep = getEndpoints();
+    if (!ep) return false;
+    if (!navigator.onLine) {
+      cfg.pendingPush = true;
+      saveCfg();
+      updateSyncUI('offline');
+      return false;
+    }
+    if (_syncBusy && !forceNow) {
+      cfg.pendingPush = true;
+      saveCfg();
+      return false;
+    }
+    _syncBusy = true;
+    updateSyncUI('syncing');
+    try {
+      // If reconnecting after offline edits, union-merge remote logs first so zero logs are lost
+      if (cfg.pendingPush) {
+        const remoteMeta = await fetchJson(ep.meta).catch(() => null);
+        if (remoteMeta && remoteMeta.deviceId !== cfg.deviceId && Number(remoteMeta.updatedAt || 0) > Number(cfg.lastAppliedSyncTs || 0)) {
+          const remotePayload = await fetchJson(ep.payload).catch(() => null);
+          if (remotePayload) {
+            UNION_LOG_KEYS.forEach(k => {
+              if (Array.isArray(remotePayload[k])) {
+                state[k] = mergeLogArrays(state[k], remotePayload[k]);
+              }
+            });
+          }
+        }
+      }
+
+      const nowTs = Date.now();
+      const actor = (cfg.observerName || '').trim() || 'مراقب المحطة';
+      const payload = extractSharedPayload(state);
+      const meta = {
+        updatedAt: nowTs,
+        updatedBy: actor,
+        deviceId: cfg.deviceId,
+        stationTitle: (state && state.stationTitle) ? String(state.stationTitle) : '',
+        feedersCount: (state && Array.isArray(state.feeders)) ? state.feeders.length : 0
+      };
+
+      await fetchJson(ep.payload, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      await fetchJson(ep.meta, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(meta)
+      });
+
+      cfg.pendingPush = false;
+      cfg.lastSyncAt = nowTs;
+      cfg.lastAppliedSyncTs = nowTs;
+      cfg.lastSyncBy = actor;
+      saveCfg();
+      updateSyncUI('synced');
+      return true;
+    } catch (e) {
+      cfg.pendingPush = true;
+      saveCfg();
+      updateSyncUI(navigator.onLine ? 'error' : 'offline', e && e.status === 401 ? 'مرفوض من قواعد الأمان — تأكد من نشر قواعد Rules ورمز المحطة' : '');
+      return false;
+    } finally {
+      _syncBusy = false;
+    }
+  }
+
+  async function pullIfNewer(manualTrigger) {
+    if (!cfg.enabled || window._gpAdminBlocked) return false;
+    const ep = getEndpoints();
+    if (!ep) return false;
+    if (!navigator.onLine) {
+      updateSyncUI('offline');
+      return false;
+    }
+    if (_syncBusy) return false;
+    _syncBusy = true;
+    if (manualTrigger) updateSyncUI('syncing');
+    try {
+      const meta = await fetchJson(ep.meta);
+      if (!meta) {
+        // Cloud room is empty: push local data if this device has station data
+        _syncBusy = false;
+        const hasLocalData = state && ((Array.isArray(state.feeders) && state.feeders.length > 0) || (state.stationTitle && state.stationTitle.trim()));
+        if (hasLocalData) {
+          return await pushLocalState(true);
+        }
+        updateSyncUI('synced', 'متصل بالسحابة — غرفة المحطة جاهزة بانتظار أول حفظ');
+        return true;
+      }
+
+      const remoteTs = Number(meta.updatedAt || 0);
+      if (meta.deviceId !== cfg.deviceId && remoteTs > Number(cfg.lastAppliedSyncTs || 0)) {
+        const remotePayload = await fetchJson(ep.payload);
+        if (remotePayload) {
+          applyRemotePayload(remotePayload, meta, !!cfg.pendingPush);
+          if (cfg.pendingPush) {
+            _syncBusy = false;
+            return await pushLocalState(true);
+          }
+          return true;
+        }
+      } else if (cfg.pendingPush) {
+        _syncBusy = false;
+        return await pushLocalState(true);
+      }
+
+      cfg.lastSyncAt = Date.now();
+      if (meta.updatedBy) cfg.lastSyncBy = String(meta.updatedBy);
+      saveCfg();
+      updateSyncUI('synced');
+      return true;
+    } catch (e) {
+      updateSyncUI(navigator.onLine ? 'error' : 'offline', e && e.status === 401 ? 'مرفوض من قواعد الأمان — تأكد من نشر قواعد Rules ورمز المحطة' : '');
+      return false;
+    } finally {
+      _syncBusy = false;
+    }
+  }
+
+  function stopLiveListeners() {
+    if (_sse) { try { _sse.close(); } catch (e) {} _sse = null; }
+    if (_sseReconnectTimer) { clearTimeout(_sseReconnectTimer); _sseReconnectTimer = null; }
+    if (_pollTimer) { clearInterval(_pollTimer); _pollTimer = null; }
+  }
+
+  function startLiveListeners() {
+    stopLiveListeners();
+    if (!cfg.enabled) { updateSyncUI('off'); return; }
+    const ep = getEndpoints();
+    if (!ep) { updateSyncUI('error', 'أدخل رابط Firebase ورمز محطة من 4 أحرف على الأقل'); return; }
+
+    if (typeof EventSource === 'function' && navigator.onLine) {
+      try {
+        _sse = new EventSource(ep.meta);
+        const onSseData = (ev) => {
+          try {
+            const msg = JSON.parse(ev.data || '{}');
+            const data = msg && msg.data;
+            if (!data || typeof data !== 'object') return;
+            const rTs = Number(data.updatedAt || 0);
+            if (data.deviceId && data.deviceId !== cfg.deviceId && rTs > Number(cfg.lastAppliedSyncTs || 0)) {
+              pullIfNewer(false);
+            } else {
+              updateSyncUI('synced');
+            }
+          } catch (e) {}
+        };
+        _sse.addEventListener('put', onSseData);
+        _sse.addEventListener('patch', onSseData);
+        _sse.onerror = () => {
+          if (_sse) { try { _sse.close(); } catch (e) {} _sse = null; }
+          if (!navigator.onLine) { updateSyncUI('offline'); return; }
+          if (!_sseReconnectTimer) {
+            _sseReconnectTimer = setTimeout(() => {
+              _sseReconnectTimer = null;
+              if (cfg.enabled && navigator.onLine) startLiveListeners();
+            }, 8000);
+          }
+        };
+      } catch (e) {}
+    }
+
+    // Gentle fallback poll every 25s while app is visible
+    _pollTimer = setInterval(() => {
+      if (cfg.enabled && navigator.onLine && document.visibilityState === 'visible') {
+        pullIfNewer(false);
+      }
+    }, 25000);
+  }
+
+  window.gpCloudSyncNotifyLocalSave = function () {
+    if (_applyingRemote || !cfg.enabled) return;
+    const ep = getEndpoints();
+    if (!ep) return;
+    cfg.pendingPush = true;
+    saveCfg();
+    if (!navigator.onLine) {
+      updateSyncUI('offline');
+      return;
+    }
+    if (_pushTimer) clearTimeout(_pushTimer);
+    _pushTimer = setTimeout(() => {
+      _pushTimer = null;
+      pushLocalState(false);
+    }, 900);
+  };
+
+  window.addEventListener('online', () => {
+    if (!cfg.enabled) return;
+    startLiveListeners();
+    if (cfg.pendingPush) pushLocalState(true);
+    else pullIfNewer(false);
+  });
+
+  window.addEventListener('offline', () => {
+    if (!cfg.enabled) return;
+    stopLiveListeners();
+    updateSyncUI('offline');
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && cfg.enabled && navigator.onLine) {
+      if (!_sse) startLiveListeners();
+      if (cfg.pendingPush) pushLocalState(false);
+      else pullIfNewer(false);
+    }
+  });
+
+  function bindCloudSyncUI() {
+    populateSettingsInputs();
+
+    const saveTestBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+    const nowBtn = document.getElementById('gpCloudSyncNowBtn');
+    const pushInitBtn = document.getElementById('gpCloudSyncPushInitBtn');
+    const topBtn = document.getElementById('gpCloudSyncTopBtn');
+    const toggleEl = document.getElementById('gpCloudSyncEnabledToggle');
+
+    if (toggleEl) {
+      toggleEl.addEventListener('change', () => {
+        if (!toggleEl.checked && cfg.enabled) {
+          cfg.enabled = false;
+          saveCfg();
+          stopLiveListeners();
+          updateSyncUI('off');
+          if (typeof showToast === 'function') showToast('تم إيقاف المزامنة السحابية — يعمل التطبيق محلياً الآن');
+        }
+      });
+    }
+
+    if (saveTestBtn) {
+      saveTestBtn.addEventListener('click', async () => {
+        const enabledVal = !!(toggleEl && toggleEl.checked);
+        const rawUrl = (document.getElementById('gpCloudSyncUrlInput') || {}).value || '';
+        const rawCode = (document.getElementById('gpCloudSyncCodeInput') || {}).value || '';
+        const rawObs = (document.getElementById('gpCloudSyncObserverInput') || {}).value || '';
+
+        const normUrl = normalizeDbUrl(rawUrl);
+        const cleanCode = sanitizeStationCode(rawCode);
+
+        cfg.dbUrl = String(rawUrl || '').trim();
+        cfg.stationCode = cleanCode;
+        cfg.observerName = rawObs.trim();
+
+        if (!enabledVal) {
+          cfg.enabled = false;
+          saveCfg();
+          stopLiveListeners();
+          updateSyncUI('off');
+          if (typeof showToast === 'function') showToast('تم حفظ الإعدادات (المزامنة غير مفعّلة)');
+          return;
+        }
+
+        if (!normUrl || (!normUrl.includes('firebasedatabase.app') && !normUrl.includes('firebaseio.com'))) {
+          if (typeof showToast === 'function') showToast('يرجى إدخال رمز ربط قصير صحيح أو رابط Firebase صحيح');
+          return;
+        }
+        if (cleanCode.length < 4) {
+          if (typeof showToast === 'function') showToast('يرجى إدخال رمز محطة مكون من 4 أحرف أو أرقام على الأقل');
+          return;
+        }
+
+        cfg.enabled = true;
+        saveCfg();
+        populateSettingsInputs();
+        updateSyncUI('syncing', 'جاري فحص الاتصال بقاعدة البيانات...');
+
+        const ok = await pullIfNewer(true);
+        if (ok) {
+          startLiveListeners();
+          if (typeof showToast === 'function') showToast('تم الاتصال بقاعدة البيانات وتفعيل المزامنة بنجاح ✓');
+        } else {
+          if (typeof showToast === 'function') showToast('تعذر الاتصال — تحقق من الرابط وقواعد الأمان في Firebase');
+        }
+      });
+    }
+
+    if (nowBtn) {
+      nowBtn.addEventListener('click', async () => {
+        if (!cfg.enabled) {
+          if (typeof showToast === 'function') showToast('فعّل المزامنة السحابية واضغط حفظ وفحص الاتصال أولاً');
+          return;
+        }
+        const ok = await pullIfNewer(true);
+        if (ok && typeof showToast === 'function') showToast('تمت المزامنة مع السحابة بنجاح ✓');
+      });
+    }
+
+    if (pushInitBtn) {
+      pushInitBtn.addEventListener('click', async () => {
+        if (!cfg.enabled) {
+          if (typeof showToast === 'function') showToast('فعّل المزامنة السحابية واضغط حفظ وفحص الاتصال أولاً');
+          return;
+        }
+        if (typeof openConfirmModal === 'function') {
+          openConfirmModal(
+            'رفع بيانات هذا الجهاز للسحابة',
+            'سيتم رفع جميع بيانات المحطة الحالية من هذا الجهاز إلى السحابة وتحديثها لدى بقية المراقبين المرتبطين بنفس رمز المحطة. هل تريد المتابعة؟',
+            [
+              {
+                label: 'نعم، رفع البيانات الآن',
+                className: 'btn-primary',
+                onClick: async () => {
+                  const ok = await pushLocalState(true);
+                  if (ok && typeof showToast === 'function') showToast('تم رفع بيانات المحطة إلى السحابة بنجاح ✓');
+                }
+              },
+              { label: 'إلغاء', className: 'btn-soft' }
+            ]
+          );
+        } else {
+          const ok = await pushLocalState(true);
+          if (ok && typeof showToast === 'function') showToast('تم رفع بيانات المحطة إلى السحابة بنجاح ✓');
+        }
+      });
+    }
+
+    if (topBtn) {
+      topBtn.addEventListener('click', async () => {
+        if (!cfg.enabled) return;
+        if (!navigator.onLine) {
+          if (typeof showToast === 'function') showToast('لا يوجد اتصال بالإنترنت — ستُرفع التعديلات فور عودة الشبكة');
+          return;
+        }
+        const ok = await pullIfNewer(true);
+        if (ok && typeof showToast === 'function') {
+          const byStr = cfg.lastSyncBy ? ` (آخر تحديث: ${cfg.lastSyncBy})` : '';
+          showToast('البيانات متزامنة مع السحابة ✓' + byStr);
+        }
+      });
+    }
+
+    if (cfg.enabled) {
+      startLiveListeners();
+      if (navigator.onLine) {
+        if (cfg.pendingPush) pushLocalState(false);
+        else pullIfNewer(false);
+      } else {
+        updateSyncUI('offline');
+      }
+    }
+  }
+
+  /* [MOD-137.1] Hard stop all timers/SSE and clear in-memory sync config before local wipe */
+  window.gpCloudSyncHardStopAndClear = function () {
+    _applyingRemote = true;
+    if (_pushTimer) { clearTimeout(_pushTimer); _pushTimer = null; }
+    stopLiveListeners();
+    cfg = {
+      enabled: false,
+      dbUrl: '',
+      stationCode: '',
+      observerName: '',
+      deviceId: genDeviceId(),
+      lastSyncAt: 0,
+      lastSyncBy: '',
+      lastAppliedSyncTs: 0,
+      pendingPush: false
+    };
+    try { localStorage.removeItem(CFG_KEY); } catch (e) {}
+    try { sessionStorage.removeItem(CFG_KEY); } catch (e) {}
+    populateSettingsInputs();
+    updateSyncUI('off', 'تم فك الارتباط وتصفير البيانات محلياً');
+    setTimeout(() => { _applyingRemote = false; }, 100);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindCloudSyncUI);
+  } else {
+    setTimeout(bindCloudSyncUI, 50);
+  }
+})();
+/* === [MOD-134.1 END] === */
+
+
+/* === [MOD-135.1 + MOD-135.2 + MOD-135.3 + MOD-135.4 START] Ownership Guard, Detailed Event Notifications + Sound, Per-User Bell Center & Top Dual Settings Bar === */
+(function initGridPulseV135Features() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+  const DISMISSED_KEY = 'gp_sync_dismissed_notifs_v1';
+  const SOUND_KEY = 'gp_sync_sound_enabled_v1';
+  const SEEN_TS_KEY = 'gp_sync_last_seen_ev_ts_v1';
+  const EVENTS_CACHE_KEY = 'gp_sync_events_cache_v1';
+
+  function getSyncCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function normalizeDbUrl(raw) {
+    if (typeof window.gpResolveFirebaseDbUrl === 'function') return window.gpResolveFirebaseDbUrl(raw);
+    let u = String(raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u.replace(/\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+  }
+
+  function sanitizeStationCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+
+  function getEventsEndpoint() {
+    const cfg = getSyncCfg();
+    if (!cfg.enabled) return null;
+    const base = normalizeDbUrl(cfg.dbUrl);
+    const code = sanitizeStationCode(cfg.stationCode);
+    if (!base || code.length < 4) return null;
+    return `${base}/stations/${encodeURIComponent(code)}/events.json`;
+  }
+
+  // [MOD-135.1] Ownership Verification Helper
+  window.gpCloudCanModifyRecord = function (rec, opts) {
+    const cfg = getSyncCfg();
+    if (!cfg || !cfg.enabled) return { allowed: true };
+    if (!rec || typeof rec !== 'object') return { allowed: true };
+    if (opts && opts.allowPending && rec.status === 'pending') return { allowed: true };
+    if (!rec.createdBy && !rec.createdByDevice) return { allowed: true };
+
+    const myDev = String(cfg.deviceId || '').trim();
+    const myName = String(cfg.observerName || '').trim();
+    const recDev = String(rec.createdByDevice || '').trim();
+    const recName = String(rec.createdBy || '').trim();
+
+    if (recDev && myDev && recDev === myDev) return { allowed: true };
+    if (recName && myName && recName === myName && cfg.pinVerified !== false) return { allowed: true };
+    return { allowed: false, owner: recName || 'مراقب آخر' };
+  };
+
+  // Local dismissed notifications (per-user / per-device ONLY)
+  function getDismissedSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(DISMISSED_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) { return new Set(); }
+  }
+  function saveDismissedSet(setObj) {
+    try {
+      const arr = Array.from(setObj).slice(-250);
+      localStorage.setItem(DISMISSED_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+
+  function isSoundEnabled() {
+    try {
+      const v = localStorage.getItem(SOUND_KEY);
+      return v === null ? true : v === '1';
+    } catch (e) { return true; }
+  }
+  function setSoundEnabled(on) {
+    try { localStorage.setItem(SOUND_KEY, on ? '1' : '0'); } catch (e) {}
+  }
+
+  function getLastSeenTs() {
+    try { return Number(localStorage.getItem(SEEN_TS_KEY) || 0) || 0; } catch (e) { return 0; }
+  }
+  function setLastSeenTs(ts) {
+    try { localStorage.setItem(SEEN_TS_KEY, String(ts || Date.now())); } catch (e) {}
+  }
+
+  function loadCachedEvents() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(EVENTS_CACHE_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function saveCachedEvents(arr) {
+    try { localStorage.setItem(EVENTS_CACHE_KEY, JSON.stringify((arr || []).slice(0, 60))); } catch (e) {}
+  }
+
+  let _cachedEvents = loadCachedEvents();
+  let _lastAlertedTs = Date.now();
+  let _eventsSse = null;
+
+  // [MOD-135.2] Pleasant dual-tone Web Audio alert chime (works offline, zero audio files)
+  function playSyncAlertChime() {
+    if (!isSoundEnabled()) return;
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      const playTone = (freq, start, dur) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.exponentialRampToValueAtTime(0.18, start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      };
+      playTone(880, now, 0.16);
+      playTone(1174.66, now + 0.14, 0.24);
+      setTimeout(() => { try { ctx.close(); } catch (e) {} }, 700);
+    } catch (e) {}
+  }
+
+  function fireSystemNotification(ev) {
+    try {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(ev.title || 'تحديث من مراقب المحطة', {
+          body: `${ev.detail || ''} — بواسطة: ${ev.actor || 'مراقب آخر'}`
+        });
+      }
+    } catch (e) {}
+  }
+
+  // Snapshot tracking for automatic detailed event detection + ownership stamping
+  function captureStateSnapshot() {
+    const faults = new Map();
+    (state && Array.isArray(state.faultRecords) ? state.faultRecords : []).forEach(r => {
+      if (r && r.id) faults.set(r.id, { status: r.status, feederName: r.feederName, category: r.category, reason: r.reason });
+    });
+    const cuts = new Set((state && Array.isArray(state.cutRestoreLogs) ? state.cutRestoreLogs : []).map(x => x && x.id).filter(Boolean));
+    const comps = new Set((state && Array.isArray(state.compensationRecords) ? state.compensationRecords : []).map(x => x && x.id).filter(Boolean));
+    const hists = new Set((state && Array.isArray(state.historyRecords) ? state.historyRecords : []).map(x => x && x.id).filter(Boolean));
+    return { faults, cuts, comps, hists };
+  }
+
+  let _prevSnap = captureStateSnapshot();
+
+  async function pushNewEventsToCloud(newEvents) {
+    if (!newEvents || newEvents.length === 0) return;
+    const ep = getEventsEndpoint();
+    if (!ep || !navigator.onLine) return;
+    try {
+      const res = await fetch(ep, { cache: 'no-store' });
+      let existing = [];
+      if (res.ok) {
+        const txt = await res.text();
+        const parsed = txt && txt !== 'null' ? JSON.parse(txt) : [];
+        if (Array.isArray(parsed)) existing = parsed;
+      }
+      const merged = [...newEvents, ...existing].slice(0, 60);
+      await fetch(ep, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(merged)
+      });
+      _cachedEvents = merged;
+      saveCachedEvents(merged);
+    } catch (e) {}
+  }
+
+  // Wrap gpCloudSyncNotifyLocalSave to stamp ownership on newly created records & push detailed events
+  const _origNotify = window.gpCloudSyncNotifyLocalSave;
+  window.gpCloudSyncNotifyLocalSave = function () {
+    const cfg = getSyncCfg();
+    const actor = (cfg.observerName || '').trim() || 'مراقب المحطة';
+    const myDev = cfg.deviceId || '';
+    const newEvents = [];
+    const nowTs = Date.now();
+
+    const stamp = (r) => {
+      if (r && typeof r === 'object' && !r.createdByDevice) {
+        r.createdBy = actor;
+        r.createdByDevice = myDev;
+      }
+    };
+
+    // Detect faults / maintenances / pending completions
+    (state && Array.isArray(state.faultRecords) ? state.faultRecords : []).forEach(r => {
+      if (!r || !r.id) return;
+      const prev = _prevSnap.faults.get(r.id);
+      if (!prev) {
+        stamp(r);
+        const isTrip = r.category === 'Trip' || r.category === 'خطورة';
+        newEvents.push({
+          id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+          ts: nowTs,
+          type: isTrip ? 'trip' : 'maint',
+          title: isTrip ? `إطفاء / ${r.category}` : 'صيانة جديدة (معلّقة)',
+          detail: `مغذي ${r.feederName || '—'}${r.reason ? ' — ' + r.reason : ''}`,
+          actor,
+          deviceId: myDev
+        });
+      } else if (prev.status === 'pending' && r.status === 'completed') {
+        r.completedBy = actor;
+        newEvents.push({
+          id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+          ts: nowTs,
+          type: 'restore',
+          title: 'إكمال صيانة معلّقة',
+          detail: `مغذي ${r.feederName || '—'}${r.restoredToService ? ' (تمت الإعادة للعمل)' : ' (تم إكمال الصيانة)'}`,
+          actor,
+          deviceId: myDev
+        });
+      }
+    });
+
+    // Detect new cut/restore logs
+    (state && Array.isArray(state.cutRestoreLogs) ? state.cutRestoreLogs : []).forEach(c => {
+      if (!c || !c.id || _prevSnap.cuts.has(c.id)) return;
+      stamp(c);
+      newEvents.push({
+        id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs,
+        type: 'cut',
+        title: 'تحديث جدول القطع والإعادة',
+        detail: `${c.groupName || 'مجموعة'} — ${c.action || ''} (${c.time || ''})`,
+        actor,
+        deviceId: myDev
+      });
+    });
+
+    // Detect new compensation records
+    (state && Array.isArray(state.compensationRecords) ? state.compensationRecords : []).forEach(c => {
+      if (!c || !c.id || _prevSnap.comps.has(c.id)) return;
+      stamp(c);
+      newEvents.push({
+        id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs,
+        type: 'comp',
+        title: 'تعويض مغذي متضرر',
+        detail: `مغذي ${c.feederName || '—'}${c.duration ? ' — المدة: ' + c.duration : ''}`,
+        actor,
+        deviceId: myDev
+      });
+    });
+
+    // Detect new load history records
+    (state && Array.isArray(state.historyRecords) ? state.historyRecords : []).forEach(h => {
+      if (!h || !h.id || _prevSnap.hists.has(h.id)) return;
+      stamp(h);
+      newEvents.push({
+        id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs,
+        type: 'loads',
+        title: 'حفظ قراءة أحمال',
+        detail: `${h.isoDate || ''} الساعة ${h.timeStr || ''} (${h.filledCount || 0} مغذي)`,
+        actor,
+        deviceId: myDev
+      });
+    });
+
+    _prevSnap = captureStateSnapshot();
+
+    if (cfg.enabled && newEvents.length > 0) {
+      pushNewEventsToCloud(newEvents);
+    }
+    if (typeof _origNotify === 'function') _origNotify();
+  };
+
+  function getVisibleOtherEvents() {
+    const cfg = getSyncCfg();
+    const myDev = cfg.deviceId || '';
+    const dismissed = getDismissedSet();
+    const myActor = (cfg.observerName || '').trim();
+    return (_cachedEvents || []).filter(ev => ev && ev.id && ev.deviceId !== myDev && (!myActor || String(ev.actor || '').trim() !== myActor) && !dismissed.has(ev.id));
+  }
+
+  function updateBellBadge() {
+    const badge = document.getElementById('gpSyncNotifBadge');
+    if (!badge) return;
+    const seenTs = getLastSeenTs();
+    const visible = getVisibleOtherEvents();
+    const unread = visible.filter(ev => Number(ev.ts || 0) > seenTs).length;
+    if (unread > 0) {
+      badge.textContent = unread > 99 ? '99+' : String(unread);
+      badge.style.display = 'inline-block';
+    } else {
+      badge.style.display = 'none';
+    }
+  }
+
+  function processIncomingEvents(list, allowAlert) {
+    if (!Array.isArray(list)) return;
+    _cachedEvents = list.slice(0, 60);
+    saveCachedEvents(_cachedEvents);
+    _prevSnap = captureStateSnapshot();
+
+    const cfg = getSyncCfg();
+    const myDev = cfg.deviceId || '';
+    const dismissed = getDismissedSet();
+
+    if (allowAlert) {
+      const myActor = (cfg.observerName || '').trim();
+      const fresh = _cachedEvents.filter(ev => ev && ev.deviceId !== myDev && (!myActor || String(ev.actor || '').trim() !== myActor) && !dismissed.has(ev.id) && Number(ev.ts || 0) > _lastAlertedTs);
+      if (fresh.length > 0) {
+        _lastAlertedTs = Math.max(...fresh.map(ev => Number(ev.ts || 0)));
+        const topEv = fresh[0];
+        playSyncAlertChime();
+        fireSystemNotification(topEv);
+        if (typeof showToast === 'function') {
+          showToast(`${topEv.title}: ${topEv.detail} — بواسطة: ${topEv.actor}`);
+        }
+      }
+    }
+    updateBellBadge();
+    renderNotificationsModalList();
+  }
+
+  async function fetchCloudEvents(allowAlert) {
+    const ep = getEventsEndpoint();
+    if (!ep || !navigator.onLine) return;
+    try {
+      const res = await fetch(ep, { cache: 'no-store' });
+      if (!res.ok) return;
+      const txt = await res.text();
+      if (!txt || txt === 'null') return;
+      const arr = JSON.parse(txt);
+      processIncomingEvents(arr, allowAlert);
+    } catch (e) {}
+  }
+
+  function startEventsListener() {
+    if (_eventsSse) { try { _eventsSse.close(); } catch (e) {} _eventsSse = null; }
+    const ep = getEventsEndpoint();
+    if (!ep || !navigator.onLine || typeof EventSource !== 'function') return;
+    try {
+      _eventsSse = new EventSource(ep);
+      let firstLoad = true;
+      const onData = (ev) => {
+        try {
+          const msg = JSON.parse(ev.data || '{}');
+          if (Array.isArray(msg.data)) {
+            processIncomingEvents(msg.data, !firstLoad);
+            firstLoad = false;
+          }
+        } catch (e) {}
+      };
+      _eventsSse.addEventListener('put', onData);
+      _eventsSse.addEventListener('patch', () => fetchCloudEvents(true));
+      _eventsSse.onerror = () => {
+        if (_eventsSse) { try { _eventsSse.close(); } catch (e) {} _eventsSse = null; }
+      };
+    } catch (e) {}
+  }
+
+  const CAT_LABELS = {
+    maint: 'صيانة',
+    trip: 'إطفاء / فصل',
+    restore: 'إكمال صيانة',
+    cut: 'جدولة',
+    comp: 'تعويض',
+    loads: 'أحمال',
+    general: 'تحديث'
+  };
+
+  function formatEvTime(ts) {
+    if (!ts) return '';
+    try {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')} • ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+    } catch (e) { return ''; }
+  }
+
+  function renderNotificationsModalList() {
+    const listEl = document.getElementById('gpSyncNotifListBody');
+    if (!listEl) return;
+    const cfg = getSyncCfg();
+    const items = getVisibleOtherEvents();
+    if (!cfg.enabled) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:0.84rem;line-height:1.6;">المزامنة السحابية غير مفعّلة حالياً.<br>فعّلها من <strong>الإعدادات ← المزامنة السحابية</strong> لتصلك إشعارات عمليات المراقبين الآخرين تلقائياً.</div>`;
+      return;
+    }
+    if (items.length === 0) {
+      listEl.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:0.84rem;">لا توجد إشعارات جديدة من المراقبين الآخرين حالياً.</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(ev => {
+      const cat = CAT_LABELS[ev.type] || 'تحديث';
+      const cls = CAT_LABELS[ev.type] ? ev.type : 'general';
+      return `
+        <div class="gp-notif-item">
+          <div class="gp-notif-item-top">
+            <span class="gp-notif-cat ${cls}">${cat}</span>
+            <button type="button" class="gp-notif-del-btn" data-dismiss-ev="${escapeHtml(ev.id)}">حذف لديّ</button>
+          </div>
+          <div style="font-weight:800;font-size:0.85rem;">${escapeHtml(ev.title || '')}</div>
+          <div style="font-size:0.79rem;color:var(--muted);line-height:1.45;">${escapeHtml(ev.detail || '')}</div>
+          <div style="font-size:0.71rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+            <span>بواسطة: <strong style="color:var(--text);">${escapeHtml(ev.actor || 'مراقب آخر')}</strong></span>
+            <span class="num">${formatEvTime(ev.ts)}</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    listEl.querySelectorAll('[data-dismiss-ev]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-dismiss-ev');
+        const setObj = getDismissedSet();
+        setObj.add(id);
+        saveDismissedSet(setObj);
+        updateBellBadge();
+        renderNotificationsModalList();
+      });
+    });
+  }
+
+  function openNotificationsModal() {
+    setLastSeenTs(Date.now());
+    updateBellBadge();
+    fetchCloudEvents(false);
+
+    let ov = document.getElementById('gpSyncNotifModal');
+    if (ov) ov.remove();
+    ov = document.createElement('div');
+    ov.id = 'gpSyncNotifModal';
+    ov.className = 'modal-backdrop open';
+    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9600;overflow-y:auto;');
+    const sndOn = isSoundEnabled();
+    ov.innerHTML = `
+      <div class="modal-box" style="width:100%;max-width:440px;max-height:85vh;display:flex;flex-direction:column;margin:auto;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+          <h3 style="margin:0;font-size:1.02rem;font-weight:800;">إشعارات عمليات المراقبين</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="gpNotifModalCloseBtn" style="min-width:36px;height:36px;padding:0 10px;">✕</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn btn-soft btn-sm" id="gpNotifSoundToggleBtn" style="flex:1;min-height:36px;">${sndOn ? 'صوت التنبيه: مفعّل' : 'صوت التنبيه: صامت'}</button>
+          <button type="button" class="btn btn-bad btn-sm" id="gpNotifClearAllBtn" style="flex:1;min-height:36px;">مسح جميع إشعاراتي</button>
+        </div>
+        <div style="font-size:0.72rem;color:var(--muted);margin-bottom:10px;">الحذف هنا يزيل الإشعار من جهازك فقط ولا يؤثر على بقية المراقبين أو سجلات المحطة.</div>
+        <div id="gpSyncNotifListBody" style="overflow-y:auto;flex:1;padding-left:2px;"></div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+    renderNotificationsModalList();
+
+    const closeFn = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 150); };
+    ov.querySelector('#gpNotifModalCloseBtn').addEventListener('click', closeFn);
+    ov.addEventListener('click', (e) => { if (e.target === ov) closeFn(); });
+    ov.querySelector('#gpNotifSoundToggleBtn').addEventListener('click', (e) => {
+      const next = !isSoundEnabled();
+      setSoundEnabled(next);
+      e.currentTarget.textContent = next ? 'صوت التنبيه: مفعّل' : 'صوت التنبيه: صامت';
+      if (next) playSyncAlertChime();
+    });
+    ov.querySelector('#gpNotifClearAllBtn').addEventListener('click', () => {
+      const setObj = getDismissedSet();
+      getVisibleOtherEvents().forEach(ev => setObj.add(ev.id));
+      saveDismissedSet(setObj);
+      updateBellBadge();
+      renderNotificationsModalList();
+      if (typeof showToast === 'function') showToast('تم مسح إشعاراتك المحلية فقط ✓');
+    });
+  }
+
+  // [MOD-135.4] Top Settings Dual Bar (Backup + Cloud Sync) wiring
+  function syncDualTileSubtitles() {
+    const bkBadge = document.getElementById('lastBackupBadge');
+    const bkSub = document.getElementById('gpDualBackupSub');
+    if (bkBadge && bkSub) bkSub.textContent = bkBadge.textContent || 'تصدير واستعادة البيانات';
+
+    const syncBadge = document.getElementById('gpCloudSyncStatusBadge');
+    const syncSub = document.getElementById('gpDualSyncSub');
+    if (syncBadge && syncSub) syncSub.textContent = syncBadge.textContent || 'غير مفعّلة';
+  }
+
+  function bindV135UI() {
+    const bellBtn = document.getElementById('gpSyncNotifBellBtn');
+    if (bellBtn) bellBtn.addEventListener('click', openNotificationsModal);
+
+    const bkTile = document.getElementById('gpDualBackupTileBtn');
+    const syncTile = document.getElementById('gpDualSyncTileBtn');
+    const bkPanel = document.getElementById('gpDualBackupPanel');
+    const syncPanel = document.getElementById('gpDualSyncPanel');
+
+    const togglePanel = (which) => {
+      const openBk = which === 'backup' && !bkPanel.classList.contains('open');
+      const openSync = which === 'sync' && !syncPanel.classList.contains('open');
+      bkPanel.classList.toggle('open', openBk);
+      syncPanel.classList.toggle('open', openSync);
+      bkTile.classList.toggle('active', openBk);
+      syncTile.classList.toggle('active', openSync);
+      bkTile.setAttribute('aria-expanded', String(openBk));
+      syncTile.setAttribute('aria-expanded', String(openSync));
+      // Ensure inner cloud sync card is not collapsed when opened
+      if (openSync) {
+        const innerCard = document.getElementById('gpCloudSyncSettingsCard');
+        if (innerCard) innerCard.classList.remove('collapsed', 'gp-acc-collapsed');
+      }
+      syncDualTileSubtitles();
+    };
+
+    if (bkTile && bkPanel) bkTile.addEventListener('click', () => togglePanel('backup'));
+    if (syncTile && syncPanel) syncTile.addEventListener('click', () => togglePanel('sync'));
+
+    // Keep tile status subtitles refreshed
+    syncDualTileSubtitles();
+    setInterval(syncDualTileSubtitles, 3000);
+
+    // Restart events listener when user clicks Save & Test in Cloud Sync card
+    const saveTestBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+    if (saveTestBtn) {
+      saveTestBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          startEventsListener();
+          fetchCloudEvents(false);
+          syncDualTileSubtitles();
+        }, 1200);
+      });
+    }
+
+    if (getSyncCfg().enabled) {
+      startEventsListener();
+      fetchCloudEvents(false);
+    }
+    updateBellBadge();
+    setInterval(() => {
+      if (getSyncCfg().enabled && navigator.onLine && document.visibilityState === 'visible') {
+        fetchCloudEvents(true);
+      }
+    }, 25000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindV135UI);
+  } else {
+    setTimeout(bindV135UI, 80);
+  }
+})();
+/* === [MOD-135.1 + MOD-135.2 + MOD-135.3 + MOD-135.4 END] === */
+
+
+/* === [MOD-136.1 + MOD-136.2 START] Per-Observer PIN Verification & Supervisor Reset System === */
+(function initGridPulseObserverPinAuth() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function saveCfg(obj) {
+    const str = JSON.stringify(obj || {});
+    try { localStorage.setItem(CFG_KEY, str); } catch (e) {}
+    try { sessionStorage.setItem(CFG_KEY, str); } catch (e) {}
+  }
+
+  function normalizeDbUrl(raw) {
+    if (typeof window.gpResolveFirebaseDbUrl === 'function') return window.gpResolveFirebaseDbUrl(raw);
+    let u = String(raw || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u.replace(/\.json(\?.*)?$/i, '').replace(/\/+$/, '');
+  }
+
+  function sanitizeStationCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+
+  function encodePinKey(name) {
+    return encodeURIComponent(String(name || '').trim()).replace(/\./g, '%2E');
+  }
+
+  // Pure-JS deterministic salted hash (100% consistent across file://, http://, https://, mobile & desktop)
+  function hashPin(stationCode, scopeKey, pin) {
+    const input = `GP_PIN_V1::${sanitizeStationCode(stationCode)}::${String(scopeKey || '').trim()}::${String(pin || '').trim()}`;
+    let h1 = 0xdeadbeef ^ input.length;
+    let h2 = 0x41c6ce57 ^ input.length;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function getPinsEndpoint(dbUrl, stationCode) {
+    const base = normalizeDbUrl(dbUrl);
+    const code = sanitizeStationCode(stationCode);
+    if (!base || code.length < 4) return null;
+    return `${base}/stations/${encodeURIComponent(code)}/observerPins.json`;
+  }
+
+  async function fetchPinsDoc(ep) {
+    const res = await fetch(ep, { cache: 'no-store' });
+    if (!res.ok) {
+      const err = new Error('HTTP ' + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    const txt = await res.text();
+    if (!txt || txt === 'null') return { supervisorPinHash: '', pins: {} };
+    const parsed = JSON.parse(txt);
+    return {
+      supervisorPinHash: (parsed && parsed.supervisorPinHash) ? String(parsed.supervisorPinHash) : '',
+      pins: (parsed && parsed.pins && typeof parsed.pins === 'object') ? parsed.pins : {}
+    };
+  }
+
+  async function savePinsDoc(ep, doc) {
+    const res = await fetch(ep, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(doc)
+    });
+    if (!res.ok) {
+      const err = new Error('HTTP ' + res.status);
+      err.status = res.status;
+      throw err;
+    }
+    return true;
+  }
+
+  // Expose helper for programmatic verification
+  window.gpVerifyObserverPinLogic = async function (dbUrl, stationCode, observerName, rawPin, mockDoc) {
+    const name = String(observerName || '').trim();
+    const pin = String(rawPin || '').trim();
+    if (!name) return { ok: false, reason: 'يرجى كتابة اسم المراقب أولاً' };
+    if (pin.length < 4) return { ok: false, reason: 'يرجى إدخال رمز سري للمراقب من 4 أرقام على الأقل' };
+    const key = encodePinKey(name);
+    const h = hashPin(stationCode, name, pin);
+    const doc = mockDoc || await fetchPinsDoc(getPinsEndpoint(dbUrl, stationCode));
+    const existing = doc.pins && doc.pins[key];
+    if (!existing || !existing.pinHash) {
+      doc.pins = doc.pins || {};
+      doc.pins[key] = { name, pinHash: h, createdAt: Date.now() };
+      if (!mockDoc) await savePinsDoc(getPinsEndpoint(dbUrl, stationCode), doc);
+      return { ok: true, mode: 'registered', pinHash: h };
+    }
+    if (existing.pinHash === h) {
+      return { ok: true, mode: 'verified', pinHash: h };
+    }
+    return { ok: false, reason: `الرمز السري غير صحيح للمراقب «${name}» — لا يمكن الدخول باسم مراقب آخر دون رمزه السري` };
+  };
+
+  function openSupervisorPinModal() {
+    const cfg = loadCfg();
+    const rawUrl = (document.getElementById('gpCloudSyncUrlInput') || {}).value || cfg.dbUrl || '';
+    const rawCode = (document.getElementById('gpCloudSyncCodeInput') || {}).value || cfg.stationCode || '';
+    const ep = getPinsEndpoint(rawUrl, rawCode);
+    if (!ep) {
+      if (typeof showToast === 'function') showToast('أدخل رابط قاعدة البيانات ورمز المحطة أولاً');
+      return;
+    }
+    if (!navigator.onLine) {
+      if (typeof showToast === 'function') showToast('يتطلب اتصالاً بالإنترنت لإدارة رموز المراقبين');
+      return;
+    }
+
+    let ov = document.getElementById('gpSupervisorPinModal');
+    if (ov) ov.remove();
+    ov = document.createElement('div');
+    ov.id = 'gpSupervisorPinModal';
+    ov.className = 'modal-backdrop open';
+    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9650;overflow-y:auto;');
+    ov.innerHTML = `
+      <div class="modal-box" style="width:100%;max-width:430px;max-height:85vh;display:flex;flex-direction:column;margin:auto;border-radius:22px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,0.55);">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+          <h3 style="margin:0;font-size:1.02rem;font-weight:800;">إدارة رموز المراقبين (للمشرف)</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="gpSupPinCloseBtn" style="min-width:36px;height:36px;padding:0 10px;">✕</button>
+        </div>
+        <div id="gpSupPinBody" style="overflow-y:auto;flex:1;font-size:0.84rem;color:var(--muted);">جاري التحميل من السحابة...</div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+    const closeFn = () => { ov.classList.remove('open'); setTimeout(() => ov.remove(), 150); };
+    ov.querySelector('#gpSupPinCloseBtn').addEventListener('click', closeFn);
+    ov.addEventListener('click', (e) => { if (e.target === ov) closeFn(); });
+
+    const bodyEl = ov.querySelector('#gpSupPinBody');
+    const code = sanitizeStationCode(rawCode);
+
+    fetchPinsDoc(ep).then((doc) => {
+      const renderManagerList = () => {
+        const entries = Object.entries(doc.pins || {});
+        const listHtml = entries.length === 0
+          ? `<div style="text-align:center;padding:18px 8px;color:var(--muted);">لا يوجد مراقبون مسجّلون برموز سرية حتى الآن.</div>`
+          : entries.map(([k, info]) => `
+            <div class="gp-notif-item" style="flex-direction:row;align-items:center;justify-content:space-between;">
+              <div>
+                <div style="font-weight:800;color:var(--text);">${escapeHtml((info && info.name) || decodeURIComponent(k))}</div>
+                <div style="font-size:0.72rem;color:var(--muted);">محمي برمز سري خاص</div>
+              </div>
+              <button type="button" class="btn btn-bad btn-sm" data-reset-obs="${escapeHtml(k)}" style="min-height:32px;padding:0 10px;font-size:0.74rem;">إعادة تعيين الرمز</button>
+            </div>
+          `).join('');
+
+        bodyEl.innerHTML = `
+          <div style="font-size:0.78rem;color:var(--muted);margin-bottom:10px;line-height:1.5;">
+            عند الضغط على «إعادة تعيين الرمز» لمراقب ما، يُلغى رمزه القديم ليتمكن من وضع رمز سري جديد عند دخوله القادم.
+          </div>
+          <div>${listHtml}</div>
+          <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px;">
+            <label style="display:block;font-size:0.78rem;font-weight:800;margin-bottom:6px;color:var(--text);">تغيير رمز المشرف (اختياري)</label>
+            <div style="display:flex;gap:8px;">
+              <input type="password" inputmode="numeric" maxlength="8" id="gpSupNewPinInp" class="input num" dir="ltr" style="flex:1;text-align:center;letter-spacing:2px;" placeholder="رمز مشرف جديد">
+              <button type="button" class="btn btn-primary btn-sm" id="gpSupChangePinBtn" style="min-height:40px;">حفظ</button>
+            </div>
+          </div>
+        `;
+
+        bodyEl.querySelectorAll('[data-reset-obs]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const k = btn.getAttribute('data-reset-obs');
+            const obsName = (doc.pins[k] && doc.pins[k].name) || k;
+            delete doc.pins[k];
+            await savePinsDoc(ep, doc);
+            if (typeof showToast === 'function') showToast(`تم إلغاء الرمز السري للمراقب «${obsName}» — يمكنه الآن تعيين رمز جديد ✓`);
+            renderManagerList();
+          });
+        });
+
+        const chgBtn = bodyEl.querySelector('#gpSupChangePinBtn');
+        if (chgBtn) {
+          chgBtn.addEventListener('click', async () => {
+            const np = String((bodyEl.querySelector('#gpSupNewPinInp') || {}).value || '').trim();
+            if (np.length < 4) { if (typeof showToast === 'function') showToast('رمز المشرف يجب أن يكون 4 أرقام على الأقل'); return; }
+            doc.supervisorPinHash = hashPin(code, '__SUPERVISOR__', np);
+            await savePinsDoc(ep, doc);
+            if (typeof showToast === 'function') showToast('تم تحديث رمز المشرف بنجاح ✓');
+            const inp = bodyEl.querySelector('#gpSupNewPinInp');
+            if (inp) inp.value = '';
+          });
+        }
+      };
+
+      if (!doc.supervisorPinHash) {
+        bodyEl.innerHTML = `
+          <div style="font-size:0.81rem;color:var(--muted);margin-bottom:12px;line-height:1.55;">
+            لم يتم تعيين <strong>رمز مشرف المحطة</strong> بعد. أنشئ رمزاً سرياً (4 إلى 8 أرقام) لتتمكن لاحقاً من إعادة تعيين رمز أي مراقب ينسى رمزه.
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="gpSupSetupPinInp">رمز المشرف الجديد</label>
+            <input type="password" inputmode="numeric" maxlength="8" id="gpSupSetupPinInp" class="input num" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
+          </div>
+          <button type="button" class="btn btn-primary" id="gpSupSetupSaveBtn" style="width:100%;min-height:42px;">تعيين رمز المشرف والدخول</button>
+        `;
+        bodyEl.querySelector('#gpSupSetupSaveBtn').addEventListener('click', async () => {
+          const p = String((bodyEl.querySelector('#gpSupSetupPinInp') || {}).value || '').trim();
+          if (p.length < 4) { if (typeof showToast === 'function') showToast('أدخل 4 أرقام على الأقل'); return; }
+          doc.supervisorPinHash = hashPin(code, '__SUPERVISOR__', p);
+          await savePinsDoc(ep, doc);
+          if (typeof showToast === 'function') showToast('تم تعيين رمز المشرف بنجاح ✓');
+          renderManagerList();
+        });
+      } else {
+        bodyEl.innerHTML = `
+          <div style="font-size:0.81rem;color:var(--muted);margin-bottom:12px;line-height:1.55;">
+            أدخل <strong>رمز مشرف المحطة</strong> للوصول إلى قائمة المراقبين وإعادة تعيين الرموز.
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label for="gpSupUnlockPinInp">رمز المشرف</label>
+            <input type="password" inputmode="numeric" maxlength="8" id="gpSupUnlockPinInp" class="input num" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
+          </div>
+          <button type="button" class="btn btn-primary" id="gpSupUnlockBtn" style="width:100%;min-height:42px;">تحقق ودخول</button>
+        `;
+        bodyEl.querySelector('#gpSupUnlockBtn').addEventListener('click', () => {
+          const p = String((bodyEl.querySelector('#gpSupUnlockPinInp') || {}).value || '').trim();
+          if (hashPin(code, '__SUPERVISOR__', p) === doc.supervisorPinHash) {
+            renderManagerList();
+          } else {
+            if (typeof showToast === 'function') showToast('رمز المشرف غير صحيح');
+          }
+        });
+      }
+    }).catch(() => {
+      bodyEl.innerHTML = `<div style="text-align:center;padding:18px;color:#EF4444;">تعذر الاتصال بقاعدة البيانات — تحقق من الرابط وقواعد الأمان.</div>`;
+    });
+  }
+
+  function bindPinAuthInterceptor() {
+    const saveBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+    const pinInp = document.getElementById('gpCloudSyncPinInput');
+    const supBtn = document.getElementById('gpCloudSyncSupervisorBtn');
+
+    // Pre-fill verified placeholder state if already verified on this device
+    const curCfg = loadCfg();
+    if (pinInp && curCfg.pinVerified && curCfg.savedPin) {
+      pinInp.value = curCfg.savedPin;
+    }
+
+    if (supBtn) {
+      supBtn.addEventListener('click', openSupervisorPinModal);
+    }
+
+    if (saveBtn) {
+      // Capture phase listener runs BEFORE v13.4 saveTestBtn listener to enforce PIN verification!
+      saveBtn.addEventListener('click', async (ev) => {
+        if (saveBtn.dataset.pinPassOnce === '1') {
+          delete saveBtn.dataset.pinPassOnce;
+          return;
+        }
+        const tg = document.getElementById('gpCloudSyncEnabledToggle');
+        if (!tg || !tg.checked) return; // Turning sync OFF needs no PIN
+
+        const rawUrl = ((document.getElementById('gpCloudSyncUrlInput') || {}).value || '').trim();
+        const rawCode = ((document.getElementById('gpCloudSyncCodeInput') || {}).value || '').trim();
+        const rawObs = ((document.getElementById('gpCloudSyncObserverInput') || {}).value || '').trim();
+        const rawPin = ((document.getElementById('gpCloudSyncPinInput') || {}).value || '').trim();
+
+        const normUrl = normalizeDbUrl(rawUrl);
+        const cleanCode = sanitizeStationCode(rawCode);
+        if (!normUrl || (!normUrl.includes('firebasedatabase.app') && !normUrl.includes('firebaseio.com')) || cleanCode.length < 4) {
+          return; // Let base handler show URL/code validation message
+        }
+
+        // Intercept to verify/register observer PIN in Firebase before allowing sync activation
+        ev.stopImmediatePropagation();
+        ev.preventDefault();
+
+        if (!rawObs) {
+          if (typeof showToast === 'function') showToast('يرجى إدخال اسم المراقب قبل تفعيل المزامنة');
+          return;
+        }
+        if (rawPin.length < 4) {
+          if (typeof showToast === 'function') showToast('يرجى إدخال الرمز السري للمراقب (4 أرقام على الأقل)');
+          return;
+        }
+        if (!navigator.onLine) {
+          if (typeof showToast === 'function') showToast('يتطلب اتصالاً بالإنترنت للتحقق من الرمز السري للمراقب');
+          return;
+        }
+
+        const badge = document.getElementById('gpCloudSyncStatusBadge');
+        if (badge) badge.textContent = 'جاري التحقق من الرمز...';
+
+        try {
+          const result = await window.gpVerifyObserverPinLogic(normUrl, cleanCode, rawObs, rawPin);
+          if (!result.ok) {
+            const c = loadCfg();
+            c.pinVerified = false;
+            saveCfg(c);
+            if (badge) badge.textContent = 'رمز غير صحيح';
+            if (typeof showToast === 'function') showToast(result.reason);
+            return;
+          }
+          const c = loadCfg();
+          c.pinVerified = true;
+          c.savedPin = rawPin;
+          c.verifiedObserver = rawObs;
+          saveCfg(c);
+
+          if (result.mode === 'registered' && typeof showToast === 'function') {
+            showToast(`تم تسجيل وحماية اسم «${rawObs}» برمزه السري ✓`);
+          }
+          // Re-dispatch click so v13.4 + v13.5 handlers complete connection & listeners
+          saveBtn.dataset.pinPassOnce = '1';
+          saveBtn.click();
+        } catch (err) {
+          if (badge) badge.textContent = 'تعذر التحقق';
+          if (typeof showToast === 'function') showToast('تعذر التحقق من الرمز السري — تأكد من رابط Firebase وقواعد الأمان');
+        }
+      }, true);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindPinAuthInterceptor);
+  } else {
+    setTimeout(bindPinAuthInterceptor, 90);
+  }
+})();
+/* === [MOD-136.1 + MOD-136.2 END] === */
+
+
+/* === [MOD-137.1 + MOD-137.2 START] Local-Only Cloud Sync Disconnect & App Data Wipe (Zero Cloud/Peer Impact) === */
+(function initGridPulseLocalSyncWipe() {
+  window.gpExecuteLocalSyncDisconnectAndWipe = function () {
+    // 1. FIRST: Hard-stop all cloud listeners/timers and clear sync config so ZERO deletes can ever sync to Firebase!
+    if (typeof window.gpCloudSyncHardStopAndClear === 'function') {
+      window.gpCloudSyncHardStopAndClear();
+    } else {
+      try { localStorage.removeItem('gp_cloud_sync_cfg_v1'); } catch (e) {}
+      try { sessionStorage.removeItem('gp_cloud_sync_cfg_v1'); } catch (e) {}
+    }
+
+    // 2. Clear local notification caches and PIN input on this device only
+    ['gp_sync_events_cache_v1', 'gp_sync_dismissed_notifs_v1', 'gp_sync_last_seen_ev_ts_v1'].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+    const pinInp = document.getElementById('gpCloudSyncPinInput');
+    if (pinInp) pinInp.value = '';
+    const bellBadge = document.getElementById('gpSyncNotifBadge');
+    if (bellBadge) { bellBadge.textContent = '0'; bellBadge.style.display = 'none'; }
+
+    // 3. Reset local substation data to clean defaults while preserving device UI theme/font preferences
+    const keepTheme = state ? state.uiTheme : 'light';
+    const keepPalette = state ? state.uiPalette : 'luxury_silver';
+    const keepFont = state ? state.uiFontScale : 100;
+
+    if (typeof getDefaultState === 'function') {
+      const fresh = getDefaultState();
+      fresh.setupCompleted = true;
+      fresh.uiTheme = keepTheme;
+      fresh.uiPalette = keepPalette;
+      fresh.uiFontScale = keepFont;
+      state = fresh;
+    }
+
+    // 4. Persist locally ONLY (cloud sync is already hard-stopped, so ZERO network traffic is sent)
+    if (typeof settingsDirty !== 'undefined') settingsDirty = false;
+    if (typeof settingsDraft !== 'undefined') settingsDraft = null;
+    if (typeof saveState === 'function') saveState(true);
+
+    // 5. Refresh all UI panels cleanly
+    try { if (typeof applyUiTheme === 'function') applyUiTheme(); } catch (e) {}
+    try { if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader(); } catch (e) {}
+    try { if (typeof renderLoadsUI === 'function') renderLoadsUI(); } catch (e) {}
+    try { if (typeof renderMaintenanceUI === 'function') renderMaintenanceUI(); } catch (e) {}
+    try { if (typeof renderMaintShiftLogUI === 'function') renderMaintShiftLogUI(); } catch (e) {}
+    try { if (typeof renderFaultsLogUI === 'function') renderFaultsLogUI(); } catch (e) {}
+    try { if (typeof renderHistoryUI === 'function') renderHistoryUI(); } catch (e) {}
+    try { if (typeof renderOpsLogUI === 'function') renderOpsLogUI(); } catch (e) {}
+    try { if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); } catch (e) {}
+    try { if (typeof renderCut24hTimeline === 'function') renderCut24hTimeline(); } catch (e) {}
+    try { if (typeof renderCompensationLogUI === 'function') renderCompensationLogUI(); } catch (e) {}
+    try {
+      if (typeof initSettingsDraft === 'function') initSettingsDraft();
+      if (typeof renderSettingsUI === 'function') renderSettingsUI();
+    } catch (e) {}
+
+    const syncSub = document.getElementById('gpDualSyncSub');
+    if (syncSub) syncSub.textContent = 'غير مفعّلة';
+
+    if (typeof showToast === 'function') {
+      showToast('تم حذف بيانات المزامنة وتصفير التطبيق على جهازك فقط — لم تتأثر بيانات بقية المراقبين ✓');
+    }
+  };
+
+  function bindLocalWipeBtn() {
+    const btn = document.getElementById('gpCloudSyncLocalWipeBtn');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const msg = 'سيتم فك ارتباط هذا الجهاز وحذف رابط قاعدة البيانات ورمز المحطة واسم المراقب وتصفير جميع بيانات المحطة داخل جهازك فقط. لن تتأثر بيانات بقية المراقبين إطلاقاً، وستبقى جميع العمليات المعلّقة حرة التصرف لديهم. هل تريد المتابعة؟';
+      if (typeof openConfirmModal === 'function') {
+        openConfirmModal('حذف بيانات المزامنة وتصفير الجهاز محلياً', msg, [
+          {
+            label: 'نعم، حذف وتصفير جهازي فقط',
+            className: 'btn-bad',
+            onClick: () => window.gpExecuteLocalSyncDisconnectAndWipe()
+          },
+          { label: 'إلغاء', className: 'btn-soft' }
+        ]);
+      } else {
+        window.gpExecuteLocalSyncDisconnectAndWipe();
+      }
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindLocalWipeBtn);
+  } else {
+    setTimeout(bindLocalWipeBtn, 100);
+  }
+})();
+/* === [MOD-137.1 + MOD-137.2 END] === */
+
+
+/* === [MOD-138.2 + MOD-139.1 START] Admin Directory Auto-Registration, Live Presence Heartbeat & Remote Stop/Resume === */
+(function initGridPulseAdminControlLink() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+  const HEARTBEAT_MS = 30000;
+  let _adminSse = null;
+  let _adminPoll = null;
+  let _presenceTimer = null;
+  let _lastBlockedState = false;
+  let _lastPresenceSent = null;
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+
+  function sanitizeCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+
+  function encodeKey(name) {
+    return encodeURIComponent(String(name || '').trim()).replace(/\./g, '%2E');
+  }
+
+  function getAdminPaths(cfg) {
+    if (!cfg || !cfg.enabled) return null;
+    const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
+    const code = sanitizeCode(cfg.stationCode);
+    const obs = String(cfg.observerName || '').trim();
+    if (!base || code.length < 4 || !obs) return null;
+    const encCode = encodeURIComponent(code);
+    const encObs = encodeKey(obs);
+    return {
+      stationNode: `${base}/adminDirectory/stations/${encCode}.json`,
+      stationMeta: `${base}/adminDirectory/stations/${encCode}/meta.json`,
+      observerNode: `${base}/adminDirectory/stations/${encCode}/observers/${encObs}.json`,
+      code,
+      obs
+    };
+  }
+
+  function findObserverRecord(observersMap, obsName) {
+    if (!observersMap || typeof observersMap !== 'object') return null;
+    const encObs = encodeKey(obsName);
+    return observersMap[obsName] || observersMap[encObs] || null;
+  }
+
+  function applyBlockedUI(isBlocked, reasonText) {
+    window._gpAdminBlocked = !!isBlocked;
+    const badge = document.getElementById('gpCloudSyncStatusBadge');
+    const stateTxt = document.getElementById('gpCloudSyncStateText');
+    const topBtn = document.getElementById('gpCloudSyncTopBtn');
+    const topLabel = document.getElementById('gpCloudSyncTopLabel');
+    const syncSub = document.getElementById('gpDualSyncSub');
+
+    if (isBlocked) {
+      if (badge) badge.textContent = 'موقوف من الإدارة';
+      if (stateTxt) stateTxt.textContent = reasonText || 'تم إيقاف المزامنة لهذا الحساب من قبل الإدارة';
+      if (syncSub) syncSub.textContent = 'موقوف من الإدارة';
+      if (topBtn) {
+        topBtn.classList.add('visible', 'offline');
+        topBtn.classList.remove('synced', 'syncing');
+      }
+      if (topLabel) topLabel.textContent = 'موقوف';
+      if (!_lastBlockedState && typeof showToast === 'function') {
+        showToast(reasonText || 'تم إيقاف المزامنة لهذا الحساب من قبل الإدارة');
+      }
+    } else if (_lastBlockedState) {
+      if (badge) badge.textContent = 'متصل ومتزامن ✓';
+      if (stateTxt) stateTxt.textContent = 'تمت إعادة تفعيل المزامنة من قبل الإدارة';
+      if (syncSub) syncSub.textContent = 'متصل ومتزامن ✓';
+      if (topBtn) {
+        topBtn.classList.add('visible', 'synced');
+        topBtn.classList.remove('offline', 'syncing');
+      }
+      if (topLabel) topLabel.textContent = 'متزامن';
+      if (typeof showToast === 'function') {
+        showToast('تمت إعادة تفعيل المزامنة من قبل الإدارة ✓');
+      }
+    }
+    _lastBlockedState = !!isBlocked;
+  }
+
+  function evaluateStationData(stationData, obsName) {
+    if (!stationData || typeof stationData !== 'object') {
+      applyBlockedUI(false);
+      return false;
+    }
+    const stDisabled = !!(stationData.meta && stationData.meta.disabled);
+    const obsRec = findObserverRecord(stationData.observers, obsName);
+    const obsDisabled = !!(obsRec && obsRec.disabled);
+    if (stDisabled) {
+      applyBlockedUI(true, 'تم إيقاف المزامنة لهذه المحطة من قبل الإدارة');
+      return true;
+    }
+    if (obsDisabled) {
+      applyBlockedUI(true, 'تم إيقاف المزامنة لهذا الحساب من قبل الإدارة');
+      return true;
+    }
+    applyBlockedUI(false);
+    return false;
+  }
+
+  function sendPresence(isOnline, useKeepalive) {
+    const cfg = loadCfg();
+    const paths = getAdminPaths(cfg);
+    if (!paths) return;
+    if (isOnline && !navigator.onLine) return;
+    const payload = JSON.stringify({
+      online: !!isOnline,
+      lastSeenAt: Date.now()
+    });
+    _lastPresenceSent = !!isOnline;
+    try {
+      fetch(paths.observerNode, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: !!useKeepalive
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
+  async function registerAndCheckAdminStatus() {
+    const cfg = loadCfg();
+    const paths = getAdminPaths(cfg);
+    if (!paths || !navigator.onLine) return;
+    try {
+      const res = await fetch(paths.stationNode, { cache: 'no-store' });
+      let stData = null;
+      if (res.ok) {
+        const txt = await res.text();
+        if (txt && txt !== 'null') stData = JSON.parse(txt);
+      }
+      const blocked = evaluateStationData(stData, paths.obs);
+      const stTitle = (state && state.stationTitle && state.stationTitle.trim()) ? state.stationTitle.trim() : paths.code;
+      const prevMeta = (stData && stData.meta) || {};
+      const prevObs = findObserverRecord(stData && stData.observers, paths.obs) || {};
+      const isVisibleNow = (document.visibilityState !== 'hidden') && navigator.onLine;
+
+      // Auto-register station & observer name/station ONLY (preserving any existing disabled flag!)
+      await fetch(paths.stationMeta, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          stationCode: paths.code,
+          stationTitle: stTitle,
+          disabled: !!prevMeta.disabled,
+          updatedAt: Date.now()
+        })
+      }).catch(() => {});
+
+      await fetch(paths.observerNode, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: paths.obs,
+          stationCode: paths.code,
+          stationTitle: stTitle,
+          disabled: !!prevObs.disabled,
+          online: isVisibleNow,
+          lastSeenAt: Date.now()
+        })
+      }).catch(() => {});
+      _lastPresenceSent = isVisibleNow;
+
+      return !blocked;
+    } catch (e) {
+      // Never block normal sync if adminDirectory rules haven't been published yet
+      return true;
+    }
+  }
+
+  function stopAdminWatcher() {
+    if (_adminSse) { try { _adminSse.close(); } catch (e) {} _adminSse = null; }
+    if (_adminPoll) { clearInterval(_adminPoll); _adminPoll = null; }
+    if (_presenceTimer) { clearInterval(_presenceTimer); _presenceTimer = null; }
+  }
+
+  function startAdminWatcher() {
+    stopAdminWatcher();
+    const cfg = loadCfg();
+    const paths = getAdminPaths(cfg);
+    if (!paths || !navigator.onLine) return;
+
+    if (typeof EventSource === 'function') {
+      try {
+        _adminSse = new EventSource(paths.stationNode);
+        const onUpdate = () => {
+          fetch(paths.stationNode, { cache: 'no-store' })
+            .then(r => r.ok ? r.text() : null)
+            .then(txt => {
+              if (!txt || txt === 'null') return;
+              evaluateStationData(JSON.parse(txt), paths.obs);
+            }).catch(() => {});
+        };
+        _adminSse.addEventListener('put', onUpdate);
+        _adminSse.addEventListener('patch', onUpdate);
+        _adminSse.onerror = () => {
+          if (_adminSse) { try { _adminSse.close(); } catch (e) {} _adminSse = null; }
+        };
+      } catch (e) {}
+    }
+
+    _adminPoll = setInterval(() => {
+      if (navigator.onLine && document.visibilityState === 'visible') {
+        const c = loadCfg();
+        const p = getAdminPaths(c);
+        if (!p) { stopAdminWatcher(); return; }
+        fetch(p.stationNode, { cache: 'no-store' })
+          .then(r => r.ok ? r.text() : null)
+          .then(txt => {
+            if (!txt || txt === 'null') return;
+            evaluateStationData(JSON.parse(txt), p.obs);
+          }).catch(() => {});
+      }
+    }, 20000);
+
+    _presenceTimer = setInterval(() => {
+      if (navigator.onLine && document.visibilityState === 'visible') {
+        const c = loadCfg();
+        if (!getAdminPaths(c)) { stopAdminWatcher(); return; }
+        sendPresence(true, false);
+      }
+    }, HEARTBEAT_MS);
+  }
+
+  // Live exit / background / resume presence listeners
+  document.addEventListener('visibilitychange', () => {
+    const cfg = loadCfg();
+    if (!getAdminPaths(cfg)) return;
+    if (document.visibilityState === 'hidden') {
+      sendPresence(false, true);
+    } else if (document.visibilityState === 'visible' && navigator.onLine) {
+      sendPresence(true, false);
+      if (!_presenceTimer) startAdminWatcher();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    sendPresence(false, true);
+  });
+
+  window.addEventListener('beforeunload', () => {
+    if (_lastPresenceSent !== false) sendPresence(false, true);
+  });
+
+  window.addEventListener('pageshow', () => {
+    const cfg = loadCfg();
+    if (getAdminPaths(cfg) && navigator.onLine && document.visibilityState === 'visible') {
+      sendPresence(true, false);
+      if (!_presenceTimer) startAdminWatcher();
+    }
+  });
+
+  window.addEventListener('online', () => {
+    const cfg = loadCfg();
+    if (getAdminPaths(cfg) && document.visibilityState === 'visible') {
+      registerAndCheckAdminStatus();
+      startAdminWatcher();
+    }
+  });
+
+  window.addEventListener('offline', () => {
+    stopAdminWatcher();
+  });
+
+  // Hook local wipe so admin watcher & heartbeat stop cleanly with ZERO network calls
+  const _origWipe = window.gpExecuteLocalSyncDisconnectAndWipe;
+  if (typeof _origWipe === 'function') {
+    window.gpExecuteLocalSyncDisconnectAndWipe = function () {
+      stopAdminWatcher();
+      window._gpAdminBlocked = false;
+      _lastBlockedState = false;
+      _lastPresenceSent = false;
+      return _origWipe.apply(this, arguments);
+    };
+  }
+
+  function bindAdminLink() {
+    const saveBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        setTimeout(() => {
+          const cfg = loadCfg();
+          if (cfg.enabled) {
+            registerAndCheckAdminStatus();
+            startAdminWatcher();
+          } else {
+            stopAdminWatcher();
+            window._gpAdminBlocked = false;
+            _lastBlockedState = false;
+          }
+        }, 1400);
+      });
+    }
+
+    const cfg = loadCfg();
+    if (cfg.enabled) {
+      registerAndCheckAdminStatus();
+      startAdminWatcher();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAdminLink);
+  } else {
+    setTimeout(bindAdminLink, 120);
+  }
+})();
+/* === [MOD-138.2 + MOD-139.1 END] === */
+
+
+/* === [iPhone PWA Service Worker Registration] === */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
 </script>
 
 
