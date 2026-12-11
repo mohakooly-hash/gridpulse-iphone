@@ -311,8 +311,9 @@
       }
     } catch (e) {}
   }
-  document.documentElement.setAttribute('data-theme', (theme === 'light' || theme === 'dark') ? theme : 'dark');
-  document.documentElement.setAttribute('data-palette', pal || 'luxury_gold');
+  /* [MOD-121.1] Default Light Mode + Dark Silver (فضي داكن) */
+  document.documentElement.setAttribute('data-theme', (theme === 'light' || theme === 'dark') ? theme : 'light');
+  document.documentElement.setAttribute('data-palette', pal || 'luxury_silver');
   if (fScale >= 80 && fScale <= 135) document.documentElement.style.fontSize = (16 * (fScale / 100)) + 'px';
 })();
 /* === [MOD-27.1 END] === */
@@ -6849,6 +6850,171 @@ html[data-theme="light"] .fs-qa-answer {
   #gpIosHiddenPrintFrame { display: none !important; }
 }
 /* === [MOD-119.1 END] === */
+
+/* === [MOD-121.1 START] Sector Staff Accordions & Mandatory First-Run Setup Wizard === */
+.gp-sec-acc {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.gp-sec-acc-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--surface-2, rgba(148, 163, 184, 0.10));
+  border: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: right;
+}
+.gp-sec-acc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.gp-sec-acc-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--accent-soft, rgba(15, 29, 58, 0.12));
+  color: var(--ink);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+.gp-sec-acc-chev {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+  color: var(--muted);
+}
+.gp-sec-acc.open .gp-sec-acc-chev {
+  transform: rotate(180deg);
+}
+.gp-sec-acc-body {
+  display: none;
+  padding: 8px 10px 10px;
+  border-top: 1px solid var(--line);
+}
+.gp-sec-acc.open .gp-sec-acc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#gpFirstRunWizard {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99998 !important;
+  background: rgba(15, 23, 42, 0.78) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none !important;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+#gpFirstRunWizard.open {
+  display: flex !important;
+}
+.gp-wiz-card {
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card, #FFFFFF);
+  color: var(--ink, #0F172A);
+  border: 1px solid var(--line, #CBD5E1);
+  border-radius: 20px;
+  padding: 20px 18px;
+  box-shadow: 0 22px 54px rgba(15, 23, 42, 0.35);
+}
+.gp-wiz-head {
+  text-align: center;
+  margin-bottom: 14px;
+}
+.gp-wiz-step-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--surface-2, rgba(148, 163, 184, 0.16));
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.gp-wiz-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+.gp-wiz-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.55;
+}
+.gp-wiz-note {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--ink);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.gp-wiz-add-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.gp-wiz-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+.gp-wiz-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface-2, rgba(148, 163, 184, 0.08));
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+.gp-wiz-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.gp-wiz-actions .btn {
+  flex: 1;
+}
+/* === [MOD-121.1 END] === */
 </style>
 </head>
 <body>
@@ -6857,7 +7023,7 @@ html[data-theme="light"] .fs-qa-answer {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v12.0</span>
+  <span id="gpFooterAppVersion">© GridPulse v12.1</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -7527,7 +7693,7 @@ html[data-theme="light"] .fs-qa-answer {
       </button>
       <button type="button" class="set-tab-btn" data-spane="grp-staff">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-        <span>القطاعات والكوادر والأسباب</span>
+        <span>القطاعات والكوادر والصيانات</span>
       </button>
       <button type="button" class="set-tab-btn" data-spane="grp-alerts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
@@ -7820,7 +7986,7 @@ html[data-theme="light"] .fs-qa-answer {
       <!-- [MOD-35.6 START] Custom Fault Reason Creator inside Sectors & Technicians -->
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title"><span>استحداث سبب عطل جديد</span></h2>
+          <h2 class="card-title"><span>استحداث عطل جديد</span></h2>
         </div>
         <div class="field" style="margin-bottom:8px;">
           <label for="customReasonCatSelect">تصنيف العطل</label>
@@ -8111,7 +8277,7 @@ html[data-theme="light"] .fs-qa-answer {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v12.0</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v12.1</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -8247,7 +8413,7 @@ html[data-theme="light"] .fs-qa-answer {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v12.0</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v12.1</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -8871,6 +9037,12 @@ html[data-theme="light"] .fs-qa-answer {
 <!-- [MOD-41.1 END] -->
 
 <!-- [MOD-107.1 START] Calm Redesigned 4-Slide First-Launch Onboarding Tour -->
+<!-- [MOD-121.1 START] Mandatory Non-Skippable First-Run Setup Wizard -->
+<div id="gpFirstRunWizard" role="dialog" aria-modal="true" aria-label="إعداد المحطة لأول مرة">
+  <div class="gp-wiz-card" id="gpWizCardBody"></div>
+</div>
+<!-- [MOD-121.1 END] -->
+
 <div id="gpOnboardingOverlay" class="gp-onboard-backdrop gp-ob-calm" role="dialog" aria-modal="true">
   <div class="gp-onboard-card">
     <div class="gp-ob-top-row">
@@ -8961,6 +9133,7 @@ html[data-theme="light"] .fs-qa-answer {
 /*
 ===============================================================================
 MODIFICATION REGISTRY - GridPulse (v11)
+ * - MOD-121.1: Sector-grouped staff accordions, technician edit, duplicate phone warning, read-only emergency view, renamed settings labels, zero-default turnkey state, mandatory first-run setup wizard with backup gate, Light + Dark Silver defaults, crash-proof persistence, and per-shift backup reminder.
  * - MOD-120.1: Removed classification column from PDF report tables, stripped role prefix from technician names in PDFs, enlarged prominent bold table typography with zero clipping/overlap, and upgraded all PDF tables to luxury rounded-corner executive design.
  * - MOD-119.1: Native offline A4 PDF binary generator + fixed iPhone logs export, AirPrint iframe printing, @media print rules, and fullscreen A4 preview.
 - MOD-11.1: Added phone number field for Technicians & Supervisors (linked to Emergency Hub)
@@ -9253,7 +9426,7 @@ const COLOR_THEMES = [
   { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' }, /* [MOD-88.5] */
   { id: 'neon-day',   name: 'النيون النهاري المشرق',      bgColor: '#ECFEFF', oddRowColor: '#CFFAFE', evenRowColor: '#F5FEFF', borderColor: '#00A8C6', titleColor: '#0284C7', textColor: '#082F49' } /* [MOD-96.2] */
 ];
-const APP_VERSION = 'GridPulse v12.0';
+const APP_VERSION = 'GridPulse v12.1';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -9264,22 +9437,25 @@ const DEFAULT_MSG_TEMPLATES = {
 function getDefaultState() {
   const nowTime = formatTime24(new Date());
   return {
-    stationTitle: 'محطة الكفاءات الثانوية',
+    /* === [MOD-121.1 START] Clean Turnkey Substation Defaults + Light Mode & Dark Silver === */
+    setupCompleted: false,
+    stationTitle: '',
     themeId: 'classic',
-    uiTheme: 'dark',
-    uiPalette: 'luxury_gold',
+    uiTheme: 'light',
+    uiPalette: 'luxury_silver',
     v26LuxuryDefaultApplied: true,
     v27LuxuryDefaultApplied: true,
+    v121SilverLightDefaultApplied: true,
     uiFontScale: 100,
-    widgetConfig: { shape: 'rect', theme: 'gold', showStation: true, showMaint: true, showCut: true, showLoads: true, showShortcuts: true },
-    widgets: [{ id: 'w_1', name: 'ودجت المحطة الرئيسي', shape: 'rect', theme: 'gold', showStation: true, showMaint: true, showCut: true, showLoads: true, showShortcuts: true }],
+    widgetConfig: { shape: 'rect', theme: 'silver', showStation: true, showMaint: true, showCut: true, showLoads: true, showShortcuts: true },
+    widgets: [{ id: 'w_1', name: 'ودجت المحطة الرئيسي', shape: 'rect', theme: 'silver', showStation: true, showMaint: true, showCut: true, showLoads: true, showShortcuts: true }],
     activeWidgetId: 'w_1',
     reminderEnabled: true,
     reminderDelayMin: 15,
     backupFolder: 'GridPulse/النسخ الاحتياطي', /* [MOD-52.4] */
-  /* [MOD-56.4 START] */
-  periodicAlarm: { enabled: false, label: 'تنبيه دوري — فحص المحطة', intervalMinutes: 90, startTime: '08:00', endTime: '20:00' },
-  /* [MOD-56.4 END] */
+    /* [MOD-56.4 START] */
+    periodicAlarm: { enabled: false, label: 'تنبيه دوري — فحص المحطة', intervalMinutes: 90, startTime: '08:00', endTime: '20:00' },
+    /* [MOD-56.4 END] */
     lastBackupTs: 0,
     loadsAlertEnabled: false,
     loadsWindowStart: '17:00',
@@ -9297,97 +9473,33 @@ function getDefaultState() {
     msgTemplatesVersion: 24,
     msgTemplates: { ...DEFAULT_MSG_TEMPLATES },
     lastSavedAt: nowTime,
-    lastSavedIso: Date.now(),
+    lastSavedIso: 0,
     operators: [],
     groups: [
-      { id: 'g1', name: 'المجموعة الأولى', shortName: 'الأولى', color: '#982330', showInFooter: true },
-      { id: 'g2', name: 'المجموعة الثانية', shortName: 'الثانية', color: '#1E40AF', showInFooter: true },
-      { id: 'g3', name: 'المجموعة الثالثة', shortName: 'الثالثة', color: '#15803D', showInFooter: true },
-      { id: 'g4', name: 'المجموعة الرابعة', shortName: 'الرابعة', color: '#9333EA', showInFooter: true },
-      { id: 'g5', name: 'المجموعة الخامسة', shortName: 'الخامسة', color: '#0F6B70', showInFooter: true },
-      { id: 'critical', name: 'حرج', shortName: 'حرج', color: '#000000', showInFooter: false }
+      { id: 'critical', name: 'المجموعة الحرجة', shortName: 'الحرجة', color: '#000000', showInFooter: false }
     ],
-    feeders: [
-      { id: 'f1', name: 'آل عمار', groupId: 'g1', load: '' },
-      { id: 'f2', name: 'الفرات', groupId: 'g1', load: '' },
-      { id: 'f3', name: 'بساتين محمد علي', groupId: 'g1', load: '' },
-      { id: 'f4', name: 'البلديات', groupId: 'g1', load: '' },
-      { id: 'f5', name: 'الضباط', groupId: 'g1', load: '' },
-      { id: 'f6', name: 'الكرامة', groupId: 'g1', load: '' },
-      { id: 'f7', name: 'المستشفى', groupId: 'critical', load: '' },
-      { id: 'f8', name: 'الكورنيش', groupId: 'g5', load: '' },
-      { id: 'f9', name: 'بربوتي', groupId: 'g1', load: '' },
-      { id: 'f10', name: 'الكفاءات', groupId: 'g1', load: '' },
-      { id: 'f11', name: 'حي الحسين ع', groupId: 'g1', load: '' }
-    ],
+    feeders: [],
     breakers33kv: [
       { id: 'b33_1', name: 'قاطع 33kV خط 1' },
       { id: 'b33_2', name: 'قاطع 33kV خط 2' },
       { id: 'b33_3', name: 'قاطع المحولة 1 (33kV)' },
       { id: 'b33_4', name: 'قاطع المحولة 2 (33kV)' }
     ],
-    sectors: [
-      { id: 'sec1', name: 'القطاع الأول' },
-      { id: 'sec2', name: 'القطاع الثاني' },
-      { id: 'sec3', name: 'صيانة الشبكة' }
-    ],
-    technicians: [
-      { id: 't1', name: 'فني صيانة 1', role: 'فني', sectorId: 'sec1', phone: '' },
-      { id: 't2', name: 'ملاحظ فني 1', role: 'ملاحظ', sectorId: 'sec2', phone: '' }
-    ],
-    stationMaintOfficers: [
-      { id: 'sm_adnan',   name: 'عدنان أحمد عبد الخضر', phone: '07809230548' },
-      { id: 'sm_mustafa', name: 'مصطفى طالب',           phone: '07833072293' },
-      { id: 'sm_jassim',  name: 'جاسم محمد عباس',       phone: '07809230545' }
-    ],
-    /* === [MOD-12.6 START] Pre-populated Emergency Numbers & WhatsApp Group Link === */
+    sectors: [],
+    technicians: [],
+    stationMaintOfficers: [],
     emergencyDepts: [
-      {
-        id: 'em_control', name: 'السيطرة والاتصالات', builtIn: true,
-        contacts: [
-          { id: 'emc_ctrl_1', locked: true, name: 'السيطرة — خط 1', phone: '07833038382', note: 'السيطرة والاتصالات' },
-          { id: 'emc_ctrl_2', locked: true, name: 'السيطرة — خط 2', phone: '07833072244', note: 'السيطرة والاتصالات' },
-          { id: 'emc_ctrl_3', locked: true, name: 'السيطرة زين',        phone: '07889001109', note: 'السيطرة والاتصالات' }
-        ]
-      },
-      {
-        id: 'em_complaints', name: 'الشكاوى', builtIn: true,
-        contacts: [
-          { id: 'emc_comp_1', locked: false, name: 'الشكاوى', phone: '07833038637', note: 'استلام الشكاوى' }
-        ]
-      },
-      {
-        id: 'em_sectors', name: 'القطاعات وفنيو الصيانة', builtIn: true, syncTechs: true,
-        contacts: [
-          { id: 'emc_sec_1', locked: true, name: 'صيانة الصوب الكبير',       phone: '07837502076', note: 'قطاع الصوب الكبير' },
-          { id: 'emc_sec_2', locked: true, name: 'صيانة العسكري',            phone: '07837502075', note: 'قطاع العسكري' },
-          { id: 'emc_sec_3', locked: true, name: 'رافد مسؤول الصوب الكبير',  phone: '07833038525', note: 'مسؤول قطاع الصوب الكبير' },
-          { id: 'emc_sec_4', locked: true, name: 'حازم مسؤول العسكري',       phone: '07833038640', note: 'مسؤول قطاع العسكري' }
-        ]
-      },
+      { id: 'em_control', name: 'السيطرة والاتصالات', builtIn: true, contacts: [] },
+      { id: 'em_complaints', name: 'الشكاوى', builtIn: true, contacts: [] },
+      { id: 'em_sectors', name: 'القطاعات وفنيو الصيانة', builtIn: true, syncTechs: true, contacts: [] },
       { id: 'em_stations', name: 'شعبة صيانة المحطات', builtIn: true, hasDutyEngine: true, contacts: [] },
-      /* === [MOD-13.6 START] Pre-populated Cable Maintenance Contacts === */
-      {
-        id: 'em_cables', name: 'صيانة القابلوات', builtIn: true,
-        contacts: [
-          { id: 'emc_cab_1', locked: true, name: 'كامل شلال',  phone: '07833038618', note: 'مسؤول القابلوات' },
-          { id: 'emc_cab_2', locked: true, name: 'حسين رزاق',  phone: '07833072236', note: 'صيانة القابلوات' },
-          /* [MOD-62.5] */ { id: 'emc_cab_3', locked: true, name: 'حامد',       phone: '07833038376', note: 'صيانة القابلوات' },
-          { id: 'emc_cab_4', locked: true, name: 'سيد قتيبة',  phone: '07833038506', note: 'صيانة القابلوات' }
-        ]
-      },
-      /* === [MOD-13.6 END] === */
-      {
-        id: 'em_groups', name: 'مجموعات التواصل', builtIn: true,
-        contacts: [
-          { id: 'emc_grp_1', locked: true, name: 'مجموعة السيطرة والاتصالات', phone: 'https://chat.whatsapp.com/BKTZVxGdtHX9VwJbhevSHb?s=cl&p=i&iam=2', note: 'مجموعة واتساب' }
-        ]
-      }
+      { id: 'em_cables', name: 'صيانة القابلوات', builtIn: true, contacts: [] },
+      { id: 'em_groups', name: 'مجموعات التواصل', builtIn: true, contacts: [] }
     ],
-    /* === [MOD-12.6 END] === */
     deletedEmergencyPresetIds: [],
     deletedEmergencyDeptIds: [], /* [MOD-102.1] */
-    groupTimes: { g1: nowTime, g5: nowTime },
+    groupTimes: {},
+    /* === [MOD-121.1 END] === */
     historyRecords: [],
     faultRecords: [],
     customFaultReasons: { 'صيانة': [], 'Trip': [], 'خطورة': [] }
@@ -9492,21 +9604,33 @@ function normalizeState(parsed) {
     const defSecId = (parsed.sectors && parsed.sectors[0]) ? parsed.sectors[0].id : '';
     parsed.feeders.forEach(f => { if (typeof f.sectorId === 'undefined') f.sectorId = defSecId; });
   }
-  if (!parsed.uiPalette) parsed.uiPalette = 'navy';
+  /* [MOD-121.1 START] Respect Turnkey Clean Defaults, Light + Dark Silver Palette, and Always Preserve Critical Group */
+  if (!parsed.uiTheme || (parsed.uiTheme !== 'light' && parsed.uiTheme !== 'dark')) parsed.uiTheme = 'light';
+  if (!parsed.uiPalette) parsed.uiPalette = 'luxury_silver';
   if (!parsed.groupTimes) parsed.groupTimes = {};
+  if (!Array.isArray(parsed.groups)) parsed.groups = [];
+  if (!parsed.groups.some(g => g && g.id === 'critical')) {
+    parsed.groups.push({ id: 'critical', name: 'المجموعة الحرجة', shortName: 'الحرجة', color: '#000000', showInFooter: false });
+  }
+  if (!Array.isArray(parsed.feeders)) parsed.feeders = [];
+  if (!Array.isArray(parsed.operators)) parsed.operators = [];
   parsed.historyRecords = pruneOldHistory(parsed.historyRecords);
   parsed.faultRecords = pruneOldFaults(parsed.faultRecords);
   if (!Array.isArray(parsed.breakers33kv)) parsed.breakers33kv = def.breakers33kv;
-  if (!Array.isArray(parsed.sectors)) parsed.sectors = def.sectors;
-  if (!Array.isArray(parsed.technicians)) parsed.technicians = def.technicians;
+  if (!Array.isArray(parsed.sectors)) parsed.sectors = [];
+  if (!Array.isArray(parsed.technicians)) parsed.technicians = [];
   parsed.technicians.forEach(t => { if (typeof t.phone === 'undefined') t.phone = ''; });
-  if (!Array.isArray(parsed.stationMaintOfficers) || parsed.stationMaintOfficers.length < 3) parsed.stationMaintOfficers = def.stationMaintOfficers;
-  /* === [MOD-12.2 + MOD-12.6 START] Clean Station Name & Non-Destructive Emergency Seed Migration === */
+  if (!Array.isArray(parsed.stationMaintOfficers)) parsed.stationMaintOfficers = [];
   if (typeof parsed.stationTitle === 'string') {
-    parsed.stationTitle = parsed.stationTitle.trim().replace(/^(?:أحمال|احمال)\s+/, '').trim() || 'محطة الكفاءات الثانوية';
+    parsed.stationTitle = parsed.stationTitle.trim().replace(/^(?:أحمال|احمال)\s+/, '').trim();
   } else {
-    parsed.stationTitle = 'محطة الكفاءات الثانوية';
+    parsed.stationTitle = '';
   }
+  if (typeof parsed.setupCompleted === 'undefined') {
+    // Existing saved data or restored backup with station + feeders is treated as already configured
+    parsed.setupCompleted = Boolean(parsed.stationTitle && parsed.feeders.length > 0);
+  }
+  /* [MOD-121.1 END] */
   if (!Array.isArray(parsed.deletedEmergencyDeptIds)) parsed.deletedEmergencyDeptIds = []; /* [MOD-102.1] */
   if (!Array.isArray(parsed.emergencyDepts) || (parsed.emergencyDepts.length === 0 && parsed.deletedEmergencyDeptIds.length === 0)) {
     parsed.emergencyDepts = def.emergencyDepts;
@@ -11454,7 +11578,7 @@ function handleRestoreFile(file) {
       const norm = normalizeState(parsed && parsed.data ? parsed.data : parsed);
       if (!norm) { showToast('ملف النسخة الاحتياطية غير صالح'); return; }
       openConfirmModal('استعادة نسخة احتياطية', 'سيتم استبدال الإعدادات وسجل الأحمال والأعطال الحالي ببيانات النسخة الاحتياطية. هل تريد المتابعة؟', [
-        { label: 'نعم، استعادة النسخة', className: 'btn-primary', onClick: () => { gpRecordOperation('استعادة نسخة احتياطية', 'استبدال البيانات من ملف JSON'); state = norm; settingsDirty = false; settingsDraft = null; saveState(); applyUiTheme(); updateHomeAndHeader(); renderLoadsUI(); renderHistoryUI(); renderFaultsLogUI(); if (currentViewId === 'view-settings') { initSettingsDraft(); renderSettingsUI(); } showToast('تمت استعادة النسخة الاحتياطية'); } },
+        { label: 'نعم، استعادة النسخة', className: 'btn-primary', onClick: () => { norm.setupCompleted = true; state = norm; settingsDirty = false; settingsDraft = null; gpRecordOperation('استعادة نسخة احتياطية', 'استبدال البيانات من ملف JSON'); saveState(); try { const wiz = document.getElementById('gpFirstRunWizard'); if (wiz) wiz.classList.remove('open'); } catch (e) {} applyUiTheme(); updateHomeAndHeader(); renderLoadsUI(); renderHistoryUI(); renderFaultsLogUI(); if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); if (currentViewId === 'view-settings') { initSettingsDraft(); renderSettingsUI(); } showToast('تمت استعادة النسخة الاحتياطية بنجاح ✓'); } },
         { label: 'إلغاء', className: 'btn-soft' }
       ]);
     } catch (e) { showToast('تعذر قراءة ملف النسخة الاحتياطية'); }
@@ -11520,9 +11644,14 @@ function fallbackCopyText(txt) {
 // Week 1: Morning=Jassim, Evening=Adnan, Night=Mustafa
 // Week 2: Morning=Mustafa, Evening=Jassim, Night=Adnan
 function getStationMaintShiftsForDate(dateObj) {
+  const fallback = [
+    { id: 'sm_1', name: 'غير محدد', phone: '' },
+    { id: 'sm_2', name: 'غير محدد', phone: '' },
+    { id: 'sm_3', name: 'غير محدد', phone: '' }
+  ];
   const officers = (state.stationMaintOfficers && state.stationMaintOfficers.length >= 3)
     ? state.stationMaintOfficers
-    : getDefaultState().stationMaintOfficers;
+    : fallback;
   const [adnan, mustafa, jassim] = officers;
 
   // Use UTC midnight to avoid DST day-count drift
@@ -11607,7 +11736,7 @@ function renderDutyDayShifts(dateStr) {
       <div class="call-actions">
         <a class="btn btn-call" href="${buildTelHref(r.officer.phone)}">اتصال</a><button type="button" class="btn btn-soft btn-copy-num" onclick="copyPhoneToClipboard('${cleanPhoneDigits(r.officer.phone)}')" title="نسخ الرقم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg></button>
         <a class="btn btn-wa" href="${buildWhatsAppHref(r.officer.phone)}" target="_blank" rel="noopener noreferrer">واتساب</a>
-        <button type="button" class="btn btn-soft btn-sq" data-edit-duty-officer="${escapeHtml(r.officer.id || '')}" title="تعديل المناوب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+<!-- [MOD-121.1] Read-only in Emergency View -->
       </div>
     `;
     const editOffBtn = card.querySelector('[data-edit-duty-officer]');
@@ -11656,7 +11785,7 @@ function renderEmergencyUI() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'em-cat-btn' + (dept.id === activeEmergencyDeptId ? ' active' : '');
-    const totalCnt = (dept.contacts ? dept.contacts.length : 0) + (dept.syncTechs ? (state.technicians || []).filter(t => t.name && t.name.trim()).length : 0) + (dept.hasDutyEngine ? 3 : 0);
+    const totalCnt = (dept.contacts ? dept.contacts.length : 0) + (dept.syncTechs ? (state.technicians || []).filter(t => t.name && t.name.trim()).length : 0) + (dept.hasDutyEngine && (state.stationMaintOfficers || []).length >= 3 ? 3 : 0);
     btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(dept.name)}</span><span class="em-cat-count num">${totalCnt}</span>`;
     btn.addEventListener('click', () => {
       activeEmergencyDeptId = dept.id;
@@ -11675,12 +11804,15 @@ function renderEmergencyUI() {
     document.getElementById('emContactsList').innerHTML = '<div style="text-align:center;padding:22px 10px;color:var(--muted);font-size:0.86rem;">اختر القسم المطلوب من الأعلى لعرض أرقام الطوارئ والمجموعات.</div>';
     return;
   }
-  /* [MOD-99.1] Rule 7 Restored: Prevent adding/deleting technicians inside Emergency Numbers -> em_sectors */
-  if (addEmBtn) addEmBtn.style.display = activeDept.syncTechs ? 'none' : '';
+  /* [MOD-121.1 START] Emergency Numbers Screen is Strictly Read-Only (All Management in Settings Only) */
+  if (addEmBtn) addEmBtn.style.display = 'none';
+  const addEmDeptBtnEl = document.getElementById('addEmDeptBtn');
+  if (addEmDeptBtnEl) addEmDeptBtnEl.style.display = 'none';
 
-  // Toggle Live Duty Officer Panel for "صيانة المحطات ومسؤوليه"
+  // Toggle Live Duty Officer Panel only when 3 duty officers exist
   const dutyPanel = document.getElementById('stationMaintDutyPanel');
-  if (activeDept.hasDutyEngine) {
+  const hasOfficers = Array.isArray(state.stationMaintOfficers) && state.stationMaintOfficers.length >= 3;
+  if (activeDept.hasDutyEngine && hasOfficers) {
     dutyPanel.style.display = 'block';
     const live = getCurrentLiveStationDuty(new Date());
     document.getElementById('liveShiftLabel').textContent = `المناوب الآن • ${live.shiftLabel} (${live.shiftWindow})`;
@@ -11731,7 +11863,7 @@ function renderEmergencyUI() {
   contacts.forEach((c, idx) => {
     /* === [MOD-97.1 & MOD-97.7 START] Unlocked Editable & Deletable Contacts (Read-Only Techs in em_sectors) === */
     const isLink = /^https?:\/\//i.test(String(c.phone || '').trim());
-    const allowEditDel = !activeDept.syncTechs; /* [MOD-99.1] Rule 7 Restored */
+    const allowEditDel = false; /* [MOD-121.1] Read-only Emergency View — manage strictly in Settings */
     const card = document.createElement('div');
     card.className = 'contact-row-card';
     card.innerHTML = `
@@ -11892,7 +12024,7 @@ function promptAddEmergencyDept() {
 /* === [MOD-12.1 + MOD-12.2 START] Station Name & Auto Table Title Helpers === */
 function getCleanStationName(raw) {
   const s = String(raw !== undefined ? raw : (state && state.stationTitle ? state.stationTitle : 'محطة الكفاءات الثانوية')).trim();
-  return s.replace(/^(?:أحمال|احمال)\s+/, '').trim() || 'محطة الكفاءات الثانوية';
+  return s.replace(/^(?:أحمال|احمال)\s+/, '').trim() || 'المحطة الثانوية';
 }
 
 function getLoadsTableTitle(raw) {
@@ -12676,36 +12808,79 @@ function renderSettingsUI() {
     row.appendChild(inp); row.appendChild(delBtn); secList.appendChild(row);
   });
 
-  /* === [MOD-35.1 START] Sleek Slim 1-Line Strips for Technicians & Supervisors === */
+  /* === [MOD-121.1 START] Sector-Grouped Collapsible Staff Accordions with Edit & Delete === */
   const techList = document.getElementById('techsSettingsList'); techList.innerHTML = '';
-  if (!d.technicians || d.technicians.length === 0) {
+  if (!window.__gpOpenTechSectors) window.__gpOpenTechSectors = {};
+  const allTechs = d.technicians || [];
+  if (allTechs.length === 0) {
     techList.innerHTML = '<div style="text-align:center;padding:12px;color:var(--muted);font-size:0.82rem;">لا توجد أسماء مضافة بعد. اضغط «+ إضافة (فني / ملاحظ / مهندس)» بالأعلى.</div>';
-  }
-  (d.technicians || []).forEach((t, idx) => {
-    const strip = document.createElement('div');
-    strip.className = 'slim-strip-row';
-    const secObj = (d.sectors || []).find(s => s.id === t.sectorId);
-    const secName = secObj ? secObj.name : 'بدون قطاع';
-    const roleLabel = t.role || 'فني';
-    strip.innerHTML = `
-      <div class="slim-strip-main">
-        <div class="slim-strip-top">
-          <span class="slim-strip-name">${escapeHtml(t.name || 'بدون اسم')}</span>
-          <span class="slim-strip-pill">${escapeHtml(roleLabel)} • ${escapeHtml(secName)}</span>
-        </div>
-        ${t.phone ? `<div class="slim-strip-phone num">${escapeHtml(t.phone)}</div>` : ''}
-      </div>
-      <button type="button" class="btn btn-bad btn-sq slim-del-btn" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-    `;
-    strip.querySelector('.slim-del-btn').addEventListener('click', () => {
-      openConfirmModal('تأكيد حذف فني', `هل أنت متأكد من حذف «${t.name || 'هذا الفني'}»؟`, [
-        { label: 'نعم، حذف', className: 'btn-bad', onClick: () => { d.technicians.splice(idx, 1); markSettingsDirty(); renderSettingsUI(); showToast('تم حذف الفني (اضغط حفظ لتثبيت التعديل)'); } },
-        { label: 'إلغاء', className: 'btn-soft' }
-      ]);
+  } else {
+    const groupsMap = [];
+    const seenIds = new Set();
+    (d.sectors || []).forEach(sec => {
+      const members = [];
+      allTechs.forEach((t, idx) => { if (t.sectorId === sec.id) { members.push({ t, idx }); seenIds.add(idx); } });
+      if (members.length > 0) groupsMap.push({ id: sec.id, name: sec.name || 'قطاع بدون اسم', members });
     });
-    techList.appendChild(strip);
-  });
-  /* === [MOD-35.1 END] === */
+    const unassigned = [];
+    allTechs.forEach((t, idx) => { if (!seenIds.has(idx)) unassigned.push({ t, idx }); });
+    if (unassigned.length > 0) groupsMap.push({ id: '__unassigned__', name: 'أخرى / بدون قطاع محدد', members: unassigned });
+
+    groupsMap.forEach(grp => {
+      const acc = document.createElement('div');
+      acc.className = 'gp-sec-acc' + (window.__gpOpenTechSectors[grp.id] ? ' open' : '');
+      const hdrBtn = document.createElement('button');
+      hdrBtn.type = 'button';
+      hdrBtn.className = 'gp-sec-acc-head';
+      hdrBtn.innerHTML = `
+        <div class="gp-sec-acc-title">
+          <span>${escapeHtml(grp.name)}</span>
+          <span class="gp-sec-acc-count num">${grp.members.length}</span>
+        </div>
+        <svg class="gp-sec-acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      `;
+      const bodyEl = document.createElement('div');
+      bodyEl.className = 'gp-sec-acc-body';
+      hdrBtn.addEventListener('click', () => {
+        const isOpen = acc.classList.toggle('open');
+        window.__gpOpenTechSectors[grp.id] = isOpen;
+      });
+
+      grp.members.forEach(({ t, idx }) => {
+        const strip = document.createElement('div');
+        strip.className = 'slim-strip-row';
+        const roleLabel = t.role || 'فني';
+        strip.innerHTML = `
+          <div class="slim-strip-main">
+            <div class="slim-strip-top">
+              <span class="slim-strip-name">${escapeHtml(t.name || 'بدون اسم')}</span>
+              <span class="slim-strip-pill">${escapeHtml(roleLabel)}</span>
+            </div>
+            ${t.phone ? `<div class="slim-strip-phone num">${escapeHtml(t.phone)}</div>` : '<div class="slim-strip-phone" style="opacity:0.65;">بدون رقم هاتف</div>'}
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button type="button" class="btn btn-soft btn-sq slim-tech-edit-btn" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+            <button type="button" class="btn btn-bad btn-sq slim-del-btn" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+          </div>
+        `;
+        strip.querySelector('.slim-tech-edit-btn').addEventListener('click', () => {
+          if (typeof gpOpenEditTechnicianModal === 'function') gpOpenEditTechnicianModal(idx);
+        });
+        strip.querySelector('.slim-del-btn').addEventListener('click', () => {
+          openConfirmModal('تأكيد حذف كادر', `هل أنت متأكد من حذف «${t.name || 'هذا الشخص'}»؟`, [
+            { label: 'نعم، حذف', className: 'btn-bad', onClick: () => { d.technicians.splice(idx, 1); markSettingsDirty(); renderSettingsUI(); showToast('تم الحذف (اضغط حفظ لتثبيت التعديل)'); } },
+            { label: 'إلغاء', className: 'btn-soft' }
+          ]);
+        });
+        bodyEl.appendChild(strip);
+      });
+
+      acc.appendChild(hdrBtn);
+      acc.appendChild(bodyEl);
+      techList.appendChild(acc);
+    });
+  }
+  /* === [MOD-121.1 END] === */
 
   /* === [MOD-102.1 START] Render Emergency Numbers Cards Manager inside Settings === */
   if (typeof renderSettingsEmergencyManager === 'function') renderSettingsEmergencyManager();
@@ -12808,11 +12983,19 @@ function renderSettingsEmergencyManager() {
         const ph = document.getElementById('setEmEditPhone').value.trim();
         const nt = document.getElementById('setEmEditNote').value.trim();
         if (!nm || !ph) { showToast('يرجى إدخال الاسم ورقم الهاتف أو الرابط'); return; }
-        c.name = nm; c.phone = ph; c.note = nt;
-        backdrop.classList.remove('open');
-        markSettingsDirty();
-        renderSettingsEmergencyManager();
-        showToast('تم تعديل الرقم (اضغط حفظ لتثبيت التعديل)');
+        const doSaveEmEdit = () => {
+          c.name = nm; c.phone = ph; c.note = nt;
+          backdrop.classList.remove('open');
+          markSettingsDirty();
+          renderSettingsEmergencyManager();
+          showToast('تم تعديل الرقم (اضغط حفظ لتثبيت التعديل)');
+        };
+        if (typeof gpConfirmIfDuplicatePhone === 'function') {
+          backdrop.classList.remove('open');
+          gpConfirmIfDuplicatePhone(ph, nm, c.id || null, doSaveEmEdit);
+        } else {
+          doSaveEmEdit();
+        }
       });
       const cancelB = document.createElement('button'); cancelB.type = 'button'; cancelB.className = 'btn btn-soft'; cancelB.textContent = 'إلغاء';
       cancelB.addEventListener('click', () => backdrop.classList.remove('open'));
@@ -12941,12 +13124,20 @@ function renderSettingsEmergencyManager() {
         const ph = document.getElementById('setNewEmCPhone').value.trim();
         const nt = document.getElementById('setNewEmCNote').value.trim();
         if (!nm || !ph) { showToast('يرجى إدخال الاسم ورقم الهاتف أو الرابط'); return; }
-        if (!Array.isArray(dept.contacts)) dept.contacts = [];
-        dept.contacts.push({ id: 'emc_' + Date.now(), locked: false, name: nm, phone: ph, note: nt });
-        backdrop.classList.remove('open');
-        markSettingsDirty();
-        renderSettingsEmergencyManager();
-        showToast('تمت إضافة الرقم (اضغط حفظ لتثبيت التعديل)');
+        const doAddEmC = () => {
+          if (!Array.isArray(dept.contacts)) dept.contacts = [];
+          dept.contacts.push({ id: 'emc_' + Date.now(), locked: false, name: nm, phone: ph, note: nt });
+          backdrop.classList.remove('open');
+          markSettingsDirty();
+          renderSettingsEmergencyManager();
+          showToast('تمت إضافة الرقم (اضغط حفظ لتثبيت التعديل)');
+        };
+        if (typeof gpConfirmIfDuplicatePhone === 'function') {
+          backdrop.classList.remove('open');
+          gpConfirmIfDuplicatePhone(ph, nm, null, doAddEmC);
+        } else {
+          doAddEmC();
+        }
       });
       const cancelB = document.createElement('button'); cancelB.type = 'button'; cancelB.className = 'btn btn-soft'; cancelB.textContent = 'إلغاء';
       cancelB.addEventListener('click', () => backdrop.classList.remove('open'));
@@ -17136,12 +17327,21 @@ function gpInitV30Events() {
     const role = rSel ? rSel.value : 'فني';
     const sectorId = (sSel && sSel.value) ? sSel.value : ((settingsDraft.sectors && settingsDraft.sectors[0]) ? settingsDraft.sectors[0].id : 'sec1');
     const phone = (pInp ? pInp.value : '').trim();
-    settingsDraft.technicians.push({ id: uid('t'), name, role, sectorId, phone });
-    markSettingsDirty();
-    renderSettingsUI();
-    if (nInp) { nInp.value = ''; nInp.focus(); }
-    if (pInp) pInp.value = '';
-    showToast(`تمت إضافة «${name}» — الحقول جاهزة للتالي`);
+    const doAddTech = () => {
+      settingsDraft.technicians.push({ id: uid('t'), name, role, sectorId, phone });
+      if (!window.__gpOpenTechSectors) window.__gpOpenTechSectors = {};
+      window.__gpOpenTechSectors[sectorId || '__unassigned__'] = true;
+      markSettingsDirty();
+      renderSettingsUI();
+      if (nInp) { nInp.value = ''; nInp.focus(); }
+      if (pInp) pInp.value = '';
+      showToast(`تمت إضافة «${name}» — الحقول جاهزة للتالي`);
+    };
+    if (typeof gpConfirmIfDuplicatePhone === 'function') {
+      gpConfirmIfDuplicatePhone(phone, name, null, doAddTech);
+    } else {
+      doAddTech();
+    }
   });
 
   document.querySelectorAll('[data-wsurface]').forEach(btn => {
@@ -17629,9 +17829,13 @@ async function boot() {
   setTimeout(() => {
     _gpDismissSplash();
     setTimeout(() => {
-      gpMaybeShowFirstLaunchOnboarding();
-      checkAndPromptSavedDraft();
-      setTimeout(gpCheck24hBackupReminder, 1200);
+      if (typeof gpMaybeShowFirstRunWizard === 'function' && gpMaybeShowFirstRunWizard()) {
+        // Mandatory First-Run Setup Wizard is active; walkthrough & shift backup reminder run after completion
+      } else {
+        gpMaybeShowFirstLaunchOnboarding();
+        checkAndPromptSavedDraft();
+        setTimeout(() => { if (typeof gpCheckShiftBackupReminder === 'function') gpCheckShiftBackupReminder(); else gpCheck24hBackupReminder(); }, 1200);
+      }
       if (window.AndroidPrint && typeof window.AndroidPrint.hasNotificationPermission === 'function') {
         try {
           if (!localStorage.getItem('gp_notif_asked_v1') && !window.AndroidPrint.hasNotificationPermission()) {
@@ -22603,6 +22807,483 @@ async function gpRenderSheetToA4Canvases(modeClass) {
   return { canvases, pageDataUrls };
 }
 /* === [MOD-120.1 END] === */
+
+/* === [MOD-121.1 START] Duplicate Phone Guard, Edit Technician Modal, Mandatory First-Run Wizard, Crash-Proof Persistence & Per-Shift Backup Reminder === */
+function gpFindDuplicatePhoneOwner(rawPhone, excludeId) {
+  const raw = String(rawPhone || '').trim();
+  if (!raw || /^https?:\/\//i.test(raw)) return null;
+  const targetDigits = cleanPhoneDigits(raw).replace(/^\+/, '');
+  if (targetDigits.length < 7) return null;
+
+  const techSrc = (settingsDraft && Array.isArray(settingsDraft.technicians)) ? settingsDraft.technicians : (state.technicians || []);
+  for (let i = 0; i < techSrc.length; i++) {
+    const t = techSrc[i];
+    if (!t || (excludeId && t.id === excludeId)) continue;
+    const d = cleanPhoneDigits(t.phone || '').replace(/^\+/, '');
+    if (d && d === targetDigits) {
+      return { name: t.name || 'كادر بدون اسم', source: 'الكوادر (' + (t.role || 'فني') + ')' };
+    }
+  }
+  const emSrc = (settingsDraft && Array.isArray(settingsDraft.emergencyDepts)) ? settingsDraft.emergencyDepts : (state.emergencyDepts || []);
+  for (let i = 0; i < emSrc.length; i++) {
+    const dept = emSrc[i];
+    const contacts = (dept && Array.isArray(dept.contacts)) ? dept.contacts : [];
+    for (let j = 0; j < contacts.length; j++) {
+      const c = contacts[j];
+      if (!c || (excludeId && c.id === excludeId)) continue;
+      if (/^https?:\/\//i.test(String(c.phone || '').trim())) continue;
+      const d = cleanPhoneDigits(c.phone || '').replace(/^\+/, '');
+      if (d && d === targetDigits) {
+        return { name: c.name || 'جهة اتصال', source: 'أرقام الطوارئ (' + (dept.name || '') + ')' };
+      }
+    }
+  }
+  return null;
+}
+
+function gpConfirmIfDuplicatePhone(rawPhone, newName, excludeId, onProceed) {
+  const dup = gpFindDuplicatePhoneOwner(rawPhone, excludeId);
+  if (!dup) {
+    if (typeof onProceed === 'function') onProceed();
+    return;
+  }
+  openConfirmModal(
+    'تنبيه: رقم هاتف مكرر',
+    `رقم الهاتف (${String(rawPhone).trim()}) مُسجّل مسبقاً باسم «${dup.name}» في ${dup.source}. هل تريد الاستمرار بحفظه أم التراجع؟`,
+    [
+      { label: 'استمرار', className: 'btn-primary', onClick: () => { if (typeof onProceed === 'function') onProceed(); } },
+      { label: 'تراجع', className: 'btn-soft' }
+    ]
+  );
+}
+
+function gpOpenEditTechnicianModal(techIdx) {
+  if (!settingsDraft) initSettingsDraft();
+  const d = settingsDraft;
+  const t = (d.technicians || [])[techIdx];
+  if (!t) return;
+  const secOptions = (d.sectors || []).map(s =>
+    `<option value="${escapeHtml(s.id)}" ${s.id === t.sectorId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
+  ).join('') || '<option value="">بدون قطاع</option>';
+
+  const backdrop = document.getElementById('confirmModal');
+  document.getElementById('confirmModalTitle').textContent = 'تعديل بيانات الكادر';
+  document.getElementById('confirmModalMsg').innerHTML = `
+    <div class="field"><label>الاسم</label><input type="text" id="gpEditTechName" class="input" value="${escapeHtml(t.name || '')}"></div>
+    <div class="field"><label>الصفة</label>
+      <select id="gpEditTechRole" class="select">
+        <option value="فني" ${(t.role || 'فني') === 'فني' ? 'selected' : ''}>فني</option>
+        <option value="ملاحظ" ${t.role === 'ملاحظ' ? 'selected' : ''}>ملاحظ</option>
+        <option value="مهندس" ${t.role === 'مهندس' ? 'selected' : ''}>مهندس</option>
+      </select>
+    </div>
+    <div class="field"><label>القطاع</label><select id="gpEditTechSector" class="select">${secOptions}</select></div>
+    <div class="field" style="margin-bottom:0;"><label>رقم الهاتف</label><input type="tel" id="gpEditTechPhone" class="input num" value="${escapeHtml(t.phone || '')}" placeholder="078XXXXXXXX"></div>
+  `;
+  const actEl = document.getElementById('confirmModalActions');
+  actEl.innerHTML = '';
+  const saveB = document.createElement('button');
+  saveB.type = 'button';
+  saveB.className = 'btn btn-primary';
+  saveB.textContent = 'حفظ التعديل';
+  saveB.addEventListener('click', () => {
+    const nn = (document.getElementById('gpEditTechName').value || '').trim();
+    const nr = (document.getElementById('gpEditTechRole').value || 'فني').trim();
+    const ns = (document.getElementById('gpEditTechSector').value || '').trim();
+    const np = (document.getElementById('gpEditTechPhone').value || '').trim();
+    if (!nn) { showToast('يرجى كتابة الاسم'); return; }
+    backdrop.classList.remove('open');
+    const applyEdit = () => {
+      t.name = nn;
+      t.role = nr;
+      t.sectorId = ns;
+      t.phone = np;
+      if (!window.__gpOpenTechSectors) window.__gpOpenTechSectors = {};
+      window.__gpOpenTechSectors[ns || '__unassigned__'] = true;
+      markSettingsDirty();
+      renderSettingsUI();
+      showToast('تم تعديل البيانات (اضغط حفظ لتثبيت التعديل)');
+    };
+    gpConfirmIfDuplicatePhone(np, nn, t.id || null, applyEdit);
+  });
+  const cancelB = document.createElement('button');
+  cancelB.type = 'button';
+  cancelB.className = 'btn btn-soft';
+  cancelB.textContent = 'إلغاء';
+  cancelB.addEventListener('click', () => backdrop.classList.remove('open'));
+  actEl.appendChild(saveB);
+  actEl.appendChild(cancelB);
+  backdrop.classList.add('open');
+}
+
+// === Mandatory First-Run Setup Wizard ===
+const GP_WIZ_GROUP_COLORS = ['#982330', '#1E40AF', '#15803D', '#9333EA', '#0F6B70', '#B45309', '#BE123C', '#0369A1'];
+window.__gpWizData = {
+  step: 0,
+  stationTitle: '',
+  operators: [],
+  sectors: [],
+  groups: [],
+  feeders: [],
+  backupExported: false
+};
+
+function gpMaybeShowFirstRunWizard() {
+  if (state && state.setupCompleted) return false;
+  const wiz = document.getElementById('gpFirstRunWizard');
+  if (!wiz) return false;
+  window.__gpWizData = {
+    step: 0,
+    stationTitle: (state.stationTitle || '').trim(),
+    operators: Array.isArray(state.operators) ? [...state.operators] : [],
+    sectors: Array.isArray(state.sectors) ? state.sectors.map(s => ({ ...s })) : [],
+    groups: Array.isArray(state.groups) ? state.groups.filter(g => g && g.id !== 'critical').map(g => ({ ...g })) : [],
+    feeders: Array.isArray(state.feeders) ? state.feeders.map(f => ({ ...f })) : [],
+    backupExported: false
+  };
+  gpRenderFirstRunWizard();
+  wiz.classList.add('open');
+  return true;
+}
+
+function gpRenderFirstRunWizard() {
+  const host = document.getElementById('gpWizCardBody');
+  if (!host) return;
+  const w = window.__gpWizData;
+
+  if (w.step === 0) {
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">التشغيل الأول • GridPulse</div>
+        <h2 class="gp-wiz-title">أهلاً بك في GridPulse</h2>
+        <p class="gp-wiz-sub">اختر «البدء من جديد» لإدخال بيانات محطتك خطوة بخطوة، أو «استعادة نسخة احتياطية» لاسترجاع بياناتك الجاهزة فوراً.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-primary" id="gpWizStartFreshBtn" style="width:100%;padding:13px;">البدء من جديد (إعداد المحطة)</button>
+        <button type="button" class="btn btn-rail" id="gpWizRestoreBtn" style="width:100%;padding:13px;">استعادة نسخة احتياطية</button>
+      </div>
+    `;
+    document.getElementById('gpWizStartFreshBtn').addEventListener('click', () => { w.step = 1; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizRestoreBtn').addEventListener('click', () => { triggerImportBackup(); });
+    return;
+  }
+
+  if (w.step === 1) {
+    const opsListHtml = w.operators.length
+      ? w.operators.map((op, i) => `<div class="gp-wiz-item"><span>${escapeHtml(op)}</span><button type="button" class="btn btn-bad btn-sq" data-wiz-del-op="${i}" style="width:30px;height:30px;">×</button></div>`).join('')
+      : '<div style="text-align:center;color:var(--muted);font-size:0.82rem;padding:8px;">أضف اسم مشغل (مراقب) واحد على الأقل</div>';
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">الخطوة 1 من 4</div>
+        <h2 class="gp-wiz-title">اسم المحطة وأسماء المشغلين</h2>
+        <p class="gp-wiz-sub">أدخل اسم المحطة الثانوية وأسماء المشغلين (المراقبين) المناوبين فيها.</p>
+      </div>
+      <div class="field">
+        <label>اسم المحطة الثانوية</label>
+        <input type="text" id="gpWizStationInp" class="input" value="${escapeHtml(w.stationTitle)}" placeholder="مثال: محطة الكفاءات الثانوية">
+      </div>
+      <div class="field" style="margin-bottom:6px;">
+        <label>إضافة اسم مشغل (مراقب)</label>
+        <div class="gp-wiz-add-row">
+          <input type="text" id="gpWizOpInp" class="input" placeholder="اكتب اسم المشغل..." style="flex:1;">
+          <button type="button" class="btn btn-primary btn-sm" id="gpWizAddOpBtn">+ إضافة</button>
+        </div>
+      </div>
+      <div class="gp-wiz-list">${opsListHtml}</div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-soft" id="gpWizBack0">رجوع</button>
+        <button type="button" class="btn btn-primary" id="gpWizNext2">التالي</button>
+      </div>
+    `;
+    const stInp = document.getElementById('gpWizStationInp');
+    stInp.addEventListener('input', () => { w.stationTitle = stInp.value; });
+    const addOp = () => {
+      w.stationTitle = stInp.value;
+      const inp = document.getElementById('gpWizOpInp');
+      const val = (inp.value || '').trim();
+      if (!val) { showToast('اكتب اسم المشغل أولاً'); return; }
+      w.operators.push(val);
+      gpRenderFirstRunWizard();
+      const nextInp = document.getElementById('gpWizOpInp');
+      if (nextInp) nextInp.focus();
+    };
+    document.getElementById('gpWizAddOpBtn').addEventListener('click', addOp);
+    document.getElementById('gpWizOpInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addOp(); } });
+    host.querySelectorAll('[data-wiz-del-op]').forEach(b => b.addEventListener('click', () => {
+      w.stationTitle = stInp.value;
+      w.operators.splice(Number(b.dataset.wizDelOp), 1);
+      gpRenderFirstRunWizard();
+    }));
+    document.getElementById('gpWizBack0').addEventListener('click', () => { w.stationTitle = stInp.value; w.step = 0; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizNext2').addEventListener('click', () => {
+      w.stationTitle = (stInp.value || '').trim();
+      if (!w.stationTitle) { showToast('يرجى كتابة اسم المحطة أولاً'); stInp.focus(); return; }
+      if (w.operators.length === 0) { showToast('يرجى إضافة اسم مشغل واحد على الأقل'); return; }
+      w.step = 2;
+      gpRenderFirstRunWizard();
+    });
+    return;
+  }
+
+  if (w.step === 2) {
+    const secHtml = w.sectors.length
+      ? w.sectors.map((s, i) => `<div class="gp-wiz-item"><span>${escapeHtml(s.name)}</span><button type="button" class="btn btn-bad btn-sq" data-wiz-del-sec="${i}" style="width:30px;height:30px;">×</button></div>`).join('')
+      : '<div style="text-align:center;color:var(--muted);font-size:0.82rem;padding:8px;">أضف قطاعاً واحداً على الأقل</div>';
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">الخطوة 2 من 4</div>
+        <h2 class="gp-wiz-title">إدراج أسماء القطاعات</h2>
+        <p class="gp-wiz-sub">أضف أسماء قطاعات الصيانة المرتبطة بالمحطة.</p>
+      </div>
+      <div class="gp-wiz-add-row">
+        <input type="text" id="gpWizSecInp" class="input" placeholder="مثال: قطاع الصوب الكبير..." style="flex:1;">
+        <button type="button" class="btn btn-primary btn-sm" id="gpWizAddSecBtn">+ إضافة</button>
+      </div>
+      <div class="gp-wiz-list">${secHtml}</div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-soft" id="gpWizBack1">السابق</button>
+        <button type="button" class="btn btn-primary" id="gpWizNext3">التالي</button>
+      </div>
+    `;
+    const addSec = () => {
+      const inp = document.getElementById('gpWizSecInp');
+      const val = (inp.value || '').trim();
+      if (!val) { showToast('اكتب اسم القطاع أولاً'); return; }
+      w.sectors.push({ id: uid('sec'), name: val });
+      gpRenderFirstRunWizard();
+      const nextInp = document.getElementById('gpWizSecInp');
+      if (nextInp) nextInp.focus();
+    };
+    document.getElementById('gpWizAddSecBtn').addEventListener('click', addSec);
+    document.getElementById('gpWizSecInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addSec(); } });
+    host.querySelectorAll('[data-wiz-del-sec]').forEach(b => b.addEventListener('click', () => {
+      w.sectors.splice(Number(b.dataset.wizDelSec), 1);
+      gpRenderFirstRunWizard();
+    }));
+    document.getElementById('gpWizBack1').addEventListener('click', () => { w.step = 1; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizNext3').addEventListener('click', () => {
+      if (w.sectors.length === 0) { showToast('يرجى إضافة قطاع واحد على الأقل'); return; }
+      w.step = 3;
+      gpRenderFirstRunWizard();
+    });
+    return;
+  }
+
+  if (w.step === 3) {
+    const grpHtml = w.groups.length
+      ? w.groups.map((g, i) => `<div class="gp-wiz-item"><span style="display:flex;align-items:center;gap:8px;"><span style="width:12px;height:12px;border-radius:50%;background:${g.color};display:inline-block;"></span>${escapeHtml(g.name)}</span><button type="button" class="btn btn-bad btn-sq" data-wiz-del-grp="${i}" style="width:30px;height:30px;">×</button></div>`).join('')
+      : '<div style="text-align:center;color:var(--muted);font-size:0.82rem;padding:8px;">أضف مجموعة واحدة على الأقل (مثل: المجموعة الأولى، المجموعة الثانية...)</div>';
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">الخطوة 3 من 4</div>
+        <h2 class="gp-wiz-title">إدراج أسماء المجموعات</h2>
+        <p class="gp-wiz-sub">أضف مجموعات القطع والتشغيل الخاصة بالمحطة.</p>
+      </div>
+      <div class="gp-wiz-note">ملاحظة: «المجموعة الحرجة» مُدرجة افتراضياً داخل التطبيق ولا حاجة لإضافتها هنا.</div>
+      <div class="gp-wiz-add-row">
+        <input type="text" id="gpWizGrpInp" class="input" placeholder="مثال: المجموعة الأولى..." style="flex:1;">
+        <button type="button" class="btn btn-primary btn-sm" id="gpWizAddGrpBtn">+ إضافة</button>
+      </div>
+      <div class="gp-wiz-list">${grpHtml}</div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-soft" id="gpWizBack2">السابق</button>
+        <button type="button" class="btn btn-primary" id="gpWizNext4">التالي</button>
+      </div>
+    `;
+    const addGrp = () => {
+      const inp = document.getElementById('gpWizGrpInp');
+      const val = (inp.value || '').trim();
+      if (!val) { showToast('اكتب اسم المجموعة أولاً'); return; }
+      const shortN = val.replace(/^المجموعة\s+/, '').trim() || val;
+      const color = GP_WIZ_GROUP_COLORS[w.groups.length % GP_WIZ_GROUP_COLORS.length];
+      w.groups.push({ id: uid('g'), name: val, shortName: shortN, color, showInFooter: true });
+      gpRenderFirstRunWizard();
+      const nextInp = document.getElementById('gpWizGrpInp');
+      if (nextInp) nextInp.focus();
+    };
+    document.getElementById('gpWizAddGrpBtn').addEventListener('click', addGrp);
+    document.getElementById('gpWizGrpInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addGrp(); } });
+    host.querySelectorAll('[data-wiz-del-grp]').forEach(b => b.addEventListener('click', () => {
+      const rem = w.groups.splice(Number(b.dataset.wizDelGrp), 1)[0];
+      if (rem) w.feeders.forEach(f => { if (f.groupId === rem.id) f.groupId = 'critical'; });
+      gpRenderFirstRunWizard();
+    }));
+    document.getElementById('gpWizBack2').addEventListener('click', () => { w.step = 2; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizNext4').addEventListener('click', () => {
+      if (w.groups.length === 0) { showToast('يرجى إضافة مجموعة واحدة على الأقل'); return; }
+      w.step = 4;
+      gpRenderFirstRunWizard();
+    });
+    return;
+  }
+
+  if (w.step === 4) {
+    const allGroupsForSel = [
+      ...w.groups,
+      { id: 'critical', name: 'المجموعة الحرجة', color: '#000000' }
+    ];
+    const grpOpts = allGroupsForSel.map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('');
+    const findGrpName = (gid) => {
+      const found = allGroupsForSel.find(g => g.id === gid);
+      return found ? found.name : 'المجموعة الحرجة';
+    };
+    const fdrHtml = w.feeders.length
+      ? w.feeders.map((f, i) => `<div class="gp-wiz-item"><span>${escapeHtml(f.name)} <span class="slim-strip-pill">${escapeHtml(findGrpName(f.groupId))}</span></span><button type="button" class="btn btn-bad btn-sq" data-wiz-del-fdr="${i}" style="width:30px;height:30px;">×</button></div>`).join('')
+      : '<div style="text-align:center;color:var(--muted);font-size:0.82rem;padding:8px;">أضف مغذياً واحداً على الأقل واربطه بمجموعته</div>';
+
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">الخطوة 4 من 4</div>
+        <h2 class="gp-wiz-title">إدراج المغذيات وربطها بالمجموعات</h2>
+        <p class="gp-wiz-sub">أضف مغذيات المحطة واختر المجموعة التابعة لكل مغذي (بما فيها المجموعة الحرجة).</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;">
+        <input type="text" id="gpWizFdrInp" class="input" placeholder="اسم المغذي...">
+        <div class="gp-wiz-add-row" style="margin-bottom:0;">
+          <select id="gpWizFdrGrpSel" class="select" style="flex:1;">${grpOpts}</select>
+          <button type="button" class="btn btn-primary btn-sm" id="gpWizAddFdrBtn">+ إضافة</button>
+        </div>
+      </div>
+      <div class="gp-wiz-list">${fdrHtml}</div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-soft" id="gpWizBack3">السابق</button>
+        <button type="button" class="btn btn-primary" id="gpWizFinishBtn">حفظ البيانات والمتابعة</button>
+      </div>
+    `;
+    const addFdr = () => {
+      const inp = document.getElementById('gpWizFdrInp');
+      const sel = document.getElementById('gpWizFdrGrpSel');
+      const val = (inp.value || '').trim();
+      if (!val) { showToast('اكتب اسم المغذي أولاً'); return; }
+      const gid = sel ? sel.value : 'critical';
+      const defSecId = w.sectors[0] ? w.sectors[0].id : '';
+      w.feeders.push({ id: uid('f'), name: val, groupId: gid, sectorId: defSecId, load: '' });
+      gpRenderFirstRunWizard();
+      const nextInp = document.getElementById('gpWizFdrInp');
+      if (nextInp) nextInp.focus();
+    };
+    document.getElementById('gpWizAddFdrBtn').addEventListener('click', addFdr);
+    document.getElementById('gpWizFdrInp').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addFdr(); } });
+    host.querySelectorAll('[data-wiz-del-fdr]').forEach(b => b.addEventListener('click', () => {
+      w.feeders.splice(Number(b.dataset.wizDelFdr), 1);
+      gpRenderFirstRunWizard();
+    }));
+    document.getElementById('gpWizBack3').addEventListener('click', () => { w.step = 3; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizFinishBtn').addEventListener('click', () => {
+      if (w.feeders.length === 0) { showToast('يرجى إضافة مغذي واحد على الأقل'); return; }
+      // Commit all wizard data to state immediately
+      state.stationTitle = w.stationTitle;
+      state.operators = [...w.operators];
+      state.sectors = w.sectors.map(s => ({ ...s }));
+      state.groups = [
+        ...w.groups.map(g => ({ ...g })),
+        { id: 'critical', name: 'المجموعة الحرجة', shortName: 'الحرجة', color: '#000000', showInFooter: false }
+      ];
+      state.feeders = w.feeders.map(f => ({ ...f }));
+      state.setupCompleted = true;
+      state.onboardingV30Done = false;
+      saveState();
+      updateHomeAndHeader();
+      renderLoadsUI();
+      if (typeof renderEmergencyUI === 'function') renderEmergencyUI();
+      w.step = 5;
+      gpRenderFirstRunWizard();
+    });
+    return;
+  }
+
+  if (w.step === 5) {
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">الخطوة الأخيرة • حماية البيانات</div>
+        <h2 class="gp-wiz-title">تصدير نسخة احتياطية الآن</h2>
+        <p class="gp-wiz-sub">تم حفظ بيانات محطتك بنجاح! لضمان عدم فقدان الإعدادات عند تغيير الهاتف أو حذف التطبيق، يرجى تصدير نسخة احتياطية الآن قبل الدخول.</p>
+      </div>
+      <div class="gp-wiz-note">هذه النسخة الاحتياطية تشمل اسم المحطة والمشغلين والقطاعات والمجموعات والمغذيات وكافة البيانات.</div>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px;">
+        <button type="button" class="btn btn-primary" id="gpWizExportBkBtn" style="width:100%;padding:13px;">تصدير نسخة احتياطية الآن</button>
+        <button type="button" class="btn btn-rail" id="gpWizEnterAppBtn" style="width:100%;padding:12px;${w.backupExported ? '' : 'opacity:0.55;'}" ${w.backupExported ? '' : 'disabled'}>متابعة لعرض مزايا التطبيق</button>
+      </div>
+    `;
+    document.getElementById('gpWizExportBkBtn').addEventListener('click', async () => {
+      try { await exportFullBackup(); } catch (e) {}
+      w.backupExported = true;
+      gpRenderFirstRunWizard();
+    });
+    document.getElementById('gpWizEnterAppBtn').addEventListener('click', () => {
+      const wiz = document.getElementById('gpFirstRunWizard');
+      if (wiz) wiz.classList.remove('open');
+      // Show App Features Walkthrough right after wizard completion
+      const ov = document.getElementById('gpOnboardingOverlay');
+      if (ov && typeof gpShowOnboardingSlide === 'function') {
+        gpShowOnboardingSlide(0);
+        ov.classList.add('open');
+      }
+    });
+  }
+}
+
+// === Req 11: Strict Crash-Proof Persistence Across Android, iPhone & Desktop ===
+(function initStrictCrashProofPersistence121() {
+  // Request persistent storage to protect iOS PWA / Android / Desktop storage from eviction
+  try {
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch (e) {}
+
+  const emergencyFlush = () => {
+    try {
+      if (typeof state !== 'undefined' && state) {
+        saveState(true);
+      }
+    } catch (e) {}
+  };
+
+  window.addEventListener('pagehide', emergencyFlush, { capture: true });
+  window.addEventListener('beforeunload', emergencyFlush, { capture: true });
+  window.addEventListener('blur', emergencyFlush, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') emergencyFlush();
+  });
+})();
+
+// === Req 12: Per-Shift Backup Reminder ===
+function gpGetCurrentShiftKey(now = new Date()) {
+  const h = now.getHours();
+  const d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  let key = 'night';
+  if (h >= 8 && h < 14) key = 'morning';
+  else if (h >= 14 && h < 20) key = 'evening';
+  else if (h < 8) d.setDate(d.getDate() - 1);
+  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}_${key}`;
+}
+
+function gpCheckShiftBackupReminder() {
+  if (!state || !state.setupCompleted) return;
+  const wiz = document.getElementById('gpFirstRunWizard');
+  if (wiz && wiz.classList.contains('open')) return;
+
+  const shiftKey = gpGetCurrentShiftKey(new Date());
+  const lastPromptShift = localStorage.getItem('gp_shift_bk_prompt_key') || '';
+  if (lastPromptShift === shiftKey) return;
+
+  const lastBk = Number(state.lastBackupTs || 0);
+  const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
+  if (lastBk > 0 && (Date.now() - lastBk) < SIX_HOURS_MS) return;
+
+  try { localStorage.setItem('gp_shift_bk_prompt_key', shiftKey); } catch (e) {}
+  openConfirmModal(
+    'تذكير بالنسخ الاحتياطي (فترة المناوبة)',
+    'حفاظاً على بيانات المحطة والسجلات خلال فترة المناوبة الحالية، يُنصح بأخذ نسخة احتياطية الآن. هل تريد تصدير نسخة احتياطية؟',
+    [
+      { label: 'تصدير نسخة الآن', className: 'btn-primary', onClick: () => exportFullBackup() },
+      { label: 'لاحقاً', className: 'btn-soft' }
+    ]
+  );
+}
+setInterval(() => { try { gpCheckShiftBackupReminder(); } catch (e) {} }, 15 * 60 * 1000);
+/* === [MOD-121.1 END] === */
 
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
