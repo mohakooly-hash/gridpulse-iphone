@@ -280,10 +280,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GridPulse">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <meta name="theme-color" content="#14213D">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="./icon-180.png">
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -7811,8 +7814,6 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 }
 /* === [MOD-131.1 + MOD-131.2 END] === */
 </style>
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 </head>
 <body>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Global Background Watermark & Bottom Metadata -->
@@ -12518,13 +12519,6 @@ ${gpBuildHollowWatermarkHtml()}
   <tfoot><tr><td><div class="a4-page-margin-bot"></div></td></tr></tfoot>
   <tbody><tr><td><div class="a4-page-shell">${inner.replace(/<img class="a4-watermark-logo"[^>]*>/g, '')}</div></td></tr></tbody>
 </table>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function(){});
-  });
-}
-</script>
 </body></html>`;
 }
 /* === [MOD-56.1 + MOD-56.2 END] === */
@@ -26672,6 +26666,8 @@ setInterval(() => { try { gpCheckShiftBackupReminder(); } catch (e) {} }, 15 * 6
 /* === [MOD-121.1 END] === */
 
 
+
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
 </script>
 
 
