@@ -6659,6 +6659,196 @@ html[data-theme="light"] .fs-qa-answer {
 .topbar { padding-top: 8px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: #0B1120 !important; border-bottom: 1px solid rgba(245, 215, 127, 0.24) !important; }
 #topViewTitle { color: #F8FAFC !important; opacity: 1 !important; filter: none !important; }
 #headerStationSub { color: #CBD5E1 !important; opacity: 1 !important; filter: none !important; }
+
+
+/* === [MOD-117.1 START] iOS Long-Press Image Save & Fullscreen Report Preview Modal === */
+#saveSheetPreviewImg,
+#mobilePreviewImg,
+.allow-ios-callout {
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: auto !important;
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+#gpIosReportPreviewModal {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 99995 !important;
+  background: #0F172A !important;
+  display: flex !important;
+  flex-direction: column !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease !important;
+}
+#gpIosReportPreviewModal.open {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+.gp-ios-rep-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+  background: #0B1324;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  color: #F8FAFC;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.gp-ios-rep-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #F8FAFC;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 45vw;
+}
+.gp-ios-rep-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gp-ios-rep-frame-wrap {
+  flex: 1 1 auto;
+  background: #E2E8F0;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 10px;
+}
+#gpIosReportFrame {
+  width: 100%;
+  height: 100%;
+  min-height: 75vh;
+  border: 0;
+  border-radius: 10px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.22);
+}
+@media print {
+  #gpIosReportPreviewModal,
+  #gpIosFileExportModal {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+/* === [MOD-117.1 END] === */
+/* === [MOD-119.1 START] Fixed iPhone @media print Pagination, Complete A4 Print Styles & Crisp A4 Preview Pages === */
+.gp-ios-rep-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 0 18px;
+}
+.gp-ios-rep-page-card {
+  width: 100%;
+  max-width: 720px;
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+}
+.gp-ios-rep-page-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  -webkit-touch-callout: default !important;
+  -webkit-user-select: auto !important;
+  user-select: auto !important;
+  pointer-events: auto !important;
+}
+.gp-ios-rep-page-badge {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+  padding: 5px 8px;
+  background: #F1F5F9;
+  border-top: 1px solid #CBD5E1;
+}
+@media print {
+  html, body {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+  body.print-mode-faults #faultsA4PrintSheet,
+  body.print-mode-cut #faultsA4PrintSheet,
+  body.print-mode-loads-history #faultsA4PrintSheet {
+    display: block !important;
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 8mm 8mm !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  body.print-mode-table > *:not(#faultsA4PrintSheet) {
+    display: none !important;
+  }
+  body.print-mode-table #faultsA4PrintSheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    padding: 6mm !important;
+    background: #FFFFFF !important;
+    text-align: center !important;
+  }
+  body.print-mode-table #faultsA4PrintSheet img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+  #faultsA4PrintSheet .a4-content-wrap { position: relative !important; z-index: 1 !important; width: 100% !important; }
+  #faultsA4PrintSheet .a4-header {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+    gap: 10px !important;
+    border-bottom: 2.5px solid #0F1D3A !important;
+    padding-bottom: 10px !important;
+    margin-bottom: 12px !important;
+  }
+  #faultsA4PrintSheet .a4-hdr-right { text-align: right !important; font-size: 11px !important; font-weight: 800 !important; color: #0F1D3A !important; line-height: 1.5 !important; }
+  #faultsA4PrintSheet .a4-hdr-center { text-align: center !important; }
+  #faultsA4PrintSheet .a4-hdr-station { font-size: 20px !important; font-weight: 900 !important; color: #0F1D3A !important; line-height: 1.25 !important; }
+  #faultsA4PrintSheet .a4-hdr-doc-title { font-size: 12px !important; font-weight: 800 !important; color: #334155 !important; margin-top: 3px !important; }
+  #faultsA4PrintSheet .a4-hdr-left { display: flex !important; justify-content: flex-end !important; align-items: center !important; }
+  #faultsA4PrintSheet .a4-logo { width: 52px !important; height: 52px !important; object-fit: contain !important; }
+  #faultsA4PrintSheet .a4-sec-bar {
+    display: flex !important; align-items: center !important; justify-content: center !important; text-align: center !important;
+    margin: 12px 0 6px !important; padding: 6px 12px !important; border-radius: 8px !important;
+    background: #F1F5F9 !important; border-right: 4px solid #0F1D3A !important;
+    font-size: 12.5px !important; font-weight: 900 !important; color: #0F1D3A !important;
+    page-break-after: avoid !important; break-after: avoid !important;
+  }
+  #faultsA4PrintSheet .a4-sec-bar.is-cut { border-right-color: #0284C7 !important; background: #F0F9FF !important; color: #0369A1 !important; }
+  #faultsA4PrintSheet .a4-sec-bar.is-maint { border-right-color: #D97706 !important; background: #FFFBEB !important; color: #92400E !important; }
+  #faultsA4PrintSheet .a4-sec-bar.is-loads { border-right-color: #059669 !important; background: #ECFDF5 !important; color: #065F46 !important; }
+  #faultsA4PrintSheet .a4-sec-block { margin-bottom: 12px !important; }
+  #faultsA4PrintSheet .a4-pill { display: inline-block !important; padding: 2px 6px !important; border-radius: 999px !important; font-size: 9px !important; font-weight: 700 !important; }
+  #faultsA4PrintSheet .a4-pill-off { background: #FFE4E6 !important; color: #BE123C !important; }
+  #faultsA4PrintSheet .a4-pill-on { background: #DCFCE7 !important; color: #15803D !important; }
+  #faultsA4PrintSheet .a4-pill-warn { background: #FEF3C7 !important; color: #B45309 !important; }
+  #faultsA4PrintSheet .a4-pill-info { background: #E0F2FE !important; color: #0369A1 !important; }
+  #faultsA4PrintSheet .a4-feeder-chip { display: inline-block !important; background: #F1F5F9 !important; border: 1px solid #CBD5E1 !important; border-radius: 5px !important; padding: 1px 5px !important; margin: 1px 2px !important; font-size: 9px !important; }
+  #faultsA4PrintSheet .a4-cut-9col th, #faultsA4PrintSheet .a4-cut-9col td { white-space: nowrap !important; font-size: 9.5px !important; padding: 4px 2px !important; }
+  #gpIosHiddenPrintFrame { display: none !important; }
+}
+/* === [MOD-119.1 END] === */
 </style>
 </head>
 <body>
@@ -6667,7 +6857,7 @@ html[data-theme="light"] .fs-qa-answer {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v110</span>
+  <span id="gpFooterAppVersion">© GridPulse v12.0</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -7117,7 +7307,7 @@ html[data-theme="light"] .fs-qa-answer {
         <h2 class="card-title"><span>تسجيل صيانة أو عطل جديد</span></h2>
       </div>
 
-      <div class="field">
+      <div class="field" id="maintFeederSelectField">
         <label for="maintFeederSelect">المغذي (11kV) أو القاطع (33kV)</label>
         <select id="maintFeederSelect" class="select"></select>
       </div>
@@ -7128,7 +7318,7 @@ html[data-theme="light"] .fs-qa-answer {
           <button type="button" class="cat-tab active-maint" data-cat="صيانة">صيانة</button>
           <button type="button" class="cat-tab" data-cat="Trip">Trip</button>
           <button type="button" class="cat-tab" data-cat="خطورة">خطورة</button>
-          <button type="button" class="cat-tab" data-cat="صيانة داخل المحطة">صيانة داخل المحطة</button>
+          <button type="button" class="cat-tab" data-cat="صيانة المحطات والقابلوات">صيانة المحطات والقابلوات</button>
         </div>
       </div>
 
@@ -7141,12 +7331,25 @@ html[data-theme="light"] .fs-qa-answer {
         </button>
       </div>
       <!-- [MOD-66.1 END] -->
-      <!-- [MOD-103.6 START] Free-text input for Station Maintenance (صيانة داخل المحطة) -->
-      <div class="field" id="maintStationCustomReasonField" style="display:none;">
-        <label for="maintStationReasonInput">اسم الصيانة أو العطل داخل المحطة</label>
-        <input type="text" id="maintStationReasonInput" class="input" placeholder="اكتب اسم الصيانة أو العطل داخل المحطة...">
+      <!-- [MOD-113.1 START] Station Maintenance Target Choice (Manual Substation Part vs Specific Breaker/Feeder) -->
+      <div id="maintStationCustomReasonField" style="display:none;">
+        <div class="field">
+          <label>موقع العطل (المحطة / القابلوات)</label>
+          <div class="cat-tabs" style="grid-template-columns:1fr 1fr;">
+            <button type="button" class="cat-tab active-station" id="stTargetPartBtn" data-st-target="part">معدة أو قابلو (كتابة يدوية)</button>
+            <button type="button" class="cat-tab" id="stTargetBreakerBtn" data-st-target="breaker">قاطع / مغذي محدد</button>
+          </div>
+        </div>
+        <div class="field" id="maintStationPartField">
+          <label for="maintStationPartInput">المعدة أو القابلو المتعطل</label>
+          <input type="text" id="maintStationPartInput" class="input" placeholder="مثال: شاحنة الـ DC، المقاومة الأرضية، قابلو قاطع 2...">
+        </div>
+        <div class="field">
+          <label for="maintStationReasonInput" id="maintStationReasonLabel">تفاصيل العطل أو الصيانة (اختياري)</label>
+          <input type="text" id="maintStationReasonInput" class="input" placeholder="مثال: مفتاح ON لا يعمل، تسريب زيت، فحص...">
+        </div>
       </div>
-      <!-- [MOD-103.6 END] -->
+      <!-- [MOD-113.1 END] -->
 
       <!-- [MOD-103.1] Fixed Sector & Worker Row -->
       <div class="form-row-2" id="maintSectorTechRow">
@@ -7208,7 +7411,7 @@ html[data-theme="light"] .fs-qa-answer {
             <option value="صيانة">صيانة</option>
             <option value="Trip">Trip</option>
             <option value="خطورة">خطورة</option>
-            <option value="صيانة داخل المحطة">صيانة داخل المحطة</option>
+            <option value="صيانة المحطات والقابلوات">صيانة المحطات والقابلوات</option>
           </select>
         </div>
         <div class="field" style="margin-bottom:0;">
@@ -7625,7 +7828,7 @@ html[data-theme="light"] .fs-qa-answer {
             <option value="صيانة">صيانة</option>
             <option value="Trip">Trip</option>
             <option value="خطورة">خطورة</option>
-            <option value="صيانة داخل المحطة">صيانة داخل المحطة (فنيو ومهندسو المحطات)</option>
+            <option value="صيانة المحطات والقابلوات">صيانة المحطات والقابلوات (فنيو ومهندسو المحطات والقابلوات)</option>
           </select>
         </div>
         <div class="inline-add-row">
@@ -7908,7 +8111,7 @@ html[data-theme="light"] .fs-qa-answer {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v110</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v12.0</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -8044,7 +8247,7 @@ html[data-theme="light"] .fs-qa-answer {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v110</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v12.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -8122,12 +8325,47 @@ html[data-theme="light"] .fs-qa-answer {
     <div style="text-align:center;margin-bottom:12px;">
       <img id="saveSheetPreviewImg" alt="صورة الجدول للحفظ" style="max-width:100%;max-height:46vh;border-radius:10px;box-shadow:var(--shadow-sm);">
     </div>
-    <div class="modal-actions">
-      <a id="saveSheetDirectLink" class="btn btn-primary" download="GridPulse.jpg">تنزيل الصورة (JPEG)</a>
-      <button type="button" class="btn btn-soft" id="closeSaveSheetBtn2">إغلاق</button>
+    <div class="modal-actions" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" id="saveSheetShareBtn" style="width:100%;">مشاركة / حفظ في الصور</button>
+      <a id="saveSheetDirectLink" class="btn btn-rail" style="width:100%;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" download="GridPulse.jpg">تنزيل الصورة (JPEG)</a>
+      <button type="button" class="btn btn-soft" id="closeSaveSheetBtn2" style="width:100%;">إغلاق</button>
     </div>
   </div>
 </div>
+
+<!-- [MOD-117.1 START] iOS File Export & Fullscreen Report Preview Modals -->
+<div id="gpIosFileExportModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="gpIosFileExportTitle">تصدير الملف</h3>
+      <button type="button" class="btn btn-soft btn-sq" id="gpIosFileExportCloseTop">×</button>
+    </div>
+    <p id="gpIosFileExportDesc" class="modal-body-text" style="margin-bottom:10px;"></p>
+    <div id="gpIosFileExportMeta" style="font-size:0.78rem;font-weight:700;color:var(--muted);background:var(--surface-2,rgba(148,163,184,0.12));border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:12px;direction:ltr;text-align:center;word-break:break-all;"></div>
+    <div class="modal-actions" style="display:flex;flex-direction:column;gap:8px;">
+      <button type="button" class="btn btn-primary" id="gpIosFileShareBtn" style="width:100%;">مشاركة / حفظ في الملفات</button>
+      <a id="gpIosFileDirectLink" class="btn btn-rail" style="width:100%;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;" download="GridPulse.txt">تنزيل الملف مباشرة</a>
+      <button type="button" class="btn btn-soft" id="gpIosFileCopyBtn" style="width:100%;">نسخ محتوى الملف</button>
+      <button type="button" class="btn btn-soft" id="gpIosFileExportCloseBot" style="width:100%;">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<div id="gpIosReportPreviewModal" role="dialog" aria-modal="true" aria-label="معاينة التقرير للطباعة والحفظ">
+  <div class="gp-ios-rep-bar">
+    <div class="gp-ios-rep-title" id="gpIosRepTitle">معاينة التقرير</div>
+    <div class="gp-ios-rep-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="gpIosRepPrintBtn">طباعة / PDF</button>
+      <button type="button" class="btn btn-rail btn-sm" id="gpIosRepShareBtn">مشاركة الملف</button>
+      <button type="button" class="btn btn-soft btn-sm" id="gpIosRepCloseBtn">إغلاق</button>
+    </div>
+  </div>
+  <div class="gp-ios-rep-frame-wrap">
+    <iframe id="gpIosReportFrame" title="معاينة التقرير"></iframe>
+  </div>
+</div>
+<!-- [MOD-117.1 END] -->
+
 
 <!-- [MOD-14.3 START] Floating Settings Save Bar -->
 <div id="gpFloatingSaveBar" class="gp-floating-save-bar" role="region" aria-label="حفظ التعديلات">
@@ -8665,7 +8903,7 @@ html[data-theme="light"] .fs-qa-answer {
         </div>
         <div class="gp-onboard-kicker">2 من 4 • الصيانات والأعطال</div>
         <h2 class="gp-onboard-title">توثيق الأعطال ورسائل السيطرة</h2>
-        <p class="gp-onboard-desc">سجّل الصيانات وحالات Trip والخطورة وصيانة داخل المحطة مع صياغة تلقائية لرسائل السيطرة وأرشيف منظم لمدة سنة كاملة.</p>
+        <p class="gp-onboard-desc">سجّل الصيانات وحالات Trip والخطورة وصيانة المحطات والقابلوات مع صياغة تلقائية لرسائل السيطرة وأرشيف منظم لمدة سنة كاملة.</p>
       </div>
       <div class="gp-onboard-slide" data-ob-idx="2">
         <div class="gp-onboard-art">
@@ -8710,6 +8948,7 @@ html[data-theme="light"] .fs-qa-answer {
       <button type="button" class="btn btn-soft btn-sm" id="waMsgCloseBtn" style="min-height:34px;padding:4px 12px;">إغلاق</button>
     </div>
     <p style="font-size:0.78rem;color:var(--muted);margin:0 0 8px;">يمكنك مراجعة الرسالة أو تعديلها قبل الإرسال إلى مجموعة السيطرة والاتصالات عبر واتساب:</p>
+    <div id="waMsgStationModeRow" style="display:none;gap:6px;flex-wrap:wrap;margin-bottom:8px;"><button type="button" class="btn btn-soft btn-sm" data-st-mode="auto" style="min-height:32px;padding:3px 10px;font-size:0.78rem;">تلقائي</button><button type="button" class="btn btn-soft btn-sm" data-st-mode="normal" style="min-height:32px;padding:3px 10px;font-size:0.78rem;">إصلاح وعمل طبيعي</button><button type="button" class="btn btn-soft btn-sm" data-st-mode="return" style="min-height:32px;padding:3px 10px;font-size:0.78rem;">إعادة إلى العمل</button></div>
     <textarea id="waMsgPreviewText" class="textarea" rows="4" style="font-size:0.9rem;line-height:1.65;margin-bottom:12px;"></textarea>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
       <!-- [MOD-25.2 START] --><button type="button" class="btn btn-wa" id="waMsgSendGroupBtn" style="flex:1;min-height:44px;">إرسال مباشر</button><!-- [MOD-25.2 END] -->
@@ -8722,6 +8961,8 @@ html[data-theme="light"] .fs-qa-answer {
 /*
 ===============================================================================
 MODIFICATION REGISTRY - GridPulse (v11)
+ * - MOD-120.1: Removed classification column from PDF report tables, stripped role prefix from technician names in PDFs, enlarged prominent bold table typography with zero clipping/overlap, and upgraded all PDF tables to luxury rounded-corner executive design.
+ * - MOD-119.1: Native offline A4 PDF binary generator + fixed iPhone logs export, AirPrint iframe printing, @media print rules, and fullscreen A4 preview.
 - MOD-11.1: Added phone number field for Technicians & Supervisors (linked to Emergency Hub)
 - MOD-36.1: Fixed Home Screen cards overlapping in landscape orientation with strict min-width:0, width:100%, and responsive 2/3/4-column grid breakpoints
 - MOD-36.2: Removed numeric count badges (.em-cat-count) from Emergency Departments category buttons for a cleaner centered layout
@@ -8959,9 +9200,9 @@ let selectedMaintReason = 'صيانة شبكة';
 /* === [MOD-94.1 START] Updated Fault Reasons across صيانة, Trip & خطورة === */
 const DEFAULT_FAULT_REASONS = {
   'صيانة': ['صيانة شبكة', 'صيانة محولة', 'نقص فيز', 'إعادة قاطع', 'تبديل أسلاك', 'تنصيب أعمدة', 'استبدال محولة', 'حدوث سبارك (شرارة)', 'حملة جباية'],
-  'Trip': ['الأحوال الجوية', 'لم يقبل الإعادة', 'الأمطار', 'ارتفاع الحمل', 'غير معروف', 'O.C ارتفاع الحمل', 'E.F ارضي', 'أخرى'], /* [MOD-103.4] */
+  'Trip': ['الأحوال الجوية', 'لم يقبل الإعادة', 'الأمطار', 'ارتفاع الحمل', 'غير معروف', 'O.C ارتفاع الحمل', 'E.F ارضي', 'O.C + E.F', 'أخرى'], /* [MOD-103.4 + MOD-111.1] */
   'خطورة': ['حريق', 'سقوط أسلاك', 'سقوط عمود', 'تماس عمود', 'حادث'],
-  'صيانة داخل المحطة': ['صيانة عامة في المحطة'], /* [MOD-103.5] */
+  'صيانة المحطات والقابلوات': ['صيانة عامة في المحطة'], 'صيانة داخل المحطة': ['صيانة عامة في المحطة'], /* [MOD-114.1] */
   'صيانة المحطات': ['صيانة عامة في المحطة'] /* [MOD-97.4] backwards-compat */
 };
 /* === [MOD-94.1 END] === */
@@ -9012,7 +9253,7 @@ const COLOR_THEMES = [
   { id: 'neon-cyber', name: 'النيون السايبري الداكن',     bgColor: '#070E1D', oddRowColor: '#10203B', evenRowColor: '#0B1529', borderColor: '#00E5FF', titleColor: '#00F5FF', textColor: '#F1F5F9' }, /* [MOD-88.5] */
   { id: 'neon-day',   name: 'النيون النهاري المشرق',      bgColor: '#ECFEFF', oddRowColor: '#CFFAFE', evenRowColor: '#F5FEFF', borderColor: '#00A8C6', titleColor: '#0284C7', textColor: '#082F49' } /* [MOD-96.2] */
 ];
-const APP_VERSION = 'GridPulse v110';
+const APP_VERSION = 'GridPulse v12.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -9317,8 +9558,8 @@ function normalizeState(parsed) {
     });
   }
   /* === [MOD-12.2 + MOD-12.6 END] === */
-  if (!parsed.customFaultReasons) parsed.customFaultReasons = { 'صيانة': [], 'Trip': [], 'خطورة': [], 'صيانة داخل المحطة': [], 'صيانة المحطات': [] };
-  ['صيانة', 'Trip', 'خطورة', 'صيانة داخل المحطة', 'صيانة المحطات'].forEach(k => { if (!Array.isArray(parsed.customFaultReasons[k])) parsed.customFaultReasons[k] = []; });
+  if (!parsed.customFaultReasons) parsed.customFaultReasons = { 'صيانة': [], 'Trip': [], 'خطورة': [], 'صيانة المحطات والقابلوات': [], 'صيانة داخل المحطة': [], 'صيانة المحطات': [] };
+  ['صيانة', 'Trip', 'خطورة', 'صيانة المحطات والقابلوات', 'صيانة داخل المحطة', 'صيانة المحطات'].forEach(k => { if (!Array.isArray(parsed.customFaultReasons[k])) parsed.customFaultReasons[k] = []; });
   return parsed;
 }
 
@@ -9535,7 +9776,7 @@ function renderMaintenanceUI() {
   if (!offInp.value) offInp.value = formatTime24(new Date());
 
   // Category tabs
-  const isStationMaint = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+  const isStationMaint = (selectedMaintCategory === 'صيانة المحطات والقابلوات' || selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
   document.querySelectorAll('.cat-tab').forEach(tab => {
     tab.classList.remove('active-maint', 'active-trip', 'active-danger', 'active-station');
     if (tab.dataset.cat === selectedMaintCategory) {
@@ -9548,6 +9789,7 @@ function renderMaintenanceUI() {
   const stationReasonFld = document.getElementById('maintStationCustomReasonField');
   if (reasonPickerFld) reasonPickerFld.style.display = isStationMaint ? 'none' : '';
   if (stationReasonFld) stationReasonFld.style.display = isStationMaint ? '' : 'none';
+  if (typeof gpSyncStationTargetUI === 'function') gpSyncStationTargetUI();
   /* === [MOD-103.6 END] === */
 
   /* === [MOD-66.1 START] Render Fault Reason Chips Inside Floating Modal + Sync Summary Bar === */
@@ -9616,9 +9858,14 @@ function renderMaintenanceUI() {
           </div>
           <button type="button" class="btn btn-good btn-sm" data-restore-feeder="${rec.id}" style="width:100%;height:38px;">إعادة للعمل وإغلاق ✓</button>
         </div>
+        <div style="margin-top:6px;">
+          <button type="button" class="btn btn-soft btn-sm" data-entry-feeder="${rec.id}" style="width:100%;height:34px;font-size:0.8rem;">تسجيل دخول المخوّل ← رسالة للسيطرة</button>
+        </div>
       `;
 
       box.querySelector(`[data-pnote="${rec.id}"]`).addEventListener('input', (e) => { rec.notes = e.target.value; saveState(true); });
+      const entryBtn = box.querySelector(`[data-entry-feeder="${rec.id}"]`);
+      if (entryBtn) entryBtn.addEventListener('click', () => { if (typeof gpOpenAuthorizedEntryModal === 'function') gpOpenAuthorizedEntryModal(rec); });
       box.querySelector(`[data-restore-feeder="${rec.id}"]`).addEventListener('click', () => {
         const onTime = box.querySelector(`[data-ontime="${rec.id}"]`).value || formatTime24(new Date());
         openConfirmModal(
@@ -9639,7 +9886,7 @@ function renderMaintenanceUI() {
                 updateHomeAndHeader();
                 renderMaintenanceUI();
                 showToast(`تمت إعادة ${rec.feederName} للعمل (${onTime}) ✓`);
-                if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: 'restore', time: onTime, feeder: rec.feederName, tech: rec.technician, reason: rec.reason, sector: rec.sectorName || '—', category: rec.category, duration: rec.duration });
+                if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: 'restore', time: onTime, feeder: rec.feederName, tech: rec.technician, reason: rec.reason, sector: rec.sectorName || '—', category: rec.category, duration: rec.duration, stationTargetType: rec.stationTargetType || '' });
               }
             },
             { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
@@ -9658,7 +9905,7 @@ function getFilteredFaults() {
   const qEl = document.getElementById('faultFilterSearch');
   const q = qEl ? String(qEl.value || '').trim().toLowerCase() : '';
   let list = pruneOldFaults(state.faultRecords || []);
-  if (cat && cat !== 'ALL') list = list.filter(r => (cat === 'صيانة داخل المحطة') ? (r.category === 'صيانة داخل المحطة' || r.category === 'صيانة المحطات') : (r.category === cat)); /* [MOD-103.5] */
+  if (cat && cat !== 'ALL') list = list.filter(r => (cat === 'صيانة المحطات والقابلوات' || cat === 'صيانة داخل المحطة') ? (r.category === 'صيانة المحطات والقابلوات' || r.category === 'صيانة داخل المحطة' || r.category === 'صيانة المحطات') : (r.category === cat)); /* [MOD-103.5] */
   if (month) list = list.filter(r => (r.isoDate || '').startsWith(month));
   if (q) {
     list = list.filter(r => {
@@ -10005,21 +10252,20 @@ function exportFaultsA4Pdf() {
   const tripCnt = list.filter(r => r.category === 'Trip').length;
   const dangerCnt = list.filter(r => r.category === 'خطورة').length;
 
-  /* [MOD-56.2 START] Reordered Professional A4 Faults & Maintenance Table (Tajawal) */
+  /* [MOD-120.1 START] Executive A4 Faults & Maintenance Table (No Category Column + Clean Technician Name) */
   const rowsHtml = list.map((r, i) => {
-    const pillCls = r.category === 'خطورة' ? 'a4-pill-off' : (r.category === 'Trip' ? 'a4-pill-warn' : 'a4-pill-info');
     const detailTxt = [r.reason, r.notes].filter(Boolean).join(' — ') || '—';
+    const cleanTech = typeof gpStripRoleFromTechName === 'function' ? gpStripRoleFromTechName(r.technician) : (r.technician || '—');
     return `
     <tr>
-      <td>${i + 1}</td>
-      <td>${escapeHtml(r.isoDate)}</td>
+      <td><strong>${i + 1}</strong></td>
+      <td><strong>${escapeHtml(r.isoDate)}</strong></td>
       <td><strong>${escapeHtml(r.feederName)}</strong>${r.voltage === '33kV' ? ' <span style="color:#B45309;">(33kV)</span>' : ''}</td>
-      <td><span class="a4-pill ${pillCls}">${escapeHtml(r.category)}</span></td>
       <td>${escapeHtml(r.sectorName || '—')}</td>
       <td><strong>${escapeHtml(r.offTime || '—')}</strong></td>
       <td>${r.onTime ? `<strong>${escapeHtml(r.onTime)}</strong>` : '<span class="a4-pill a4-pill-off">معلّق</span>'}</td>
-      <td>${escapeHtml(r.duration || '—')}</td>
-      <td>${escapeHtml(r.technician || '—')}</td>
+      <td><strong>${escapeHtml(r.duration || '—')}</strong></td>
+      <td><strong>${escapeHtml(cleanTech)}</strong></td>
       <td style="text-align:right;">${escapeHtml(detailTxt)}</td>
     </tr>`;
   }).join('');
@@ -10036,29 +10282,28 @@ function exportFaultsA4Pdf() {
     </div>
     <div class="a4-table-wrap"><table class="a4-table">
       <thead><tr>
-        <th style="width:4%;">#</th>
-        <th style="width:10%;">التاريخ</th>
-        <th style="width:14%;">المغذي / القاطع</th>
-        <th style="width:8%;">التصنيف</th>
+        <th style="width:4.5%;">#</th>
+        <th style="width:11%;">التاريخ</th>
+        <th style="width:16%;">المغذي / القاطع</th>
         <th style="width:10%;">القطاع</th>
-        <th style="width:8%;">الإطفاء</th>
-        <th style="width:8%;">الإعادة</th>
-        <th style="width:8%;">المدة</th>
-        <th style="width:10%;">الفني</th>
-        <th style="width:20%;">السبب والملاحظات</th>
+        <th style="width:8.5%;">الإطفاء</th>
+        <th style="width:8.5%;">الإعادة</th>
+        <th style="width:9%;">المدة</th>
+        <th style="width:11.5%;">الفني</th>
+        <th style="width:21%;">السبب والملاحظات</th>
       </tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table></div>
     <div class="a4-footer">
-      <div class="a4-footer-meta">النطاق: ${monthFilter || 'سنة كاملة (آخر 12 شهراً)'} | التصنيف: ${catFilter === 'ALL' ? 'الكل' : catFilter}</div>
+      <div class="a4-footer-meta">النطاق: ${monthFilter || 'سنة كاملة (آخر 12 شهراً)'}</div>
       <div class="a4-footer-ops">مراقبو المحطة: ${escapeHtml((state.operators || []).filter(Boolean).join(' — ') || '—')}</div>
     </div>
     </div>
   `;
-  /* [MOD-56.2 END] */
+  /* [MOD-120.1 END] */
   document.body.classList.remove('print-mode-table');
   document.body.classList.add('print-mode-faults');
-  setTimeout(() => { gpTriggerPrint('print-mode-faults', 'GridPulse_Faults_Report'); }, 150);
+  gpTriggerPrint('print-mode-faults', 'GridPulse_Faults_Report');
 }
 
 /* === 6-Month Loads History === */
@@ -10201,7 +10446,7 @@ function gpExportLoadsHistoryPdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults', 'print-mode-cut');
   document.body.classList.add('print-mode-loads-history');
-  setTimeout(() => { gpTriggerPrint('print-mode-loads-history', 'GridPulse_سجل_الأحمال_A4'); }, 150);
+  gpTriggerPrint('print-mode-loads-history', 'GridPulse_سجل_الأحمال_A4');
 }
 /* === [MOD-52.2 END] === */
 
@@ -10514,8 +10759,36 @@ function gpRefreshNotifSettingsUI() {
 }
 
 // Custom Sleek Modal Picker replacing native Android <select>
+/* === [MOD-115.1 START] Auto-Dismiss Mobile Keyboard Before Custom Pickers & Modals === */
+function gpDismissKeyboard(extraEl) {
+  try {
+    const ae = document.activeElement;
+    if (ae && ae !== document.body && typeof ae.blur === 'function') {
+      ae.blur();
+    }
+    if (extraEl && typeof extraEl.blur === 'function') {
+      extraEl.blur();
+    }
+    if (window.getSelection) {
+      const sel = window.getSelection();
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    }
+  } catch (e) {}
+}
+document.addEventListener('pointerdown', (e) => {
+  const t = e.target && e.target.closest ? e.target.closest('select, .gp-wheel-time-field, .maint-reason-picker-bar, .cat-tab') : null;
+  if (!t) return;
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA') && ae !== t) {
+    gpDismissKeyboard(ae);
+  }
+}, { capture: true, passive: true });
+/* === [MOD-115.1 END] === */
+
 let gpActiveSelectEl = null;
 function gpOpenCustomSelect(selectEl) {
+  gpDismissKeyboard(selectEl);
+  setTimeout(() => gpDismissKeyboard(selectEl), 40);
   const modal = document.getElementById('gpSelectModal');
   const titleEl = document.getElementById('gpSelectTitle');
   const listEl = document.getElementById('gpSelectList');
@@ -10787,16 +11060,20 @@ html, body {
   margin-bottom: 12px;
 }
 /* [MOD-91.1 END] */
+/* [MOD-120.1 START] Enlarged Prominent Typography for 9-Col Cut & Restore Table */
 .a4-table.a4-cut-9col th,
 .a4-table.a4-cut-9col td {
-  padding: 5px 3px;
-  font-size: 10.5px;
+  padding: 7px 3px;
+  font-size: 12px;
+  font-weight: 800;
   text-align: center;
   white-space: nowrap;
 }
 .a4-table.a4-cut-9col th {
-  font-size: 9.8px;
+  font-size: 11.5px;
+  font-weight: 900;
 }
+/* [MOD-120.1 END] */
 /* [MOD-82.3 END] */
 .a4-content-wrap { position: relative; z-index: 1; width: 100%; }
 .a4-header {
@@ -10864,46 +11141,55 @@ html, body {
   background: #F8FAFC;
 }
 .a4-kpi strong { display: block; font-size: 15px; font-weight: 800; color: #0F1D3A; margin-top: 2px; }
+/* [MOD-120.1 START] Luxury Rounded-Corner Executive A4 Table with Larger Prominent Bold Typography */
 .a4-table-wrap {
   width: 100%;
-  border: none;
-  overflow: visible;
-  margin-bottom: 4px;
-}
-.a4-table {
-  border: 1.5px solid #0F1D3A;
+  border: 2px solid #0F1D3A;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(15, 29, 58, 0.08);
+  margin-bottom: 10px;
+  background: #FFFFFF;
 }
 .a4-table {
   width: 100%;
-  border-collapse: collapse;
+  border: none;
+  border-collapse: separate;
+  border-spacing: 0;
   table-layout: fixed;
-  font-size: 10.5px;
-  line-height: 1.42;
+  font-size: 12.6px;
+  line-height: 1.48;
 }
 .a4-table thead { display: table-header-group; }
 .a4-table tr { page-break-inside: avoid; break-inside: avoid; }
 .a4-table th {
-  background: #0F1D3A;
+  background: linear-gradient(180deg, #0F1D3A 0%, #1B2F56 100%);
   color: #FFFFFF;
-  font-weight: 800;
-  padding: 7px 4px;
+  font-size: 12.6px;
+  font-weight: 900;
+  padding: 9px 5px;
   text-align: center;
-  border-left: 1px solid #243860;
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
+  border-bottom: 2.5px solid #C69749;
   word-break: break-word;
 }
 .a4-table th:last-child { border-left: none; }
 .a4-table td {
-  padding: 6px 4px;
+  padding: 8px 5px;
   text-align: center;
   vertical-align: middle;
+  color: #0F172A;
   border-left: 1px solid #CBD5E1;
   border-bottom: 1px solid #CBD5E1;
   word-break: break-word;
-  overflow-wrap: anywhere;
-  font-weight: 500;
+  overflow-wrap: break-word;
+  font-weight: 700;
 }
+.a4-table td strong { font-weight: 900; color: #020617; }
 .a4-table td:last-child { border-left: none; }
+.a4-table tbody tr:last-child td { border-bottom: none; }
 .a4-table tbody tr:nth-child(even) td { background: #F8FAFC; }
+/* [MOD-120.1 END] */
 .a4-pill {
   display: inline-block;
   padding: 2px 6px;
@@ -10999,9 +11285,60 @@ function gpTriggerPrint(modeClass, jobName) {
     }
     /* [MOD-54.1 END] */
     runNativePrint();
+  } else if (typeof gpIsIOS === 'function' && gpIsIOS()) {
+    /* [MOD-119.1 START] Real Offline A4 PDF Export + Fixed iPhone Print & Fullscreen Preview Flow */
+    const safeName = (jobName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10);
+    const docHtml = (modeClass === 'print-mode-table')
+      ? gpBuildTablePrintHtml(safeName)
+      : gpBuildStandaloneReportHtml(jobName || 'GridPulse_Report');
+
+    // Pre-build real A4 PDF Blob immediately while user views the modal (guarantees instant iOS share gesture)
+    window.__gpIosExportState.reportHtml = docHtml;
+    window.__gpIosExportState.reportName = jobName || 'GridPulse_Report';
+    window.__gpIosExportState.reportSafeName = safeName;
+    window.__gpIosExportState.reportModeClass = modeClass || 'print-mode-cut';
+    window.__gpIosExportState.pdfBlob = null;
+    window.__gpIosExportState.pageDataUrls = null;
+    window.__gpIosExportState.pdfPromise = (typeof gpBuildRealA4PdfForCurrentSheet === 'function')
+      ? gpBuildRealA4PdfForCurrentSheet(modeClass).then((res) => {
+          window.__gpIosExportState.pdfBlob = res ? res.pdfBlob : null;
+          window.__gpIosExportState.pageDataUrls = res ? res.pageDataUrls : null;
+          return res;
+        }).catch(() => null)
+      : Promise.resolve(null);
+
+    openConfirmModal(
+      'تصدير وطباعة التقرير (PDF)',
+      'اختر «حفظ ومشاركة PDF» لإنشاء ملف PDF جاهز للحفظ في الملفات أو الطباعة أو الإرسال، أو «طباعة مباشرة»، أو «معاينة التقرير»:',
+      [
+        {
+          label: 'حفظ ومشاركة ملف PDF',
+          className: 'btn-primary',
+          onClick: async () => {
+            cleanup();
+            await gpShareOrSaveIosPdfReport(safeName, modeClass);
+          }
+        },
+        {
+          label: 'طباعة مباشرة (AirPrint)',
+          className: 'btn-rail',
+          onClick: () => {
+            gpPrintHtmlOnIOS(docHtml, modeClass);
+          }
+        },
+        {
+          label: 'معاينة التقرير بملء الشاشة',
+          className: 'btn-soft',
+          onClick: async () => {
+            await gpOpenIosReportPreview(jobName || 'GridPulse_Report', docHtml, modeClass);
+          }
+        },
+        { label: 'إلغاء', className: 'btn-soft', onClick: cleanup }
+      ]
+    );
+    /* [MOD-119.1 END] */
   } else {
-    window.print();
-    setTimeout(cleanup, 600);
+    gpRunSyncWindowPrint(modeClass);
   }
 }
 
@@ -11050,6 +11387,26 @@ async function exportFullBackup() {
       }
     }
 
+    /* [MOD-117.1 START] iPhone-Safe JSON Backup Export (text/plain share fallback + Export Sheet) */
+    if (typeof gpIsIOS === 'function' && gpIsIOS()) {
+      const shareRes = await gpTryShareFile(payload, filename, ['application/json', 'text/plain'], filename);
+      if (shareRes === 'shared') {
+        markBackupDone('تم تصدير النسخة الاحتياطية بنجاح ✓');
+        return;
+      }
+      if (shareRes === 'aborted') return;
+      gpOpenIosFileExportModal({
+        title: 'تصدير النسخة الاحتياطية',
+        description: 'احفظ ملف النسخة الاحتياطية عبر المشاركة إلى تطبيق «الملفات»، أو نزّله مباشرة، أو انسخ محتواه:',
+        filename: filename,
+        content: payload,
+        mimeList: ['application/json', 'text/plain'],
+        onSuccess: markBackupDone
+      });
+      return;
+    }
+    /* [MOD-117.1 END] */
+
     const blob = new Blob([payload], { type: 'application/json' });
     if (typeof window.showSaveFilePicker === 'function') {
       try {
@@ -11066,16 +11423,12 @@ async function exportFullBackup() {
         if (err && err.name === 'AbortError') return;
       }
     }
-    try {
-      const file = new File([blob], filename, { type: 'application/json' });
-      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: filename });
-        markBackupDone('تم تصدير النسخة الاحتياطية ✓');
-        return;
-      }
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
+    const shareRes = await gpTryShareFile(blob, filename, ['application/json', 'text/plain'], filename);
+    if (shareRes === 'shared') {
+      markBackupDone('تم تصدير النسخة الاحتياطية ✓');
+      return;
     }
+    if (shareRes === 'aborted') return;
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -11083,7 +11436,7 @@ async function exportFullBackup() {
     document.body.appendChild(a);
     a.click();
     a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
     markBackupDone('تم تنزيل ملف النسخة الاحتياطية ✓');
   } finally {
     setTimeout(() => { window.__gpBackupBusy = false; }, 450);
@@ -11548,6 +11901,7 @@ function getLoadsTableTitle(raw) {
 /* === [MOD-12.1 + MOD-12.2 END] === */
 
 function openConfirmModal(title, message, buttons) {
+  if (typeof gpDismissKeyboard === 'function') gpDismissKeyboard();
   const backdrop = document.getElementById('confirmModal');
   document.getElementById('confirmModalTitle').textContent = title;
   document.getElementById('confirmModalMsg').textContent = message;
@@ -12620,15 +12974,33 @@ function canvasToJpegBlob(quality = 0.98) { renderTableCanvas(); const canvas = 
 function openSaveSheetFallback(dataUrl, filename) {
   const modal = document.getElementById('saveSheetModal');
   document.getElementById('saveSheetPreviewImg').src = dataUrl;
-  const link = document.getElementById('saveSheetDirectLink'); link.href = dataUrl; link.download = filename;
+  const link = document.getElementById('saveSheetDirectLink');
+  if (window.__gpIosExportState && window.__gpIosExportState.saveSheetBlobUrl) {
+    try { URL.revokeObjectURL(window.__gpIosExportState.saveSheetBlobUrl); } catch (e) {}
+    window.__gpIosExportState.saveSheetBlobUrl = null;
+  }
+  try {
+    const blob = gpDataUrlToBlob(dataUrl);
+    const bUrl = URL.createObjectURL(blob);
+    if (window.__gpIosExportState) window.__gpIosExportState.saveSheetBlobUrl = bUrl;
+    link.href = bUrl;
+  } catch (e) {
+    link.href = dataUrl;
+  }
+  link.download = filename;
+  const shareBtn = document.getElementById('saveSheetShareBtn');
+  if (shareBtn) shareBtn.style.display = navigator.share ? '' : 'none';
   modal.classList.add('open');
 }
 
 async function saveToDevice() {
   recordPrintedHistorySnapshot();
+  renderTableCanvas();
   const filename = buildExportFilename();
+  const canvas = document.getElementById('tableCanvas');
+  const dataUrl = canvas ? canvas.toDataURL('image/jpeg', 0.98) : '';
+  if (!dataUrl) { showToast('تعذر تجهيز الصورة'); return; }
   if (isCapacitorAndroid()) {
-    const dataUrl = document.getElementById('tableCanvas').toDataURL('image/jpeg', 0.98);
     const b64 = dataUrl.split(',')[1];
     if (window.AndroidPrint && typeof window.AndroidPrint.saveImageToGallery === 'function') {
       const saved = window.AndroidPrint.saveImageToGallery(filename, b64);
@@ -12640,41 +13012,52 @@ async function saveToDevice() {
     const ok = await gpNativeSaveAndShare(filename, b64, true, 'حفظ جدول الأحمال', filename);
     if (ok) { showToast('تم فتح خيارات الحفظ وتسجيل البيانات'); return; }
   }
-  const blob = await canvasToJpegBlob(0.98); if (!blob) { showToast('تعذر تجهيز الصورة'); return; }
+  const blob = gpDataUrlToBlob(dataUrl);
   if (typeof window.showSaveFilePicker === 'function') {
     try { const h = await window.showSaveFilePicker({ suggestedName: filename, types: [{ description: 'صورة JPEG عالية الدقة', accept: { 'image/jpeg': ['.jpg', '.jpeg'] } }] }); const w = await h.createWritable(); await w.write(blob); await w.close(); showToast('تم حفظ الصورة في الجهاز وتسجيل البيانات'); return; } catch (err) { if (err && err.name === 'AbortError') return; }
   }
-  const file = new File([blob], filename, { type: 'image/jpeg' });
-  if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: filename }); showToast('تم فتح خيارات الحفظ وتسجيل البيانات'); return; } catch (err) { if (err && err.name === 'AbortError') return; }
-  }
-  openSaveSheetFallback(document.getElementById('tableCanvas').toDataURL('image/jpeg', 0.98), filename);
+  const shareRes = await gpTryShareFile(blob, filename, ['image/jpeg'], filename);
+  if (shareRes === 'shared') { showToast('تم فتح خيارات الحفظ وتسجيل البيانات'); return; }
+  if (shareRes === 'aborted') return;
+  openSaveSheetFallback(dataUrl, filename);
 }
 
 async function shareJpeg() {
   recordPrintedHistorySnapshot();
+  renderTableCanvas();
   const filename = buildExportFilename();
   const src = previewSourceRecord || state;
+  const canvas = document.getElementById('tableCanvas');
+  const dataUrl = canvas ? canvas.toDataURL('image/jpeg', 0.98) : '';
+  if (!dataUrl) { showToast('تعذر تجهيز الصورة'); return; }
+  const title = getLoadsTableTitle(src.stationTitle);
+  const text = `${title} - ${src.dateLine || formatArabicDateLine(new Date())}`;
   if (isCapacitorAndroid()) {
-    const dataUrl = document.getElementById('tableCanvas').toDataURL('image/jpeg', 0.98);
     const b64 = dataUrl.split(',')[1];
-    const title = getLoadsTableTitle(src.stationTitle);
-    const text = `${title} - ${src.dateLine || formatArabicDateLine(new Date())}`;
     const ok = await gpNativeSaveAndShare(filename, b64, true, title, text);
     if (ok) { showToast('تمت المشاركة وتسجيل البيانات بنجاح'); return; }
   }
-  const blob = await canvasToJpegBlob(0.98); if (!blob) { showToast('تعذر تجهيز الصورة'); return; }
-  const file = new File([blob], filename, { type: 'image/jpeg' });
-  if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-    try { await navigator.share({ files: [file], title: getLoadsTableTitle(src.stationTitle), text: `${getLoadsTableTitle(src.stationTitle)} - ${src.dateLine || formatArabicDateLine(new Date())}` }); showToast('تمت المشاركة وتسجيل البيانات بنجاح'); return; } catch (err) { if (err && err.name === 'AbortError') return; }
-  }
-  openSaveSheetFallback(document.getElementById('tableCanvas').toDataURL('image/jpeg', 0.98), filename);
+  const blob = gpDataUrlToBlob(dataUrl);
+  const shareRes = await gpTryShareFile(blob, filename, ['image/jpeg'], title, text);
+  if (shareRes === 'shared') { showToast('تمت المشاركة وتسجيل البيانات بنجاح'); return; }
+  if (shareRes === 'aborted') return;
+  openSaveSheetFallback(dataUrl, filename);
 }
 
 function printTable() {
   recordPrintedHistorySnapshot(); renderTableCanvas();
-  document.body.classList.remove('print-mode-faults'); document.body.classList.add('print-mode-table');
-  setTimeout(() => { gpTriggerPrint('print-mode-table', buildExportFilename().replace(/\.jpg$/i, '')); }, 120);
+  /* [MOD-119.1 START] Mirror table image into #faultsA4PrintSheet for reliable print-mode-table on iOS/Web */
+  try {
+    const cv = document.getElementById('tableCanvas');
+    const sh = document.getElementById('faultsA4PrintSheet');
+    if (cv && sh) {
+      sh.innerHTML = `<img src="${cv.toDataURL('image/jpeg', 0.98)}" alt="جدول الأحمال" style="max-width:100%;height:auto;display:block;margin:0 auto;">`;
+    }
+  } catch (e) {}
+  /* [MOD-119.1 END] */
+  document.body.classList.remove('print-mode-faults', 'print-mode-cut', 'print-mode-loads-history');
+  document.body.classList.add('print-mode-table');
+  gpTriggerPrint('print-mode-table', buildExportFilename().replace(/\.jpg$/i, ''));
 }
 
 /* === Navigation === */
@@ -12866,22 +13249,36 @@ function initEvents() {
       const offTime = document.getElementById('maintOffTimeInput').value || formatTime24(new Date());
       const notes = document.getElementById('maintNotesInput').value.trim();
 
-      /* === [MOD-103.6 START] Use Free-Text Reason for Station Maintenance === */
-      const isStationMaintCat = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+      /* === [MOD-103.6 + MOD-113.1 START] Station Maintenance Target (Manual Part vs Specific Breaker) === */
+      const isStationMaintCat = (selectedMaintCategory === 'صيانة المحطات والقابلوات' || selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
       let finalMaintReason = selectedMaintReason;
+      let stationTargetType = '';
       if (isStationMaintCat) {
         const stInp = document.getElementById('maintStationReasonInput');
-        finalMaintReason = stInp ? stInp.value.trim() : '';
-        if (!finalMaintReason) {
-          showToast('يرجى كتابة اسم الصيانة أو العطل داخل المحطة');
-          if (stInp) stInp.focus();
-          return;
+        const stPartInp = document.getElementById('maintStationPartInput');
+        stationTargetType = selectedStationTargetMode || 'part';
+        if (stationTargetType === 'part') {
+          const partName = stPartInp ? stPartInp.value.trim() : '';
+          if (!partName) {
+            showToast('يرجى كتابة اسم الجزء أو المعدة المتعطلة في المحطة');
+            if (stPartInp) stPartInp.focus();
+            return;
+          }
+          feederObj = { name: partName, voltage: 'محطة' };
+          finalMaintReason = (stInp ? stInp.value.trim() : '') || partName;
+        } else {
+          finalMaintReason = stInp ? stInp.value.trim() : '';
+          if (!finalMaintReason) {
+            showToast('يرجى كتابة اسم الصيانة أو العطل على القاطع / المغذي');
+            if (stInp) stInp.focus();
+            return;
+          }
         }
       } else if (!finalMaintReason) {
         const list = getReasonsForCategory(selectedMaintCategory);
         finalMaintReason = list[0] || 'صيانة';
       }
-      /* === [MOD-103.6 END] === */
+      /* === [MOD-103.6 + MOD-113.1 END] === */
       /* [MOD-94.2] Sector and Technician/Supervisor are completely optional */
       let sectorName = (!secId || secId === 'ALL') ? '' : getSectorName(secId);
       if (!sectorName && technician) {
@@ -12897,8 +13294,11 @@ function initEvents() {
         id: uid('flt'), timestamp: now.getTime(), isoDate,
         feederName: feederObj.name, voltage: feederObj.voltage || '11kV',
         category: selectedMaintCategory, reason: finalMaintReason,
+        stationTargetType: stationTargetType || '',
         sectorName, technician, offTime, onTime: '', duration: '', notes, status: 'pending'
       });
+      const stPartReset = document.getElementById('maintStationPartInput');
+      if (stPartReset) stPartReset.value = '';
 
       document.getElementById('maintNotesInput').value = '';
       const _stInpClr = document.getElementById('maintStationReasonInput');
@@ -12908,7 +13308,7 @@ function initEvents() {
       renderMaintenanceUI();
       showToast(`تم تسجيل إطفاء ${feederObj.name} وتعليق الصيانة `);
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: selectedMaintCategory, time: offTime, feeder: feederObj.name, tech: technician, reason: finalMaintReason, sector: sectorName });
+      if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: selectedMaintCategory, time: offTime, feeder: feederObj.name, tech: technician, reason: finalMaintReason, sector: sectorName, stationTargetType });
     } catch (err) {
       showToast('تعذر التسجيل: ' + (err && err.message ? err.message : 'خطأ غير متوقع'));
     }
@@ -12924,7 +13324,7 @@ function initEvents() {
     if (catTab && catTab.dataset.cat) {
       e.preventDefault();
       selectedMaintCategory = catTab.dataset.cat;
-      const isStCat = (selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+      const isStCat = (selectedMaintCategory === 'صيانة المحطات والقابلوات' || selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
       if (!isStCat) {
         const rList = getReasonsForCategory(selectedMaintCategory);
         if (!rList.includes(selectedMaintReason)) selectedMaintReason = rList[0] || '';
@@ -13093,7 +13493,11 @@ function initEvents() {
       if (emptyEl) emptyEl.style.display = shown === 0 ? 'block' : 'none';
     });
   }
-  document.getElementById('devLogoStage').addEventListener('click', () => showToast('GridPulse — تطوير وبرمجة النظم الذكية'));
+  document.getElementById('devLogoStage').addEventListener('click', () => showToast('GridPulse — تطوير وبرمجة الأنظمة الهندسية'));
+  document.querySelectorAll('[data-st-target]').forEach(btn => btn.addEventListener('click', () => {
+    selectedStationTargetMode = btn.getAttribute('data-st-target') || 'part';
+    if (typeof gpSyncStationTargetUI === 'function') gpSyncStationTargetUI();
+  }));
 
 /* === [MOD-110.1 START] Support_Contact_Window_v2 Exact Interactive Particles & Micro-Float Engine === */
 (function initGridPulseSupportV2() {
@@ -13504,75 +13908,470 @@ function gpGetControlWhatsAppUrl() {
   return 'https://chat.whatsapp.com/BKTZVxGdtHX9VwJbhevSHb?s=cl&p=i&iam=2';
 }
 
-/* === [MOD-103.3 + MOD-103.7 + MOD-103.8 START] Control Message Rules (لغرض/بسبب + صيانة داخل المحطة) === */
+/* === [MOD-111.1 START] Offline Smart Arabic Control-Message & Proofreading Engine === */
 function gpNormReasonAr(s) {
-  return String(s || '').trim().replace(/[أإآ]/g, 'ا').replace(/\s+/g, ' ').toLowerCase();
+  return String(s || '').trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/\s+/g, ' ').toLowerCase();
 }
-const GP_PURPOSE_REASONS_103 = new Set([
-  'صيانة شبكة', 'صيانة محولة', 'اعادة قاطع', 'تبديل اسلاك', 'تنصيب اعمدة', 'استبدال محولة', 'حملة جباية'
+
+const GP_PURPOSE_REASONS_111 = new Set([
+  'صيانه شبكه', 'صيانه محوله', 'اعاده قاطع', 'تبديل اسلاك', 'تنصيب اعمده', 'استبدال محوله', 'حمله جبايه'
 ]);
-const GP_CAUSE_REASONS_103 = new Set([
-  'نقص فيز', 'حدوث سبارك (شرارة)', 'الاحوال الجوية', 'الامطار', 'ارتفاع الحمل', 'غير معروف',
-  'o.c', 'o.c ارتفاع الحمل', 'e.f', 'e.f ارضي', 'حريق', 'سقوط اسلاك', 'سقوط عمود', 'تماس عمود', 'حادث'
+const GP_CAUSE_REASONS_111 = new Set([
+  'نقص فيز', 'حدوث سبارك (شراره)', 'الاحوال الجويه', 'الامطار', 'ارتفاع الحمل', 'غير معروف',
+  'o.c', 'o.c ارتفاع الحمل', 'e.f', 'e.f ارضي', 'o.c + e.f', 'حريق', 'سقوط اسلاك', 'سقوط عمود', 'تماس عمود', 'حادث'
 ]);
+
+function gpArabicProofread(input) {
+  let t = String(input || '').trim();
+  if (!t) return '';
+  // Normalize technical Latin tokens
+  t = t.replace(/\b(on|off|dc|ac|kv|trip)\b/gi, (m) => {
+    const u = m.toUpperCase();
+    return u === 'TRIP' ? 'Trip' : (u === 'KV' ? 'kV' : u);
+  });
+  t = t.replace(/\bo\.?\s*c\.?\b/gi, 'O.C').replace(/\be\.?\s*f\.?\b/gi, 'E.F');
+  // Fix attached Arabic negations
+  t = t.replace(/(^|\s)لا(يعمل|تعمل|يوجد|توجد|يقبل|تقبل|يفتح|تفتح|يغلق|تغلق|يشتغل|تشتغل|يوصل|توصل)/g, '$1لا $2');
+  // Common substation & field spelling corrections (hamza / taa marbuta)
+  const dict = [
+    [/(^|\s)ال\s+عمار(?=\s|$|[،.()])/g, '$1آل عمار'],
+    [/(^|\s)اعاد[ةه](?=\s|$|[،.()])/g, '$1إعادة'],
+    [/(^|\s)اطفاء(?=\s|$|[،.()])/g, '$1إطفاء'],
+    [/(^|\s)ابلاغ(?=\s|$|[،.()])/g, '$1إبلاغ'],
+    [/(^|\s)اكمال(?=\s|$|[،.()])/g, '$1إكمال'],
+    [/(^|\s)اصلاح(?=\s|$|[،.()])/g, '$1إصلاح'],
+    [/(^|\s)ابدال(?=\s|$|[،.()])/g, '$1إبدال'],
+    [/(^|\s)ازال[ةه](?=\s|$|[،.()])/g, '$1إزالة'],
+    [/(^|\s)اشار[ةه](?=\s|$|[،.()])/g, '$1إشارة'],
+    [/(^|\s)انار[ةه](?=\s|$|[،.()])/g, '$1إنارة'],
+    [/(^|\s)(ال)?ارضي(ة|ه)?(?=\s|$|[،.()])/g, (m, p1, p2, p3) => p1 + (p2 || '') + 'أرضي' + (p3 ? 'ة' : '')],
+    [/(^|\s)امطار(?=\s|$|[،.()])/g, '$1أمطار'],
+    [/(^|\s)اسلاك(?=\s|$|[،.()])/g, '$1أسلاك'],
+    [/(^|\s)اعمد[ةه](?=\s|$|[،.()])/g, '$1أعمدة'],
+    [/(^|\s)احمد(?=\s|$|[،.()])/g, '$1أحمد'],
+    [/(^|\s)صيانه(?=\s|$|[،.()])/g, '$1صيانة'],
+    [/(^|\s)(ال)?محوله(?=\s|$|[،.()])/g, '$1$2محولة'],
+    [/(^|\s)(ال)?شاحنه(?=\s|$|[،.()])/g, '$1$2شاحنة'],
+    [/(^|\s)ساعه(?=\s|$|[،.()])/g, '$1ساعة'],
+    [/(^|\s)معالجه(?=\s|$|[،.()])/g, '$1معالجة'],
+    [/(^|\s)(ال)?حمايه(?=\s|$|[،.()])/g, '$1$2حماية'],
+    [/(^|\s)(ال)?منظومه(?=\s|$|[،.()])/g, '$1$2منظومة'],
+    [/(^|\s)بطاريه(?=\s|$|[،.()])/g, '$1بطارية'],
+    [/(^|\s)خليه(?=\s|$|[،.()])/g, '$1خلية'],
+    [/(^|\s)لوحه(?=\s|$|[،.()])/g, '$1لوحة'],
+    [/(^|\s)خطوره(?=\s|$|[،.()])/g, '$1خطورة'],
+    [/(^|\s)شبكه(?=\s|$|[،.()])/g, '$1شبكة'],
+    [/(^|\s)شراره(?=\s|$|[،.()])/g, '$1شرارة'],
+    [/(^|\s)حمله(?=\s|$|[،.()])/g, '$1حملة'],
+    [/(^|\s)جبايه(?=\s|$|[،.()])/g, '$1جباية'],
+    [/(^|\s)الاحوال(?=\s|$|[،.()])/g, '$1الأحوال'],
+    [/(^|\s)الجويه(?=\s|$|[،.()])/g, '$1الجوية'],
+    [/(^|\s)طبيعيه(?=\s|$|[،.()])/g, '$1طبيعية'],
+    [/(^|\s)بصوره(?=\s|$|[،.()])/g, '$1بصورة'],
+    [/(^|\s)شاحنة\s+ال\s*DC/g, '$1شاحنة الـ DC'],
+    [/(^|\s)ال\s*DC(?=\s|$|[،.()])/g, '$1الـ DC']
+  ];
+  for (const [rx, rep] of dict) t = t.replace(rx, rep);
+  // Join standalone Arabic conjunction 'و ' to following word
+  t = t.replace(/(^|\s)و\s+([\u0600-\u06FF])/g, '$1و$2');
+  // Clean punctuation & spaces
+  t = t.replace(/\s+([،.؛:؟!])/g, '$1').replace(/([،؛:])(?=[^\s])/g, '$1 ').replace(/\s{2,}/g, ' ').trim();
+  return t;
+}
+
+function gpCleanMaintUnit(rawSector, defaultUnit) {
+  let s = gpArabicProofread(rawSector || '');
+  if (!s || s === '—' || s === '-' || /بدون تحديد/i.test(s)) return defaultUnit || '';
+  // Strictly remove word "قطاع" / "القطاع" in all contexts
+  s = s.replace(/(?:^|\s)(?:ال)?قطاع(?:\s+|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  if (!s) return defaultUnit || '';
+  if (/^صيانة(?:\s|$)/.test(s)) return s;
+  return `صيانة ${s}`;
+}
+
+function gpFormatPersonWithRole(rawTech) {
+  const raw = String(rawTech || '').trim();
+  if (!raw || raw === '—' || raw === '-' || /بدون تحديد/i.test(raw)) return '';
+  let role = '';
+  let name = raw;
+  const m = raw.match(/^\s*(الفني|فني|المهندس|مهندس|الملاحظ|ملاحظ|مسؤول)\s*[:\-–]?\s*(.+)$/);
+  if (m) {
+    const r = m[1];
+    name = m[2].trim();
+    if (/فني/.test(r)) role = 'الفني';
+    else if (/مهندس/.test(r)) role = 'المهندس';
+    else if (/ملاحظ/.test(r)) role = 'الملاحظ';
+    else if (/مسؤول/.test(r)) role = 'المسؤول';
+  } else {
+    role = 'الفني';
+  }
+  name = gpArabicProofread(name).replace(/(?:^|\s)(?:ال)?قطاع(?:\s+|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  if (!name || name === '—') return '';
+  return `${role} ${name}`.trim();
+}
+
+function gpFormatFeederPhrase(rawFeeder) {
+  let f = gpArabicProofread(rawFeeder || '');
+  if (!f || f === '—') return 'المغذي';
+  if (/^(مغذي|المغذي|قاطع|القاطع|محولة|المحولة|خط|الخط|شاحنة|منظومة|خلية)(?:\s|$)/.test(f)) return f;
+  return `مغذي ${f}`;
+}
+
+function gpExtractTripFlag(rawReason) {
+  const s = String(rawReason || '').trim();
+  const hasOC = /\bo\.?\s*c\.?\b/i.test(s);
+  const hasEF = /\be\.?\s*f\.?\b/i.test(s);
+  if (hasOC && hasEF) return 'O.C + E.F';
+  if (hasOC) return 'O.C';
+  if (hasEF) return 'E.F';
+  return '';
+}
+
+function gpIsFeminineAr(phrase) {
+  const w = String(phrase || '').trim().split(/\s+/)[0] || '';
+  return /(?:ة|شاحنة|محولة|بطارية|منظومة|خلية|لوحة|إشارة|إنارة|شبكة|حماية|دائرة|مضخة|مروحة)$/.test(w);
+}
+
+function gpAnalyzeStationFault(rawReason) {
+  let clean = gpArabicProofread(rawReason || '');
+  clean = clean.replace(/^(?:حدث\s+)?عطل\s+في\s+/i, '').replace(/(?:^|\s)داخل\s+المحطة(?=\s|$|[،.])/g, '').replace(/\s{2,}/g, ' ').trim();
+  if (!clean || clean === '—') clean = 'معدات المحطة';
+
+  // Pattern 1: "<part> لا يعمل/لا تعمل/معطل/عاطل في <equipment>"
+  const mPart = clean.match(/^(.+?)\s+(لا\s+(?:يعمل|تعمل|يفتح|تفتح|يغلق|تغلق|يشتغل|تشتغل|يوصل|توصل)|معطل[ةه]?|عاطل[ةه]?|تالف[ةه]?)\s+(?:في|على|بـ?)\s+(.+)$/);
+  if (mPart) {
+    const part = mPart[1].trim();
+    const stateVerb = mPart[2].trim();
+    const equip = mPart[3].trim();
+    return {
+      kind: 'part_in_equip',
+      clean,
+      part,
+      stateVerb,
+      equip,
+      partFem: gpIsFeminineAr(part),
+      equipFem: gpIsFeminineAr(equip)
+    };
+  }
+
+  // Pattern 2: Action / work phrase (تبديل، فحص، تسريب، تنظيف، شد، معالجة...)
+  if (/^(تبديل|استبدال|إبدال|فحص|تنظيف|شد|معالجة|إصلاح|صيانة|تغيير|إعادة|رفع|ربط)(?:\s|$)/.test(clean)) {
+    return { kind: 'action', clean, equip: clean, equipFem: false };
+  }
+  if (/^(تسريب|تسرب|حرارة|سخونة|شرارة|سبارك|تماس|ارتخاء|ضعف|خلل)(?:\s|$)/.test(clean)) {
+    return { kind: 'issue', clean, equip: clean, equipFem: false };
+  }
+
+  // Pattern 3: Direct equipment / device
+  if (/(قاطع|شاحنة|محولة|محول|بطارية|منظومة|خلية|لوحة|قابلو|ريليه|جهاز|مغذي|مفتاح|ملف|مقاومة|منصهر|فيوز|مكثف|عداد|شاشة)/.test(clean)) {
+    return { kind: 'equip', clean, equip: clean, equipFem: gpIsFeminineAr(clean) };
+  }
+
+  return { kind: 'general', clean, equip: clean, equipFem: false };
+}
+
+
+/* === [MOD-113.1 START] Station Target Resolver & Smart Context Attribution === */
+let selectedStationTargetMode = 'part';
+
+function gpSyncStationTargetUI() {
+  const isSt = (selectedMaintCategory === 'صيانة المحطات والقابلوات' || selectedMaintCategory === 'صيانة داخل المحطة' || selectedMaintCategory === 'صيانة المحطات');
+  const feederFld = document.getElementById('maintFeederSelectField');
+  const partFld = document.getElementById('maintStationPartField');
+  const reasonLbl = document.getElementById('maintStationReasonLabel');
+  const partBtn = document.getElementById('stTargetPartBtn');
+  const brkBtn = document.getElementById('stTargetBreakerBtn');
+  if (feederFld) feederFld.style.display = (isSt && selectedStationTargetMode === 'part') ? 'none' : '';
+  if (partFld) partFld.style.display = (isSt && selectedStationTargetMode === 'part') ? '' : 'none';
+  if (reasonLbl) {
+    reasonLbl.textContent = (selectedStationTargetMode === 'part')
+      ? 'تفاصيل العطل أو الصيانة (اختياري)'
+      : 'اسم الصيانة أو العطل على القاطع / المغذي';
+  }
+  if (partBtn) partBtn.classList.toggle('active-station', selectedStationTargetMode === 'part');
+  if (brkBtn) brkBtn.classList.toggle('active-station', selectedStationTargetMode === 'breaker');
+}
+
+function gpFormatStationTarget(info, parsed) {
+  const tType = info.stationTargetType || '';
+  const rawF = gpArabicProofread(info.feeder || '').replace(/(?:^|\s)(?:ال)?قطاع(?:\s+|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  if (tType === 'part' && rawF && rawF !== '—') {
+    return rawF;
+  }
+  if (tType === 'breaker' && rawF && rawF !== '—') {
+    if (/^(قاطع|القاطع|مغذي|المغذي|محولة|المحولة|خط|الخط)(?:\s|$)/.test(rawF)) return rawF;
+    return `قاطع ${rawF}`;
+  }
+  return (parsed && (parsed.equip || parsed.clean)) || rawF || 'معدات المحطة';
+}
+/* === [MOD-113.1 END] === */
+
+/* === [MOD-118.1 START] Natural Arabic Work Duration Formatter for Maintenance Completion Messages === */
+function gpFormatDurationArabic(durStr) {
+  const raw = String(durStr || '').trim();
+  if (!raw || raw === '—' || raw === '-') return '';
+  const norm = raw.replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]);
+  const hMatch = norm.match(/(\d+)\s*س/);
+  const mMatch = norm.match(/(\d+)\s*د/);
+  if (!hMatch && !mMatch) return raw;
+  const hrs = hMatch ? parseInt(hMatch[1], 10) : 0;
+  const mins = mMatch ? parseInt(mMatch[1], 10) : 0;
+  const fmtMins = (m) => {
+    if (m === 1) return 'دقيقة واحدة';
+    if (m === 2) return 'دقيقتان';
+    if (m >= 3 && m <= 10) return `${m} دقائق`;
+    return `${m} دقيقة`;
+  };
+  if (hrs === 0) {
+    if (mins === 0) return 'أقل من دقيقة';
+    return fmtMins(mins);
+  }
+  const hStandalone = hrs === 1 ? 'ساعة واحدة' : (hrs === 2 ? 'ساعتان' : (hrs <= 10 ? `${hrs} ساعات` : `${hrs} ساعة`));
+  if (mins === 0) return hStandalone;
+  const hPrefix = hrs === 1 ? 'ساعة' : (hrs === 2 ? 'ساعتان' : (hrs <= 10 ? `${hrs} ساعات` : `${hrs} ساعة`));
+  return `${hPrefix} و${fmtMins(mins)}`;
+}
+/* === [MOD-118.1 END] === */
 
 function gpFormatControlMessage(info) {
-  const isStCat = (v) => v === 'صيانة داخل المحطة' || v === 'صيانة المحطات';
-  const rawReason = String(info.reason || '—').trim();
-  const rawTech = String(info.tech || '');
-  const cleanTech = rawTech.replace(/^\s*(?:فني|ملاحظ|مهندس)\s*[:\-–]\s*/i, '').trim();
+  const isStCat = (v) => v === 'صيانة المحطات والقابلوات' || v === 'صيانة داخل المحطة' || v === 'صيانة المحطات';
   const timeVal = info.time || formatTime24(new Date());
+  const rawReason = String(info.reason || '').trim();
+  const cleanReason = gpArabicProofread(rawReason).replace(/(?:^|\s)(?:ال)?قطاع(?:\s+|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
+  const feederPhrase = gpFormatFeederPhrase(info.feeder);
+  const unitName = gpCleanMaintUnit(info.sector, '');
+  const personName = gpFormatPersonWithRole(info.tech);
 
-  /* [MOD-103.8] Completion message for Station Maintenance */
-  if (info.type === 'restore' && isStCat(info.category)) {
-    return 'تم اكمال الصيانة';
-  }
-  /* [MOD-103.7] Initial report message for Station Maintenance */
-  if (isStCat(info.type)) {
-    const techPart = cleanTech && cleanTech !== '—' ? ` ${cleanTech}` : '';
-    return `في تمام الساعة ${timeVal} حدث عطل في ${rawReason} وتم ابلاغ صيانة المحطات${techPart}`;
-  }
-
-  const tpls = { ...DEFAULT_MSG_TEMPLATES, ...(state.msgTemplates || {}) };
-  let tpl = tpls.maint;
-  if (info.type === 'Trip') tpl = tpls.trip;
-  else if (info.type === 'خطورة') tpl = tpls.danger;
-  else if (info.type === 'restore') tpl = tpls.restore;
-
-  /* [MOD-103.3] Exact لغرض vs بسبب rule based on reason */
-  if (info.type !== 'restore') {
-    const normR = gpNormReasonAr(rawReason);
-    if (GP_PURPOSE_REASONS_103.has(normR)) {
-      tpl = tpl.replace(/بسبب/g, 'لغرض');
-    } else if (GP_CAUSE_REASONS_103.has(normR)) {
-      tpl = tpl.replace(/لغرض/g, 'بسبب');
+  // 1. Authorized Entry into Substation (دخول المخوّل)
+  if (info.type === 'entry') {
+    const entryUnit = gpCleanMaintUnit(info.entryUnit || info.sector, 'صيانة المحطات');
+    const entryPerson = gpFormatPersonWithRole(info.entryPerson || info.tech);
+    const personBracket = entryPerson ? ` (${entryPerson})` : '';
+    if (isStCat(info.category)) {
+      const parsed = gpAnalyzeStationFault(rawReason);
+      const target = gpFormatStationTarget(info, parsed);
+      return `الساعة ${timeVal}، دخول ${entryUnit}${personBracket} لاستكمال أعمال صيانة ${target}.`;
     }
+    return `الساعة ${timeVal}، دخول ${entryUnit}${personBracket} لاستكمال العمل على ${feederPhrase}.`;
   }
 
-  if (/^\s*ملاحظ\s*[:\-–]/i.test(rawTech)) {
-    tpl = tpl.replace(/الفني\s*\{tech\}/g, 'الملاحظ {tech}');
-  } else if (/^\s*مهندس\s*[:\-–]/i.test(rawTech)) {
-    tpl = tpl.replace(/الفني\s*\{tech\}/g, 'المهندس {tech}');
+  const durAr = gpFormatDurationArabic(info.duration);
+  const durSuffix = durAr ? ` (مدة العمل: ${durAr})` : '';
+
+  // 2. Station Maintenance Completion (إكمال صيانة المحطات — تلقائي ومنسوب للجزء أو القاطع المحدد مع مدة العمل)
+  if (info.type === 'restore' && isStCat(info.category)) {
+    const parsed = gpAnalyzeStationFault(rawReason);
+    const target = gpFormatStationTarget(info, parsed);
+    const targetFem = gpIsFeminineAr(target);
+    const mode = info.completionMode || 'auto';
+    const hasDistinctDetail = parsed.clean && gpNormReasonAr(parsed.clean) !== gpNormReasonAr(target);
+
+    if (mode === 'return') {
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإعادة ${target} إلى العمل.${durSuffix}`;
+    }
+    if (mode === 'normal') {
+      if (parsed.kind === 'part_in_equip') {
+        const verb = parsed.partFem ? 'وأصبحت تعمل بصورة طبيعية' : 'وأصبح يعمل بصورة طبيعية';
+        return `الساعة ${timeVal}، تم إكمال الصيانة وإصلاح ${parsed.part} ل${target} ${verb}.${durSuffix}`;
+      }
+      const mShortPart = hasDistinctDetail ? parsed.clean.match(/^(.+?)\s+(?:لا\s+(?:يعمل|تعمل|يفتح|تفتح|يغلق|تغلق|يشتغل|تشتغل|يوصل|توصل)|معطل[ةه]?|عاطل[ةه]?|تالف[ةه]?)$/) : null;
+      if (mShortPart) {
+        const pName = mShortPart[1].trim();
+        const verb = gpIsFeminineAr(pName) ? 'وأصبحت تعمل بصورة طبيعية' : 'وأصبح يعمل بصورة طبيعية';
+        return `الساعة ${timeVal}، تم إكمال الصيانة وإصلاح ${pName} ل${target} ${verb}.${durSuffix}`;
+      }
+      const verb = targetFem ? 'وأصبحت تعمل بصورة طبيعية' : 'وأصبح يعمل بصورة طبيعية';
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإصلاح ${target} ${verb}.${durSuffix}`;
+    }
+    // Auto mode
+    if (parsed.kind === 'part_in_equip') {
+      const verb = parsed.partFem ? 'وأصبحت تعمل بصورة طبيعية' : 'وأصبح يعمل بصورة طبيعية';
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإصلاح ${parsed.part} ل${target} ${verb}.${durSuffix}`;
+    }
+    const mShortPart = hasDistinctDetail ? parsed.clean.match(/^(.+?)\s+(?:لا\s+(?:يعمل|تعمل|يفتح|تفتح|يغلق|تغلق|يشتغل|تشتغل|يوصل|توصل)|معطل[ةه]?|عاطل[ةه]?|تالف[ةه]?)$/) : null;
+    if (mShortPart) {
+      const pName = mShortPart[1].trim();
+      const verb = gpIsFeminineAr(pName) ? 'وأصبحت تعمل بصورة طبيعية' : 'وأصبح يعمل بصورة طبيعية';
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإصلاح ${pName} ل${target} ${verb}.${durSuffix}`;
+    }
+    if (parsed.kind === 'action') {
+      const inTarget = hasDistinctDetail && !parsed.clean.includes(target) ? ` في ${target}` : '';
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإنجاز ${parsed.clean}${inTarget} بنجاح.${durSuffix}`;
+    }
+    if (parsed.kind === 'issue') {
+      const inTarget = hasDistinctDetail && !parsed.clean.includes(target) ? ` في ${target}` : '';
+      return `الساعة ${timeVal}، تم إكمال الصيانة ومعالجة ${parsed.clean}${inTarget} بنجاح.${durSuffix}`;
+    }
+    if (parsed.kind === 'equip' || info.stationTargetType === 'part' || info.stationTargetType === 'breaker') {
+      return `الساعة ${timeVal}، تم إكمال الصيانة وإعادة ${target} إلى العمل.${durSuffix}`;
+    }
+    return `الساعة ${timeVal}، تم إكمال الصيانة وإعادة الوضع إلى حالته الطبيعية.${durSuffix}`;
   }
 
-  return tpl
-    .replace(/\{time\}/g, timeVal)
-    .replace(/\{feeder\}/g, info.feeder || '—')
-    .replace(/\{tech\}/g, cleanTech || '—')
-    .replace(/\{reason\}/g, rawReason || '—')
-    .replace(/\{sector\}/g, info.sector || '—')
-    .replace(/\{category\}/g, info.category || 'الصيانة')
-    .replace(/\{duration\}/g, info.duration || '—');
+  // 3. Station & Cables Maintenance Report (تبليغ من مراقب المحطة — صيانة المحطات أو صيانة القابلوات)
+  if (isStCat(info.type)) {
+    const parsed = gpAnalyzeStationFault(rawReason);
+    const target = gpFormatStationTarget(info, parsed);
+    const isCableUnit = /قابلو/.test(unitName || '') || (!unitName && /قابلو/.test(target + ' ' + parsed.clean));
+    const notifyDept = isCableUnit ? 'صيانة القابلوات' : (unitName && /صيانة المحطات/.test(unitName) ? 'صيانة المحطات' : 'صيانة المحطات');
+    if (parsed.kind === 'part_in_equip') {
+      return `الساعة ${timeVal}، حدث عطل في ${target} (${parsed.part} ${parsed.stateVerb})، وتم إبلاغ ${notifyDept}.`;
+    }
+    const hasDistinctDetail = parsed.clean && gpNormReasonAr(parsed.clean) !== gpNormReasonAr(target) && !parsed.clean.includes(target);
+    if (hasDistinctDetail && (info.stationTargetType === 'part' || info.stationTargetType === 'breaker')) {
+      return `الساعة ${timeVal}، حدث عطل في ${target} (${parsed.clean})، وتم إبلاغ ${notifyDept}.`;
+    }
+    return `الساعة ${timeVal}، حدث عطل في ${target}، وتم إبلاغ ${notifyDept}.`;
+  }
+
+  // 4. Restoration to Work for Feeders (إعادة إلى العمل مع مدة العمل)
+  if (info.type === 'restore') {
+    if (info.category === 'Trip') {
+      return `الساعة ${timeVal}، تمت إعادة ${feederPhrase} إلى العمل بعد معالجة العطل.${durSuffix}`;
+    }
+    if (info.category === 'خطورة') {
+      return `الساعة ${timeVal}، تمت إعادة ${feederPhrase} إلى العمل بعد إزالة الخطورة.${durSuffix}`;
+    }
+    return `الساعة ${timeVal}، تمت إعادة ${feederPhrase} إلى العمل بعد إكمال الصيانة.${durSuffix}`;
+  }
+
+  // 5. Trip (فصل تلقائي — علامة O.C / E.F / O.C + E.F فقط، بدون «ارتفاع الحمل»/«أرضي» وبدون اسم الفني)
+  if (info.type === 'Trip') {
+    const tripFlag = gpExtractTripFlag(rawReason);
+    const notifyPart = unitName ? `، وتم إبلاغ ${unitName}` : '';
+    if (tripFlag) {
+      return `الساعة ${timeVal}، حدث Trip ل${feederPhrase} بعلامة (${tripFlag})${notifyPart}.`;
+    }
+    const safeReason = cleanReason.replace(/ارتفاع الحمل/g, '').replace(/أرضي|ارضي/g, '').replace(/\s{2,}/g, ' ').trim();
+    const causePart = safeReason ? ` بسبب ${safeReason}` : '';
+    return `الساعة ${timeVal}، حدث Trip ل${feederPhrase}${causePart}${notifyPart}.`;
+  }
+
+  // 6. Maintenance & Hazard (بطلب من القائم بالعمل — مع قاعدة لغرض / بسبب وبدون كلمة «قطاع»)
+  const normR = gpNormReasonAr(rawReason);
+  const connector = GP_PURPOSE_REASONS_111.has(normR) ? 'لغرض' : (GP_CAUSE_REASONS_111.has(normR) ? 'بسبب' : (info.type === 'خطورة' ? 'بسبب' : 'لغرض'));
+  let requesterPart = '';
+  if (personName && unitName) requesterPart = ` بناءً على طلب ${personName} (${unitName})`;
+  else if (personName) requesterPart = ` بناءً على طلب ${personName}`;
+  else if (unitName) requesterPart = ` بناءً على طلب ${unitName}`;
+
+  const reasonPart = cleanReason ? ` ${connector} ${cleanReason}` : '';
+  return `الساعة ${timeVal}، تم إطفاء ${feederPhrase}${requesterPart}${reasonPart}.`;
 }
-/* === [MOD-103.3 + MOD-103.7 + MOD-103.8 END] === */
+/* === [MOD-111.1 END] === */
+
+
+/* === [MOD-111.2 START] Authorized Entry (دخول المخوّل) Helper & Station Completion Mode Switcher === */
+let gpCurrentWaMsgInfo = null;
+
+function gpOpenAuthorizedEntryModal(rec) {
+  const isStCat = rec.category === 'صيانة المحطات والقابلوات' || rec.category === 'صيانة داخل المحطة' || rec.category === 'صيانة المحطات';
+  const defaultUnit = isStCat ? (/قابلو/.test((rec.sectorName || '') + ' ' + (rec.feederName || '') + ' ' + (rec.reason || '')) ? 'صيانة القابلوات' : 'صيانة المحطات') : gpCleanMaintUnit(rec.sectorName, 'صيانة القابلوات');
+  const unitOptions = ['صيانة المحطات', 'صيانة القابلوات'];
+  (state.sectors || []).forEach(sec => {
+    const u = gpCleanMaintUnit(sec.name, '');
+    if (u && !unitOptions.includes(u)) unitOptions.push(u);
+  });
+  if (defaultUnit && !unitOptions.includes(defaultUnit)) unitOptions.unshift(defaultUnit);
+
+  const techOptions = [''];
+  (state.technicians || []).forEach(t => {
+    const label = `${t.role || 'فني'}: ${t.name}`;
+    if (!techOptions.includes(label)) techOptions.push(label);
+  });
+  if (rec.technician && rec.technician !== '—' && !techOptions.includes(rec.technician)) {
+    techOptions.splice(1, 0, rec.technician);
+  }
+
+  const unitOptsHtml = unitOptions.map(u => `<option value="${escapeHtml(u)}" ${u === defaultUnit ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('');
+  const techOptsHtml = techOptions.map(t => `<option value="${escapeHtml(t)}" ${t === rec.technician ? 'selected' : ''}>${t ? escapeHtml(t) : 'بدون تحديد اسم'}</option>`).join('');
+  const nowStr = formatTime24(new Date());
+
+  const bodyHtml = `
+    <div style="text-align:right;display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+      <div class="field" style="margin:0;">
+        <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">الجهة المخوّلة</label>
+        <select id="gpEntryUnitSel" class="select">${unitOptsHtml}</select>
+      </div>
+      <div class="field" style="margin:0;">
+        <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">اسم المخوّل (اختياري)</label>
+        <select id="gpEntryTechSel" class="select">${techOptsHtml}</select>
+      </div>
+      <div class="field" style="margin:0;">
+        <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">أو اكتب الاسم يدوياً (اختياري)</label>
+        <input type="text" id="gpEntryTechManual" class="input" placeholder="مثال: الفني أحمد أو المهندس علي">
+      </div>
+      <div class="field" style="margin:0;">
+        <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">وقت الدخول</label>
+        <input type="text" id="gpEntryTimeInput" class="input num" value="${escapeHtml(nowStr)}">
+      </div>
+    </div>
+  `;
+
+  openConfirmModal(
+    'تسجيل دخول المخوّل إلى المحطة',
+    '',
+    [
+      {
+        label: 'توليد رسالة السيطرة ✓',
+        className: 'btn-primary',
+        onClick: () => {
+          const entryUnit = (document.getElementById('gpEntryUnitSel')?.value || defaultUnit).trim();
+          const manualTech = (document.getElementById('gpEntryTechManual')?.value || '').trim();
+          const selTech = (document.getElementById('gpEntryTechSel')?.value || '').trim();
+          const entryPerson = manualTech || selTech;
+          const entryTime = (document.getElementById('gpEntryTimeInput')?.value || formatTime24(new Date())).trim();
+          gpRecordOperation('دخول مخوّل إلى المحطة', `${entryUnit}${entryPerson ? ' - ' + entryPerson : ''} (${entryTime})`);
+          gpOpenControlMsgModal({
+            type: 'entry',
+            time: entryTime,
+            feeder: rec.feederName,
+            reason: rec.reason,
+            sector: rec.sectorName || '',
+            category: rec.category,
+            stationTargetType: rec.stationTargetType || '',
+            entryUnit,
+            entryPerson
+          });
+        }
+      },
+      { label: 'إلغاء', className: 'btn-soft' }
+    ]
+  );
+  const msgEl = document.getElementById('confirmModalMsg');
+  if (msgEl) msgEl.innerHTML = bodyHtml;
+}
+/* === [MOD-111.2 END] === */
 
 function gpOpenControlMsgModal(info) {
   const modal = document.getElementById('waMsgModal');
   const titleEl = document.getElementById('waMsgModalTitle');
   const txtEl = document.getElementById('waMsgPreviewText');
   if (!modal || !txtEl) return;
-  const isStRestore = info.type === 'restore' && (info.category === 'صيانة داخل المحطة' || info.category === 'صيانة المحطات');
-  titleEl.textContent = isStRestore ? 'رسالة إكمال صيانة داخل المحطة' : (info.type === 'restore' ? 'رسالة إعادة المغذي للسيطرة' : `رسالة إبلاغ السيطرة (${info.type})`);
+  gpCurrentWaMsgInfo = { ...info };
+  const isStRestore = info.type === 'restore' && (info.category === 'صيانة المحطات والقابلوات' || info.category === 'صيانة داخل المحطة' || info.category === 'صيانة المحطات');
+  titleEl.textContent = info.type === 'entry'
+    ? 'رسالة دخول المخوّل للسيطرة'
+    : (isStRestore ? 'رسالة إكمال الصيانة للسيطرة' : (info.type === 'restore' ? 'رسالة إعادة المغذي للعمل' : `رسالة إبلاغ السيطرة (${info.type})`));
+  const modeRow = document.getElementById('waMsgStationModeRow');
+  if (modeRow) {
+    modeRow.style.display = isStRestore ? 'flex' : 'none';
+    modeRow.querySelectorAll('[data-st-mode]').forEach(btn => {
+      const m = btn.getAttribute('data-st-mode');
+      btn.classList.toggle('btn-primary', m === (info.completionMode || 'auto'));
+      btn.classList.toggle('btn-soft', m !== (info.completionMode || 'auto'));
+      btn.onclick = () => {
+        if (!gpCurrentWaMsgInfo) return;
+        gpCurrentWaMsgInfo.completionMode = m;
+        txtEl.value = gpFormatControlMessage(gpCurrentWaMsgInfo);
+        modeRow.querySelectorAll('[data-st-mode]').forEach(b => {
+          const active = b.getAttribute('data-st-mode') === m;
+          b.classList.toggle('btn-primary', active);
+          b.classList.toggle('btn-soft', !active);
+        });
+      };
+    });
+  }
   txtEl.value = gpFormatControlMessage(info);
   modal.classList.add('open');
 }
@@ -14293,7 +15092,7 @@ function gpExportCutYearlyPdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults');
   document.body.classList.add('print-mode-cut');
-  setTimeout(() => { gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_السنوي_A4'); }, 150);
+  gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_السنوي_A4');
 }
 /* === [MOD-46.3 END] === */
 
@@ -15369,7 +16168,7 @@ function exportCutRestoreA4Pdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults');
   document.body.classList.add('print-mode-cut');
-  setTimeout(() => { gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_A4'); }, 150);
+  gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_A4');
 }
 
 // Wire all v21 events safely on boot
@@ -18652,7 +19451,7 @@ boot();
       title: 'جهاز التحكم بالجهد التلقائي ومغيّر الخطوة (AVR & OLTC)',
       tagline: 'تثبيت جهد قضبان 11 kV تلقائياً تحت الحمل دون أي انقطاع للتيار',
       en: 'AVR & On-Load Tap Changer',
-      summary: 'يعمل جهاز الـ AVR كعقل ذكي يراقب جهد الخرج (11 kV) ويأمر مغير الخطوة تحت الحمل (OLTC) برفع أو خفض عدد لفات ملف 33 kV لتعويض هبوط الجهد وقت الذروة أو ارتفاعه ليلاً.',
+      summary: 'يعمل جهاز الـ AVR كمنظم آلي يراقب جهد الخرج (11 kV) ويأمر مغير الخطوة تحت الحمل (OLTC) برفع أو خفض عدد لفات ملف 33 kV لتعويض هبوط الجهد وقت الذروة أو ارتفاعه ليلاً.',
       specs: ['17 إلى 19 خطوة (Taps)', 'دقة تثبيت 11.0 kV ±1%', 'زمن تأخير مبرمج 30–60 ثانية', 'تبديل تحت الحمل دون انقطاع'],
       how: 'يقرأ جهاز AVR جهد قضبان 11kV عبر الـ VT؛ فإذا هبط الجهد عن الحد المسموح (مثلاً 10.7 kV) ينتظر زمن التأخير للتأكد من أنه ليس هبوطاً عابراً، ثم يرسل أمراً لمحرك OLTC لتحريك مفتاح التبديل (Diverter Switch) عبر مقاومات انتقالية لرفع خطوة واحدة (Tap +1) فيعود الجهد إلى 11.0 kV بسلاسة.',
       types: '1) مغير خطوة تحت الحمل (OLTC — On-Load Tap Changer) مدمج بخزان زيت مستقل للمحولات الرئيسية.\n2) مغير خطوة بدون حمل (OCTC) يُبدّل والمحولة مفصولة تماماً (في محولات التوزيع الصغيرة).',
@@ -19814,22 +20613,21 @@ function gpExportOpsSummaryA4Pdf() {
       </div>`);
   }
 
-  // PDF Section 2: Maintenance & Faults (Dedicated Isolated Table)
+  // PDF Section 2: Maintenance & Faults (Dedicated Isolated Table — MOD-120.1: No Category + Clean Tech Name)
   if (faultsSorted.length > 0) {
     const faultRowsHtml = faultsSorted.map((f, idx) => {
-      const catCls = f.category === 'Trip' ? 'a4-pill-off' : (f.category === 'خطورة' ? 'a4-pill-warn' : 'a4-pill-info');
-      const techSec = [f.technician || '', f.sectorName || ''].filter(Boolean).join(' / ') || '—';
+      const cleanTech = typeof gpStripRoleFromTechName === 'function' ? gpStripRoleFromTechName(f.technician) : (f.technician || '');
+      const techSec = [cleanTech !== '—' ? cleanTech : '', f.sectorName || ''].filter(Boolean).join(' / ') || '—';
       const reasonNotes = [f.reason || '', f.notes || ''].filter(Boolean).join(' — ') || '—';
       return `
         <tr>
-          <td>${idx + 1}</td>
-          <td>${escapeHtml(f.isoDate || '')}</td>
+          <td><strong>${idx + 1}</strong></td>
+          <td><strong>${escapeHtml(f.isoDate || '')}</strong></td>
           <td><strong>${escapeHtml(f.feederName || '')}</strong></td>
-          <td><span class="a4-pill ${catCls}">${escapeHtml(f.category || 'صيانة')}</span></td>
           <td><strong>${escapeHtml(f.offTime || '—')}</strong></td>
-          <td><strong>${escapeHtml(f.onTime || (f.status === 'pending' ? 'معلّق' : '—'))}</strong></td>
-          <td>${escapeHtml(f.duration || '—')}</td>
-          <td>${escapeHtml(techSec)}</td>
+          <td>${f.onTime ? `<strong>${escapeHtml(f.onTime)}</strong>` : (f.status === 'pending' ? '<span class="a4-pill a4-pill-off">معلّق</span>' : '—')}</td>
+          <td><strong>${escapeHtml(f.duration || '—')}</strong></td>
+          <td><strong>${escapeHtml(techSec)}</strong></td>
           <td style="text-align:right;padding-right:5px;">${escapeHtml(reasonNotes)}</td>
         </tr>`;
     }).join('');
@@ -19839,14 +20637,13 @@ function gpExportOpsSummaryA4Pdf() {
         <div class="a4-table-wrap"><table class="a4-table">
           <thead><tr>
             <th style="width:5%;">#</th>
-            <th style="width:11%;">التاريخ</th>
-            <th style="width:14%;">المغذي / القاطع</th>
-            <th style="width:9%;">التصنيف</th>
-            <th style="width:8%;">الإطفاء</th>
-            <th style="width:8%;">الإعادة</th>
-            <th style="width:8%;">المدة</th>
-            <th style="width:14%;">الفني / القطاع</th>
-            <th style="width:23%;">السبب والملاحظات</th>
+            <th style="width:12%;">التاريخ</th>
+            <th style="width:16%;">المغذي / القاطع</th>
+            <th style="width:9%;">الإطفاء</th>
+            <th style="width:9%;">الإعادة</th>
+            <th style="width:9%;">المدة</th>
+            <th style="width:16%;">الفني / القطاع</th>
+            <th style="width:24%;">السبب والملاحظات</th>
           </tr></thead>
           <tbody>${faultRowsHtml}</tbody>
         </table></div>
@@ -19898,7 +20695,7 @@ function gpExportOpsSummaryA4Pdf() {
 
   document.body.classList.remove('print-mode-table', 'print-mode-faults', 'print-mode-loads-history');
   document.body.classList.add('print-mode-cut');
-  setTimeout(() => { gpTriggerPrint('print-mode-cut', `GridPulse_ملخص_العمليات_${fromIso}_${toIso}`); }, 150);
+  gpTriggerPrint('print-mode-cut', `GridPulse_ملخص_العمليات_${fromIso}_${toIso}`);
 }
 
 (function bindOpsSummaryEvents() {
@@ -20104,10 +20901,38 @@ function gpOpenTripleResetModal(targetKey) {
   window.addEventListener('click', unlock, true);
 })();
 
-function gpDownloadCsvExcel(filename, rows) {
+async function gpDownloadCsvExcel(filename, rows) {
   const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const csv = '\uFEFF' + rows.map(r => r.map(esc).join(',')).join('\r\n');
   try {
+    if (isCapacitorAndroid()) {
+      if (window.AndroidPrint && typeof window.AndroidPrint.exportFileWithPicker === 'function') {
+        try {
+          window._gpLastExportWasBackup = false;
+          window.AndroidPrint.exportFileWithPicker(filename, 'text/csv', csv, true);
+          return;
+        } catch (e) {}
+      }
+      const ok = await gpNativeSaveAndShare(filename, csv, false, 'تصدير إكسل CSV', filename);
+      if (ok) { showToast('تم تصدير ملف إكسل (CSV) بنجاح'); return; }
+    }
+    if (typeof gpIsIOS === 'function' && gpIsIOS()) {
+      const shareRes = await gpTryShareFile(csv, filename, ['text/csv', 'text/plain'], filename);
+      if (shareRes === 'shared') {
+        showToast('تم تصدير ملف إكسل (CSV) بنجاح ✓');
+        return;
+      }
+      if (shareRes === 'aborted') return;
+      gpOpenIosFileExportModal({
+        title: 'تصدير ملف إكسل (CSV)',
+        description: 'احفظ ملف إكسل (CSV) عبر المشاركة إلى تطبيق «الملفات»، أو نزّله مباشرة، أو انسخ بياناته:',
+        filename: filename,
+        content: csv,
+        mimeList: ['text/csv', 'text/plain'],
+        onSuccess: (m) => showToast(m || 'تم تصدير ملف إكسل (CSV) بنجاح ✓')
+      });
+      return;
+    }
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -20115,7 +20940,7 @@ function gpDownloadCsvExcel(filename, rows) {
     a.download = filename;
     document.body.appendChild(a);
     a.click();
-    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 600);
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 60000);
     showToast('تم تصدير ملف إكسل (CSV) بنجاح');
   } catch (e) {
     showToast('تعذر تصدير ملف CSV على هذا المتصفح');
@@ -20162,6 +20987,1623 @@ function gpExportOpsSummaryCsv() {
   if (fDisc) fDisc.addEventListener('click', () => { const dBtn = document.getElementById('discardSettingsBtn'); if (dBtn) dBtn.click(); });
 })();
 /* === [MOD-14.3 END] === */
+
+/* === [MOD-117.1 START] Unified iPhone (iOS Safari / PWA / WKWebView) Export Engine === */
+function gpIsIOS() {
+  const ua = navigator.userAgent || '';
+  return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function gpDataUrlToBlob(dataUrl) {
+  const parts = String(dataUrl || '').split(',');
+  const header = parts[0] || '';
+  const b64 = parts[1] || '';
+  const mimeMatch = header.match(/data:([^;]+);/i);
+  const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+  const binStr = atob(b64);
+  const len = binStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) bytes[i] = binStr.charCodeAt(i);
+  return new Blob([bytes], { type: mime });
+}
+
+async function gpCopyTextReliable(text) {
+  const str = String(text ?? '');
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(str);
+      return true;
+    } catch (e) {}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, str.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return !!ok;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function gpTryShareFile(contentOrBlob, filename, mimeList, title, text) {
+  if (!navigator.share) return 'unsupported';
+  const types = Array.isArray(mimeList) && mimeList.length ? mimeList : ['text/plain'];
+  for (let i = 0; i < types.length; i++) {
+    const mime = types[i];
+    try {
+      const blob = (contentOrBlob instanceof Blob)
+        ? (contentOrBlob.type === mime ? contentOrBlob : new Blob([contentOrBlob], { type: mime }))
+        : new Blob([contentOrBlob], { type: mime });
+      const file = new File([blob], filename, { type: mime });
+      if (typeof navigator.canShare === 'function' && !navigator.canShare({ files: [file] })) {
+        continue;
+      }
+      const shareData = { files: [file], title: title || filename };
+      if (text) shareData.text = text;
+      await navigator.share(shareData);
+      return 'shared';
+    } catch (err) {
+      if (err && err.name === 'AbortError') return 'aborted';
+    }
+  }
+  return 'unsupported';
+}
+
+window.__gpIosExportState = {
+  blobUrl: null,
+  saveSheetBlobUrl: null,
+  reportHtml: '',
+  reportName: 'GridPulse_Report',
+  reportModeClass: ''
+};
+
+function gpCloseIosFileExportModal() {
+  const modal = document.getElementById('gpIosFileExportModal');
+  if (modal) modal.classList.remove('open');
+  if (window.__gpIosExportState.blobUrl) {
+    try { URL.revokeObjectURL(window.__gpIosExportState.blobUrl); } catch (e) {}
+    window.__gpIosExportState.blobUrl = null;
+  }
+}
+
+function gpOpenIosFileExportModal(opts) {
+  const modal = document.getElementById('gpIosFileExportModal');
+  if (!modal) return;
+  if (window.__gpIosExportState.blobUrl) {
+    try { URL.revokeObjectURL(window.__gpIosExportState.blobUrl); } catch (e) {}
+    window.__gpIosExportState.blobUrl = null;
+  }
+  const titleEl = document.getElementById('gpIosFileExportTitle');
+  const descEl = document.getElementById('gpIosFileExportDesc');
+  const metaEl = document.getElementById('gpIosFileExportMeta');
+  const shareBtn = document.getElementById('gpIosFileShareBtn');
+  const dlLink = document.getElementById('gpIosFileDirectLink');
+  const copyBtn = document.getElementById('gpIosFileCopyBtn');
+
+  const filename = opts.filename || 'GridPulse_Export.txt';
+  const content = String(opts.content ?? '');
+  const mimeList = opts.mimeList || ['text/plain;charset=utf-8'];
+  const kb = Math.max(1, Math.round((new Blob([content]).size) / 1024));
+
+  if (titleEl) titleEl.textContent = opts.title || 'تصدير الملف';
+  if (descEl) descEl.textContent = opts.description || 'اختر الطريقة المناسبة لحفظ الملف أو مشاركته على جهازك:';
+  if (metaEl) metaEl.textContent = `${filename}  (${kb} KB)`;
+
+  const dlBlob = new Blob([content], { type: 'application/octet-stream' });
+  const blobUrl = URL.createObjectURL(dlBlob);
+  window.__gpIosExportState.blobUrl = blobUrl;
+
+  if (dlLink) {
+    dlLink.href = blobUrl;
+    dlLink.download = filename;
+    dlLink.onclick = () => {
+      if (typeof opts.onSuccess === 'function') {
+        setTimeout(() => opts.onSuccess('تم بدء تنزيل الملف ✓'), 250);
+      } else {
+        setTimeout(() => showToast('تم بدء تنزيل الملف ✓'), 250);
+      }
+    };
+  }
+
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      const res = await gpTryShareFile(content, filename, mimeList, filename, opts.shareText || '');
+      if (res === 'shared') {
+        gpCloseIosFileExportModal();
+        if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة الملف وحفظه بنجاح ✓');
+        else showToast('تمت مشاركة الملف بنجاح ✓');
+        return;
+      }
+      if (res === 'aborted') return;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: filename, text: content });
+          gpCloseIosFileExportModal();
+          if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة المحتوى بنجاح ✓');
+          else showToast('تمت مشاركة المحتوى بنجاح ✓');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      showToast('المشاركة غير مدعومة داخل هذا العارض — استخدم «تنزيل الملف» أو «نسخ المحتوى»');
+    };
+  }
+
+  if (copyBtn) {
+    copyBtn.style.display = opts.hideCopy ? 'none' : '';
+    copyBtn.onclick = async () => {
+      const ok = await gpCopyTextReliable(content);
+      if (ok) {
+        if (typeof opts.onSuccess === 'function') opts.onSuccess('تم نسخ محتوى الملف إلى الحافظة ✓');
+        else showToast('تم نسخ محتوى الملف إلى الحافظة ✓');
+      } else {
+        showToast('تعذر النسخ التلقائي على هذا المتصفح');
+      }
+    };
+  }
+
+  modal.classList.add('open');
+}
+
+function gpBuildTablePrintHtml(jobTitle) {
+  const canvas = document.getElementById('tableCanvas');
+  const dataUrl = canvas ? canvas.toDataURL('image/jpeg', 0.98) : '';
+  return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(jobTitle || 'GridPulse_Table')}</title>
+<style>
+@page { size: A4 portrait; margin: 6mm; }
+html, body { margin: 0; padding: 8px; background: #FFFFFF; text-align: center; font-family: Tahoma, Arial, sans-serif; }
+img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+</style></head><body><img src="${dataUrl}" alt="${escapeHtml(jobTitle || 'جدول الأحمال')}"></body></html>`;
+}
+
+function gpRunSyncWindowPrint(modeClass) {
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    document.body.classList.remove(modeClass);
+    window.removeEventListener('afterprint', cleanup);
+  };
+  document.body.classList.add(modeClass);
+  window.addEventListener('afterprint', cleanup, { once: true });
+  try {
+    window.print();
+  } catch (e) {
+    cleanup();
+    showToast('الطباعة غير مدعومة داخل هذا العارض — استخدم «مشاركة الملف» أو «معاينة التقرير»');
+    return false;
+  }
+  setTimeout(cleanup, 15000);
+  return true;
+}
+
+function gpOpenIosReportPreview(jobName, docHtml, modeClass) {
+  const modal = document.getElementById('gpIosReportPreviewModal');
+  const frame = document.getElementById('gpIosReportFrame');
+  const titleEl = document.getElementById('gpIosRepTitle');
+  if (!modal || !frame) return;
+  window.__gpIosExportState.reportHtml = docHtml;
+  window.__gpIosExportState.reportName = jobName || 'GridPulse_Report';
+  window.__gpIosExportState.reportModeClass = modeClass || 'print-mode-cut';
+  if (titleEl) titleEl.textContent = (jobName || 'معاينة التقرير').replace(/_/g, ' ');
+  frame.srcdoc = docHtml;
+  modal.classList.add('open');
+}
+
+function gpCloseIosReportPreview() {
+  const modal = document.getElementById('gpIosReportPreviewModal');
+  if (modal) modal.classList.remove('open');
+  if (window.__gpIosExportState.reportModeClass) {
+    document.body.classList.remove(window.__gpIosExportState.reportModeClass);
+  }
+}
+
+(function bindIosExportModals117() {
+  const cTop = document.getElementById('gpIosFileExportCloseTop');
+  const cBot = document.getElementById('gpIosFileExportCloseBot');
+  if (cTop) cTop.addEventListener('click', gpCloseIosFileExportModal);
+  if (cBot) cBot.addEventListener('click', gpCloseIosFileExportModal);
+
+  const rClose = document.getElementById('gpIosRepCloseBtn');
+  if (rClose) rClose.addEventListener('click', gpCloseIosReportPreview);
+
+  const rPrint = document.getElementById('gpIosRepPrintBtn');
+  if (rPrint) rPrint.addEventListener('click', () => {
+    const modeCls = window.__gpIosExportState.reportModeClass || 'print-mode-cut';
+    const modal = document.getElementById('gpIosReportPreviewModal');
+    if (modal) modal.classList.remove('open');
+    gpRunSyncWindowPrint(modeCls);
+  });
+
+  const rShare = document.getElementById('gpIosRepShareBtn');
+  if (rShare) rShare.addEventListener('click', async () => {
+    const baseName = (window.__gpIosExportState.reportName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10);
+    const fname = baseName + '.html';
+    const htmlDoc = window.__gpIosExportState.reportHtml || '';
+    const res = await gpTryShareFile(htmlDoc, fname, ['text/html', 'text/plain'], baseName);
+    if (res === 'shared') {
+      showToast('تمت مشاركة ملف التقرير بنجاح ✓');
+      return;
+    }
+    if (res === 'aborted') return;
+    gpOpenIosFileExportModal({
+      title: 'حفظ ومشاركة التقرير',
+      description: 'اختر «تنزيل الملف» لفتحه في Safari وطباعته بصيغة PDF:',
+      filename: fname,
+      content: htmlDoc,
+      mimeList: ['text/html', 'text/plain'],
+      hideCopy: true
+    });
+  });
+
+  const saveShareBtn = document.getElementById('saveSheetShareBtn');
+  if (saveShareBtn) saveShareBtn.addEventListener('click', async () => {
+    const filename = buildExportFilename();
+    try {
+      const dataUrl = document.getElementById('tableCanvas').toDataURL('image/jpeg', 0.98);
+      const blob = gpDataUrlToBlob(dataUrl);
+      const res = await gpTryShareFile(blob, filename, ['image/jpeg'], filename);
+      if (res === 'shared') {
+        document.getElementById('saveSheetModal').classList.remove('open');
+        showToast('تم فتح خيارات الحفظ والمشاركة ✓');
+        return;
+      }
+      if (res === 'aborted') return;
+    } catch (e) {}
+    showToast('اضغط مطوّلاً على الصورة أعلاه واختر «حفظ في الصور»');
+  });
+})();
+/* === [MOD-117.1 END] === */
+
+/* === [MOD-119.1 START] Native Offline A4 PDF Generator + Fixed iPhone Print, Share & Preview Engine === */
+function gpIsIOSStandalonePWA() {
+  try {
+    return (window.navigator && window.navigator.standalone === true) ||
+      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  } catch (e) {
+    return false;
+  }
+}
+
+function gpLoadImgAsync(src) {
+  return new Promise((resolve) => {
+    if (!src) { resolve(null); return; }
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+function gpWrapTextLines(ctx, text, maxWidth) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!raw) return ['—'];
+  const words = raw.split(' ');
+  const lines = [];
+  let current = '';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const test = current ? (current + ' ' + w) : w;
+    if (ctx.measureText(test).width <= maxWidth) {
+      current = test;
+    } else {
+      if (current) lines.push(current);
+      if (ctx.measureText(w).width <= maxWidth) {
+        current = w;
+      } else {
+        // Hard-break very long tokens (e.g. long codes/URLs)
+        let part = '';
+        for (let c = 0; c < w.length; c++) {
+          const t2 = part + w[c];
+          if (ctx.measureText(t2).width > maxWidth && part) {
+            lines.push(part);
+            part = w[c];
+          } else {
+            part = t2;
+          }
+        }
+        current = part;
+      }
+    }
+  }
+  if (current) lines.push(current);
+  return lines.length ? lines : ['—'];
+}
+
+function gpDrawRoundRect(ctx, x, y, w, h, r) {
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad);
+  ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad);
+  ctx.arcTo(x, y, x + w, y, rad);
+  ctx.closePath();
+}
+
+function gpCanvasesToPdfBlob(canvases) {
+  // Standards-compliant PDF 1.4 binary builder embedding A4 JPEG pages (zero external dependencies)
+  const enc = (str) => {
+    const arr = new Uint8Array(str.length);
+    for (let i = 0; i < str.length; i++) arr[i] = str.charCodeAt(i) & 0xFF;
+    return arr;
+  };
+  const jpegBytesList = canvases.map((cv) => {
+    const dataUrl = cv.toDataURL('image/jpeg', 0.92);
+    const b64 = dataUrl.split(',')[1] || '';
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return { bytes, w: cv.width, h: cv.height };
+  });
+
+  const pageCount = jpegBytesList.length;
+  // Objects:
+  // 1: Catalog
+  // 2: Pages
+  // For each page i (0..pageCount-1):
+  //   3 + i*3     : Page object
+  //   3 + i*3 + 1 : Image XObject
+  //   3 + i*3 + 2 : Content stream
+  const parts = [];
+  const offsets = [0]; // 1-indexed after push
+  let bytePos = 0;
+  const pushBytes = (u8) => { parts.push(u8); bytePos += u8.length; };
+  const pushStr = (s) => pushBytes(enc(s));
+
+  pushStr('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+
+  const startObj = (num) => {
+    offsets[num] = bytePos;
+    pushStr(num + ' 0 obj\n');
+  };
+
+  // 1: Catalog
+  startObj(1);
+  pushStr('<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+  // 2: Pages
+  const kidsRefs = [];
+  for (let i = 0; i < pageCount; i++) kidsRefs.push((3 + i * 3) + ' 0 R');
+  startObj(2);
+  pushStr('<< /Type /Pages /Kids [' + kidsRefs.join(' ') + '] /Count ' + pageCount + ' >>\nendobj\n');
+
+  const ptW = '595.28';
+  const ptH = '841.89';
+
+  for (let i = 0; i < pageCount; i++) {
+    const imgInfo = jpegBytesList[i];
+    const pageObj = 3 + i * 3;
+    const imgObj = 3 + i * 3 + 1;
+    const contentObj = 3 + i * 3 + 2;
+    const imgName = 'Im' + (i + 1);
+
+    startObj(pageObj);
+    pushStr(
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + ptW + ' ' + ptH + '] ' +
+      '/Resources << /XObject << /' + imgName + ' ' + imgObj + ' 0 R >> >> ' +
+      '/Contents ' + contentObj + ' 0 R >>\nendobj\n'
+    );
+
+    startObj(imgObj);
+    pushStr(
+      '<< /Type /XObject /Subtype /Image /Width ' + imgInfo.w + ' /Height ' + imgInfo.h + ' ' +
+      '/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgInfo.bytes.length + ' >>\nstream\n'
+    );
+    pushBytes(imgInfo.bytes);
+    pushStr('\nendstream\nendobj\n');
+
+    const streamStr = 'q\n' + ptW + ' 0 0 ' + ptH + ' 0 0 cm\n/' + imgName + ' Do\nQ\n';
+    startObj(contentObj);
+    pushStr('<< /Length ' + streamStr.length + ' >>\nstream\n' + streamStr + 'endstream\nendobj\n');
+  }
+
+  const totalObjs = 2 + pageCount * 3;
+  const xrefPos = bytePos;
+  pushStr('xref\n0 ' + (totalObjs + 1) + '\n');
+  pushStr('0000000000 65535 f \n');
+  for (let n = 1; n <= totalObjs; n++) {
+    pushStr(String(offsets[n]).padStart(10, '0') + ' 00000 n \n');
+  }
+  pushStr(
+    'trailer\n<< /Size ' + (totalObjs + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF'
+  );
+
+  return new Blob(parts, { type: 'application/pdf' });
+}
+
+async function gpRenderSheetToA4Canvases(modeClass) {
+  const PAGE_W = 1240;
+  const PAGE_H = 1754;
+  const PAD_X = 56;
+  const PAD_TOP = 54;
+  const PAD_BOT = 68;
+  const CONTENT_W = PAGE_W - PAD_X * 2;
+  const FONT = "'Tajawal', Tahoma, Arial, sans-serif";
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
+    }
+  } catch (e) {}
+
+  // Special case: Loads Table Canvas print/PDF
+  if (modeClass === 'print-mode-table') {
+    const srcCanvas = document.getElementById('tableCanvas');
+    const cv = document.createElement('canvas');
+    cv.width = PAGE_W;
+    cv.height = PAGE_H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      const maxW = PAGE_W - 72;
+      const maxH = PAGE_H - 96;
+      const scale = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height);
+      const dw = srcCanvas.width * scale;
+      const dh = srcCanvas.height * scale;
+      ctx.drawImage(srcCanvas, (PAGE_W - dw) / 2, (PAGE_H - dh) / 2, dw, dh);
+    }
+    return { canvases: [cv], pageDataUrls: [cv.toDataURL('image/jpeg', 0.92)] };
+  }
+
+  const sheet = document.getElementById('faultsA4PrintSheet');
+  if (!sheet) return null;
+
+  const logoSrc = (typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined' && EMBEDDED_GRIDPULSE_LOGO)
+    ? EMBEDDED_GRIDPULSE_LOGO
+    : (sheet.querySelector('.a4-logo')?.getAttribute('src') || '');
+  const logoImg = await gpLoadImgAsync(logoSrc);
+
+  const canvases = [];
+  let cv = null;
+  let ctx = null;
+  let curY = PAD_TOP;
+
+  const newPage = () => {
+    cv = document.createElement('canvas');
+    cv.width = PAGE_W;
+    cv.height = PAGE_H;
+    ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+    // Subtle circular watermark in center
+    if (logoImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.085;
+      const wmSize = 440;
+      ctx.drawImage(logoImg, (PAGE_W - wmSize) / 2, (PAGE_H - wmSize) / 2, wmSize, wmSize);
+      ctx.restore();
+    }
+    canvases.push(cv);
+    curY = PAD_TOP;
+  };
+
+  newPage();
+
+  // 1. Official Header
+  const hdr = sheet.querySelector('.a4-header');
+  if (hdr) {
+    const rightLines = Array.from(hdr.querySelectorAll('.a4-hdr-right > div')).map((d) => (d.textContent || '').trim()).filter(Boolean);
+    const stationTxt = (hdr.querySelector('.a4-hdr-station')?.textContent || '').trim();
+    const docTitleTxt = (hdr.querySelector('.a4-hdr-doc-title')?.textContent || '').trim();
+
+    const hdrTop = curY;
+    // Right ministry block
+    ctx.fillStyle = '#0F1D3A';
+    ctx.font = '800 18px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    let ry = hdrTop + 4;
+    rightLines.forEach((ln) => {
+      ctx.fillText(ln, PAGE_W - PAD_X, ry);
+      ry += 26;
+    });
+
+    // Center station + report title
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0F1D3A';
+    ctx.font = '900 32px ' + FONT;
+    ctx.fillText(stationTxt, PAGE_W / 2, hdrTop + 6);
+    if (docTitleTxt) {
+      ctx.fillStyle = '#334155';
+      ctx.font = '800 20px ' + FONT;
+      ctx.fillText(docTitleTxt, PAGE_W / 2, hdrTop + 48);
+    }
+
+    // Left logo
+    if (logoImg) {
+      const lSize = 80;
+      ctx.drawImage(logoImg, PAD_X, hdrTop, lSize, lSize);
+    }
+
+    curY = hdrTop + 94;
+    ctx.fillStyle = '#0F1D3A';
+    ctx.fillRect(PAD_X, curY, CONTENT_W, 4);
+    curY += 20;
+  }
+
+  // 2. KPI Cards
+  const kpiNodes = Array.from(sheet.querySelectorAll('.a4-kpis > .a4-kpi'));
+  if (kpiNodes.length) {
+    const gap = 14;
+    const cardW = (CONTENT_W - gap * (kpiNodes.length - 1)) / kpiNodes.length;
+    const cardH = 74;
+    kpiNodes.forEach((node, idx) => {
+      const strongEl = node.querySelector('strong');
+      const valTxt = strongEl ? (strongEl.textContent || '').trim() : '';
+      const clone = node.cloneNode(true);
+      const st = clone.querySelector('strong');
+      if (st) st.remove();
+      const lblTxt = (clone.textContent || '').trim();
+
+      // RTL right-to-left placement
+      const x = PAGE_W - PAD_X - cardW - idx * (cardW + gap);
+      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 10);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fill();
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.stroke();
+
+      // Gold top accent bar
+      ctx.fillStyle = '#C69749';
+      ctx.fillRect(x + 2, curY, cardW - 4, 5);
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 17px ' + FONT;
+      ctx.fillText(lblTxt, x + cardW / 2, curY + 13);
+
+      ctx.fillStyle = '#0F1D3A';
+      ctx.font = '800 24px ' + FONT;
+      ctx.fillText(valTxt, x + cardW / 2, curY + 38);
+    });
+    curY += cardH + 18;
+  }
+
+  // Helper to render one table (with automatic pagination & repeated thead)
+  const drawTable = (tableEl) => {
+    const ths = Array.from(tableEl.querySelectorAll('thead th'));
+    const trs = Array.from(tableEl.querySelectorAll('tbody tr'));
+    if (!ths.length) return;
+
+    const isCut9 = tableEl.classList.contains('a4-cut-9col');
+    // Parse percentage widths from style="width:X%"
+    let weights = ths.map((th) => {
+      const m = String(th.getAttribute('style') || '').match(/width\s*:\s*([0-9.]+)%/i);
+      return m ? parseFloat(m[1]) : (100 / ths.length);
+    });
+    const wSum = weights.reduce((a, b) => a + b, 0) || 100;
+    const colWidths = weights.map((w) => (w / wSum) * CONTENT_W);
+
+    // Compute RTL X positions (column 0 on the right, last column on the left)
+    const colXs = [];
+    let rx = PAGE_W - PAD_X;
+    for (let c = 0; c < colWidths.length; c++) {
+      rx -= colWidths[c];
+      colXs.push(rx);
+    }
+
+    const headFontSize = isCut9 ? 15 : 16;
+    const bodyFontSize = isCut9 ? 15 : 15.5;
+    const lineH = isCut9 ? 20 : 22;
+    const cellPadX = isCut9 ? 5 : 7;
+    const cellPadY = 9;
+
+    const drawHeaderRow = () => {
+      ctx.font = '800 ' + headFontSize + 'px ' + FONT;
+      let maxLines = 1;
+      const headLines = ths.map((th, c) => {
+        const lns = gpWrapTextLines(ctx, th.textContent || '', Math.max(24, colWidths[c] - cellPadX * 2));
+        if (lns.length > maxLines) maxLines = lns.length;
+        return lns;
+      });
+      const rowH = Math.max(42, maxLines * lineH + cellPadY * 2);
+
+      if (curY + rowH + 40 > PAGE_H - PAD_BOT) {
+        newPage();
+      }
+
+      ctx.fillStyle = '#0F1D3A';
+      ctx.fillRect(PAD_X, curY, CONTENT_W, rowH);
+
+      for (let c = 0; c < ths.length; c++) {
+        const x = colXs[c];
+        const w = colWidths[c];
+        if (c > 0) {
+          ctx.strokeStyle = '#243860';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x + w, curY);
+          ctx.lineTo(x + w, curY + rowH);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '800 ' + headFontSize + 'px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lns = headLines[c];
+        const totalH = lns.length * lineH;
+        const startY = curY + (rowH - totalH) / 2 + lineH / 2;
+        lns.forEach((ln, li) => {
+          ctx.fillText(ln, x + w / 2, startY + li * lineH);
+        });
+      }
+      ctx.strokeStyle = '#0F1D3A';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(PAD_X, curY, CONTENT_W, rowH);
+      curY += rowH;
+    };
+
+    drawHeaderRow();
+
+    trs.forEach((tr, rIdx) => {
+      const tds = Array.from(tr.querySelectorAll('td'));
+      if (!tds.length) return;
+
+      // Measure row height first
+      let maxLines = 1;
+      const parsedCells = tds.map((td, c) => {
+        const w = colWidths[c] || 80;
+        const pillEl = td.querySelector('.a4-pill');
+        const alignRight = String(td.getAttribute('style') || '').includes('text-align:right');
+        const isBold = !!td.querySelector('strong') && !td.querySelector('.a4-feeder-chip');
+        const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
+        ctx.font = (isBold ? '800 ' : '500 ') + bodyFontSize + 'px ' + FONT;
+        const lns = gpWrapTextLines(ctx, txt, Math.max(24, w - cellPadX * 2));
+        if (lns.length > maxLines) maxLines = lns.length;
+        let pillStyle = null;
+        if (pillEl) {
+          if (pillEl.classList.contains('a4-pill-off')) pillStyle = { bg: '#FFE4E6', fg: '#BE123C' };
+          else if (pillEl.classList.contains('a4-pill-on')) pillStyle = { bg: '#DCFCE7', fg: '#15803D' };
+          else if (pillEl.classList.contains('a4-pill-warn')) pillStyle = { bg: '#FEF3C7', fg: '#B45309' };
+          else if (pillEl.classList.contains('a4-pill-info')) pillStyle = { bg: '#E0F2FE', fg: '#0369A1' };
+        }
+        return { lns, alignRight, isBold, pillStyle, txt };
+      });
+
+      const rowH = Math.max(36, maxLines * lineH + cellPadY * 2);
+
+      // Page break check
+      if (curY + rowH > PAGE_H - PAD_BOT) {
+        newPage();
+        drawHeaderRow();
+      }
+
+      // Row background (zebra striping)
+      ctx.fillStyle = (rIdx % 2 === 1) ? '#F8FAFC' : '#FFFFFF';
+      ctx.fillRect(PAD_X, curY, CONTENT_W, rowH);
+
+      // Draw cell contents & borders
+      for (let c = 0; c < tds.length && c < colWidths.length; c++) {
+        const x = colXs[c];
+        const w = colWidths[c];
+        const cell = parsedCells[c];
+
+        // Vertical divider
+        if (c > 0) {
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x + w, curY);
+          ctx.lineTo(x + w, curY + rowH);
+          ctx.stroke();
+        }
+
+        if (cell.pillStyle && cell.lns.length === 1) {
+          ctx.font = '800 ' + (bodyFontSize - 1) + 'px ' + FONT;
+          const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 18);
+          const ph = 24;
+          const px = x + (w - tw) / 2;
+          const py = curY + (rowH - ph) / 2;
+          gpDrawRoundRect(ctx, px, py, tw, ph, 12);
+          ctx.fillStyle = cell.pillStyle.bg;
+          ctx.fill();
+          ctx.fillStyle = cell.pillStyle.fg;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(cell.txt, x + w / 2, curY + rowH / 2 + 0.5);
+        } else {
+          ctx.font = (cell.isBold ? '800 ' : '500 ') + bodyFontSize + 'px ' + FONT;
+          ctx.fillStyle = '#0F172A';
+          ctx.textBaseline = 'middle';
+          const totalH = cell.lns.length * lineH;
+          const startY = curY + (rowH - totalH) / 2 + lineH / 2;
+          if (cell.alignRight) {
+            ctx.textAlign = 'right';
+            cell.lns.forEach((ln, li) => {
+              ctx.fillText(ln, x + w - cellPadX, startY + li * lineH);
+            });
+          } else {
+            ctx.textAlign = 'center';
+            cell.lns.forEach((ln, li) => {
+              ctx.fillText(ln, x + w / 2, startY + li * lineH);
+            });
+          }
+        }
+      }
+
+      // Row bottom border + outer navy side borders
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(PAD_X, curY + rowH);
+      ctx.lineTo(PAD_X + CONTENT_W, curY + rowH);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#0F1D3A';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(PAD_X, curY);
+      ctx.lineTo(PAD_X, curY + rowH);
+      ctx.moveTo(PAD_X + CONTENT_W, curY);
+      ctx.lineTo(PAD_X + CONTENT_W, curY + rowH);
+      ctx.stroke();
+
+      curY += rowH;
+    });
+
+    // Bottom outer border of table
+    ctx.strokeStyle = '#0F1D3A';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(PAD_X, curY);
+    ctx.lineTo(PAD_X + CONTENT_W, curY);
+    ctx.stroke();
+    curY += 16;
+  };
+
+  // 3. Section blocks (Ops Summary) OR direct tables (Faults / Loads / Cut & Restore)
+  const secBlocks = Array.from(sheet.querySelectorAll('.a4-sec-block'));
+  if (secBlocks.length) {
+    secBlocks.forEach((blk) => {
+      const bar = blk.querySelector('.a4-sec-bar');
+      if (bar) {
+        if (curY + 110 > PAGE_H - PAD_BOT) newPage();
+        const barH = 38;
+        let bg = '#F1F5F9', fg = '#0F1D3A', acc = '#0F1D3A';
+        if (bar.classList.contains('is-cut')) { bg = '#F0F9FF'; fg = '#0369A1'; acc = '#0284C7'; }
+        else if (bar.classList.contains('is-maint')) { bg = '#FFFBEB'; fg = '#92400E'; acc = '#D97706'; }
+        else if (bar.classList.contains('is-loads')) { bg = '#ECFDF5'; fg = '#065F46'; acc = '#059669'; }
+        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 8);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.fillStyle = acc;
+        ctx.fillRect(PAGE_W - PAD_X - 6, curY, 6, barH);
+        ctx.fillStyle = fg;
+        ctx.font = '900 19px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((bar.textContent || '').trim(), PAGE_W / 2, curY + barH / 2 + 1);
+        curY += barH + 10;
+      }
+      const tbl = blk.querySelector('table.a4-table');
+      if (tbl) drawTable(tbl);
+    });
+  } else {
+    const directTables = Array.from(sheet.querySelectorAll('table.a4-table'));
+    directTables.forEach((tbl) => drawTable(tbl));
+  }
+
+  // 4. Footer
+  const footerEl = sheet.querySelector('.a4-footer');
+  if (footerEl) {
+    const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
+    const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
+    if (curY + 64 > PAGE_H - PAD_BOT) newPage();
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    if (metaTxt) {
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 16px ' + FONT;
+      ctx.fillText(metaTxt, PAGE_W - PAD_X, curY + 4);
+      curY += 26;
+    }
+    if (opsTxt) {
+      ctx.fillStyle = '#020617';
+      ctx.font = '900 20px ' + FONT;
+      ctx.fillText(opsTxt, PAGE_W - PAD_X, curY + 4);
+      curY += 28;
+    }
+  }
+
+  // 5. Stamp page numbers at bottom of every page
+  const totalPages = canvases.length;
+  canvases.forEach((pageCv, pIdx) => {
+    const pCtx = pageCv.getContext('2d');
+    pCtx.direction = 'rtl';
+    pCtx.fillStyle = '#64748B';
+    pCtx.font = '700 15px ' + FONT;
+    pCtx.textAlign = 'center';
+    pCtx.textBaseline = 'bottom';
+    pCtx.fillText(`صفحة ${pIdx + 1} من ${totalPages}`, PAGE_W / 2, PAGE_H - 22);
+  });
+
+  const pageDataUrls = canvases.map((c) => c.toDataURL('image/jpeg', 0.92));
+  return { canvases, pageDataUrls };
+}
+
+async function gpBuildRealA4PdfForCurrentSheet(modeClass) {
+  const rendered = await gpRenderSheetToA4Canvases(modeClass);
+  if (!rendered || !rendered.canvases || !rendered.canvases.length) return null;
+  const pdfBlob = gpCanvasesToPdfBlob(rendered.canvases);
+  return {
+    pdfBlob,
+    pageDataUrls: rendered.pageDataUrls,
+    pageCount: rendered.canvases.length
+  };
+}
+
+// Upgraded iOS File Export Modal supporting both Binary Blobs (PDF) and Text Content (JSON/CSV)
+function gpOpenIosFileExportModal(opts) {
+  const modal = document.getElementById('gpIosFileExportModal');
+  if (!modal) return;
+  if (window.__gpIosExportState.blobUrl) {
+    try { URL.revokeObjectURL(window.__gpIosExportState.blobUrl); } catch (e) {}
+    window.__gpIosExportState.blobUrl = null;
+  }
+  const titleEl = document.getElementById('gpIosFileExportTitle');
+  const descEl = document.getElementById('gpIosFileExportDesc');
+  const metaEl = document.getElementById('gpIosFileExportMeta');
+  const shareBtn = document.getElementById('gpIosFileShareBtn');
+  const dlLink = document.getElementById('gpIosFileDirectLink');
+  const copyBtn = document.getElementById('gpIosFileCopyBtn');
+
+  const filename = opts.filename || 'GridPulse_Export.pdf';
+  const isBlobMode = opts.blob instanceof Blob;
+  const content = isBlobMode ? '' : String(opts.content ?? '');
+  const mimeList = opts.mimeList || (isBlobMode ? [opts.blob.type || 'application/pdf'] : ['text/plain;charset=utf-8']);
+  const dlBlob = isBlobMode ? opts.blob : new Blob([content], { type: 'application/octet-stream' });
+  const kb = Math.max(1, Math.round(dlBlob.size / 1024));
+
+  if (titleEl) titleEl.textContent = opts.title || 'تصدير الملف';
+  if (descEl) descEl.textContent = opts.description || 'اختر الطريقة المناسبة لحفظ الملف أو مشاركته على جهازك:';
+  if (metaEl) metaEl.textContent = `${filename}  (${kb} KB)`;
+
+  const blobUrl = URL.createObjectURL(dlBlob);
+  window.__gpIosExportState.blobUrl = blobUrl;
+
+  if (dlLink) {
+    dlLink.href = blobUrl;
+    dlLink.download = filename;
+    dlLink.target = isBlobMode ? '_blank' : '';
+    dlLink.textContent = isBlobMode ? 'فتح / تنزيل ملف PDF مباشرة' : 'تنزيل الملف مباشرة';
+    dlLink.onclick = () => {
+      if (typeof opts.onSuccess === 'function') {
+        setTimeout(() => opts.onSuccess('تم فتح ملف التقرير بنجاح ✓'), 250);
+      } else {
+        setTimeout(() => showToast('تم بدء تنزيل الملف ✓'), 250);
+      }
+    };
+  }
+
+  if (shareBtn) {
+    shareBtn.onclick = async () => {
+      const payload = isBlobMode ? dlBlob : content;
+      const res = await gpTryShareFile(payload, filename, mimeList, filename, opts.shareText || '');
+      if (res === 'shared') {
+        gpCloseIosFileExportModal();
+        if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة الملف وحفظه بنجاح ✓');
+        else showToast('تمت مشاركة الملف بنجاح ✓');
+        return;
+      }
+      if (res === 'aborted') return;
+      if (!isBlobMode && navigator.share) {
+        try {
+          await navigator.share({ title: filename, text: content });
+          gpCloseIosFileExportModal();
+          if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة المحتوى بنجاح ✓');
+          else showToast('تمت مشاركة المحتوى بنجاح ✓');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      showToast('اضغط «فتح / تنزيل ملف PDF مباشرة» ثم استخدم زر المشاركة في Safari للحفظ أو الطباعة');
+    };
+  }
+
+  if (copyBtn) {
+    copyBtn.style.display = (opts.hideCopy || isBlobMode) ? 'none' : '';
+    copyBtn.onclick = async () => {
+      const ok = await gpCopyTextReliable(content);
+      if (ok) {
+        if (typeof opts.onSuccess === 'function') opts.onSuccess('تم نسخ محتوى الملف إلى الحافظة ✓');
+        else showToast('تم نسخ محتوى الملف إلى الحافظة ✓');
+      } else {
+        showToast('تعذر النسخ التلقائي على هذا المتصفح');
+      }
+    };
+  }
+
+  modal.classList.add('open');
+}
+
+async function gpShareOrSaveIosPdfReport(safeName, modeClass) {
+  let pdfBlob = window.__gpIosExportState.pdfBlob;
+  if (!pdfBlob && window.__gpIosExportState.pdfPromise) {
+    try {
+      const res = await window.__gpIosExportState.pdfPromise;
+      pdfBlob = res ? res.pdfBlob : null;
+    } catch (e) {}
+  }
+  if (!pdfBlob) {
+    try {
+      const res = await gpBuildRealA4PdfForCurrentSheet(modeClass);
+      pdfBlob = res ? res.pdfBlob : null;
+      if (res) {
+        window.__gpIosExportState.pdfBlob = res.pdfBlob;
+        window.__gpIosExportState.pageDataUrls = res.pageDataUrls;
+      }
+    } catch (e) {}
+  }
+  if (!pdfBlob) {
+    showToast('تعذر تجهيز ملف PDF — جاري فتح المعاينة...');
+    return;
+  }
+  const fname = (safeName || 'GridPulse_Report') + '.pdf';
+  const shareRes = await gpTryShareFile(pdfBlob, fname, ['application/pdf'], safeName || 'GridPulse Report');
+  if (shareRes === 'shared') {
+    showToast('تمت مشاركة وحفظ ملف PDF بنجاح ✓');
+    return;
+  }
+  if (shareRes === 'aborted') return;
+  gpOpenIosFileExportModal({
+    title: 'حفظ ومشاركة ملف PDF',
+    description: 'اضغط «فتح / تنزيل ملف PDF مباشرة» أو «مشاركة / حفظ في الملفات» لحفظ التقرير أو طباعته على آيفون:',
+    filename: fname,
+    blob: pdfBlob,
+    mimeList: ['application/pdf'],
+    hideCopy: true
+  });
+}
+
+function gpPrintHtmlOnIOS(docHtml, modeClass) {
+  const cleanupBody = () => {
+    try {
+      document.body.classList.remove('print-mode-faults', 'print-mode-cut', 'print-mode-loads-history', 'print-mode-table');
+    } catch (e) {}
+  };
+  try {
+    let frame = document.getElementById('gpIosHiddenPrintFrame');
+    if (frame) frame.remove();
+    frame = document.createElement('iframe');
+    frame.id = 'gpIosHiddenPrintFrame';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.style.cssText = 'position:fixed;right:-9999px;bottom:-9999px;width:794px;height:1123px;border:0;opacity:0;pointer-events:none;';
+    document.body.appendChild(frame);
+
+    const doFramePrint = () => {
+      try {
+        const fw = frame.contentWindow;
+        if (!fw || typeof fw.print !== 'function') throw new Error('no frame print');
+        fw.focus();
+        fw.print();
+        if (gpIsIOSStandalonePWA()) {
+          showToast('في حال لم تظهر نافذة الطباعة من الشاشة الرئيسية، استخدم «حفظ ومشاركة ملف PDF» ثم اختر «طباعة»');
+        }
+        setTimeout(() => { try { frame.remove(); } catch (e) {} cleanupBody(); }, 8000);
+      } catch (err) {
+        try { frame.remove(); } catch (e) {}
+        gpRunSyncWindowPrint(modeClass);
+      }
+    };
+
+    frame.onload = () => setTimeout(doFramePrint, 120);
+    const fdoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+    if (fdoc) {
+      fdoc.open();
+      fdoc.write(docHtml);
+      fdoc.close();
+    } else {
+      frame.srcdoc = docHtml;
+    }
+  } catch (e) {
+    gpRunSyncWindowPrint(modeClass);
+  }
+}
+
+async function gpOpenIosReportPreview(jobName, docHtml, modeClass) {
+  const modal = document.getElementById('gpIosReportPreviewModal');
+  const frame = document.getElementById('gpIosReportFrame');
+  const titleEl = document.getElementById('gpIosRepTitle');
+  const wrap = modal ? modal.querySelector('.gp-ios-rep-frame-wrap') : null;
+  if (!modal || !wrap) return;
+
+  window.__gpIosExportState.reportHtml = docHtml;
+  window.__gpIosExportState.reportName = jobName || 'GridPulse_Report';
+  window.__gpIosExportState.reportSafeName = (jobName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10);
+  window.__gpIosExportState.reportModeClass = modeClass || 'print-mode-cut';
+  if (titleEl) titleEl.textContent = (jobName || 'معاينة التقرير').replace(/_/g, ' ');
+
+  let pages = window.__gpIosExportState.pageDataUrls;
+  if (!pages && window.__gpIosExportState.pdfPromise) {
+    try {
+      const res = await window.__gpIosExportState.pdfPromise;
+      pages = res ? res.pageDataUrls : null;
+    } catch (e) {}
+  }
+  if (!pages) {
+    try {
+      const res = await gpBuildRealA4PdfForCurrentSheet(modeClass);
+      if (res) {
+        window.__gpIosExportState.pdfBlob = res.pdfBlob;
+        window.__gpIosExportState.pageDataUrls = res.pageDataUrls;
+        pages = res.pageDataUrls;
+      }
+    } catch (e) {}
+  }
+
+  let pagesHost = document.getElementById('gpIosReportPagesHost');
+  if (!pagesHost) {
+    pagesHost = document.createElement('div');
+    pagesHost.id = 'gpIosReportPagesHost';
+    pagesHost.className = 'gp-ios-rep-pages';
+    wrap.insertBefore(pagesHost, wrap.firstChild);
+  }
+
+  if (pages && pages.length) {
+    pagesHost.innerHTML = pages.map((url, idx) =>
+      `<div class="gp-ios-rep-page-card"><img src="${url}" alt="صفحة ${idx + 1}"><div class="gp-ios-rep-page-badge">صفحة ${idx + 1} من ${pages.length}</div></div>`
+    ).join('');
+    pagesHost.style.display = 'flex';
+    if (frame) frame.style.display = 'none';
+  } else {
+    pagesHost.style.display = 'none';
+    if (frame) {
+      frame.style.display = 'block';
+      frame.srcdoc = docHtml;
+    }
+  }
+  modal.classList.add('open');
+}
+
+(function rebindIosReportPreviewButtons119() {
+  const rPrint = document.getElementById('gpIosRepPrintBtn');
+  if (rPrint) {
+    const clonedPrint = rPrint.cloneNode(true);
+    rPrint.parentNode.replaceChild(clonedPrint, rPrint);
+    clonedPrint.addEventListener('click', () => {
+      const modeCls = window.__gpIosExportState.reportModeClass || 'print-mode-cut';
+      const docHtml = window.__gpIosExportState.reportHtml || '';
+      const modal = document.getElementById('gpIosReportPreviewModal');
+      if (modal) modal.classList.remove('open');
+      gpPrintHtmlOnIOS(docHtml, modeCls);
+    });
+  }
+  const rShare = document.getElementById('gpIosRepShareBtn');
+  if (rShare) {
+    const clonedShare = rShare.cloneNode(true);
+    clonedShare.textContent = 'حفظ / مشاركة PDF';
+    rShare.parentNode.replaceChild(clonedShare, rShare);
+    clonedShare.addEventListener('click', async () => {
+      const safeName = window.__gpIosExportState.reportSafeName || ((window.__gpIosExportState.reportName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10));
+      const modeCls = window.__gpIosExportState.reportModeClass || 'print-mode-cut';
+      await gpShareOrSaveIosPdfReport(safeName, modeCls);
+    });
+  }
+})();
+/* === [MOD-119.1 END] === */
+
+/* === [MOD-120.1 START] Clean Technician Name Formatter & Luxury Rounded-Corner Prominent A4 Canvas PDF Engine === */
+function gpStripRoleFromTechName(raw) {
+  let s = String(raw || '').trim();
+  if (!s || s === '—' || s === '-') return '—';
+  // Remove leading role/title with separator (e.g. "فني: أحمد", "ملاحظ - علي", "مهندس / سجاد")
+  s = s.replace(/^\s*(?:رئيس\s+ملاحظين|ملاحظ\s+فني|فني\s+صيانة|المسؤول|مسؤول|الفني|فني|المهندس|مهندس|الملاحظ|ملاحظ|المشرف|مشرف|العامل|عامل)\s*[:\-–\/،]+\s*/i, '').trim();
+  // Remove standalone leading role word if followed by actual person name (e.g. "الفني أحمد حسن")
+  s = s.replace(/^\s*(?:رئيس\s+ملاحظين|ملاحظ\s+فني|فني\s+صيانة|المسؤول|مسؤول|الفني|فني|المهندس|مهندس|الملاحظ|ملاحظ|المشرف|مشرف)\s+(?=\S)/i, '').trim();
+  return s || '—';
+}
+
+function gpWrapTextSmart(ctx, text, maxWidth, fontWeight, baseFontSize, fontFamily) {
+  const raw = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!raw) return { lines: ['—'], fontSize: baseFontSize };
+
+  // If single unbroken token (date like 2026-12-11, time like 08:15, number like 1250A) is slightly wider than maxWidth,
+  // shrink font size slightly instead of ugly mid-token splitting!
+  let fs = baseFontSize;
+  ctx.font = fontWeight + ' ' + fs + 'px ' + fontFamily;
+  const words = raw.split(' ');
+  const longestWord = words.reduce((a, b) => (ctx.measureText(b).width > ctx.measureText(a).width ? b : a), '');
+  while (fs > 12.5 && ctx.measureText(longestWord).width > maxWidth) {
+    fs -= 0.75;
+    ctx.font = fontWeight + ' ' + fs + 'px ' + fontFamily;
+  }
+
+  const lines = [];
+  let current = '';
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    const test = current ? (current + ' ' + w) : w;
+    if (ctx.measureText(test).width <= maxWidth) {
+      current = test;
+    } else {
+      if (current) lines.push(current);
+      if (ctx.measureText(w).width <= maxWidth) {
+        current = w;
+      } else {
+        let part = '';
+        for (let c = 0; c < w.length; c++) {
+          const t2 = part + w[c];
+          if (ctx.measureText(t2).width > maxWidth && part) {
+            lines.push(part);
+            part = w[c];
+          } else {
+            part = t2;
+          }
+        }
+        current = part;
+      }
+    }
+  }
+  if (current) lines.push(current);
+  return { lines: lines.length ? lines : ['—'], fontSize: fs };
+}
+
+async function gpRenderSheetToA4Canvases(modeClass) {
+  const PAGE_W = 1240;
+  const PAGE_H = 1754;
+  const PAD_X = 40;
+  const PAD_TOP = 48;
+  const PAD_BOT = 64;
+  const CONTENT_W = PAGE_W - PAD_X * 2;
+  const TABLE_RADIUS = 15;
+  const FONT = "'Tajawal', Tahoma, Arial, sans-serif";
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
+    }
+  } catch (e) {}
+
+  if (modeClass === 'print-mode-table') {
+    const srcCanvas = document.getElementById('tableCanvas');
+    const cv = document.createElement('canvas');
+    cv.width = PAGE_W;
+    cv.height = PAGE_H;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
+      const maxW = PAGE_W - 64;
+      const maxH = PAGE_H - 88;
+      const scale = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height);
+      const dw = srcCanvas.width * scale;
+      const dh = srcCanvas.height * scale;
+      ctx.drawImage(srcCanvas, (PAGE_W - dw) / 2, (PAGE_H - dh) / 2, dw, dh);
+    }
+    return { canvases: [cv], pageDataUrls: [cv.toDataURL('image/jpeg', 0.93)] };
+  }
+
+  const sheet = document.getElementById('faultsA4PrintSheet');
+  if (!sheet) return null;
+
+  const logoSrc = (typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined' && EMBEDDED_GRIDPULSE_LOGO)
+    ? EMBEDDED_GRIDPULSE_LOGO
+    : (sheet.querySelector('.a4-logo')?.getAttribute('src') || '');
+  const logoImg = await gpLoadImgAsync(logoSrc);
+
+  const canvases = [];
+  let cv = null;
+  let ctx = null;
+  let curY = PAD_TOP;
+
+  const newPage = () => {
+    cv = document.createElement('canvas');
+    cv.width = PAGE_W;
+    cv.height = PAGE_H;
+    ctx = cv.getContext('2d');
+    ctx.direction = 'rtl';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+    if (logoImg) {
+      ctx.save();
+      ctx.globalAlpha = 0.08;
+      const wmSize = 440;
+      ctx.drawImage(logoImg, (PAGE_W - wmSize) / 2, (PAGE_H - wmSize) / 2, wmSize, wmSize);
+      ctx.restore();
+    }
+    canvases.push(cv);
+    curY = PAD_TOP;
+  };
+
+  newPage();
+
+  // 1. Official Header
+  const hdr = sheet.querySelector('.a4-header');
+  if (hdr) {
+    const rightLines = Array.from(hdr.querySelectorAll('.a4-hdr-right > div')).map((d) => (d.textContent || '').trim()).filter(Boolean);
+    const stationTxt = (hdr.querySelector('.a4-hdr-station')?.textContent || '').trim();
+    const docTitleTxt = (hdr.querySelector('.a4-hdr-doc-title')?.textContent || '').trim();
+
+    const hdrTop = curY;
+    ctx.fillStyle = '#0F1D3A';
+    ctx.font = '800 18.5px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    let ry = hdrTop + 4;
+    rightLines.forEach((ln) => {
+      ctx.fillText(ln, PAGE_W - PAD_X, ry);
+      ry += 27;
+    });
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0F1D3A';
+    ctx.font = '900 33px ' + FONT;
+    ctx.fillText(stationTxt, PAGE_W / 2, hdrTop + 5);
+    if (docTitleTxt) {
+      ctx.fillStyle = '#334155';
+      ctx.font = '800 21px ' + FONT;
+      ctx.fillText(docTitleTxt, PAGE_W / 2, hdrTop + 49);
+    }
+
+    if (logoImg) {
+      const lSize = 82;
+      ctx.drawImage(logoImg, PAD_X, hdrTop, lSize, lSize);
+    }
+
+    curY = hdrTop + 94;
+    // Dual-tone executive navy + subtle gold header rule
+    ctx.fillStyle = '#0F1D3A';
+    ctx.fillRect(PAD_X, curY, CONTENT_W, 3.5);
+    ctx.fillStyle = '#C69749';
+    ctx.fillRect(PAD_X, curY + 3.5, CONTENT_W, 2);
+    curY += 20;
+  }
+
+  // 2. KPI Cards (rounded executive cards)
+  const kpiNodes = Array.from(sheet.querySelectorAll('.a4-kpis > .a4-kpi'));
+  if (kpiNodes.length) {
+    const gap = 14;
+    const cardW = (CONTENT_W - gap * (kpiNodes.length - 1)) / kpiNodes.length;
+    const cardH = 78;
+    kpiNodes.forEach((node, idx) => {
+      const strongEl = node.querySelector('strong');
+      const valTxt = strongEl ? (strongEl.textContent || '').trim() : '';
+      const clone = node.cloneNode(true);
+      const st = clone.querySelector('strong');
+      if (st) st.remove();
+      const lblTxt = (clone.textContent || '').trim();
+
+      const x = PAGE_W - PAD_X - cardW - idx * (cardW + gap);
+      ctx.save();
+      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 12);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fill();
+      ctx.clip();
+      ctx.fillStyle = '#C69749';
+      ctx.fillRect(x, curY, cardW, 5);
+      ctx.restore();
+
+      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 12);
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'top';
+      ctx.fillStyle = '#334155';
+      ctx.font = '800 17.5px ' + FONT;
+      ctx.fillText(lblTxt, x + cardW / 2, curY + 14);
+
+      ctx.fillStyle = '#0F1D3A';
+      ctx.font = '900 26px ' + FONT;
+      ctx.fillText(valTxt, x + cardW / 2, curY + 40);
+    });
+    curY += cardH + 20;
+  }
+
+  // 3. Luxury Rounded-Corner Multi-Page Table Renderer (enlarged bold text, zero clipping/overlap)
+  const drawTable = (tableEl) => {
+    const ths = Array.from(tableEl.querySelectorAll('thead th'));
+    const trs = Array.from(tableEl.querySelectorAll('tbody tr'));
+    if (!ths.length) return;
+
+    const isCut9 = tableEl.classList.contains('a4-cut-9col');
+    const weights = ths.map((th) => {
+      const m = String(th.getAttribute('style') || '').match(/width\s*:\s*([0-9.]+)%/i);
+      return m ? parseFloat(m[1]) : (100 / ths.length);
+    });
+    const wSum = weights.reduce((a, b) => a + b, 0) || 100;
+    const colWidths = weights.map((w) => (w / wSum) * CONTENT_W);
+
+    const colXs = [];
+    let rx = PAGE_W - PAD_X;
+    for (let c = 0; c < colWidths.length; c++) {
+      rx -= colWidths[c];
+      colXs.push(rx);
+    }
+
+    const headBaseSize = isCut9 ? 17.5 : 18.5;
+    const bodyBaseSize = isCut9 ? 17.5 : 18.5;
+    const cellPadX = isCut9 ? 6 : 8;
+    const cellPadY = 11;
+
+    // Pre-measure header row
+    const headCells = ths.map((th, c) => {
+      const w = Math.max(22, colWidths[c] - cellPadX * 2);
+      return gpWrapTextSmart(ctx, th.textContent || '', w, '900', headBaseSize, FONT);
+    });
+    const headMaxLines = headCells.reduce((m, c) => Math.max(m, c.lines.length), 1);
+    const headLineH = Math.round(headBaseSize * 1.32);
+    const headerRowH = Math.max(50, headMaxLines * headLineH + cellPadY * 2);
+
+    // Pre-measure all body rows
+    const measuredRows = trs.map((tr) => {
+      const tds = Array.from(tr.querySelectorAll('td'));
+      let maxH = 0;
+      const cells = tds.map((td, c) => {
+        const w = Math.max(22, (colWidths[c] || 80) - cellPadX * 2);
+        const pillEl = td.querySelector('.a4-pill');
+        const alignRight = String(td.getAttribute('style') || '').includes('text-align:right');
+        const hasChips = !!td.querySelector('.a4-feeder-chip');
+        const isStrong = !!td.querySelector('strong') && !hasChips;
+        const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
+        const weight = isStrong ? '800' : '700';
+        const wrapped = gpWrapTextSmart(ctx, txt, w, weight, bodyBaseSize, FONT);
+        const lh = Math.round(wrapped.fontSize * 1.36);
+        const neededH = wrapped.lines.length * lh + cellPadY * 2;
+        if (neededH > maxH) maxH = neededH;
+        let pillStyle = null;
+        if (pillEl) {
+          if (pillEl.classList.contains('a4-pill-off')) pillStyle = { bg: '#FFE4E6', fg: '#BE123C' };
+          else if (pillEl.classList.contains('a4-pill-on')) pillStyle = { bg: '#DCFCE7', fg: '#15803D' };
+          else if (pillEl.classList.contains('a4-pill-warn')) pillStyle = { bg: '#FEF3C7', fg: '#B45309' };
+          else if (pillEl.classList.contains('a4-pill-info')) pillStyle = { bg: '#E0F2FE', fg: '#0369A1' };
+        }
+        return { lines: wrapped.lines, fontSize: wrapped.fontSize, lineH: lh, weight, alignRight, pillStyle, txt };
+      });
+      return { cells, rowH: Math.max(44, maxH) };
+    });
+
+    // Helper to paint one page slice of the table inside a crisp rounded-corner clipped frame
+    const paintTableSlice = (sliceRows) => {
+      const sliceH = headerRowH + sliceRows.reduce((s, r) => s + r.rowH, 0);
+      const topY = curY;
+
+      // Subtle executive drop shadow under rounded table frame
+      ctx.save();
+      ctx.shadowColor = 'rgba(15, 29, 58, 0.10)';
+      ctx.shadowBlur = 12;
+      ctx.shadowOffsetY = 4;
+      gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+      ctx.restore();
+
+      // Clip interior cleanly to rounded corners so header & last row corners are razor-smooth
+      ctx.save();
+      gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
+      ctx.clip();
+
+      // Header gradient background
+      const grad = ctx.createLinearGradient(0, topY, 0, topY + headerRowH);
+      grad.addColorStop(0, '#0F1D3A');
+      grad.addColorStop(1, '#1B2F56');
+      ctx.fillStyle = grad;
+      ctx.fillRect(PAD_X, topY, CONTENT_W, headerRowH);
+
+      // Header vertical dividers & bold text
+      for (let c = 0; c < ths.length; c++) {
+        const x = colXs[c];
+        const w = colWidths[c];
+        if (c > 0) {
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x + w, topY);
+          ctx.lineTo(x + w, topY + headerRowH);
+          ctx.stroke();
+        }
+        const hc = headCells[c];
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '900 ' + hc.fontSize + 'px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const lh = Math.round(hc.fontSize * 1.32);
+        const totalH = hc.lines.length * lh;
+        const startY = topY + (headerRowH - totalH) / 2 + lh / 2;
+        hc.lines.forEach((ln, li) => {
+          ctx.fillText(ln, x + w / 2, startY + li * lh);
+        });
+      }
+
+      // Luxury gold accent divider under table header
+      ctx.fillStyle = '#C69749';
+      ctx.fillRect(PAD_X, topY + headerRowH - 3, CONTENT_W, 3);
+
+      // Body rows
+      let ry = topY + headerRowH;
+      sliceRows.forEach((rowObj, rIdx) => {
+        const rh = rowObj.rowH;
+        ctx.fillStyle = (rIdx % 2 === 1) ? '#F8FAFC' : '#FFFFFF';
+        ctx.fillRect(PAD_X, ry, CONTENT_W, rh);
+
+        for (let c = 0; c < rowObj.cells.length && c < colWidths.length; c++) {
+          const x = colXs[c];
+          const w = colWidths[c];
+          const cell = rowObj.cells[c];
+
+          if (c > 0) {
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(x + w, ry);
+            ctx.lineTo(x + w, ry + rh);
+            ctx.stroke();
+          }
+
+          if (cell.pillStyle && cell.lines.length === 1) {
+            const pFs = Math.min(cell.fontSize, 16.5);
+            ctx.font = '800 ' + pFs + 'px ' + FONT;
+            const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 22);
+            const ph = 28;
+            const px = x + (w - tw) / 2;
+            const py = ry + (rh - ph) / 2;
+            gpDrawRoundRect(ctx, px, py, tw, ph, 14);
+            ctx.fillStyle = cell.pillStyle.bg;
+            ctx.fill();
+            ctx.fillStyle = cell.pillStyle.fg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(cell.txt, x + w / 2, ry + rh / 2 + 1);
+          } else {
+            ctx.font = cell.weight + ' ' + cell.fontSize + 'px ' + FONT;
+            ctx.fillStyle = cell.weight === '800' ? '#020617' : '#0F172A';
+            ctx.textBaseline = 'middle';
+            const totalH = cell.lines.length * cell.lineH;
+            const startY = ry + (rh - totalH) / 2 + cell.lineH / 2;
+            if (cell.alignRight) {
+              ctx.textAlign = 'right';
+              cell.lines.forEach((ln, li) => {
+                ctx.fillText(ln, x + w - cellPadX, startY + li * cell.lineH);
+              });
+            } else {
+              ctx.textAlign = 'center';
+              cell.lines.forEach((ln, li) => {
+                ctx.fillText(ln, x + w / 2, startY + li * cell.lineH);
+              });
+            }
+          }
+        }
+
+        // Row bottom divider (skip on very last row of slice so rounded outer frame stays crisp)
+        if (rIdx < sliceRows.length - 1) {
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(PAD_X, ry + rh);
+          ctx.lineTo(PAD_X + CONTENT_W, ry + rh);
+          ctx.stroke();
+        }
+        ry += rh;
+      });
+
+      ctx.restore();
+
+      // Crisp rounded navy outer border
+      gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
+      ctx.strokeStyle = '#0F1D3A';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      curY = topY + sliceH + 18;
+    };
+
+    // Paginate rows cleanly into rounded table slices per page
+    let idx = 0;
+    while (idx < measuredRows.length) {
+      if (curY + headerRowH + measuredRows[idx].rowH > PAGE_H - PAD_BOT) {
+        newPage();
+      }
+      const slice = [];
+      let usedH = headerRowH;
+      while (idx < measuredRows.length && curY + usedH + measuredRows[idx].rowH <= PAGE_H - PAD_BOT) {
+        slice.push(measuredRows[idx]);
+        usedH += measuredRows[idx].rowH;
+        idx++;
+      }
+      if (!slice.length && idx < measuredRows.length) {
+        slice.push(measuredRows[idx]);
+        idx++;
+      }
+      paintTableSlice(slice);
+    }
+  };
+
+  // 4. Section blocks (Ops Summary) OR direct tables
+  const secBlocks = Array.from(sheet.querySelectorAll('.a4-sec-block'));
+  if (secBlocks.length) {
+    secBlocks.forEach((blk) => {
+      const bar = blk.querySelector('.a4-sec-bar');
+      if (bar) {
+        if (curY + 125 > PAGE_H - PAD_BOT) newPage();
+        const barH = 42;
+        let bg = '#F1F5F9', fg = '#0F1D3A', acc = '#0F1D3A';
+        if (bar.classList.contains('is-cut')) { bg = '#F0F9FF'; fg = '#0369A1'; acc = '#0284C7'; }
+        else if (bar.classList.contains('is-maint')) { bg = '#FFFBEB'; fg = '#92400E'; acc = '#D97706'; }
+        else if (bar.classList.contains('is-loads')) { bg = '#ECFDF5'; fg = '#065F46'; acc = '#059669'; }
+        ctx.save();
+        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+        ctx.fillStyle = bg;
+        ctx.fill();
+        ctx.clip();
+        ctx.fillStyle = acc;
+        ctx.fillRect(PAGE_W - PAD_X - 7, curY, 7, barH);
+        ctx.restore();
+        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+        ctx.strokeStyle = 'rgba(15, 29, 58, 0.12)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.font = '900 20px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText((bar.textContent || '').trim(), PAGE_W / 2, curY + barH / 2 + 1);
+        curY += barH + 12;
+      }
+      const tbl = blk.querySelector('table.a4-table');
+      if (tbl) drawTable(tbl);
+    });
+  } else {
+    const directTables = Array.from(sheet.querySelectorAll('table.a4-table'));
+    directTables.forEach((tbl) => drawTable(tbl));
+  }
+
+  // 5. Footer
+  const footerEl = sheet.querySelector('.a4-footer');
+  if (footerEl) {
+    const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
+    const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
+    if (curY + 66 > PAGE_H - PAD_BOT) newPage();
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'top';
+    if (metaTxt) {
+      ctx.fillStyle = '#475569';
+      ctx.font = '700 17px ' + FONT;
+      ctx.fillText(metaTxt, PAGE_W - PAD_X, curY + 4);
+      curY += 28;
+    }
+    if (opsTxt) {
+      ctx.fillStyle = '#020617';
+      ctx.font = '900 21px ' + FONT;
+      ctx.fillText(opsTxt, PAGE_W - PAD_X, curY + 4);
+      curY += 30;
+    }
+  }
+
+  // 6. Stamp page numbers at bottom of every page
+  const totalPages = canvases.length;
+  canvases.forEach((pageCv, pIdx) => {
+    const pCtx = pageCv.getContext('2d');
+    pCtx.direction = 'rtl';
+    pCtx.fillStyle = '#475569';
+    pCtx.font = '800 16px ' + FONT;
+    pCtx.textAlign = 'center';
+    pCtx.textBaseline = 'bottom';
+    pCtx.fillText(`صفحة ${pIdx + 1} من ${totalPages}`, PAGE_W / 2, PAGE_H - 22);
+  });
+
+  const pageDataUrls = canvases.map((c) => c.toDataURL('image/jpeg', 0.93));
+  return { canvases, pageDataUrls };
+}
+/* === [MOD-120.1 END] === */
+
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
