@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gridpulse-v13-9';
+const CACHE_NAME = 'gridpulse-v14-0';
 const ASSETS = [
   './',
   './index.html',
