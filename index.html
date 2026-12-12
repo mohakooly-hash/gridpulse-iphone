@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.2</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.3</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.2</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.3</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.2</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.3</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.2';
+const APP_VERSION = 'GridPulse v16.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -27230,6 +27230,8 @@ window._gpAdminBlocked = false;
   }
 
   function applyRemotePayload(remotePayload, meta, unionLogs) {
+    /* [MOD-163.1] NEVER resurrect wiped station data from an in-flight cloud pull after observer revocation or local wipe */
+    if (!cfg || !cfg.enabled || window._gpObserverRevoked || window._gpAdminBlocked || (window._gpWipeLockUntil && Date.now() < window._gpWipeLockUntil)) return false;
     if (!remotePayload || typeof remotePayload !== 'object') return false;
     const preservedLocal = {};
     LOCAL_ONLY_KEYS.forEach(k => {
@@ -29116,24 +29118,36 @@ window._gpAdminBlocked = false;
 /* === [MOD-137.1 + MOD-137.2 START] Local-Only Cloud Sync Disconnect & App Data Wipe (Zero Cloud/Peer Impact) === */
 (function initGridPulseLocalSyncWipe() {
   window.gpExecuteLocalSyncDisconnectAndWipe = function () {
-    // 1. FIRST: Hard-stop all cloud listeners/timers and clear sync config so ZERO deletes can ever sync to Firebase!
+    /* [MOD-163.1] Lock out any in-flight cloud pulls for 8 seconds so wiped data can NEVER be resurrected */
+    window._gpWipeLockUntil = Date.now() + 8000;
+    window._gpActivePendingProposal = null;
+    try { const propMod = document.getElementById('gpConfigApprovalModal'); if (propMod) propMod.remove(); } catch (e) {}
+
+    // 1. FIRST: Hard-stop all cloud listeners/timers and clear sync config so ZERO deletes can ever sync to cloud!
     if (typeof window.gpCloudSyncHardStopAndClear === 'function') {
       window.gpCloudSyncHardStopAndClear();
     } else {
       try { localStorage.removeItem('gp_cloud_sync_cfg_v1'); } catch (e) {}
       try { sessionStorage.removeItem('gp_cloud_sync_cfg_v1'); } catch (e) {}
     }
+    try { if (typeof window.gpSyncNativeNotifBridge === 'function') window.gpSyncNativeNotifBridge({ enabled: false }); } catch (e) {}
 
-    // 2. Clear local notification caches and PIN input on this device only
-    ['gp_sync_events_cache_v1', 'gp_sync_dismissed_notifs_v1', 'gp_sync_last_seen_ev_ts_v1'].forEach(k => {
-      try { localStorage.removeItem(k); } catch (e) {}
-    });
+    // 2. Clear ALL local sync, notification, proposal, ops, and station cache keys on this device only (preserve theme/font prefs)
+    try {
+      const prefixes = ['gp_sync_', 'gp_notified_', 'gp_joined_', 'gp_applied_', 'gp_station_', 'gp_multi_', 'gp_admin_title_', 'gp_prev_obs_', 'gp_ops_log', 'gp_yearly_'];
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (!k || k === 'gridpulse_ui_prefs') continue;
+        if (prefixes.some(p => k.startsWith(p))) localStorage.removeItem(k);
+      }
+      sessionStorage.clear();
+    } catch (e) {}
     const pinInp = document.getElementById('gpCloudSyncPinInput');
     if (pinInp) pinInp.value = '';
     const bellBadge = document.getElementById('gpSyncNotifBadge');
     if (bellBadge) { bellBadge.textContent = '0'; bellBadge.style.display = 'none'; }
 
-    // 3. Reset local substation data to clean defaults while preserving device UI theme/font preferences
+    // 3. Reset local substation data to 100% clean empty defaults while preserving device UI theme/font preferences
     const keepTheme = state ? state.uiTheme : 'light';
     const keepPalette = state ? state.uiPalette : 'luxury_silver';
     const keepFont = state ? state.uiFontScale : 100;
@@ -29141,18 +29155,28 @@ window._gpAdminBlocked = false;
     if (typeof getDefaultState === 'function') {
       const fresh = getDefaultState();
       fresh.setupCompleted = true;
+      fresh.stationTitle = '';
+      fresh.operators = [];
+      fresh.feeders = [];
+      fresh.sectors = [];
+      fresh.technicians = [];
+      fresh.faultRecords = [];
+      fresh.historyRecords = [];
+      fresh.cutRestoreLogs = [];
+      fresh.compensationRecords = [];
       fresh.uiTheme = keepTheme;
       fresh.uiPalette = keepPalette;
       fresh.uiFontScale = keepFont;
       state = fresh;
     }
 
-    // 4. Persist locally ONLY (cloud sync is already hard-stopped, so ZERO network traffic is sent)
+    // 4. Persist locally ONLY (skipCloudNotify = true; overwrites localStorage, backup, sessionStorage, IndexedDB, and Android native state)
     if (typeof settingsDirty !== 'undefined') settingsDirty = false;
     if (typeof settingsDraft !== 'undefined') settingsDraft = null;
-    if (typeof saveState === 'function') saveState(true);
+    if (typeof saveState === 'function') saveState(true, true);
+    try { if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData(); } catch (e) {}
 
-    // 5. Refresh all UI panels cleanly
+    // 5. Refresh all UI panels cleanly & return to Home screen so zero stale station DOM remains visible
     try { if (typeof applyUiTheme === 'function') applyUiTheme(); } catch (e) {}
     try { if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader(); } catch (e) {}
     try { if (typeof renderLoadsUI === 'function') renderLoadsUI(); } catch (e) {}
@@ -29168,6 +29192,7 @@ window._gpAdminBlocked = false;
       if (typeof initSettingsDraft === 'function') initSettingsDraft();
       if (typeof renderSettingsUI === 'function') renderSettingsUI();
     } catch (e) {}
+    try { if (typeof switchView === 'function') switchView('view-home'); } catch (e) {}
 
     const syncSub = document.getElementById('gpDualSyncSub');
     if (syncSub) syncSub.textContent = 'غير مفعّلة';
@@ -29773,13 +29798,16 @@ window._gpAdminBlocked = false;
   if (typeof _origWipe === 'function') {
     window.gpExecuteLocalSyncDisconnectAndWipe = function () {
       stopAdminWatcher();
+      window._gpWipeLockUntil = Date.now() + 8000;
+      const res = _origWipe.apply(this, arguments);
       window._gpAdminBlocked = false;
       window._gpObserverRevoked = false;
       _lastBlockedState = false;
       _lastPresenceSent = false;
       _registeredInSession = false;
       applyStationNameLockUI(false, '');
-      return _origWipe.apply(this, arguments);
+      applyBlockedUI(false);
+      return res;
     };
   }
 
@@ -31530,7 +31558,7 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-162.1] iPhone PWA Service Worker Registration */
+/* [MOD-163.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});
