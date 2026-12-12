@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.4</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.8</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.4</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.8</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.4</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.8</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.4';
+const APP_VERSION = 'GridPulse v16.8';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -11495,112 +11495,165 @@ function renderMaintenanceUI() {
       box.querySelector(`[data-pnote="${rec.id}"]`).addEventListener('input', (e) => { rec.notes = e.target.value; saveState(true); });
       const entryBtn = box.querySelector(`[data-entry-feeder="${rec.id}"]`);
       if (entryBtn) entryBtn.addEventListener('click', () => { if (typeof gpOpenAuthorizedEntryModal === 'function') gpOpenAuthorizedEntryModal(rec); });
+      /* === [MOD-165.1 START] Always open Time Wheel on Complete Maintenance & compute outage duration from picked end time === */
+      const onTimeInp = box.querySelector(`[data-ontime="${rec.id}"]`);
+      if (onTimeInp) {
+        onTimeInp.addEventListener('change', () => { onTimeInp.dataset.userPicked = '1'; });
+      }
       box.querySelector(`[data-restore-feeder="${rec.id}"]`).addEventListener('click', () => {
-        const onTime = box.querySelector(`[data-ontime="${rec.id}"]`).value || formatTime24(new Date());
-        // Recompute live counts at click time for absolute safety
-        const liveOthers = (state.faultRecords || []).filter(x => x.status === 'pending' && x.id !== rec.id && String(x.feederName || '').trim() === String(rec.feederName || '').trim()).length;
-        const liveCutHold = (typeof gpIsFeederGroupCurrentlyCut === 'function') ? gpIsFeederGroupCurrentlyCut(rec) : false;
+        const stampCompletedActor = (targetRec) => {
+          try {
+            const info = (typeof window.gpGetCurrentSyncActorInfo === 'function') ? window.gpGetCurrentSyncActorInfo() : null;
+            if (info) {
+              if (info.actor) targetRec.completedBy = info.actor;
+              if (info.deviceId) targetRec.completedByDevice = info.deviceId;
+            }
+          } catch (e) {}
+        };
+        /* [MOD-168.1] Explicit completion notification ONLY on real user confirmation */
+        const notifyRealMaintCompletion = (targetRec) => {
+          try {
+            if (typeof window.gpPushSyncEventNow === 'function') {
+              const fName = String((targetRec && targetRec.feederName) || 'غير محدد').trim();
+              window.gpPushSyncEventNow(
+                'إغلاق صيانة معلّقة',
+                `المغذي: ${fName} • ${targetRec && targetRec.restoredToService ? 'تمت الإعادة للعمل' : 'تم إكمال الصيانة'}`,
+                'restore'
+              );
+            }
+          } catch (e) {}
+        };
 
-        if (liveOthers > 0) {
-          openConfirmModal(
-            'تنبيه أمان — عدم إعادة المغذي للعمل',
-            `تحذير: توجد (${liveOthers}) صيانة أخرى غير مكتملة على «${rec.feederName}» حالياً، لذلك يُمنع إعادة القاطع للعمل حتى انتهاء جميع الصيانات. هل تريد تأكيد إكمال هذه الصيانة فقط الساعة ${onTime} مع إبقاء القاطع مفصولاً؟`,
-            [
-              {
-                label: 'تأكيد إكمال الصيانة (القاطع يبقى مفصولاً)',
-                className: 'btn-primary',
-                onClick: () => {
-                  gpRecordOperation('إكمال صيانة (مع بقاء صيانة أخرى)', `${rec.feederName} (${onTime})`);
-                  rec.onTime = onTime;
-                  const _doneIso = getLocalIsoDate(new Date());
-                  rec.completedIsoDate = _doneIso;
-                  rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
-                  rec.status = 'completed';
-                  rec.restoredToService = false;
-                  rec.completionState = 'held_other_maint';
-                  rec.completedAt = Date.now();
-                  saveState(true);
-                  if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
-                  updateHomeAndHeader();
-                  renderMaintenanceUI();
-                  showToast(`تم إكمال الصيانة — تنبيه: لا يُعاد ${rec.feederName} لوجود ${liveOthers} صيانة أخرى!`);
-                }
-              },
-              { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
-            ]
-          );
-          return;
-        }
+        const proceedWithOnTime = (pickedTime) => {
+          const onTime = String(pickedTime || '').trim() || formatTime24(new Date());
+          if (onTimeInp) {
+            onTimeInp.value = onTime;
+            onTimeInp.dataset.userPicked = '1';
+          }
+          const _previewIso = getLocalIsoDate(new Date());
+          const _previewDur = calcDurationText(rec.offTime, onTime, rec.isoDate, _previewIso);
+          const _durLine = (_previewDur && _previewDur !== '—') ? ` (فترة الانقطاع: ${_previewDur})` : '';
 
-        if (liveCutHold) {
-          openConfirmModal(
-            'إكمال الصيانة وإبقاء المغذي بالتخفيض',
-            `مجموعة المغذي «${rec.feederName}» مطفأة حالياً ضمن برنامج القطع والتشغيل. هل تريد تأكيد إكمال الصيانة الساعة ${onTime} وإبقاء المغذي في الإطفاء (التخفيض) لحين موعد تشغيل مجموعته؟`,
-            [
-              {
-                label: 'إكمال الصيانة وإبقاء المغذي بالتخفيض ✓',
-                className: 'btn-primary',
-                onClick: () => {
-                  gpRecordOperation('إكمال صيانة وإبقاء المغذي بالتخفيض', `${rec.feederName} (${onTime})`);
-                  rec.onTime = onTime;
-                  const _doneIso = getLocalIsoDate(new Date());
-                  rec.completedIsoDate = _doneIso;
-                  rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
-                  rec.status = 'completed';
-                  rec.restoredToService = false;
-                  rec.completionState = 'held_cut_program';
-                  rec.completedAt = Date.now();
-                  saveState(true);
-                  if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
-                  updateHomeAndHeader();
-                  renderMaintenanceUI();
-                  showToast(`تم إكمال الصيانة وإبقاء ${rec.feederName} بالتخفيض (${onTime}) ✓`);
-                }
-              },
-              { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
-            ]
-          );
-          return;
-        }
+          // Recompute live counts at click time for absolute safety
+          const liveOthers = (state.faultRecords || []).filter(x => x.status === 'pending' && x.id !== rec.id && String(x.feederName || '').trim() === String(rec.feederName || '').trim()).length;
+          const liveCutHold = (typeof gpIsFeederGroupCurrentlyCut === 'function') ? gpIsFeederGroupCurrentlyCut(rec) : false;
 
-        openConfirmModal(
-          'تأكيد إكمال الصيانة وإعادة المغذي للعمل',
-          `هل تم إكمال العمل على «${rec.feederName}» بنجاح وتريد تأكيد إعادته للعمل الساعة ${onTime}؟`,
-          [
-            {
-              label: 'إكمال الصيانة وإعادة المغذي للعمل ✓',
-              className: 'btn-good',
-              onClick: () => {
-                gpRecordOperation('إعادة مغذي وإغلاق الصيانة', `${rec.feederName} (${onTime})`);
-                rec.onTime = onTime;
-                const _doneIso = getLocalIsoDate(new Date());
-                rec.completedIsoDate = _doneIso;
-                rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
-                rec.status = 'completed';
-                rec.restoredToService = true;
-                rec.completionState = 'restored';
-                rec.completedAt = Date.now();
-                saveState(true);
-                if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
-                updateHomeAndHeader();
-                renderMaintenanceUI();
-                showToast(`تمت إعادة ${rec.feederName} للعمل (${onTime}) ✓`);
-                const openCtrl = () => {
-                  if (typeof gpOpenControlMsgModal === 'function') {
-                    gpOpenControlMsgModal({ type: 'restore', time: onTime, feeder: rec.feederName, tech: rec.technician, reason: rec.reason, sector: rec.sectorName || '—', category: rec.category, duration: rec.duration, stationTargetType: rec.stationTargetType || '' });
+          if (liveOthers > 0) {
+            openConfirmModal(
+              'تنبيه أمان — عدم إعادة المغذي للعمل',
+              `تحذير: توجد (${liveOthers}) صيانة أخرى غير مكتملة على «${rec.feederName}» حالياً، لذلك يُمنع إعادة القاطع للعمل حتى انتهاء جميع الصيانات. هل تريد تأكيد إكمال هذه الصيانة فقط الساعة ${onTime}${_durLine} مع إبقاء القاطع مفصولاً؟`,
+              [
+                {
+                  label: 'تأكيد إكمال الصيانة (القاطع يبقى مفصولاً)',
+                  className: 'btn-primary',
+                  onClick: () => {
+                    gpRecordOperation('إكمال صيانة (مع بقاء صيانة أخرى)', `${rec.feederName} (${onTime})`);
+                    rec.onTime = onTime;
+                    const _doneIso = getLocalIsoDate(new Date());
+                    rec.completedIsoDate = _doneIso;
+                    rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
+                    rec.status = 'completed';
+                    rec.restoredToService = false;
+                    rec.completionState = 'held_other_maint';
+                    rec.completedAt = Date.now();
+                    stampCompletedActor(rec);
+                    notifyRealMaintCompletion(rec);
+                    saveState(true);
+                    if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+                    updateHomeAndHeader();
+                    renderMaintenanceUI();
+                    showToast(`تم إكمال الصيانة — فترة الانقطاع: ${rec.duration} (لا يُعاد ${rec.feederName} لوجود ${liveOthers} صيانة أخرى)`);
                   }
-                };
-                if (rec.voltage !== '33kV' && typeof gpOpenFeederCompensationModal === 'function') {
-                  gpOpenFeederCompensationModal(rec, onTime, openCtrl);
-                } else {
+                },
+                { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
+              ]
+            );
+            return;
+          }
+
+          if (liveCutHold) {
+            openConfirmModal(
+              'إكمال الصيانة وإبقاء المغذي بالتخفيض',
+              `مجموعة المغذي «${rec.feederName}» مطفأة حالياً ضمن برنامج القطع والتشغيل. هل تريد تأكيد إكمال الصيانة الساعة ${onTime}${_durLine} وإبقاء المغذي في الإطفاء (التخفيض) لحين موعد تشغيل مجموعته؟`,
+              [
+                {
+                  label: 'إكمال الصيانة وإبقاء المغذي بالتخفيض ✓',
+                  className: 'btn-primary',
+                  onClick: () => {
+                    gpRecordOperation('إكمال صيانة وإبقاء المغذي بالتخفيض', `${rec.feederName} (${onTime})`);
+                    rec.onTime = onTime;
+                    const _doneIso = getLocalIsoDate(new Date());
+                    rec.completedIsoDate = _doneIso;
+                    rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
+                    rec.status = 'completed';
+                    rec.restoredToService = false;
+                    rec.completionState = 'held_cut_program';
+                    rec.completedAt = Date.now();
+                    stampCompletedActor(rec);
+                    notifyRealMaintCompletion(rec);
+                    saveState(true);
+                    if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+                    updateHomeAndHeader();
+                    renderMaintenanceUI();
+                    showToast(`تم إكمال الصيانة وإبقاء ${rec.feederName} بالتخفيض (${onTime} • ${rec.duration}) ✓`);
+                  }
+                },
+                { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
+              ]
+            );
+            return;
+          }
+
+          openConfirmModal(
+            'تأكيد إكمال الصيانة وإعادة المغذي للعمل',
+            `هل تم إكمال العمل على «${rec.feederName}» بنجاح وتريد تأكيد إعادته للعمل الساعة ${onTime}${_durLine}؟`,
+            [
+              {
+                label: 'إكمال الصيانة وإعادة المغذي للعمل ✓',
+                className: 'btn-good',
+                onClick: () => {
+                  gpRecordOperation('إعادة مغذي وإغلاق الصيانة', `${rec.feederName} (${onTime})`);
+                  rec.onTime = onTime;
+                  const _doneIso = getLocalIsoDate(new Date());
+                  rec.completedIsoDate = _doneIso;
+                  rec.duration = calcDurationText(rec.offTime, onTime, rec.isoDate, _doneIso);
+                  rec.status = 'completed';
+                  rec.restoredToService = true;
+                  rec.completionState = 'restored';
+                  rec.completedAt = Date.now();
+                  stampCompletedActor(rec);
+                    notifyRealMaintCompletion(rec);
+                  saveState(true);
+                  if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+                  updateHomeAndHeader();
+                  renderMaintenanceUI();
+                  showToast(`تمت إعادة ${rec.feederName} للعمل (${onTime} • ${rec.duration}) ✓`);
+                  const openCtrl = () => {
+                    if (typeof gpOpenControlMsgModal === 'function') {
+                      gpOpenControlMsgModal({ type: 'restore', time: onTime, feeder: rec.feederName, tech: rec.technician, reason: rec.reason, sector: rec.sectorName || '—', category: rec.category, duration: rec.duration, stationTargetType: rec.stationTargetType || '' });
+                    }
+                  };
+                  /* [MOD-167.1] Compensation is now triggered optionally via the button on the 24h maintenance log row */
                   openCtrl();
                 }
-              }
-            },
-            { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
-          ]
-        );
+              },
+              { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
+            ]
+          );
+        };
+
+        const initWheelTime = (onTimeInp && onTimeInp.dataset.userPicked === '1' && onTimeInp.value)
+          ? onTimeInp.value
+          : formatTime24(new Date());
+        if (typeof gpOpenTimeWheel === 'function') {
+          gpOpenTimeWheel(`وقت إنهاء الصيانة — ${rec.feederName}`, initWheelTime, (picked) => {
+            proceedWithOnTime(picked);
+          });
+        } else {
+          proceedWithOnTime(initWheelTime);
+        }
       });
+      /* === [MOD-165.1 END] === */
       pList.appendChild(box);
     });
     /* === [MOD-128.4 + MOD-128.5 END] === */
@@ -11681,6 +11734,14 @@ function renderMaintShiftLogUI() {
     const remHrs = canModify ? Math.max(1, Math.ceil((GP_MAINT_EDIT_MAX_MS - ageMs) / 3600000)) : 0;
     const remLabel = canModify ? (remHrs >= 24 ? `متبقٍ ${Math.ceil(remHrs / 24)} يوم` : `متبقٍ ${remHrs} س`) : 'مقفل (+30 يوم)'; /* [MOD-96.1] */
     const isPending = r.status === 'pending';
+    /* [MOD-167.1] Optional per-operation Compensation button for completed 11kV operations in last 24h */
+    const existingComp = (!isPending && Array.isArray(state.compensationRecords))
+      ? state.compensationRecords.find(c => c && c.maintId === r.id && c.compensated)
+      : null;
+    const compEligible = !isPending && r.voltage !== '33kV';
+    const compBadgeHtml = existingComp
+      ? `<span class="tag-pill tag-done" style="font-size:0.7rem;padding:2px 7px;background:rgba(16,185,129,0.16);color:#059669;border-color:rgba(16,185,129,0.4);">تعويض: ${escapeHtml(existingComp.compStartTime && existingComp.compEndTime ? `${existingComp.compStartTime}–${existingComp.compEndTime} (${existingComp.compensationText})` : (existingComp.compensationText || ''))}</span>`
+      : '';
     const row = document.createElement('div');
     row.className = 'ops-log-item';
     row.innerHTML = `
@@ -11688,12 +11749,17 @@ function renderMaintShiftLogUI() {
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
           <strong style="font-size:0.9rem;color:var(--ink);">${escapeHtml(r.feederName || '')}</strong>
           <span class="tag-pill ${isPending ? 'tag-danger' : 'tag-done'}" style="font-size:0.7rem;padding:2px 7px;">${isPending ? 'معلّقة' : 'مُعادة ✓'}</span>
+          ${compBadgeHtml}
           <span style="font-size:0.76rem;color:var(--muted);">${escapeHtml(r.category || '')} • ${escapeHtml(r.reason || '')}</span>
         </div>
         <div class="ops-log-meta num">إطفاء: ${escapeHtml(r.offTime || '—')}${r.onTime ? ` • إعادة: ${escapeHtml(r.onTime)} (${escapeHtml(r.duration || '')})` : ''} • ${escapeHtml(r.isoDate || '')}</div>
         <div class="ops-log-meta">${escapeHtml(r.technician || '—')} • ${escapeHtml(r.sectorName || '—')}${r.notes ? ' — ' + escapeHtml(r.notes) : ''} • ${remLabel}</div>
       </div>
       <div class="cut-log-actions-col">
+        ${compEligible
+          ? `<button type="button" class="btn ${existingComp ? 'btn-good' : 'btn-primary'} btn-sm" data-comp-fault="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 15"></polyline></svg><span>${existingComp ? 'تم التعويض ✓' : 'تعويض'}</span></button>`
+          : ''
+        }
         ${canModify
           ? `<button type="button" class="btn btn-soft btn-sm" data-edit-fault="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg><span>تعديل</span></button>
              <button type="button" class="btn btn-bad btn-sm" data-del-fault="${escapeHtml(r.id)}"><svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg><span>حذف</span></button>`
@@ -11701,6 +11767,8 @@ function renderMaintShiftLogUI() {
         }
       </div>
     `;
+    const cBtn = row.querySelector('[data-comp-fault]');
+    if (cBtn && compEligible) cBtn.addEventListener('click', (ev) => { ev.stopPropagation(); if (typeof gpOpenFeederCompensationModal === 'function') gpOpenFeederCompensationModal(r, r.onTime || formatTime24(new Date())); });
     const eBtn = row.querySelector('[data-edit-fault]');
     if (eBtn && canModify) eBtn.addEventListener('click', (ev) => { ev.stopPropagation(); gpOpenEditFaultModal(r.id); });
     const dBtn = row.querySelector('[data-del-fault]');
@@ -15808,9 +15876,16 @@ function performViewSwitch(targetId, opts) {
   }
   /* [MOD-127.5 END] */
   try { document.body.classList.remove('gp-wheel-lock'); } catch(e){}
+  /* [MOD-166.1] Capture exact cross-browser scroll position before leaving current view */
   const prevViewId = currentViewId;
   if (prevViewId && prevViewId !== targetId) {
-    window.__gpViewScrollMap[prevViewId] = window.scrollY || document.documentElement.scrollTop || 0;
+    window.__gpViewScrollMap[prevViewId] = Math.max(
+      window.scrollY || 0,
+      window.pageYOffset || 0,
+      (document.scrollingElement && document.scrollingElement.scrollTop) || 0,
+      (document.documentElement && document.documentElement.scrollTop) || 0,
+      (document.body && document.body.scrollTop) || 0
+    );
   }
   /* === [MOD-35.3 START] Smooth GPU-Accelerated View Transition === */
   const isBack = !!(opts && opts.isBack)
@@ -15841,7 +15916,9 @@ function performViewSwitch(targetId, opts) {
   try { if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur(); } catch (e) {}
   if (targetId === 'view-home') {
     previewSourceRecord = null;
-    window.__gpViewScrollMap = {};
+    /* [MOD-166.1] Keep saved Home scroll position intact while resetting sub-view scroll entries */
+    const _savedHomeY = Number(window.__gpViewScrollMap && window.__gpViewScrollMap['view-home']) || 0;
+    window.__gpViewScrollMap = { 'view-home': _savedHomeY };
     updateHomeAndHeader();
   }
   else if (targetId === 'view-records-hub') { updateHomeAndHeader(); }
@@ -15870,9 +15947,25 @@ function performViewSwitch(targetId, opts) {
     if (document.body) document.body.classList.remove('fs-subwin-locked');
   }
 
-  const restoreY = (targetId === 'view-home' && isBack) ? (Number(window.__gpViewScrollMap[targetId]) || 0) : 0;
-  window.scrollTo({ top: restoreY, behavior: 'instant' });
-  requestAnimationFrame(() => { window.scrollTo({ top: restoreY, behavior: 'instant' }); });
+  /* [MOD-166.1] Reliably restore saved scroll position on back navigation to Home (and Records Hub) */
+  const restoreY = ((targetId === 'view-home' || targetId === 'view-records-hub') && isBack)
+    ? (Number(window.__gpViewScrollMap[targetId]) || 0)
+    : 0;
+  const _applyScrollY = (y) => {
+    try { window.scrollTo({ top: y, left: 0, behavior: 'instant' }); } catch (e) { try { window.scrollTo(0, y); } catch (_) {} }
+    try { if (document.scrollingElement) document.scrollingElement.scrollTop = y; } catch (e) {}
+    try { if (document.documentElement) document.documentElement.scrollTop = y; } catch (e) {}
+    try { if (document.body) document.body.scrollTop = y; } catch (e) {}
+  };
+  _applyScrollY(restoreY);
+  requestAnimationFrame(() => {
+    if (currentViewId === targetId) _applyScrollY(restoreY);
+  });
+  if (restoreY > 0) {
+    setTimeout(() => {
+      if (currentViewId === targetId) _applyScrollY(restoreY);
+    }, 60);
+  }
   /* [MOD-97.5 END] */
 }
 
@@ -26196,7 +26289,7 @@ function gpFormatCompMinutes(mins) {
   return `${hrs} س ${rem} د`;
 }
 
-/* [MOD-128.5] Feeder Compensation Prompt Modal After Completing Last Maintenance */
+/* [MOD-128.5 + MOD-167.1] Optional Feeder Compensation Modal (Triggered from 24h Maintenance Log, Start/End Time Wheel) */
 function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
   const modalId = 'gpFeederCompModal';
   const old = document.getElementById(modalId);
@@ -26204,7 +26297,27 @@ function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
   const feederObj = (state.feeders || []).find(f => String(f.name || '').trim() === String(rec.feederName || '').trim());
   const grpObj = feederObj && typeof getGroupById === 'function' ? getGroupById(feederObj.groupId) : null;
   const grpName = grpObj ? grpObj.name : '—';
-  let chosenMins = 30;
+  const existingComp = Array.isArray(state.compensationRecords)
+    ? state.compensationRecords.find(c => c && c.maintId === rec.id && c.compensated)
+    : null;
+
+  const _addMinsHHMM = (hhmm, addM) => {
+    const parts = String(hhmm || '00:00').split(':').map(Number);
+    const total = (((parts[0] || 0) * 60 + (parts[1] || 0) + addM) % 1440 + 1440) % 1440;
+    return `${pad2(Math.floor(total / 60))}:${pad2(total % 60)}`;
+  };
+  const _calcCompMins = (startStr, endStr) => {
+    if (!startStr || !endStr) return 0;
+    const [h1, m1] = String(startStr).split(':').map(Number);
+    const [h2, m2] = String(endStr).split(':').map(Number);
+    if (!Number.isFinite(h1) || !Number.isFinite(m1) || !Number.isFinite(h2) || !Number.isFinite(m2)) return 0;
+    let diff = (h2 * 60 + m2) - (h1 * 60 + m1);
+    if (diff < 0) diff += 24 * 60;
+    return diff;
+  };
+
+  const defStart = (existingComp && existingComp.compStartTime) || onTime || rec.onTime || formatTime24(new Date());
+  const defEnd = (existingComp && existingComp.compEndTime) || _addMinsHHMM(defStart, 30);
 
   const ov = document.createElement('div');
   ov.id = modalId;
@@ -26212,58 +26325,122 @@ function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
   ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,0.80);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9740;overflow-y:auto;');
   ov.innerHTML = `
     <div class="modal-box" style="width:100%;max-width:440px;margin:auto;position:relative;">
-      <h3 style="margin:0 0 6px;font-size:1.03rem;font-weight:800;color:var(--ink);">تعويض المغذي المتضرر بسبب الصيانة</h3>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:1.03rem;font-weight:800;color:var(--ink);">تعويض المغذي المتضرر بسبب الصيانة</h3>
+        <button type="button" class="btn btn-soft btn-sm" id="gpCompCloseXBtn" aria-label="إغلاق" style="min-width:34px;height:34px;padding:0 10px;">×</button>
+      </div>
       <p style="font-size:0.83rem;color:var(--muted);line-height:1.6;margin:0 0 12px;">
-        أُعيد المغذي <strong>«${escapeHtml(rec.feederName)}»</strong> (${escapeHtml(grpName)}) للعمل بعد صيانة مدتها <strong class="num" style="color:var(--ink);">${escapeHtml(rec.duration || '—')}</strong> أثناء عمل مجموعته. هل ترغب بتعويضه بفترة زمنية محددة؟
+        المغذي <strong>«${escapeHtml(rec.feederName)}»</strong> (${escapeHtml(grpName)}) — مدة الصيانة: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.duration || '—')}</strong>. اختر وقت بدء ونهاية التعويض عبر عجلة الوقت:
       </p>
-      <div style="font-size:0.79rem;font-weight:800;color:var(--muted);">اختر مدة التعويض السريعة أو أدخلها يدوياً (بالدقائق):</div>
-      <div class="gp-comp-presets" id="gpCompPresets">
-        <button type="button" class="gp-comp-preset-btn" data-cmin="15">15 دقيقة</button>
-        <button type="button" class="gp-comp-preset-btn active" data-cmin="30">30 دقيقة</button>
-        <button type="button" class="gp-comp-preset-btn" data-cmin="45">45 دقيقة</button>
-        <button type="button" class="gp-comp-preset-btn" data-cmin="60">ساعة واحدة</button>
-        <button type="button" class="gp-comp-preset-btn" data-cmin="90">ساعة ونصف</button>
-        <button type="button" class="gp-comp-preset-btn" data-cmin="120">ساعتان</button>
+      <div class="form-row-2" style="gap:10px;margin-bottom:10px;">
+        <div class="field" style="margin:0;">
+          <label for="gpCompStartTimeInp">وقت بدء التعويض</label>
+          <input type="text" readonly id="gpCompStartTimeInp" class="input num gp-wheel-time-field" data-wheel-title="وقت بدء التعويض (24 ساعة)" value="${escapeHtml(defStart)}" style="text-align:center;font-weight:800;">
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="gpCompEndTimeInp">وقت نهاية التعويض</label>
+          <input type="text" readonly id="gpCompEndTimeInp" class="input num gp-wheel-time-field" data-wheel-title="وقت نهاية التعويض (24 ساعة)" value="${escapeHtml(defEnd)}" style="text-align:center;font-weight:800;">
+        </div>
       </div>
-      <div class="field" style="margin-bottom:10px;">
-        <label for="gpCompManualMinInp">المدة اليدوية (بالدقائق)</label>
-        <input type="number" id="gpCompManualMinInp" class="input num" min="1" max="1440" value="30" placeholder="أدخل عدد الدقائق...">
-      </div>
+      <div id="gpCompDurPreview" style="padding:9px 12px;border-radius:12px;background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.32);font-size:0.84rem;font-weight:800;color:var(--ink);text-align:center;margin-bottom:12px;"></div>
       <div class="field" style="margin-bottom:14px;">
         <label for="gpCompNotesInp">ملاحظات التعويض (اختياري)</label>
-        <input type="text" id="gpCompNotesInp" class="input" placeholder="مثال: تمديد تشغيل المغذي بعد موعد الإطفاء...">
+        <input type="text" id="gpCompNotesInp" class="input" value="${escapeHtml((existingComp && existingComp.notes) || '')}" placeholder="مثال: تمديد تشغيل المغذي بعد موعد الإطفاء...">
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="btn btn-good" id="gpCompConfirmYesBtn" style="width:100%;min-height:42px;font-weight:800;">تسجيل تعويض المغذي ✓</button>
-        <button type="button" class="btn btn-soft" id="gpCompConfirmNoBtn" style="width:100%;min-height:40px;font-weight:700;">عدم التعويض (تسجيل بدون تعويض)</button>
+        <button type="button" class="btn btn-good" id="gpCompConfirmYesBtn" style="width:100%;min-height:42px;font-weight:800;">${existingComp ? 'تحديث وقت التعويض ✓' : 'تأكيد تسجيل التعويض ✓'}</button>
+        ${existingComp ? `<button type="button" class="btn btn-bad" id="gpCompRemoveBtn" style="width:100%;min-height:38px;font-weight:700;">إلغاء التعويض (إزالة من السجل)</button>` : ''}
+        <button type="button" class="btn btn-soft" id="gpCompCancelBtn" style="width:100%;min-height:38px;font-weight:700;">إغلاق دون حفظ</button>
       </div>
     </div>
   `;
   document.body.appendChild(ov);
 
-  const minInp = ov.querySelector('#gpCompManualMinInp');
+  const startInp = ov.querySelector('#gpCompStartTimeInp');
+  const endInp = ov.querySelector('#gpCompEndTimeInp');
+  const durPreview = ov.querySelector('#gpCompDurPreview');
   const notesInp = ov.querySelector('#gpCompNotesInp');
-  ov.querySelectorAll('[data-cmin]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      chosenMins = parseInt(btn.dataset.cmin, 10) || 30;
-      minInp.value = String(chosenMins);
-      ov.querySelectorAll('[data-cmin]').forEach(b => b.classList.toggle('active', b === btn));
-    });
-  });
-  minInp.addEventListener('input', () => {
-    const v = parseInt(minInp.value, 10);
-    if (Number.isFinite(v) && v > 0) chosenMins = v;
-    ov.querySelectorAll('[data-cmin]').forEach(b => b.classList.toggle('active', parseInt(b.dataset.cmin, 10) === chosenMins));
-  });
 
-  const finishAndSave = (isComp) => {
-    const mins = isComp ? Math.min(1440, Math.max(1, parseInt(minInp.value, 10) || chosenMins || 30)) : 0; /* [MOD-147.5] */
+  const closeModal = () => {
+    ov.classList.remove('open');
+    setTimeout(() => ov.remove(), 140);
+    if (typeof onAfterClose === 'function') setTimeout(onAfterClose, 180);
+  };
+
+  const refreshDurPreview = () => {
+    const mins = _calcCompMins(startInp.value, endInp.value);
+    if (mins <= 0) {
+      durPreview.style.background = 'rgba(239,68,68,0.10)';
+      durPreview.style.borderColor = 'rgba(239,68,68,0.35)';
+      durPreview.innerHTML = 'يرجى اختيار وقت نهاية مختلف عن وقت البدء';
+    } else {
+      durPreview.style.background = 'rgba(16,185,129,0.10)';
+      durPreview.style.borderColor = 'rgba(16,185,129,0.32)';
+      durPreview.innerHTML = `مدة التعويض: <span class="num">${escapeHtml(gpFormatCompMinutes(mins))}</span> (<span class="num">${escapeHtml(startInp.value)}</span> ← <span class="num">${escapeHtml(endInp.value)}</span>)`;
+    }
+  };
+  refreshDurPreview();
+  startInp.addEventListener('change', refreshDurPreview);
+  startInp.addEventListener('input', refreshDurPreview);
+  endInp.addEventListener('change', refreshDurPreview);
+  endInp.addEventListener('input', refreshDurPreview);
+
+  ov.querySelector('#gpCompCloseXBtn').addEventListener('click', closeModal);
+  ov.querySelector('#gpCompCancelBtn').addEventListener('click', closeModal);
+  ov.addEventListener('click', (e) => { if (e.target === ov) closeModal(); });
+
+  const remBtn = ov.querySelector('#gpCompRemoveBtn');
+  if (remBtn && existingComp) {
+    remBtn.addEventListener('click', () => {
+      if (typeof window.gpCloudCanModifyRecord === 'function') {
+        const _ownChk = window.gpCloudCanModifyRecord(existingComp, { allowPending: false });
+        if (!_ownChk.allowed) { showToast(`لا يمكن إلغاء هذا التعويض؛ يعود للمراقب: ${_ownChk.owner}`); return; }
+      }
+      gpRecordOperation('إلغاء تعويض مغذي', `${rec.feederName || '—'}`);
+      state.compensationRecords = (state.compensationRecords || []).filter(x => x && x.id !== existingComp.id);
+      saveState(true);
+      updateHomeAndHeader();
+      if (typeof renderMaintShiftLogUI === 'function') renderMaintShiftLogUI();
+      if (currentViewId === 'view-compensation-log') renderCompensationLogUI();
+      showToast(`تم إلغاء تعويض «${rec.feederName}»`);
+      closeModal();
+    });
+  }
+
+  ov.querySelector('#gpCompConfirmYesBtn').addEventListener('click', () => {
+    const stVal = String(startInp.value || '').trim();
+    const enVal = String(endInp.value || '').trim();
+    const mins = _calcCompMins(stVal, enVal);
+    if (mins <= 0) {
+      showToast('يجب أن يكون وقت نهاية التعويض مختلفاً عن وقت البدء');
+      return;
+    }
     const nowD = new Date();
     const iso = getLocalIsoDate(nowD);
+    if (!Array.isArray(state.compensationRecords)) state.compensationRecords = [];
+    if (existingComp) {
+      existingComp.compStartTime = stVal;
+      existingComp.compEndTime = enVal;
+      existingComp.timeStr = `${stVal} — ${enVal}`;
+      existingComp.compensated = true;
+      existingComp.compensationMinutes = mins;
+      existingComp.compensationText = gpFormatCompMinutes(mins);
+      existingComp.notes = (notesInp.value || '').trim();
+      gpRecordOperation('تحديث تعويض مغذي متضرر', `${existingComp.feederName} (${stVal}–${enVal} • ${existingComp.compensationText})`);
+      saveState(true);
+      updateHomeAndHeader();
+      if (typeof renderMaintShiftLogUI === 'function') renderMaintShiftLogUI();
+      if (currentViewId === 'view-compensation-log') renderCompensationLogUI();
+      showToast(`تم تحديث تعويض «${existingComp.feederName}» (${existingComp.compensationText}) ✓`);
+      closeModal();
+      return;
+    }
     const compRec = {
       id: uid('comp'),
       isoDate: iso,
-      timeStr: onTime || formatTime24(nowD),
+      timeStr: `${stVal} — ${enVal}`,
+      compStartTime: stVal,
+      compEndTime: enVal,
       feederId: feederObj ? feederObj.id : '',
       feederName: rec.feederName || '—',
       groupId: feederObj ? feederObj.groupId : '',
@@ -26271,26 +26448,21 @@ function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
       maintId: rec.id || '',
       maintReason: rec.reason || 'صيانة',
       maintDuration: rec.duration || '—',
-      compensated: !!isComp,
+      compensated: true,
       compensationMinutes: mins,
-      compensationText: isComp ? gpFormatCompMinutes(mins) : 'بدون تعويض',
+      compensationText: gpFormatCompMinutes(mins),
       notes: (notesInp.value || '').trim(),
       createdAt: Date.now()
     };
-    if (!Array.isArray(state.compensationRecords)) state.compensationRecords = [];
-    gpRecordOperation(isComp ? 'تسجيل تعويض مغذي متضرر' : 'تسجيل عدم تعويض مغذي', `${compRec.feederName} — ${compRec.compensationText}`);
+    gpRecordOperation('تسجيل تعويض مغذي متضرر', `${compRec.feederName} (${stVal}–${enVal} • ${compRec.compensationText})`);
     state.compensationRecords.unshift(compRec);
     saveState(true);
     updateHomeAndHeader();
+    if (typeof renderMaintShiftLogUI === 'function') renderMaintShiftLogUI();
     if (currentViewId === 'view-compensation-log') renderCompensationLogUI();
-    ov.classList.remove('open');
-    setTimeout(() => ov.remove(), 140);
-    showToast(isComp ? `تم تسجيل تعويض «${compRec.feederName}» (${compRec.compensationText}) ✓` : `تم تسجيل عدم تعويض «${compRec.feederName}» في السجل`);
-    if (typeof onAfterClose === 'function') setTimeout(onAfterClose, 180);
-  };
-
-  ov.querySelector('#gpCompConfirmYesBtn').addEventListener('click', () => finishAndSave(true));
-  ov.querySelector('#gpCompConfirmNoBtn').addEventListener('click', () => finishAndSave(false));
+    showToast(`تم تسجيل تعويض «${compRec.feederName}» (${compRec.compensationText}) ✓`);
+    closeModal();
+  });
 }
 
 function gpOpenManualCompensationModal() {
@@ -26428,7 +26600,7 @@ function renderCompensationLogUI() {
       </div>
       <div class="fault-meta-grid" style="margin-bottom:6px;">
         <div>التاريخ: <strong class="num" style="color:var(--ink);">${escapeHtml(r.isoDate)}</strong></div>
-        <div>الوقت: <strong class="num" style="color:var(--ink);">${escapeHtml(r.timeStr)}</strong></div>
+        <div>${r.compStartTime && r.compEndTime ? 'فترة التعويض:' : 'الوقت:'} <strong class="num" style="color:var(--ink);">${escapeHtml(r.compStartTime && r.compEndTime ? `${r.compStartTime} ← ${r.compEndTime}` : r.timeStr)}</strong></div>
         <div>سبب الصيانة: <strong style="color:var(--ink);">${escapeHtml(r.maintReason || '—')}</strong></div>
         <div>مدة الصيانة: <strong class="num" style="color:var(--ink);">${escapeHtml(r.maintDuration || '—')}</strong></div>
       </div>
@@ -27255,12 +27427,16 @@ window._gpAdminBlocked = false;
       try { const wiz = document.getElementById('gpFirstRunWizard'); if (wiz) wiz.classList.remove('open'); } catch (e) {}
     }
 
+    /* [MOD-165.2] Prevent remote payload application from firing local notification diffing */
     _applyingRemote = true;
+    window._gpApplyingRemote = true;
     try {
       state = norm;
-      saveState(true);
+      saveState(true, true);
     } finally {
       _applyingRemote = false;
+      window._gpApplyingRemote = false;
+      try { if (typeof window.gpRefreshNotifSnapshot === 'function') window.gpRefreshNotifSnapshot(); } catch (e) {}
     }
 
     const updatedAt = (meta && Number(meta.updatedAt)) || Date.now();
@@ -27699,6 +27875,7 @@ window._gpAdminBlocked = false;
   /* [MOD-137.1 + MOD-154.19] Hard stop all timers/SSE (including events SSE) and clear in-memory sync config before local wipe */
   window.gpCloudSyncHardStopAndClear = function () {
     _applyingRemote = true;
+    window._gpApplyingRemote = true;
     if (_pushTimer) { clearTimeout(_pushTimer); _pushTimer = null; }
     stopLiveListeners();
     if (typeof window.gpStopEventsListener === 'function') { try { window.gpStopEventsListener(); } catch (e) {} }
@@ -27719,7 +27896,11 @@ window._gpAdminBlocked = false;
     try { sessionStorage.removeItem(CFG_KEY); } catch (e) {}
     populateSettingsInputs();
     updateSyncUI('off', 'تم فك الارتباط وتصفير البيانات محلياً');
-    setTimeout(() => { _applyingRemote = false; }, 100);
+    setTimeout(() => {
+      _applyingRemote = false;
+      window._gpApplyingRemote = false;
+      try { if (typeof window.gpRefreshNotifSnapshot === 'function') window.gpRefreshNotifSnapshot(); } catch (e) {}
+    }, 100);
   };
 
   if (document.readyState === 'loading') {
@@ -27986,7 +28167,7 @@ window._gpAdminBlocked = false;
         title: String(title || 'تحديث بيانات المحطة'),
         detail: String(detail || ''),
         actor: actor,
-        deviceId: (typeof getDeviceId === 'function') ? getDeviceId() : 'dev'
+        deviceId: (cfg && cfg.deviceId) ? cfg.deviceId : ((typeof getDeviceId === 'function') ? getDeviceId() : 'dev')
       }]);
     } catch (e) {}
   };
@@ -28062,9 +28243,25 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
+  /* [MOD-165.2] Snapshot sync helper & current actor helper for accurate ownership/notification tracking */
+  window.gpRefreshNotifSnapshot = function () {
+    try { _prevSnap = captureStateSnapshot(); } catch (e) {}
+  };
+  window.gpGetCurrentSyncActorInfo = function () {
+    const c = getSyncCfg();
+    return {
+      actor: (c && c.observerName) ? String(c.observerName).trim() : '',
+      deviceId: (c && c.deviceId) ? String(c.deviceId).trim() : ''
+    };
+  };
+
   // Wrap gpCloudSyncNotifyLocalSave to stamp ownership on newly created records & push detailed events
   const _origNotify = window.gpCloudSyncNotifyLocalSave;
   window.gpCloudSyncNotifyLocalSave = function () {
+    if (window._gpApplyingRemote || window._gpSuppressCloudPush || window._gpAdminBlocked || window._gpObserverRevoked) {
+      _prevSnap = captureStateSnapshot();
+      return;
+    }
     const cfg = getSyncCfg();
     const actor = (cfg.observerName || '').trim() || 'مراقب المحطة';
     const myDev = cfg.deviceId || '';
@@ -28084,6 +28281,7 @@ window._gpAdminBlocked = false;
     const _isFreshOwnRecord162 = (rec) => {
       if (!rec) return false;
       if (rec.createdByDevice && myDev && rec.createdByDevice !== myDev) return false;
+      if (rec.createdBy && actor && String(rec.createdBy).trim() !== actor) return false;
       const rTs = Number(rec.createdAt || rec.timestamp || rec.ts || 0);
       if (rTs > 0 && (nowTs - rTs) > 120000) return false;
       return true;
@@ -28116,22 +28314,7 @@ window._gpAdminBlocked = false;
             deviceId: myDev
           });
         }
-      } else if (prev.status === 'pending' && r.status === 'completed') {
-        const keyDone = 'fault_done:' + r.id;
-        if (!_emittedSet.has(keyDone)) {
-          r.completedBy = actor;
-          _newlyEmittedKeys.push(keyDone);
-          newEvents.push({
-            id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
-            ts: nowTs,
-            type: 'restore',
-            title: 'إغلاق صيانة معلّقة',
-            detail: `المغذي: ${fName} • ${r.restoredToService ? 'تمت الإعادة للعمل' : 'تم إكمال الصيانة'}`,
-            actor,
-            deviceId: myDev
-          });
-        }
-      }
+      } /* [MOD-168.1] Heuristic fault_done diffing removed permanently; completion notifications fire ONLY via explicit user confirmation */
     });
 
     // Detect new cut/restore logs
@@ -31558,7 +31741,7 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-164.1] iPhone PWA Service Worker Registration */
+/* [MOD-168.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});
