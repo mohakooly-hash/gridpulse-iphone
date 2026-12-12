@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.1</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.2</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.1</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.2</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.1</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.2</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.1';
+const APP_VERSION = 'GridPulse v16.2';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -27836,7 +27836,39 @@ window._gpAdminBlocked = false;
   }
 
   let _cachedEvents = loadCachedEvents();
-  let _lastAlertedTs = Date.now();
+  const LAST_ALERTED_TS_KEY = 'gp_sync_last_alerted_ts_v1';
+  const ALERTED_IDS_KEY = 'gp_sync_alerted_ids_v1';
+  const EMITTED_REC_KEYS = 'gp_sync_emitted_rec_keys_v1';
+  let _lastAlertedTs = (function() {
+    try {
+      const saved = Number(localStorage.getItem(LAST_ALERTED_TS_KEY) || 0);
+      return saved > 0 ? saved : Date.now();
+    } catch (e) { return Date.now(); }
+  })();
+  function _saveLastAlertedTs162(ts) {
+    try {
+      if (ts > _lastAlertedTs) _lastAlertedTs = ts;
+      localStorage.setItem(LAST_ALERTED_TS_KEY, String(_lastAlertedTs));
+    } catch (e) {}
+  }
+  function _getAlertedIds162() {
+    try { return new Set(JSON.parse(localStorage.getItem(ALERTED_IDS_KEY) || '[]')); } catch (e) { return new Set(); }
+  }
+  function _markAlertedIds162(ids) {
+    try {
+      const arr = Array.from(new Set([...Array.from(_getAlertedIds162()), ...ids])).slice(-150);
+      localStorage.setItem(ALERTED_IDS_KEY, JSON.stringify(arr));
+    } catch (e) {}
+  }
+  function _getEmittedRecKeys162() {
+    try { return new Set(JSON.parse(localStorage.getItem(EMITTED_REC_KEYS) || '[]')); } catch (e) { return new Set(); }
+  }
+  function _markEmittedRecKeys162(keys) {
+    try {
+      const arr = Array.from(new Set([...Array.from(_getEmittedRecKeys162()), ...keys])).slice(-220);
+      localStorage.setItem(EMITTED_REC_KEYS, JSON.stringify(arr));
+    } catch (e) {}
+  }
   let _eventsSse = null;
 
   // [MOD-135.2] Pleasant dual-tone Web Audio alert chime (works offline, zero audio files)
@@ -27967,10 +27999,10 @@ window._gpAdminBlocked = false;
 
   function fireSystemNotification(ev) {
     try {
-      const title = (ev && ev.title) ? ev.title : 'تحديث من مراقب المحطة';
-      const detail = (ev && ev.detail) ? ev.detail : '';
-      const actor = (ev && ev.actor) ? ev.actor : 'مراقب آخر';
-      const body = detail ? `${detail} — بواسطة: ${actor}` : `بواسطة: ${actor}`;
+      const title = (ev && ev.title) ? String(ev.title).trim() : 'إشعار من المحطة';
+      const detail = (ev && ev.detail) ? String(ev.detail).trim() : '';
+      const actor = (ev && ev.actor) ? String(ev.actor).trim() : 'مراقب المحطة';
+      const body = detail ? `${detail}\nالمراقب: ${actor}` : `المراقب: ${actor}`;
       const tag = 'gp_ev_' + ((ev && ev.id) ? ev.id : Date.now());
       window.gpSendDeviceNotification(title, body, tag);
     } catch (e) {}
@@ -28044,46 +28076,83 @@ window._gpAdminBlocked = false;
       }
     };
 
+    /* [MOD-162.1 + MOD-162.2] Accurate structured Arabic notification texts + strict stale/duplicate suppression */
+    const _emittedSet = _getEmittedRecKeys162();
+    const _newlyEmittedKeys = [];
+    const _isFreshOwnRecord162 = (rec) => {
+      if (!rec) return false;
+      if (rec.createdByDevice && myDev && rec.createdByDevice !== myDev) return false;
+      const rTs = Number(rec.createdAt || rec.timestamp || rec.ts || 0);
+      if (rTs > 0 && (nowTs - rTs) > 120000) return false;
+      return true;
+    };
+
     // Detect faults / maintenances / pending completions
     (state && Array.isArray(state.faultRecords) ? state.faultRecords : []).forEach(r => {
       if (!r || !r.id) return;
       const prev = _prevSnap.faults.get(r.id);
+      const fName = String(r.feederName || 'غير محدد').trim();
+      const fReason = String(r.reason || '').trim();
       if (!prev) {
-        stamp(r);
-        const isTrip = r.category === 'Trip' || r.category === 'خطورة';
-        newEvents.push({
-          id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
-          ts: nowTs,
-          type: isTrip ? 'trip' : 'maint',
-          title: isTrip ? `إطفاء / ${r.category}` : 'صيانة جديدة (معلّقة)',
-          detail: `مغذي ${r.feederName || '—'}${r.reason ? ' — ' + r.reason : ''}`,
-          actor,
-          deviceId: myDev
-        });
+        const keyNew = 'fault:' + r.id;
+        if (!_emittedSet.has(keyNew) && _isFreshOwnRecord162(r)) {
+          stamp(r);
+          _newlyEmittedKeys.push(keyNew);
+          const isTrip = r.category === 'Trip';
+          const isDanger = r.category === 'خطورة';
+          const evTitle = isTrip
+            ? 'تسجيل إطفاء (تريب)'
+            : (isDanger ? 'تسجيل حالة خطورة' : (r.status === 'pending' ? 'فتح صيانة جديدة' : 'تسجيل صيانة مكتملة'));
+          const evDetail = `المغذي: ${fName}${fReason ? ' • السبب: ' + fReason : ''}`;
+          newEvents.push({
+            id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+            ts: nowTs,
+            type: (isTrip || isDanger) ? 'trip' : 'maint',
+            title: evTitle,
+            detail: evDetail,
+            actor,
+            deviceId: myDev
+          });
+        }
       } else if (prev.status === 'pending' && r.status === 'completed') {
-        r.completedBy = actor;
-        newEvents.push({
-          id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
-          ts: nowTs,
-          type: 'restore',
-          title: 'إكمال صيانة معلّقة',
-          detail: `مغذي ${r.feederName || '—'}${r.restoredToService ? ' (تمت الإعادة للعمل)' : ' (تم إكمال الصيانة)'}`,
-          actor,
-          deviceId: myDev
-        });
+        const keyDone = 'fault_done:' + r.id;
+        if (!_emittedSet.has(keyDone)) {
+          r.completedBy = actor;
+          _newlyEmittedKeys.push(keyDone);
+          newEvents.push({
+            id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+            ts: nowTs,
+            type: 'restore',
+            title: 'إغلاق صيانة معلّقة',
+            detail: `المغذي: ${fName} • ${r.restoredToService ? 'تمت الإعادة للعمل' : 'تم إكمال الصيانة'}`,
+            actor,
+            deviceId: myDev
+          });
+        }
       }
     });
 
     // Detect new cut/restore logs
     (state && Array.isArray(state.cutRestoreLogs) ? state.cutRestoreLogs : []).forEach(c => {
       if (!c || !c.id || _prevSnap.cuts.has(c.id)) return;
+      const keyCut = 'cut:' + c.id;
+      if (_emittedSet.has(keyCut) || !_isFreshOwnRecord162(c)) return;
       stamp(c);
+      _newlyEmittedKeys.push(keyCut);
+      const actRaw = String(c.action || '').trim();
+      let cutTitle = 'تحديث جدول القطع والإعادة';
+      if (/تصفير/.test(actRaw)) cutTitle = 'تصفير جدول المجموعات';
+      else if (/إعادة|تشغيل/.test(actRaw)) cutTitle = 'إعادة مجموعة للعمل';
+      else if (/قطع|إطفاء/.test(actRaw)) cutTitle = 'قطع مجموعة';
+      const parts = [`المجموعة: ${String(c.groupName || 'غير محددة').trim()}`];
+      if (c.time) parts.push(`الساعة: ${c.time}`);
+      if (c.program) parts.push(`البرنامج: ${c.program}`);
       newEvents.push({
         id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
         ts: nowTs,
         type: 'cut',
-        title: 'تحديث جدول القطع والإعادة',
-        detail: `${c.groupName || 'مجموعة'} — ${c.action || ''} (${c.time || ''})`,
+        title: cutTitle,
+        detail: parts.join(' • '),
         actor,
         deviceId: myDev
       });
@@ -28092,13 +28161,21 @@ window._gpAdminBlocked = false;
     // Detect new compensation records
     (state && Array.isArray(state.compensationRecords) ? state.compensationRecords : []).forEach(c => {
       if (!c || !c.id || _prevSnap.comps.has(c.id)) return;
+      const keyComp = 'comp:' + c.id;
+      if (_emittedSet.has(keyComp) || !_isFreshOwnRecord162(c)) return;
       stamp(c);
+      _newlyEmittedKeys.push(keyComp);
+      const isComp = !!c.compensated;
+      const fName = String(c.feederName || 'غير محدد').trim();
+      const compTxt = String(c.compensationText || c.duration || '').trim();
       newEvents.push({
         id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
         ts: nowTs,
         type: 'comp',
-        title: 'تعويض مغذي متضرر',
-        detail: `مغذي ${c.feederName || '—'}${c.duration ? ' — المدة: ' + c.duration : ''}`,
+        title: isComp ? 'تسجيل تعويض مغذي' : 'تسجيل عدم تعويض مغذي',
+        detail: isComp
+          ? `المغذي: ${fName}${compTxt ? ' • التعويض: ' + compTxt : ''}`
+          : `المغذي: ${fName} • بدون تعويض`,
         actor,
         deviceId: myDev
       });
@@ -28107,17 +28184,26 @@ window._gpAdminBlocked = false;
     // Detect new load history records
     (state && Array.isArray(state.historyRecords) ? state.historyRecords : []).forEach(h => {
       if (!h || !h.id || _prevSnap.hists.has(h.id)) return;
+      const keyHist = 'hist:' + h.id;
+      if (_emittedSet.has(keyHist) || !_isFreshOwnRecord162(h)) return;
       stamp(h);
+      _newlyEmittedKeys.push(keyHist);
+      const loadParts = [`${h.filledCount || 0} مغذي`];
+      if (h.totalLoad !== undefined && h.totalLoad !== null && h.totalLoad !== '') {
+        loadParts.push(`المجموع: ${h.totalLoad} أمبير`);
+      }
+      if (h.timeStr) loadParts.push(`الساعة: ${h.timeStr}`);
       newEvents.push({
         id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
         ts: nowTs,
         type: 'loads',
-        title: 'حفظ قراءة أحمال',
-        detail: `${h.isoDate || ''} الساعة ${h.timeStr || ''} (${h.filledCount || 0} مغذي)`,
+        title: 'إدراج قراءة أحمال',
+        detail: loadParts.join(' • '),
         actor,
         deviceId: myDev
       });
     });
+    if (_newlyEmittedKeys.length > 0) _markEmittedRecKeys162(_newlyEmittedKeys);
 
     _prevSnap = captureStateSnapshot();
 
@@ -28164,17 +28250,35 @@ window._gpAdminBlocked = false;
     const myDev = cfg.deviceId || '';
     const dismissed = getDismissedSet();
 
-    if (allowAlert) {
+    const maxListTs = _cachedEvents.reduce((mx, ev) => Math.max(mx, Number((ev && ev.ts) || 0)), 0);
+    if (!allowAlert) {
+      if (maxListTs > _lastAlertedTs) _saveLastAlertedTs162(maxListTs);
+    } else {
       const myActor = (cfg.observerName || '').trim();
-      const fresh = _cachedEvents.filter(ev => ev && ev.deviceId !== myDev && (!myActor || String(ev.actor || '').trim() !== myActor) && !dismissed.has(ev.id) && Number(ev.ts || 0) > _lastAlertedTs);
+      const alertedIds = _getAlertedIds162();
+      const nowCheck = Date.now();
+      const fresh = _cachedEvents.filter(ev => {
+        if (!ev || !ev.id) return false;
+        if (ev.deviceId === myDev) return false;
+        if (myActor && String(ev.actor || '').trim() === myActor) return false;
+        if (dismissed.has(ev.id) || alertedIds.has(ev.id)) return false;
+        const ts = Number(ev.ts || 0);
+        if (ts <= _lastAlertedTs) return false;
+        /* Ignore stale historical events older than 10 minutes */
+        if ((nowCheck - ts) > 600000) return false;
+        return true;
+      });
       if (fresh.length > 0) {
-        _lastAlertedTs = Math.max(...fresh.map(ev => Number(ev.ts || 0)));
+        _saveLastAlertedTs162(Math.max(...fresh.map(ev => Number(ev.ts || 0))));
+        _markAlertedIds162(fresh.map(ev => ev.id));
         const topEv = fresh[0];
         playSyncAlertChime();
         fireSystemNotification(topEv);
         if (typeof showToast === 'function') {
-          showToast(`${topEv.title}: ${topEv.detail} — بواسطة: ${topEv.actor}`);
+          showToast(`${topEv.title} — ${topEv.detail} (${topEv.actor || 'مراقب'})`);
         }
+      } else if (maxListTs > _lastAlertedTs) {
+        _saveLastAlertedTs162(maxListTs);
       }
     }
     updateBellBadge();
@@ -28226,10 +28330,12 @@ window._gpAdminBlocked = false;
   const CAT_LABELS = {
     maint: 'صيانة',
     trip: 'إطفاء / فصل',
-    restore: 'إكمال صيانة',
-    cut: 'جدولة',
+    restore: 'إغلاق صيانة',
+    cut: 'قطع وإعادة',
     comp: 'تعويض',
     loads: 'أحمال',
+    config: 'إعدادات',
+    member: 'مراقب جديد',
     general: 'تحديث'
   };
 
@@ -29547,6 +29653,16 @@ window._gpAdminBlocked = false;
 
       if (regObsRes && regObsRes.ok) _registeredInSession = true;
       const regKey = paths.code + '::' + paths.obs.toLowerCase();
+      const _wasBrandNewObs162 = !(prevObs && prevObs.name);
+      if (regObsRes && regObsRes.ok && _wasBrandNewObs162) {
+        try {
+          const joinNotifKey = 'gp_joined_notified_' + regKey;
+          if (!localStorage.getItem(joinNotifKey) && typeof window.gpPushSyncEventNow === 'function') {
+            localStorage.setItem(joinNotifKey, String(Date.now()));
+            window.gpPushSyncEventNow('انضمام مراقب جديد', `انضم المراقب «${paths.obs}» إلى محطة ${stTitle}`, 'member');
+          }
+        } catch (eJoin) {}
+      }
       if (regObsRes && regObsRes.ok && (cfg.adminRegisteredForObs !== regKey || !cfg.adminRegisteredAt)) {
         cfg.adminRegisteredForObs = regKey;
         cfg.adminRegisteredAt = Date.now();
@@ -30152,7 +30268,7 @@ window._gpAdminBlocked = false;
               if (typeof window.gpSendDeviceNotification === 'function') {
                 window.gpSendDeviceNotification(
                   'طلب موافقة على تعديل المحطة',
-                  `طلب المراقب «${prop.proposedBy || 'أحد المراقبين'}» تعديل: ${prop.summary || 'إعدادات المحطة'} — افتح التطبيق للموافقة أو الرفض`,
+                  `التعديل: ${prop.summary || 'إعدادات المحطة'}\nمقدّم الطلب: ${prop.proposedBy || 'أحد المراقبين'}`,
                   'gp_prop_' + prop.id
                 );
               }
@@ -31414,7 +31530,7 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-161.1] iPhone PWA Service Worker Registration */
+/* [MOD-162.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});
