@@ -10877,7 +10877,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v14.4';
+const APP_VERSION = 'GridPulse v14.7';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -11269,6 +11269,8 @@ function calcDurationText(offTimeStr, onTimeStr, offDateIso, onDateIso) {
     const [y2, mo2, d2] = String(onDateIso).split('-').map(Number);
     const t1 = Date.UTC(y1, mo1 - 1, d1, h1, m1 || 0);
     const t2 = Date.UTC(y2, mo2 - 1, d2, h2, m2 || 0);
+    /* [MOD-147.5] Reject inverted calendar dates instead of fabricating positive duration */
+    if (String(onDateIso) < String(offDateIso)) return 'تاريخ غير صحيح';
     const exactDiff = Math.round((t2 - t1) / 60000);
     if (Number.isFinite(exactDiff) && exactDiff >= 0) diff = exactDiff;
     else if (diff < 0) diff += 24 * 60;
@@ -12213,8 +12215,11 @@ function gpSaveOpsLog(list) {
 }
 /* === [MOD-70.4 END] === */
 
+/* === [MOD-147.6] Skip heavy full-state cloning when Ops Log UI is not present & reclaim obsolete storage === */
+try { if (!document.getElementById('opsLogListContainer')) localStorage.removeItem('gp_ops_log_v1'); } catch (e) {}
 function gpRecordOperation(title, detail) {
   try {
+    if (!document.getElementById('opsLogListContainer')) return;
     if (typeof state === 'undefined' || !state) return;
     const now = new Date();
     const entry = {
@@ -13839,10 +13844,25 @@ function toggleDarkModeDirect(ev) {
 }
 /* === [MOD-51.3 END] === */
 
-/* [MOD-127.11] Guard against negative load values */
+/* [MOD-127.11 + MOD-147.5] Normalize Arabic/Persian digits & decimal comma; guard against negative/non-numeric values */
+function gpNormalizeLoadNumericStr(raw) {
+  return String(raw ?? '').trim()
+    .replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+    .replace(/[۰-۹]/g, d => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)])
+    .replace(/[,٫]/g, '.');
+}
+function gpIsValidLoadEntry(val) {
+  const s = String(val ?? '').trim();
+  if (!s) return false;
+  if (s === 'صفر' || s === 'صيانة' || s === 'تخفيض') return true;
+  const norm = gpNormalizeLoadNumericStr(s);
+  return /^\d+(\.\d+)?$/.test(norm);
+}
 function parseLoadNumber(val) {
   const s = String(val ?? '').trim(); if (!s || s === 'صفر' || s === 'صيانة' || s === 'تخفيض') return 0;
-  const num = parseFloat(s.replace(/[٠-٩]/g, d => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)]));
+  const norm = gpNormalizeLoadNumericStr(s);
+  if (!/^\d+(\.\d+)?$/.test(norm)) return 0;
+  const num = parseFloat(norm);
   return (Number.isFinite(num) && num >= 0) ? num : 0;
 }
 
@@ -13882,7 +13902,7 @@ function updateHomeAndHeader() {
 
 function updateLiveStats() {
   let total = 0; let filled = 0;
-  state.feeders.forEach(f => { const raw = String(f.load ?? '').trim(); if (raw !== '') { filled++; total += parseLoadNumber(raw); } });
+  state.feeders.forEach(f => { const raw = String(f.load ?? '').trim(); if (gpIsValidLoadEntry(raw)) { filled++; total += parseLoadNumber(raw); } });
   const totalStr = Number.isInteger(total) ? `${total} A` : `${total.toFixed(1)} A`;
   const elTotal = document.getElementById('statTotalLoad'); const elFilled = document.getElementById('statFilledCount'); const elTime = document.getElementById('statLastTime');
   if (elTotal) elTotal.textContent = totalStr;
@@ -14843,7 +14863,7 @@ function commitSettingsDraft() {
   if (activeGroupFilter !== 'ALL' && !state.groups.some(g => g.id === activeGroupFilter)) activeGroupFilter = 'ALL';
   settingsDirty = false; settingsExternalDirty = false;
   saveState(); applyUiTheme(); updateHomeAndHeader(); renderLoadsUI(); if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); initSettingsDraft(); /* [MOD-106.7] */
-  showToast('تم حفظ وتطبيق الإعدادات بنجاح');
+  if (!_needsConsensus) { showToast('تم حفظ وتطبيق الإعدادات بنجاح'); } /* [MOD-147.3] Do not overwrite pending consensus toast */
 }
 
 /* === [MOD-14.1 START] Reversible 4-Group Settings Pane Mapper === */
@@ -18017,7 +18037,7 @@ function gpRecomputeCutGroupStatesFromLogs() {
       if (!r) continue;
       const entryCreated = Number(r.createdAt || r.ts || 0);
       if (resetAt > 0 && entryCreated > 0 && entryCreated < resetAt) {
-        break;
+        continue; /* [MOD-147.5] Skip pre-reset entries without aborting newer valid post-reset logs */
       }
       if (r.groupId === 'ALL_RESET') {
         break;
@@ -19807,7 +19827,7 @@ function gpInitV30Events() {
     const now = Date.now();
     const baseDay = new Date(); baseDay.setHours(0, 0, 0, 0);
     const upcoming = [];
-    for (let dOff = 0; dOff <= 1; dOff++) {
+    for (let dOff = -1; dOff <= 1; dOff++) { /* [MOD-147.5] Include active overnight window slots after midnight */
       slots.forEach(s => {
         const dt = new Date(baseDay.getTime() + (dOff + s.dayOffset) * 86400000);
         dt.setHours(Math.floor(s.minOfDay / 60), s.minOfDay % 60, 0, 0);
@@ -24418,85 +24438,7 @@ function gpCloseIosFileExportModal() {
   }
 }
 
-function gpOpenIosFileExportModal(opts) {
-  const modal = document.getElementById('gpIosFileExportModal');
-  if (!modal) return;
-  if (window.__gpIosExportState.blobUrl) {
-    try { URL.revokeObjectURL(window.__gpIosExportState.blobUrl); } catch (e) {}
-    window.__gpIosExportState.blobUrl = null;
-  }
-  const titleEl = document.getElementById('gpIosFileExportTitle');
-  const descEl = document.getElementById('gpIosFileExportDesc');
-  const metaEl = document.getElementById('gpIosFileExportMeta');
-  const shareBtn = document.getElementById('gpIosFileShareBtn');
-  const dlLink = document.getElementById('gpIosFileDirectLink');
-  const copyBtn = document.getElementById('gpIosFileCopyBtn');
-
-  const filename = opts.filename || 'GridPulse_Export.txt';
-  const content = String(opts.content ?? '');
-  const mimeList = opts.mimeList || ['text/plain;charset=utf-8'];
-  const kb = Math.max(1, Math.round((new Blob([content]).size) / 1024));
-
-  if (titleEl) titleEl.textContent = opts.title || 'تصدير الملف';
-  if (descEl) descEl.textContent = opts.description || 'اختر الطريقة المناسبة لحفظ الملف أو مشاركته على جهازك:';
-  if (metaEl) metaEl.textContent = `${filename}  (${kb} KB)`;
-
-  const dlBlob = new Blob([content], { type: 'application/octet-stream' });
-  const blobUrl = URL.createObjectURL(dlBlob);
-  window.__gpIosExportState.blobUrl = blobUrl;
-
-  if (dlLink) {
-    dlLink.href = blobUrl;
-    dlLink.download = filename;
-    dlLink.onclick = () => {
-      if (typeof opts.onSuccess === 'function') {
-        setTimeout(() => opts.onSuccess('تم بدء تنزيل الملف ✓'), 250);
-      } else {
-        setTimeout(() => showToast('تم بدء تنزيل الملف ✓'), 250);
-      }
-    };
-  }
-
-  if (shareBtn) {
-    shareBtn.onclick = async () => {
-      const res = await gpTryShareFile(content, filename, mimeList, filename, opts.shareText || '');
-      if (res === 'shared') {
-        gpCloseIosFileExportModal();
-        if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة الملف وحفظه بنجاح ✓');
-        else showToast('تمت مشاركة الملف بنجاح ✓');
-        return;
-      }
-      if (res === 'aborted') return;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: filename, text: content });
-          gpCloseIosFileExportModal();
-          if (typeof opts.onSuccess === 'function') opts.onSuccess('تمت مشاركة المحتوى بنجاح ✓');
-          else showToast('تمت مشاركة المحتوى بنجاح ✓');
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-      showToast('المشاركة غير مدعومة داخل هذا العارض — استخدم «تنزيل الملف» أو «نسخ المحتوى»');
-    };
-  }
-
-  if (copyBtn) {
-    copyBtn.style.display = opts.hideCopy ? 'none' : '';
-    copyBtn.onclick = async () => {
-      const ok = await gpCopyTextReliable(content);
-      if (ok) {
-        if (typeof opts.onSuccess === 'function') opts.onSuccess('تم نسخ محتوى الملف إلى الحافظة ✓');
-        else showToast('تم نسخ محتوى الملف إلى الحافظة ✓');
-      } else {
-        showToast('تعذر النسخ التلقائي على هذا المتصفح');
-      }
-    };
-  }
-
-  modal.classList.add('open');
-}
+/* [MOD-147.6] Removed shadowed duplicate function gpOpenIosFileExportModal(opts) (79 lines) */
 
 function gpBuildTablePrintHtml(jobTitle) {
   const canvas = document.getElementById('tableCanvas');
@@ -24532,18 +24474,7 @@ function gpRunSyncWindowPrint(modeClass) {
   return true;
 }
 
-function gpOpenIosReportPreview(jobName, docHtml, modeClass) {
-  const modal = document.getElementById('gpIosReportPreviewModal');
-  const frame = document.getElementById('gpIosReportFrame');
-  const titleEl = document.getElementById('gpIosRepTitle');
-  if (!modal || !frame) return;
-  window.__gpIosExportState.reportHtml = docHtml;
-  window.__gpIosExportState.reportName = jobName || 'GridPulse_Report';
-  window.__gpIosExportState.reportModeClass = modeClass || 'print-mode-cut';
-  if (titleEl) titleEl.textContent = (jobName || 'معاينة التقرير').replace(/_/g, ' ');
-  frame.srcdoc = docHtml;
-  modal.classList.add('open');
-}
+/* [MOD-147.6] Removed shadowed duplicate function gpOpenIosReportPreview(jobName, docHtml, modeClass) (12 lines) */
 
 function gpCloseIosReportPreview() {
   const modal = document.getElementById('gpIosReportPreviewModal');
@@ -24767,419 +24698,7 @@ function gpCanvasesToPdfBlob(canvases) {
   return new Blob(parts, { type: 'application/pdf' });
 }
 
-async function gpRenderSheetToA4Canvases(modeClass) {
-  const PAGE_W = 1240;
-  const PAGE_H = 1754;
-  const PAD_X = 56;
-  const PAD_TOP = 54;
-  const PAD_BOT = 68;
-  const CONTENT_W = PAGE_W - PAD_X * 2;
-  const FONT = "'Tajawal', Tahoma, Arial, sans-serif";
-
-  try {
-    if (document.fonts && document.fonts.ready) {
-      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
-    }
-  } catch (e) {}
-
-  // Special case: Loads Table Canvas print/PDF
-  if (modeClass === 'print-mode-table') {
-    const srcCanvas = document.getElementById('tableCanvas');
-    const cv = document.createElement('canvas');
-    cv.width = PAGE_W;
-    cv.height = PAGE_H;
-    const ctx = cv.getContext('2d');
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
-    if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
-      const maxW = PAGE_W - 72;
-      const maxH = PAGE_H - 96;
-      const scale = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height);
-      const dw = srcCanvas.width * scale;
-      const dh = srcCanvas.height * scale;
-      ctx.drawImage(srcCanvas, (PAGE_W - dw) / 2, (PAGE_H - dh) / 2, dw, dh);
-    }
-    return { canvases: [cv], pageDataUrls: [cv.toDataURL('image/jpeg', 0.92)] };
-  }
-
-  const sheet = document.getElementById('faultsA4PrintSheet');
-  if (!sheet) return null;
-
-  const logoSrc = (typeof EMBEDDED_GRIDPULSE_LOGO !== 'undefined' && EMBEDDED_GRIDPULSE_LOGO)
-    ? EMBEDDED_GRIDPULSE_LOGO
-    : (sheet.querySelector('.a4-logo')?.getAttribute('src') || '');
-  const logoImg = await gpLoadImgAsync(logoSrc);
-
-  const canvases = [];
-  let cv = null;
-  let ctx = null;
-  let curY = PAD_TOP;
-
-  const newPage = () => {
-    cv = document.createElement('canvas');
-    cv.width = PAGE_W;
-    cv.height = PAGE_H;
-    ctx = cv.getContext('2d');
-    ctx.direction = 'rtl';
-    ctx.fillStyle = '#FFFFFF';
-    ctx.fillRect(0, 0, PAGE_W, PAGE_H);
-    // Subtle circular watermark in center
-    if (logoImg) {
-      ctx.save();
-      ctx.globalAlpha = 0.085;
-      const wmSize = 440;
-      ctx.drawImage(logoImg, (PAGE_W - wmSize) / 2, (PAGE_H - wmSize) / 2, wmSize, wmSize);
-      ctx.restore();
-    }
-    canvases.push(cv);
-    curY = PAD_TOP;
-  };
-
-  newPage();
-
-  // 1. Official Header
-  const hdr = sheet.querySelector('.a4-header');
-  if (hdr) {
-    const rightLines = Array.from(hdr.querySelectorAll('.a4-hdr-right > div')).map((d) => (d.textContent || '').trim()).filter(Boolean);
-    const stationTxt = (hdr.querySelector('.a4-hdr-station')?.textContent || '').trim();
-    const docTitleTxt = (hdr.querySelector('.a4-hdr-doc-title')?.textContent || '').trim();
-
-    const hdrTop = curY;
-    // Right ministry block
-    ctx.fillStyle = '#0F1D3A';
-    ctx.font = '800 18px ' + FONT;
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    let ry = hdrTop + 4;
-    rightLines.forEach((ln) => {
-      ctx.fillText(ln, PAGE_W - PAD_X, ry);
-      ry += 26;
-    });
-
-    // Center station + report title
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#0F1D3A';
-    ctx.font = '900 32px ' + FONT;
-    ctx.fillText(stationTxt, PAGE_W / 2, hdrTop + 6);
-    if (docTitleTxt) {
-      ctx.fillStyle = '#334155';
-      ctx.font = '800 20px ' + FONT;
-      ctx.fillText(docTitleTxt, PAGE_W / 2, hdrTop + 48);
-    }
-
-    // Left logo
-    if (logoImg) {
-      const lSize = 80;
-      ctx.drawImage(logoImg, PAD_X, hdrTop, lSize, lSize);
-    }
-
-    curY = hdrTop + 94;
-    ctx.fillStyle = '#0F1D3A';
-    ctx.fillRect(PAD_X, curY, CONTENT_W, 4);
-    curY += 20;
-  }
-
-  // 2. KPI Cards
-  const kpiNodes = Array.from(sheet.querySelectorAll('.a4-kpis > .a4-kpi'));
-  if (kpiNodes.length) {
-    const gap = 14;
-    const cardW = (CONTENT_W - gap * (kpiNodes.length - 1)) / kpiNodes.length;
-    const cardH = 74;
-    kpiNodes.forEach((node, idx) => {
-      const strongEl = node.querySelector('strong');
-      const valTxt = strongEl ? (strongEl.textContent || '').trim() : '';
-      const clone = node.cloneNode(true);
-      const st = clone.querySelector('strong');
-      if (st) st.remove();
-      const lblTxt = (clone.textContent || '').trim();
-
-      // RTL right-to-left placement
-      const x = PAGE_W - PAD_X - cardW - idx * (cardW + gap);
-      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 10);
-      ctx.fillStyle = '#F8FAFC';
-      ctx.fill();
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.stroke();
-
-      // Gold top accent bar
-      ctx.fillStyle = '#C69749';
-      ctx.fillRect(x + 2, curY, cardW - 4, 5);
-
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillStyle = '#475569';
-      ctx.font = '700 17px ' + FONT;
-      ctx.fillText(lblTxt, x + cardW / 2, curY + 13);
-
-      ctx.fillStyle = '#0F1D3A';
-      ctx.font = '800 24px ' + FONT;
-      ctx.fillText(valTxt, x + cardW / 2, curY + 38);
-    });
-    curY += cardH + 18;
-  }
-
-  // Helper to render one table (with automatic pagination & repeated thead)
-  const drawTable = (tableEl) => {
-    const ths = Array.from(tableEl.querySelectorAll('thead th'));
-    const trs = Array.from(tableEl.querySelectorAll('tbody tr'));
-    if (!ths.length) return;
-
-    const isCut9 = tableEl.classList.contains('a4-cut-9col');
-    // Parse percentage widths from style="width:X%"
-    let weights = ths.map((th) => {
-      const m = String(th.getAttribute('style') || '').match(/width\s*:\s*([0-9.]+)%/i);
-      return m ? parseFloat(m[1]) : (100 / ths.length);
-    });
-    const wSum = weights.reduce((a, b) => a + b, 0) || 100;
-    const colWidths = weights.map((w) => (w / wSum) * CONTENT_W);
-
-    // Compute RTL X positions (column 0 on the right, last column on the left)
-    const colXs = [];
-    let rx = PAGE_W - PAD_X;
-    for (let c = 0; c < colWidths.length; c++) {
-      rx -= colWidths[c];
-      colXs.push(rx);
-    }
-
-    const headFontSize = isCut9 ? 15 : 16;
-    const bodyFontSize = isCut9 ? 15 : 15.5;
-    const lineH = isCut9 ? 20 : 22;
-    const cellPadX = isCut9 ? 5 : 7;
-    const cellPadY = 9;
-
-    const drawHeaderRow = () => {
-      ctx.font = '800 ' + headFontSize + 'px ' + FONT;
-      let maxLines = 1;
-      const headLines = ths.map((th, c) => {
-        const lns = gpWrapTextLines(ctx, th.textContent || '', Math.max(24, colWidths[c] - cellPadX * 2));
-        if (lns.length > maxLines) maxLines = lns.length;
-        return lns;
-      });
-      const rowH = Math.max(42, maxLines * lineH + cellPadY * 2);
-
-      if (curY + rowH + 40 > PAGE_H - PAD_BOT) {
-        newPage();
-      }
-
-      ctx.fillStyle = '#0F1D3A';
-      ctx.fillRect(PAD_X, curY, CONTENT_W, rowH);
-
-      for (let c = 0; c < ths.length; c++) {
-        const x = colXs[c];
-        const w = colWidths[c];
-        if (c > 0) {
-          ctx.strokeStyle = '#243860';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(x + w, curY);
-          ctx.lineTo(x + w, curY + rowH);
-          ctx.stroke();
-        }
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 ' + headFontSize + 'px ' + FONT;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const lns = headLines[c];
-        const totalH = lns.length * lineH;
-        const startY = curY + (rowH - totalH) / 2 + lineH / 2;
-        lns.forEach((ln, li) => {
-          ctx.fillText(ln, x + w / 2, startY + li * lineH);
-        });
-      }
-      ctx.strokeStyle = '#0F1D3A';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(PAD_X, curY, CONTENT_W, rowH);
-      curY += rowH;
-    };
-
-    drawHeaderRow();
-
-    trs.forEach((tr, rIdx) => {
-      const tds = Array.from(tr.querySelectorAll('td'));
-      if (!tds.length) return;
-
-      // Measure row height first
-      let maxLines = 1;
-      const parsedCells = tds.map((td, c) => {
-        const w = colWidths[c] || 80;
-        const pillEl = td.querySelector('.a4-pill');
-        const alignRight = String(td.getAttribute('style') || '').includes('text-align:right');
-        const isBold = !!td.querySelector('strong') && !td.querySelector('.a4-feeder-chip');
-        const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
-        ctx.font = (isBold ? '800 ' : '500 ') + bodyFontSize + 'px ' + FONT;
-        const lns = gpWrapTextLines(ctx, txt, Math.max(24, w - cellPadX * 2));
-        if (lns.length > maxLines) maxLines = lns.length;
-        let pillStyle = null;
-        if (pillEl) {
-          if (pillEl.classList.contains('a4-pill-off')) pillStyle = { bg: '#FFE4E6', fg: '#BE123C' };
-          else if (pillEl.classList.contains('a4-pill-on')) pillStyle = { bg: '#DCFCE7', fg: '#15803D' };
-          else if (pillEl.classList.contains('a4-pill-warn')) pillStyle = { bg: '#FEF3C7', fg: '#B45309' };
-          else if (pillEl.classList.contains('a4-pill-info')) pillStyle = { bg: '#E0F2FE', fg: '#0369A1' };
-        }
-        return { lns, alignRight, isBold, pillStyle, txt };
-      });
-
-      const rowH = Math.max(36, maxLines * lineH + cellPadY * 2);
-
-      // Page break check
-      if (curY + rowH > PAGE_H - PAD_BOT) {
-        newPage();
-        drawHeaderRow();
-      }
-
-      // Row background (zebra striping)
-      ctx.fillStyle = (rIdx % 2 === 1) ? '#F8FAFC' : '#FFFFFF';
-      ctx.fillRect(PAD_X, curY, CONTENT_W, rowH);
-
-      // Draw cell contents & borders
-      for (let c = 0; c < tds.length && c < colWidths.length; c++) {
-        const x = colXs[c];
-        const w = colWidths[c];
-        const cell = parsedCells[c];
-
-        // Vertical divider
-        if (c > 0) {
-          ctx.strokeStyle = '#CBD5E1';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(x + w, curY);
-          ctx.lineTo(x + w, curY + rowH);
-          ctx.stroke();
-        }
-
-        if (cell.pillStyle && cell.lns.length === 1) {
-          ctx.font = '800 ' + (bodyFontSize - 1) + 'px ' + FONT;
-          const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 18);
-          const ph = 24;
-          const px = x + (w - tw) / 2;
-          const py = curY + (rowH - ph) / 2;
-          gpDrawRoundRect(ctx, px, py, tw, ph, 12);
-          ctx.fillStyle = cell.pillStyle.bg;
-          ctx.fill();
-          ctx.fillStyle = cell.pillStyle.fg;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(cell.txt, x + w / 2, curY + rowH / 2 + 0.5);
-        } else {
-          ctx.font = (cell.isBold ? '800 ' : '500 ') + bodyFontSize + 'px ' + FONT;
-          ctx.fillStyle = '#0F172A';
-          ctx.textBaseline = 'middle';
-          const totalH = cell.lns.length * lineH;
-          const startY = curY + (rowH - totalH) / 2 + lineH / 2;
-          if (cell.alignRight) {
-            ctx.textAlign = 'right';
-            cell.lns.forEach((ln, li) => {
-              ctx.fillText(ln, x + w - cellPadX, startY + li * lineH);
-            });
-          } else {
-            ctx.textAlign = 'center';
-            cell.lns.forEach((ln, li) => {
-              ctx.fillText(ln, x + w / 2, startY + li * lineH);
-            });
-          }
-        }
-      }
-
-      // Row bottom border + outer navy side borders
-      ctx.strokeStyle = '#CBD5E1';
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(PAD_X, curY + rowH);
-      ctx.lineTo(PAD_X + CONTENT_W, curY + rowH);
-      ctx.stroke();
-
-      ctx.strokeStyle = '#0F1D3A';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(PAD_X, curY);
-      ctx.lineTo(PAD_X, curY + rowH);
-      ctx.moveTo(PAD_X + CONTENT_W, curY);
-      ctx.lineTo(PAD_X + CONTENT_W, curY + rowH);
-      ctx.stroke();
-
-      curY += rowH;
-    });
-
-    // Bottom outer border of table
-    ctx.strokeStyle = '#0F1D3A';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(PAD_X, curY);
-    ctx.lineTo(PAD_X + CONTENT_W, curY);
-    ctx.stroke();
-    curY += 16;
-  };
-
-  // 3. Section blocks (Ops Summary) OR direct tables (Faults / Loads / Cut & Restore)
-  const secBlocks = Array.from(sheet.querySelectorAll('.a4-sec-block'));
-  if (secBlocks.length) {
-    secBlocks.forEach((blk) => {
-      const bar = blk.querySelector('.a4-sec-bar');
-      if (bar) {
-        if (curY + 110 > PAGE_H - PAD_BOT) newPage();
-        const barH = 38;
-        let bg = '#F1F5F9', fg = '#0F1D3A', acc = '#0F1D3A';
-        if (bar.classList.contains('is-cut')) { bg = '#F0F9FF'; fg = '#0369A1'; acc = '#0284C7'; }
-        else if (bar.classList.contains('is-maint')) { bg = '#FFFBEB'; fg = '#92400E'; acc = '#D97706'; }
-        else if (bar.classList.contains('is-loads')) { bg = '#ECFDF5'; fg = '#065F46'; acc = '#059669'; }
-        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 8);
-        ctx.fillStyle = bg;
-        ctx.fill();
-        ctx.fillStyle = acc;
-        ctx.fillRect(PAGE_W - PAD_X - 6, curY, 6, barH);
-        ctx.fillStyle = fg;
-        ctx.font = '900 19px ' + FONT;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText((bar.textContent || '').trim(), PAGE_W / 2, curY + barH / 2 + 1);
-        curY += barH + 10;
-      }
-      const tbl = blk.querySelector('table.a4-table');
-      if (tbl) drawTable(tbl);
-    });
-  } else {
-    const directTables = Array.from(sheet.querySelectorAll('table.a4-table'));
-    directTables.forEach((tbl) => drawTable(tbl));
-  }
-
-  // 4. Footer
-  const footerEl = sheet.querySelector('.a4-footer');
-  if (footerEl) {
-    const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
-    const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
-    if (curY + 64 > PAGE_H - PAD_BOT) newPage();
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    if (metaTxt) {
-      ctx.fillStyle = '#475569';
-      ctx.font = '600 16px ' + FONT;
-      ctx.fillText(metaTxt, PAGE_W - PAD_X, curY + 4);
-      curY += 26;
-    }
-    if (opsTxt) {
-      ctx.fillStyle = '#020617';
-      ctx.font = '900 20px ' + FONT;
-      ctx.fillText(opsTxt, PAGE_W - PAD_X, curY + 4);
-      curY += 28;
-    }
-  }
-
-  // 5. Stamp page numbers at bottom of every page
-  const totalPages = canvases.length;
-  canvases.forEach((pageCv, pIdx) => {
-    const pCtx = pageCv.getContext('2d');
-    pCtx.direction = 'rtl';
-    pCtx.fillStyle = '#64748B';
-    pCtx.font = '700 15px ' + FONT;
-    pCtx.textAlign = 'center';
-    pCtx.textBaseline = 'bottom';
-    pCtx.fillText(`صفحة ${pIdx + 1} من ${totalPages}`, PAGE_W / 2, PAGE_H - 22);
-  });
-
-  const pageDataUrls = canvases.map((c) => c.toDataURL('image/jpeg', 0.92));
-  return { canvases, pageDataUrls };
-}
+/* [MOD-147.6] Removed shadowed duplicate async function gpRenderSheetToA4Canvases(modeClass) (413 lines) */
 
 async function gpBuildRealA4PdfForCurrentSheet(modeClass) {
   const rendered = await gpRenderSheetToA4Canvases(modeClass);
@@ -26509,7 +26028,7 @@ function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
   });
 
   const finishAndSave = (isComp) => {
-    const mins = isComp ? Math.max(1, parseInt(minInp.value, 10) || chosenMins || 30) : 0;
+    const mins = isComp ? Math.min(1440, Math.max(1, parseInt(minInp.value, 10) || chosenMins || 30)) : 0; /* [MOD-147.5] */
     const nowD = new Date();
     const iso = getLocalIsoDate(nowD);
     const compRec = {
@@ -27679,7 +27198,7 @@ window._gpAdminBlocked = false;
   }
 
   window.gpCloudSyncNotifyLocalSave = function () {
-    if (_applyingRemote || !cfg.enabled) return;
+    if (_applyingRemote || window._gpSuppressCloudPush || window._gpAdminBlocked || !cfg.enabled) return;
     const ep = getEndpoints();
     if (!ep) return;
     cfg.pendingPush = true;
@@ -27926,14 +27445,22 @@ window._gpAdminBlocked = false;
     if (opts && opts.allowPending && rec.status === 'pending') return { allowed: true };
     if (!rec.createdBy && !rec.createdByDevice) return { allowed: true };
 
+    const _n = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
     const myDev = String(cfg.deviceId || '').trim();
-    const myName = String(cfg.observerName || '').trim();
+    const myName = _n(cfg.observerName);
     const recDev = String(rec.createdByDevice || '').trim();
-    const recName = String(rec.createdBy || '').trim();
+    const recName = _n(rec.createdBy);
 
     if (recDev && myDev && recDev === myDev) return { allowed: true };
-    if (recName && myName && recName === myName && cfg.pinVerified !== false) return { allowed: true };
-    return { allowed: false, owner: recName || 'مراقب آخر' };
+    if (recName && cfg.pinVerified !== false) {
+      if (myName && recName === myName) return { allowed: true };
+      /* [MOD-147.4] Preserve ownership across Admin observer renames even on a new device */
+      try {
+        const prevNames = JSON.parse(localStorage.getItem('gp_prev_obs_names_v1') || '[]');
+        if (Array.isArray(prevNames) && prevNames.some(p => _n(p) === recName)) return { allowed: true };
+      } catch (e) {}
+    }
+    return { allowed: false, owner: String(rec.createdBy || '').trim() || 'مراقب آخر' };
   };
 
   // Local dismissed notifications (per-user / per-device ONLY)
@@ -28530,6 +28057,13 @@ window._gpAdminBlocked = false;
     }
     const hOld = existing.renamedFrom ? hashPin(stationCode, existing.renamedFrom, pin) : '';
     if (existing.pinHash === h || (hOld && existing.pinHash === hOld)) {
+      if (existing.renamedFrom) {
+        try {
+          const prevArr = JSON.parse(localStorage.getItem('gp_prev_obs_names_v1') || '[]');
+          const list = Array.isArray(prevArr) ? prevArr : [];
+          if (!list.includes(existing.renamedFrom)) { list.push(existing.renamedFrom); localStorage.setItem('gp_prev_obs_names_v1', JSON.stringify(list.slice(-10))); }
+        } catch (e) {}
+      }
       return { ok: true, mode: 'verified', pinHash: existing.pinHash };
     }
     return { ok: false, reason: `الرمز السري غير صحيح للمراقب «${name}» — لا يمكن الدخول باسم مراقب آخر دون رمزه السري` };
@@ -28823,22 +28357,26 @@ window._gpAdminBlocked = false;
             }
           } catch (e) {}
 
-          // [MOD-143.2 START] Check if observer is listed in station's operators; if not, ask to add them!
+          // [MOD-143.2 + MOD-147.2 START] Check BOTH cloud and local station operators; seamless sync if already added in app!
           let shouldAddObsToStation = false;
           try {
-            let stationOps = (typeof state === 'object' && state && Array.isArray(state.operators)) ? [...state.operators] : [];
-            const stCloudRes = await fetch(`${normUrl}/stations/${encodeURIComponent(targetCode)}/payload.json`, { cache: 'no-store' });
+            const localOpsArr = (typeof state === 'object' && state && Array.isArray(state.operators)) ? [...state.operators] : [];
+            let cloudOpsArr = [];
+            const stCloudRes = await fetch(`${normUrl}/stations/${encodeURIComponent(targetCode)}/payload/operators.json`, { cache: 'no-store' });
             if (stCloudRes.ok) {
               const stCloudTxt = await stCloudRes.text();
               if (stCloudTxt && stCloudTxt !== 'null') {
-                const stCloudObj = JSON.parse(stCloudTxt);
-                if (stCloudObj && Array.isArray(stCloudObj.operators) && stCloudObj.operators.length > 0) {
-                  stationOps = stCloudObj.operators;
-                }
+                const parsedCloudOps = JSON.parse(stCloudTxt);
+                if (Array.isArray(parsedCloudOps)) cloudOpsArr = parsedCloudOps;
               }
             }
-            const existsInOps = stationOps.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase());
-            if (!existsInOps) {
+            const normMatch = arr => arr.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase());
+            const existsInCloud = normMatch(cloudOpsArr);
+            const existsInLocal = normMatch(localOpsArr);
+            if (!existsInCloud && existsInLocal) {
+              /* Already added manually in app Settings — auto-sync to cloud without asking */
+              shouldAddObsToStation = true;
+            } else if (!existsInCloud && !existsInLocal) {
               const confirmAdd = await new Promise((resolve) => {
                 const ov = document.createElement('div');
                 ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
@@ -29188,6 +28726,15 @@ window._gpAdminBlocked = false;
       ? String(stationData.meta.stationTitle).trim()
       : ((typeof state === 'object' && state && state.stationTitle) ? state.stationTitle.trim() : '');
     applyStationNameLockUI(distinctCount >= 2, authTitle);
+    /* [MOD-147.1] Immediately sync Station Supervisor on every device boot & SSE event */
+    try {
+      const supRaw = String((stationData.meta && stationData.meta.supervisor) || '').trim().replace(/\s+/g, ' ');
+      if (supRaw !== String(window._gpStationSupervisor || '').trim().replace(/\s+/g, ' ')) {
+        window._gpStationSupervisor = supRaw;
+        localStorage.setItem('gp_station_supervisor_v1', supRaw);
+      }
+      if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
+    } catch (e) {}
     if (stationData.meta && stationData.meta.deleted) {
       applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
       stopAdminWatcher();
@@ -29271,8 +28818,9 @@ window._gpAdminBlocked = false;
       const prevObs = findObserverRecord(stData && stData.observers, paths.obs) || {};
       const isVisibleNow = (document.visibilityState !== 'hidden') && navigator.onLine;
 
+      /* [MOD-147.1] CRITICAL: Use PATCH (never PUT) so multi-device logins NEVER wipe meta.supervisor or adminTitleOverride! */
       await fetch(paths.stationMeta, {
-        method: 'PUT',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           stationCode: paths.code,
@@ -29283,7 +28831,7 @@ window._gpAdminBlocked = false;
       }).catch(() => {});
 
       await fetch(paths.observerNode, {
-        method: 'PUT',
+        method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: paths.obs,
@@ -29307,6 +28855,7 @@ window._gpAdminBlocked = false;
     if (_adminPoll) { clearInterval(_adminPoll); _adminPoll = null; }
     if (_presenceTimer) { clearInterval(_presenceTimer); _presenceTimer = null; }
   }
+  window.gpStopAdminWatcher = stopAdminWatcher;
 
   function startAdminWatcher() {
     stopAdminWatcher();
@@ -29504,15 +29053,23 @@ window._gpAdminBlocked = false;
   }
   window.gpUpdateHomeObserverTag = updateHomeObserverTag;
 
-  // 2) Synced Observer Dropdown Matching state.operators (MOD-143.2)
+  // 2) Synced Observer Dropdown Merging state.operators + Fetched Cloud Operators (MOD-143.2 + MOD-147.2)
   function refreshSyncObserverDropdown() {
     const sel = document.getElementById('gpCloudSyncObserverSelect');
     const inp = document.getElementById('gpCloudSyncObserverInput');
     if (!sel || !inp) return;
-    const ops = (typeof state === 'object' && state && Array.isArray(state.operators))
+    const localOps = (typeof state === 'object' && state && Array.isArray(state.operators))
       ? state.operators.map(normName).filter(Boolean)
       : [];
-    const uniqueOps = Array.from(new Set(ops));
+    const cloudOps = Array.isArray(window._gpFetchedStationOperators)
+      ? window._gpFetchedStationOperators.map(normName).filter(Boolean)
+      : [];
+    const seen = new Set();
+    const uniqueOps = [];
+    [...cloudOps, ...localOps].forEach(op => {
+      const k = op.toLowerCase();
+      if (k && !seen.has(k)) { seen.add(k); uniqueOps.push(op); }
+    });
     const curVal = normName(inp.value || loadCfg().observerName || '');
 
     sel.innerHTML = '';
@@ -29563,13 +29120,26 @@ window._gpAdminBlocked = false;
     btn.href = 'https://wa.me/mrat9?text=' + encodeURIComponent(lines.join('\n'));
   }
 
-  // 4) Unanimous Config Change Proposal System (MOD-143.1)
-  function applyApprovedPatchToLocalState(patch) {
+  // 4) Unanimous Config Change Proposal System (MOD-143.1 + MOD-147.3)
+  function encodeVoteKey(name) {
+    return encodeURIComponent(normName(name).toLowerCase()).replace(/\./g, '%2E');
+  }
+  function getVoteVal(votesObj, name) {
+    if (!votesObj || typeof votesObj !== 'object') return '';
+    const k1 = encodeVoteKey(name);
+    const k2 = encodeURIComponent(normName(name).toLowerCase());
+    return votesObj[k1] || votesObj[k2] || '';
+  }
+
+  function applyApprovedPatchToLocalState(patch, isFinalApprover) {
     if (!patch || typeof state !== 'object' || !state) return;
     const loadsById = {};
     (state.feeders || []).forEach(f => { loadsById[f.id] = f.load || ''; });
+    let titleChanged = false;
     if (typeof patch.stationTitle === 'string' && patch.stationTitle.trim()) {
-      state.stationTitle = (typeof getCleanStationName === 'function') ? getCleanStationName(patch.stationTitle) : patch.stationTitle.trim();
+      const cleanT = (typeof getCleanStationName === 'function') ? getCleanStationName(patch.stationTitle) : patch.stationTitle.trim();
+      if (cleanT !== state.stationTitle) titleChanged = true;
+      state.stationTitle = cleanT;
     }
     if (Array.isArray(patch.operators)) state.operators = JSON.parse(JSON.stringify(patch.operators));
     if (Array.isArray(patch.groups)) state.groups = JSON.parse(JSON.stringify(patch.groups));
@@ -29583,13 +29153,23 @@ window._gpAdminBlocked = false;
     if (Array.isArray(patch.sectors)) state.sectors = JSON.parse(JSON.stringify(patch.sectors));
     if (Array.isArray(patch.technicians)) state.technicians = JSON.parse(JSON.stringify(patch.technicians));
 
-    if (typeof saveState === 'function') saveState();
+    /* [MOD-147.3 + MOD-147.4] Suppress redundant peer cloud push; only final approver pushes & syncs stationTitle to Admin Tool */
+    const prevSup = window._gpSuppressCloudPush;
+    if (!isFinalApprover) window._gpSuppressCloudPush = true;
+    try { if (typeof saveState === 'function') saveState(); } finally { window._gpSuppressCloudPush = prevSup; }
+
+    /* Sync settingsDraft + Settings UI so reopening Settings never reverts approved changes */
+    if (typeof initSettingsDraft === 'function') { try { initSettingsDraft(); } catch (e) {} }
+    if (typeof renderSettingsUI === 'function') { try { renderSettingsUI(); } catch (e) {} }
     if (typeof renderAll === 'function') renderAll();
     else {
       const hst = document.getElementById('homeStationName');
       if (hst) hst.textContent = state.stationTitle;
       const tvt = document.getElementById('topViewTitle');
       if (tvt) tvt.textContent = state.stationTitle;
+    }
+    if (isFinalApprover && titleChanged && typeof window.gpSyncStationTitleToAdminDirectory === 'function') {
+      window.gpSyncStationTitleToAdminDirectory(state.stationTitle);
     }
     refreshSyncObserverDropdown();
   }
@@ -29613,6 +29193,7 @@ window._gpAdminBlocked = false;
           const map = JSON.parse(t) || {};
           const set = new Set();
           Object.entries(map).forEach(([k, v]) => {
+            if (v && v.disabled) return; /* [MOD-147.3] Exclude disabled observers so consensus is never permanently blocked */
             const n = normName((v && v.name) || decodeURIComponent(k));
             if (n) set.add(n);
           });
@@ -29630,7 +29211,7 @@ window._gpAdminBlocked = false;
       summary: (changedParts || []).join('، ') || 'بيانات المحطة',
       patch,
       requiredObservers: reqList,
-      votes: { [encodeURIComponent(meKey)]: 'approve' },
+      votes: { [encodeVoteKey(me)]: 'approve' }, /* [MOD-147.3] Dot-safe vote key */
       status: 'pending'
     };
     try {
@@ -29679,10 +29260,23 @@ window._gpAdminBlocked = false;
     `;
     document.body.appendChild(ov);
 
-    const myVoteKey = encodeURIComponent(normName(myName).toLowerCase());
+    const myVoteKey = encodeVoteKey(myName);
+    const approveBtn = ov.querySelector('#gpPropApproveBtn');
+    const rejectBtn = ov.querySelector('#gpPropRejectBtn');
 
-    ov.querySelector('#gpPropApproveBtn').addEventListener('click', async () => {
+    approveBtn.addEventListener('click', async () => {
+      if (approveBtn.disabled) return;
+      approveBtn.disabled = true; rejectBtn.disabled = true;
       try {
+        /* [MOD-147.3] Atomic PATCH for individual vote so concurrent approvals never overwrite each other */
+        const voteUrl = ep.propUrl.replace(/\.json$/, `/votes/${encodeURIComponent(myVoteKey)}.json`);
+        const vRes = await fetch(voteUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify('approve')
+        });
+        if (!vRes.ok) throw new Error('HTTP ' + vRes.status);
+
         const freshRes = await fetch(ep.propUrl, { cache: 'no-store' });
         const fresh = (freshRes.ok ? JSON.parse(await freshRes.text() || 'null') : prop) || prop;
         if (fresh.status !== 'pending') { ov.remove(); return; }
@@ -29690,46 +29284,42 @@ window._gpAdminBlocked = false;
         fresh.votes[myVoteKey] = 'approve';
 
         const reqs = Array.isArray(fresh.requiredObservers) ? fresh.requiredObservers : [];
-        const allApproved = reqs.length > 0 && reqs.every(rName => {
-          const rk = encodeURIComponent(normName(rName).toLowerCase());
-          return fresh.votes[rk] === 'approve';
-        });
+        const allApproved = reqs.length > 0 && reqs.every(rName => getVoteVal(fresh.votes, rName) === 'approve');
 
         if (allApproved) {
-          fresh.status = 'approved';
-          fresh.approvedAt = Date.now();
+          await fetch(ep.propUrl, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ status: 'approved', approvedAt: Date.now() })
+          });
         }
-        await fetch(ep.propUrl, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(fresh)
-        });
         ov.remove();
         if (allApproved) {
           localStorage.setItem(APPLIED_PROP_KEY, fresh.id);
-          applyApprovedPatchToLocalState(fresh.patch);
+          applyApprovedPatchToLocalState(fresh.patch, true);
           if (typeof showToast === 'function') showToast('تمت موافقة جميع المراقبين وتطبيق تعديلات المحطة ✓');
         } else {
           if (typeof showToast === 'function') showToast('تم تسجيل موافقتك — بانتظار بقية المراقبين');
         }
       } catch (e) {
+        approveBtn.disabled = false; rejectBtn.disabled = false;
         if (typeof showToast === 'function') showToast('تعذر إرسال الموافقة — تحقق من الإنترنت');
       }
     });
 
-    ov.querySelector('#gpPropRejectBtn').addEventListener('click', async () => {
+    rejectBtn.addEventListener('click', async () => {
+      if (rejectBtn.disabled) return;
+      approveBtn.disabled = true; rejectBtn.disabled = true;
       try {
-        prop.status = 'rejected';
-        prop.rejectedBy = myName;
-        prop.rejectedAt = Date.now();
         await fetch(ep.propUrl, {
-          method: 'PUT',
+          method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(prop)
+          body: JSON.stringify({ status: 'rejected', rejectedBy: myName, rejectedAt: Date.now() })
         });
         ov.remove();
         if (typeof showToast === 'function') showToast('تم رفض طلب تعديل بيانات المحطة');
       } catch (e) {
+        approveBtn.disabled = false; rejectBtn.disabled = false;
         if (typeof showToast === 'function') showToast('تعذر إرسال الرفض — تحقق من الإنترنت');
       }
     });
@@ -29741,7 +29331,6 @@ window._gpAdminBlocked = false;
     if (!ep || !navigator.onLine || window._gpAdminBlocked) return;
     const myName = normName(cfg.observerName);
     if (!myName) return;
-    const myVoteKey = encodeURIComponent(myName.toLowerCase());
     try {
       const r = await fetch(ep.propUrl, { cache: 'no-store' });
       if (!r.ok) return;
@@ -29751,7 +29340,7 @@ window._gpAdminBlocked = false;
       if (!prop || !prop.id) return;
 
       if (prop.status === 'pending') {
-        const myVote = prop.votes && prop.votes[myVoteKey];
+        const myVote = getVoteVal(prop.votes, myName);
         if (!myVote) {
           showApprovalModal(prop, ep, myName);
         }
@@ -29759,7 +29348,7 @@ window._gpAdminBlocked = false;
         const lastApplied = localStorage.getItem(APPLIED_PROP_KEY) || '';
         if (lastApplied !== prop.id) {
           localStorage.setItem(APPLIED_PROP_KEY, prop.id);
-          applyApprovedPatchToLocalState(prop.patch);
+          applyApprovedPatchToLocalState(prop.patch, false);
           if (typeof showToast === 'function') showToast('تم تطبيق تعديلات المحطة بعد موافقة جميع المراقبين ✓');
         }
       } else if (prop.status === 'rejected') {
@@ -29997,11 +29586,16 @@ window._gpAdminBlocked = false;
       window._gpFetchedStationTitle = (stMeta && stMeta.stationTitle) ? stMeta.stationTitle : ((typeof state === 'object' && state && state.stationTitle) || code);
       window._gpFetchedStationOperators = merged;
 
-      // Populate dropdown with fetched station observers (plus local ones if brand new station)
+      // [MOD-147.2] ALWAYS merge cloud operators + adminDirectory observers + local state.operators (deduplicated)
       const localOps = (typeof state === 'object' && state && Array.isArray(state.operators))
         ? state.operators.map(normName).filter(Boolean)
         : [];
-      const listToShow = merged.length > 0 ? merged : Array.from(new Set(localOps));
+      const _seenOps = new Set();
+      const listToShow = [];
+      [...merged, ...localOps].forEach(op => {
+        const k = normName(op).toLowerCase();
+        if (k && !_seenOps.has(k)) { _seenOps.add(k); listToShow.push(normName(op)); }
+      });
       const curSelected = normName(obsInp ? obsInp.value : '') || normName(loadCfg().observerName || '');
       const hasExistingMatch = curSelected && listToShow.some(o => o.toLowerCase() === curSelected.toLowerCase());
 
@@ -30062,6 +29656,15 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
   window.gpSyncStationTitleToAdminDirectory = syncStationTitleToAdminDirectory;
+  /* [MOD-147.1] Clear cached Station Supervisor on local disconnect/wipe */
+  const _origWipeV147 = window.gpExecuteLocalSyncDisconnectAndWipe;
+  if (typeof _origWipeV147 === 'function') {
+    window.gpExecuteLocalSyncDisconnectAndWipe = function () {
+      window._gpStationSupervisor = '';
+      try { localStorage.removeItem(SUP_KEY); localStorage.removeItem('gp_prev_obs_names_v1'); } catch (e) {}
+      return _origWipeV147.apply(this, arguments);
+    };
+  }
 
   // Points 2 & 4: Poll Admin Tool overrides (Station Rename, Observer Rename, Observer Delete)
   async function checkAdminOverridesAndActions() {
@@ -30073,7 +29676,7 @@ window._gpAdminBlocked = false;
     if (!base || code.length < 4) return;
 
     try {
-      // 1) Check if THIS observer was deleted by Admin
+      // 1) Check if THIS observer was deleted by Admin (MOD-147.4: full stop of background timers/SSE)
       if (myObs) {
         const encObs = encodeURIComponent(myObs).replace(/\./g, '%2E');
         const delObsRes = await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}/deletedObservers/${encObs}.json`, { cache: 'no-store' });
@@ -30081,6 +29684,10 @@ window._gpAdminBlocked = false;
           const dt = await delObsRes.text();
           if (dt && dt !== 'null') {
             window._gpAdminBlocked = true;
+            window._gpStationSupervisor = '';
+            try { localStorage.removeItem(SUP_KEY); } catch (e) {}
+            if (typeof window.gpStopAdminWatcher === 'function') window.gpStopAdminWatcher();
+            if (_adminSyncTimer) { clearInterval(_adminSyncTimer); _adminSyncTimer = null; }
             const badge = document.getElementById('gpCloudSyncStatusBadge');
             const stateTxt = document.getElementById('gpCloudSyncStateText');
             if (badge) badge.textContent = 'تم الحذف من الإدارة';
@@ -30115,7 +29722,9 @@ window._gpAdminBlocked = false;
           if (newT && typeof state === 'object' && state && state.stationTitle !== newT) {
             state.stationTitle = newT;
             if (typeof settingsDraft === 'object' && settingsDraft) settingsDraft.stationTitle = newT;
-            if (typeof saveState === 'function') saveState();
+            /* [MOD-147.4] Save locally without triggering peer cloud push storm */
+            const _ps = window._gpSuppressCloudPush; window._gpSuppressCloudPush = true;
+            try { if (typeof saveState === 'function') saveState(); } finally { window._gpSuppressCloudPush = _ps; }
             if (typeof renderAll === 'function') renderAll();
             if (typeof renderSettingsUI === 'function') renderSettingsUI();
             const hst = document.getElementById('homeStationName');
@@ -30127,70 +29736,84 @@ window._gpAdminBlocked = false;
         }
       }
 
-      // 3) Check Admin Observer Actions (Rename / Delete Observer -> sync to state.operators & current device)
-      const act = stObj.adminOps && stObj.adminOps.lastAction;
-      if (act && act.at) {
-        const lastActTs = Number(localStorage.getItem(ADMIN_ACT_KEY) || 0);
-        if (Number(act.at) > lastActTs) {
-          localStorage.setItem(ADMIN_ACT_KEY, String(act.at));
-          /* [MOD-145.2 START] Sync Admin Observer Rename/Delete into state.operators, settingsDraft.operators & Settings UI */
-          if (act.type === 'rename_obs' && act.oldName && act.newName) {
-            const oldN = normName(act.oldName);
-            const newN = normName(act.newName);
-            const replaceInOps = (arr) => {
-              if (!Array.isArray(arr)) return [];
-              const mapped = arr.map(op => normName(op).toLowerCase() === oldN.toLowerCase() ? newN : op);
-              // Deduplicate while preserving order
-              const seen = new Set();
-              return mapped.filter(op => {
-                const k = normName(op).toLowerCase();
-                if (!k || seen.has(k)) return false;
-                seen.add(k);
-                return true;
-              });
-            };
-            if (typeof state === 'object' && state && Array.isArray(state.operators)) {
-              state.operators = replaceInOps(state.operators);
-              if (typeof settingsDraft === 'object' && settingsDraft && Array.isArray(settingsDraft.operators)) {
-                settingsDraft.operators = replaceInOps(settingsDraft.operators);
-              }
-              if (typeof saveState === 'function') saveState();
-              if (typeof renderAll === 'function') renderAll();
-              if (typeof renderSettingsUI === 'function') renderSettingsUI();
-              if (typeof gpUpdateSettingsAccordionCounts === 'function') gpUpdateSettingsAccordionCounts();
+      // 3) Check Admin Observer Actions Queue + lastAction fallback (MOD-145.2 + MOD-147.4)
+      const _rawActions = [];
+      if (stObj.adminOps && stObj.adminOps.actions && typeof stObj.adminOps.actions === 'object') {
+        Object.values(stObj.adminOps.actions).forEach(a => { if (a && a.at) _rawActions.push(a); });
+      }
+      if (stObj.adminOps && stObj.adminOps.lastAction && stObj.adminOps.lastAction.at) {
+        const la = stObj.adminOps.lastAction;
+        if (!_rawActions.some(a => Number(a.at) === Number(la.at) && a.type === la.type)) _rawActions.push(la);
+      }
+      _rawActions.sort((a, b) => Number(a.at) - Number(b.at));
+      let lastActTs = Number(localStorage.getItem(ADMIN_ACT_KEY) || 0);
+      let curObsTracker = myObs;
+      for (const act of _rawActions) {
+        if (Number(act.at) <= lastActTs) continue;
+        lastActTs = Number(act.at);
+        localStorage.setItem(ADMIN_ACT_KEY, String(lastActTs));
+        if (act.type === 'rename_obs' && act.oldName && act.newName) {
+          const oldN = normName(act.oldName);
+          const newN = normName(act.newName);
+          const replaceInOps = (arr) => {
+            if (!Array.isArray(arr)) return [];
+            const mapped = arr.map(op => normName(op).toLowerCase() === oldN.toLowerCase() ? newN : op);
+            const seen = new Set();
+            return mapped.filter(op => {
+              const k = normName(op).toLowerCase();
+              if (!k || seen.has(k)) return false;
+              seen.add(k);
+              return true;
+            });
+          };
+          if (typeof state === 'object' && state && Array.isArray(state.operators)) {
+            state.operators = replaceInOps(state.operators);
+            if (typeof settingsDraft === 'object' && settingsDraft && Array.isArray(settingsDraft.operators)) {
+              settingsDraft.operators = replaceInOps(settingsDraft.operators);
             }
-            if (myObs && myObs.toLowerCase() === oldN.toLowerCase()) {
-              cfg.observerName = newN;
-              saveCfg(cfg);
-              const obsInp = document.getElementById('gpCloudSyncObserverInput');
-              if (obsInp) obsInp.value = newN;
-              const sel = document.getElementById('gpCloudSyncObserverSelect');
-              if (sel) {
-                Array.from(sel.options).forEach(opt => {
-                  if (normName(opt.value).toLowerCase() === oldN.toLowerCase()) {
-                    opt.value = newN;
-                    opt.textContent = newN;
-                  }
-                });
-                sel.value = newN;
-              }
-              if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
-              if (typeof showToast === 'function') showToast(`تم تعديل اسمك إلى «${newN}» من الإدارة ✓`);
-            }
-          } else if (act.type === 'delete_obs' && act.name) {
-            const delN = normName(act.name);
-            if (typeof state === 'object' && state && Array.isArray(state.operators)) {
-              state.operators = state.operators.filter(op => normName(op).toLowerCase() !== delN.toLowerCase());
-              if (typeof settingsDraft === 'object' && settingsDraft && Array.isArray(settingsDraft.operators)) {
-                settingsDraft.operators = settingsDraft.operators.filter(op => normName(op).toLowerCase() !== delN.toLowerCase());
-              }
-              if (typeof saveState === 'function') saveState();
-              if (typeof renderAll === 'function') renderAll();
-              if (typeof renderSettingsUI === 'function') renderSettingsUI();
-              if (typeof gpUpdateSettingsAccordionCounts === 'function') gpUpdateSettingsAccordionCounts();
-            }
+            const _ps = window._gpSuppressCloudPush; window._gpSuppressCloudPush = true;
+            try { if (typeof saveState === 'function') saveState(); } finally { window._gpSuppressCloudPush = _ps; }
+            if (typeof renderAll === 'function') renderAll();
+            if (typeof renderSettingsUI === 'function') renderSettingsUI();
+            if (typeof gpUpdateSettingsAccordionCounts === 'function') gpUpdateSettingsAccordionCounts();
           }
-          /* [MOD-145.2 END] */
+          if (curObsTracker && curObsTracker.toLowerCase() === oldN.toLowerCase()) {
+            try {
+              const prevList = JSON.parse(localStorage.getItem('gp_prev_obs_names_v1') || '[]');
+              const arr = Array.isArray(prevList) ? prevList : [];
+              if (!arr.includes(oldN)) { arr.push(oldN); localStorage.setItem('gp_prev_obs_names_v1', JSON.stringify(arr.slice(-10))); }
+            } catch (e) {}
+            curObsTracker = newN;
+            cfg.observerName = newN;
+            saveCfg(cfg);
+            const obsInp = document.getElementById('gpCloudSyncObserverInput');
+            if (obsInp) obsInp.value = newN;
+            const sel = document.getElementById('gpCloudSyncObserverSelect');
+            if (sel) {
+              Array.from(sel.options).forEach(opt => {
+                if (normName(opt.value).toLowerCase() === oldN.toLowerCase()) {
+                  opt.value = newN;
+                  opt.textContent = newN;
+                }
+              });
+              sel.value = newN;
+            }
+            if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
+            if (typeof showToast === 'function') showToast(`تم تعديل اسمك إلى «${newN}» من الإدارة ✓`);
+          }
+        } else if (act.type === 'delete_obs' && act.name) {
+          const delN = normName(act.name);
+          if (typeof state === 'object' && state && Array.isArray(state.operators)) {
+            state.operators = state.operators.filter(op => normName(op).toLowerCase() !== delN.toLowerCase());
+            if (typeof settingsDraft === 'object' && settingsDraft && Array.isArray(settingsDraft.operators)) {
+              settingsDraft.operators = settingsDraft.operators.filter(op => normName(op).toLowerCase() !== delN.toLowerCase());
+            }
+            const _ps = window._gpSuppressCloudPush; window._gpSuppressCloudPush = true;
+            try { if (typeof saveState === 'function') saveState(); } finally { window._gpSuppressCloudPush = _ps; }
+            if (typeof renderAll === 'function') renderAll();
+            if (typeof renderSettingsUI === 'function') renderSettingsUI();
+            if (typeof gpUpdateSettingsAccordionCounts === 'function') gpUpdateSettingsAccordionCounts();
+          }
         }
       }
 
