@@ -8113,7 +8113,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v14.0</span>
+  <span id="gpFooterAppVersion">© GridPulse v14.3</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8184,8 +8184,11 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         <div class="home-hero-date" id="homeDateLine">جاري التحديث...</div>
         <div class="home-live-clock" id="homeLiveClock">00:00:00</div>
       </div>
-      <div class="logo-3d-wrap" style="position:relative;z-index:2;">
+      <div class="logo-3d-wrap" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
         <img id="homeHeroLogoImg" class="home-hero-logo" alt="GridPulse">
+        <!-- [MOD-143.3 START] Tiny Synced Observer Name Under Animated Logo -->
+        <div id="gpHomeSyncObsTag" style="display:none;margin-top:4px;padding:1px 7px;border-radius:999px;background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.16);font-size:0.61rem;font-weight:800;color:rgba(241,245,249,0.92);max-width:116px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;"></div>
+        <!-- [MOD-143.3 END] -->
       </div>
     </div>
 
@@ -8888,29 +8891,48 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <span class="tag-pill" id="gpCloudSyncStatusBadge">غير مفعّلة</span>
         </div>
         <p style="font-size:0.79rem;color:var(--muted);margin:0 0 12px;line-height:1.55;">
-          تتيح مزامنة الأحمال وأعمال الصيانة وحالات المغذيات وسجل التعويضات تلقائياً بين جميع مراقبي المحطة عبر قاعدة بيانات Firebase الخاصة بك، مع حفظ التعديلات محلياً عند انقطاع الإنترنت ورفعها فور عودة الشبكة.
+          تتيح مزامنة الأحمال وأعمال الصيانة وحالات المغذيات وسجل التعويضات تلقائياً بين جميع مراقبي المحطة، مع حفظ التعديلات محلياً عند انقطاع الإنترنت ورفعها فور عودة الشبكة.
         </p>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <strong style="font-size:0.86rem;">تفعيل المزامنة السحابية التلقائية</strong>
           <label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label>
         </div>
+        <!-- [MOD-141.1 START] Developer Link Input + Small WhatsApp Request Button (Zero Firebase Mentions) -->
         <div class="field" style="margin-bottom:10px;">
-          <label for="gpCloudSyncUrlInput">رمز الربط القصير أو رابط قاعدة البيانات</label>
-          <input type="text" id="gpCloudSyncUrlInput" class="input" dir="ltr" style="text-align:center;font-weight:800;" placeholder="مثال: GP1-31a31 أو رابط Firebase">
+          <label for="gpCloudSyncUrlInput">رابط المطور (رمز التفعيل)</label>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="text" id="gpCloudSyncUrlInput" class="input" dir="ltr" style="flex:1;min-width:0;text-align:center;font-weight:800;" placeholder="ادخل رابط المطور">
+            <a id="gpCloudSyncRequestWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" title="طلب رابط التفعيل من المطور عبر واتساب" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 10px;border-radius:11px;background:#16a34a;color:#fff;font-size:0.74rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(22,163,74,0.28);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>طلب الرابط</span>
+            </a>
+          </div>
         </div>
+        <!-- [MOD-141.1 END] -->
         <div class="field" style="margin-bottom:10px;">
           <label for="gpCloudSyncCodeInput">رمز المحطة المشترك (4 أحرف أو أرقام على الأقل)</label>
           <input type="text" id="gpCloudSyncCodeInput" class="input" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:0.6px;" placeholder="مثال: SAMAWA-3311">
         </div>
+        <!-- [MOD-143.2 START] Synced Observer Dropdown Matching App Operators + New Observer Option -->
         <div class="field" style="margin-bottom:12px;">
-          <label for="gpCloudSyncObserverInput">اسم المراقب على هذا الجهاز</label>
-          <input type="text" id="gpCloudSyncObserverInput" class="input" list="gpCloudSyncObserversDatalist" placeholder="اختر اسمك أو اكتبه هنا">
+          <label for="gpCloudSyncObserverSelect">اسم المراقب على هذا الجهاز</label>
+          <select id="gpCloudSyncObserverSelect" class="input" style="margin-bottom:6px;font-weight:800;"></select>
+          <input type="text" id="gpCloudSyncObserverInput" class="input" list="gpCloudSyncObserversDatalist" placeholder="اكتب اسم المراقب الجديد هنا" style="display:none;">
           <datalist id="gpCloudSyncObserversDatalist"></datalist>
         </div>
+        <!-- [MOD-143.2 END] -->
         <!-- [MOD-136.2 START] Per-Observer Secret PIN Input -->
         <div class="field" style="margin-bottom:12px;">
           <label for="gpCloudSyncPinInput">الرمز السري الخاص بالمراقب (4 أرقام على الأقل)</label>
-          <input type="password" inputmode="numeric" maxlength="8" id="gpCloudSyncPinInput" class="input num" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
+          <!-- [MOD-143.4 START] PIN Input + Forgot PIN WhatsApp Button -->
+          <div style="display:flex;align-items:center;gap:6px;">
+            <input type="password" inputmode="numeric" maxlength="8" id="gpCloudSyncPinInput" class="input num" dir="ltr" style="flex:1;min-width:0;text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
+            <a id="gpCloudSyncForgotPinWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" title="طلب إعادة تعيين الرمز السري من المطور عبر واتساب" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 10px;border-radius:11px;background:#16a34a;color:#fff;font-size:0.74rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(22,163,74,0.28);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>نسيت الرمز</span>
+            </a>
+          </div>
+          <!-- [MOD-143.4 END] -->
           <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;line-height:1.45;">
             يُحفظ رمزك تلقائياً عند أول تسجيل لاسمك، ويُطلب نفس الرمز عند الدخول باسمك من أي جهاز آخر لحماية سجلاتك.
           </div>
@@ -9145,6 +9167,11 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         <div class="field" style="margin-bottom:12px;">
           <label for="stationTitleInput">اسم المحطة (يظهر في الشاشة الرئيسية والتقارير)</label>
           <input type="text" id="stationTitleInput" class="input" placeholder="مثال: محطة الكفاءات الثانوية">
+          <!-- [MOD-142.1 START] Multi-Observer Station Title Lock Notice -->
+          <div id="gpStationTitleLockHint" style="display:none;margin-top:5px;padding:6px 9px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:#b45309;font-size:0.73rem;font-weight:800;line-height:1.45;">
+            👥 المحطة مشتركة بين أكثر من مراقب — أي تعديل على اسم المحطة أو المغذيات أو المراقبين يتطلب موافقة جميع المراقبين قبل تطبيقه.
+          </div>
+          <!-- [MOD-142.1 END] -->
         </div>
         <div style="border-top:1px solid var(--line);padding-top:12px;">
           <div style="font-size:0.83rem;font-weight:800;margin-bottom:4px;">شعار المحطة (الشريط العلوي)</div>
@@ -9540,7 +9567,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.0</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.3</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9708,7 +9735,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.0</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.3</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10819,7 +10846,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v14.0';
+const APP_VERSION = 'GridPulse v14.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -14710,18 +14737,63 @@ function commitSettingsDraft() {
   gpRecordOperation('حفظ تعديلات الإعدادات', 'تحديث بيانات المحطة أو المغذيات أو الفنيين');
   if (!settingsDraft) return;
   const currentLoadsById = {}; state.feeders.forEach(f => { currentLoadsById[f.id] = f.load || ''; });
-  state.stationTitle = getCleanStationName(settingsDraft.stationTitle);
+  /* [MOD-143.1 START] Unanimous Multi-Observer Approval Guard for Substation Data Changes */
+  const _proposedTitle = getCleanStationName(settingsDraft.stationTitle);
+  const _proposedOps = JSON.parse(JSON.stringify(settingsDraft.operators || []));
+  const _proposedGroups = JSON.parse(JSON.stringify(settingsDraft.groups || []));
+  const _proposedFeedersStruct = (settingsDraft.feeders || []).map(f => {
+    const c = { ...f }; delete c.load; return c;
+  });
+  const _currentFeedersStruct = (state.feeders || []).map(f => {
+    const c = { ...f }; delete c.load; return c;
+  });
+  const _proposedBreakers = JSON.parse(JSON.stringify(settingsDraft.breakers33kv || []));
+  const _proposedSectors = JSON.parse(JSON.stringify(settingsDraft.sectors || []));
+  const _proposedTechs = JSON.parse(JSON.stringify(settingsDraft.technicians || []));
+
+  const _changedParts = [];
+  if (_proposedTitle !== getCleanStationName(state.stationTitle)) _changedParts.push('اسم المحطة');
+  if (JSON.stringify(_proposedFeedersStruct) !== JSON.stringify(_currentFeedersStruct)) _changedParts.push('المغذيات');
+  if (JSON.stringify(_proposedOps) !== JSON.stringify(state.operators || [])) _changedParts.push('أسماء المراقبين');
+  if (JSON.stringify(_proposedGroups) !== JSON.stringify(state.groups || [])) _changedParts.push('المجاميع');
+  if (JSON.stringify(_proposedBreakers) !== JSON.stringify(state.breakers33kv || [])) _changedParts.push('قواطع 33kV');
+  if (JSON.stringify(_proposedSectors) !== JSON.stringify(state.sectors || [])) _changedParts.push('القطاعات');
+  if (JSON.stringify(_proposedTechs) !== JSON.stringify(state.technicians || [])) _changedParts.push('الكوادر الفنية');
+
+  const _needsConsensus = !!(window._gpMultiObserverStation && _changedParts.length > 0 && typeof window.gpSubmitStationConfigProposal === 'function');
+  if (_needsConsensus) {
+    window.gpSubmitStationConfigProposal({
+      stationTitle: _proposedTitle,
+      operators: _proposedOps,
+      groups: _proposedGroups,
+      feedersStruct: _proposedFeedersStruct,
+      breakers33kv: _proposedBreakers,
+      sectors: _proposedSectors,
+      technicians: _proposedTechs
+    }, _changedParts);
+    // Keep current station structural state untouched until ALL observers approve!
+    settingsDraft.stationTitle = state.stationTitle;
+    settingsDraft.operators = JSON.parse(JSON.stringify(state.operators || []));
+    settingsDraft.groups = JSON.parse(JSON.stringify(state.groups || []));
+    settingsDraft.feeders = JSON.parse(JSON.stringify(state.feeders || []));
+    settingsDraft.breakers33kv = JSON.parse(JSON.stringify(state.breakers33kv || []));
+    settingsDraft.sectors = JSON.parse(JSON.stringify(state.sectors || []));
+    settingsDraft.technicians = JSON.parse(JSON.stringify(state.technicians || []));
+  } else {
+    state.stationTitle = _proposedTitle;
+    state.operators = _proposedOps;
+    state.groups = _proposedGroups;
+    state.feeders = settingsDraft.feeders.map(f => ({ ...f, load: Object.prototype.hasOwnProperty.call(currentLoadsById, f.id) ? currentLoadsById[f.id] : (f.load || '') }));
+    state.breakers33kv = _proposedBreakers;
+    state.sectors = _proposedSectors;
+    state.technicians = _proposedTechs;
+  }
+  /* [MOD-143.1 END] */
   state.stationLogo = settingsDraft.stationLogo || '';
   if (typeof gpApplyHeaderLogo === 'function') gpApplyHeaderLogo(); state.themeId = settingsDraft.themeId; state.tableTemplate = (settingsDraft.tableTemplate === 'artistic') ? 'artistic' : 'classic'; /* [MOD-122.3] */
   state.uiTheme = settingsDraft.uiTheme; state.uiPalette = settingsDraft.uiPalette; state.v27LuxuryDefaultApplied = true; state.uiFontScale = Math.max(80, Math.min(135, parseInt(settingsDraft.uiFontScale, 10) || 100)); if (Array.isArray(settingsDraft.widgets) && settingsDraft.widgets.length > 0) { state.widgets = JSON.parse(JSON.stringify(settingsDraft.widgets)); state.activeWidgetId = settingsDraft.activeWidgetId || state.widgets[0].id; state.widgetConfig = JSON.parse(JSON.stringify(state.widgets.find(w => w.id === state.activeWidgetId) || state.widgets[0])); } else if (settingsDraft.widgetConfig) { state.widgetConfig = JSON.parse(JSON.stringify(settingsDraft.widgetConfig)); } if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
   if (typeof settingsDraft.reminderEnabled !== 'undefined') state.reminderEnabled = !!settingsDraft.reminderEnabled;
   if (Number.isFinite(Number(settingsDraft.reminderDelayMin))) state.reminderDelayMin = Math.max(1, Math.min(240, parseInt(settingsDraft.reminderDelayMin, 10) || 15));
-  state.operators = JSON.parse(JSON.stringify(settingsDraft.operators));
-  state.groups = JSON.parse(JSON.stringify(settingsDraft.groups));
-  state.feeders = settingsDraft.feeders.map(f => ({ ...f, load: Object.prototype.hasOwnProperty.call(currentLoadsById, f.id) ? currentLoadsById[f.id] : (f.load || '') }));
-  state.breakers33kv = JSON.parse(JSON.stringify(settingsDraft.breakers33kv || []));
-  state.sectors = JSON.parse(JSON.stringify(settingsDraft.sectors || []));
-  state.technicians = JSON.parse(JSON.stringify(settingsDraft.technicians || []));
   /* [MOD-102.1 START] Commit emergency cards changes from Settings */
   if (Array.isArray(settingsDraft.emergencyDepts)) state.emergencyDepts = JSON.parse(JSON.stringify(settingsDraft.emergencyDepts));
   if (Array.isArray(settingsDraft.deletedEmergencyPresetIds)) state.deletedEmergencyPresetIds = JSON.parse(JSON.stringify(settingsDraft.deletedEmergencyPresetIds));
@@ -14893,7 +14965,8 @@ function renderSettingsUI() {
   /* === [MOD-28.1 END] === */
 
   // 2. Station & Operators
-  document.getElementById('stationTitleInput').value = d.stationTitle || '';
+  document.getElementById('stationTitleInput').value = (window._gpStationNameLocked && window._gpLockedStationTitle) ? window._gpLockedStationTitle : (d.stationTitle || '');
+  if (typeof window.gpApplyStationNameLockUI === 'function') window.gpApplyStationNameLockUI(!!window._gpStationNameLocked, window._gpLockedStationTitle || d.stationTitle || '');
   const opsList = document.getElementById('operatorsSettingsList'); opsList.innerHTML = '';
   d.operators.forEach((op, idx) => {
     const row = document.createElement('div'); row.className = 'settings-item';
@@ -27527,7 +27600,7 @@ window._gpAdminBlocked = false;
     stopLiveListeners();
     if (!cfg.enabled) { updateSyncUI('off'); return; }
     const ep = getEndpoints();
-    if (!ep) { updateSyncUI('error', 'أدخل رابط Firebase ورمز محطة من 4 أحرف على الأقل'); return; }
+    if (!ep) { updateSyncUI('error', 'أدخل رابط المطور ورمز محطة من 4 أحرف على الأقل'); return; }
 
     if (typeof EventSource === 'function' && navigator.onLine) {
       try {
@@ -27651,7 +27724,7 @@ window._gpAdminBlocked = false;
         }
 
         if (!normUrl || (!normUrl.includes('firebasedatabase.app') && !normUrl.includes('firebaseio.com'))) {
-          if (typeof showToast === 'function') showToast('يرجى إدخال رمز ربط قصير صحيح أو رابط Firebase صحيح');
+          if (typeof showToast === 'function') showToast('يرجى إدخال رابط المطور بشكل صحيح');
           return;
         }
         if (cleanCode.length < 4) {
@@ -27669,7 +27742,7 @@ window._gpAdminBlocked = false;
           startLiveListeners();
           if (typeof showToast === 'function') showToast('تم الاتصال بقاعدة البيانات وتفعيل المزامنة بنجاح ✓');
         } else {
-          if (typeof showToast === 'function') showToast('تعذر الاتصال — تحقق من الرابط وقواعد الأمان في Firebase');
+          if (typeof showToast === 'function') showToast('تعذر الاتصال — تحقق من رابط المطور واتصال الإنترنت');
         }
       });
     }
@@ -28411,7 +28484,7 @@ window._gpAdminBlocked = false;
     const key = encodePinKey(name);
     const h = hashPin(stationCode, name, pin);
     const doc = mockDoc || await fetchPinsDoc(getPinsEndpoint(dbUrl, stationCode));
-    const existing = doc.pins && doc.pins[key];
+    const existing = doc.pins && (doc.pins[key] || doc.pins[name]);
     if (!existing || !existing.pinHash) {
       doc.pins = doc.pins || {};
       doc.pins[key] = { name, pinHash: h, createdAt: Date.now() };
@@ -28555,7 +28628,7 @@ window._gpAdminBlocked = false;
         });
       }
     }).catch(() => {
-      bodyEl.innerHTML = `<div style="text-align:center;padding:18px;color:#EF4444;">تعذر الاتصال بقاعدة البيانات — تحقق من الرابط وقواعد الأمان.</div>`;
+      bodyEl.innerHTML = `<div style="text-align:center;padding:18px;color:#EF4444;">تعذر الاتصال بالخادم — تحقق من رابط المطور واتصال الإنترنت.</div>`;
     });
   }
 
@@ -28616,7 +28689,162 @@ window._gpAdminBlocked = false;
         if (badge) badge.textContent = 'جاري التحقق من الرمز...';
 
         try {
-          const result = await window.gpVerifyObserverPinLogic(normUrl, cleanCode, rawObs, rawPin);
+          // [MOD-141.2 START] Deleted Station Guard + Cross-Station Duplicate Observer Guard + Canonical Normalization
+          const normObsClean = rawObs.trim().replace(/\s+/g, ' ');
+          const obsInpEl = document.getElementById('gpCloudSyncObserverInput');
+          if (obsInpEl && obsInpEl.value !== normObsClean) obsInpEl.value = normObsClean;
+          let targetCode = cleanCode;
+
+          // Check if station was permanently deleted from Activation Tool
+          try {
+            const delRes = await fetch(`${normUrl}/adminDirectory/deletedStations/${encodeURIComponent(targetCode)}.json`, { cache: 'no-store' });
+            if (delRes.ok) {
+              const delTxt = await delRes.text();
+              if (delTxt && delTxt !== 'null') {
+                if (badge) badge.textContent = 'المحطة محذوفة';
+                if (typeof showToast === 'function') showToast('تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+                return;
+              }
+            }
+          } catch (e) {}
+
+          // Check if observer name already exists in ANOTHER station (or align casing if same station)
+          try {
+            const dirRes = await fetch(`${normUrl}/adminDirectory/stations.json`, { cache: 'no-store' });
+            if (dirRes.ok) {
+              const dirTxt = await dirRes.text();
+              if (dirTxt && dirTxt !== 'null') {
+                const allStations = JSON.parse(dirTxt) || {};
+                let conflictStation = null;
+                for (const [stKey, stObj] of Object.entries(allStations)) {
+                  if (!stObj || typeof stObj !== 'object') continue;
+                  const meta = stObj.meta || {};
+                  const stCodeHere = sanitizeStationCode(meta.stationCode || decodeURIComponent(stKey));
+                  const stTitleHere = (meta.stationTitle || stCodeHere).trim();
+                  if (stCodeHere.toUpperCase() === targetCode.toUpperCase()) {
+                    // Same station: align exact canonical casing so 2 devices share 1 node
+                    if (stCodeHere !== targetCode) {
+                      targetCode = stCodeHere;
+                      const codeInpEl = document.getElementById('gpCloudSyncCodeInput');
+                      if (codeInpEl) codeInpEl.value = targetCode;
+                    }
+                    continue;
+                  }
+                  const obsMap = stObj.observers || {};
+                  for (const [ok, ov] of Object.entries(obsMap)) {
+                    const existingName = String((ov && ov.name) || decodeURIComponent(ok)).trim().replace(/\s+/g, ' ');
+                    if (existingName && existingName.toLowerCase() === normObsClean.toLowerCase()) {
+                      conflictStation = { code: stCodeHere, title: stTitleHere };
+                      break;
+                    }
+                  }
+                  if (conflictStation) break;
+                }
+
+                if (conflictStation) {
+                  const wantPull = await new Promise((resolve) => {
+                    const ov = document.createElement('div');
+                    ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+                    ov.innerHTML = `
+                      <div style="width:100%;max-width:390px;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:16px;padding:18px;box-shadow:0 18px 42px rgba(0,0,0,0.35);border:1px solid var(--line,#e2e8f0);direction:rtl;text-align:right;">
+                        <div style="font-size:0.98rem;font-weight:900;color:#d97706;margin-bottom:8px;">تنبيه: خطأ في اسم أو رمز المحطة</div>
+                        <div style="font-size:0.84rem;line-height:1.6;margin-bottom:14px;">
+                          المراقب <strong>«${normObsClean.replace(/</g,'&lt;')}»</strong> مسجّل مسبقاً في محطة أخرى:<br>
+                          <strong>${conflictStation.title.replace(/</g,'&lt;')}</strong> (الرمز: <strong dir="ltr">${conflictStation.code.replace(/</g,'&lt;')}</strong>).<br>
+                          هل تريد جلب معلومات تلك المحطة والاتصال بها؟
+                        </div>
+                        <div style="display:flex;gap:8px;">
+                          <button type="button" id="gpConflictPullYes" class="btn btn-primary" style="flex:1;min-height:40px;font-size:0.80rem;">نعم، جلب معلومات المحطة</button>
+                          <button type="button" id="gpConflictPullNo" class="btn btn-soft" style="min-height:40px;font-size:0.80rem;">إلغاء</button>
+                        </div>
+                      </div>
+                    `;
+                    document.body.appendChild(ov);
+                    ov.querySelector('#gpConflictPullYes').addEventListener('click', () => { ov.remove(); resolve(true); });
+                    ov.querySelector('#gpConflictPullNo').addEventListener('click', () => { ov.remove(); resolve(false); });
+                  });
+
+                  if (!wantPull) {
+                    if (badge) badge.textContent = 'تعارض محطة';
+                    if (typeof showToast === 'function') showToast('تم رفض التسجيل — يرجى تصحيح اسم المراقب أو رمز المحطة');
+                    return;
+                  }
+
+                  // User chose to pull the existing station's info!
+                  targetCode = conflictStation.code;
+                  const codeInpEl = document.getElementById('gpCloudSyncCodeInput');
+                  if (codeInpEl) codeInpEl.value = targetCode;
+                  if (typeof state === 'object' && state) {
+                    state.stationTitle = conflictStation.title;
+                    if (typeof saveState === 'function') saveState();
+                    const tvt = document.getElementById('topViewTitle');
+                    if (tvt) tvt.textContent = conflictStation.title;
+                  }
+                }
+              }
+            }
+          } catch (e) {}
+
+          // [MOD-143.2 START] Check if observer is listed in station's operators; if not, ask to add them!
+          let shouldAddObsToStation = false;
+          try {
+            let stationOps = (typeof state === 'object' && state && Array.isArray(state.operators)) ? [...state.operators] : [];
+            const stCloudRes = await fetch(`${normUrl}/stations/${encodeURIComponent(targetCode)}/state.json`, { cache: 'no-store' });
+            if (stCloudRes.ok) {
+              const stCloudTxt = await stCloudRes.text();
+              if (stCloudTxt && stCloudTxt !== 'null') {
+                const stCloudObj = JSON.parse(stCloudTxt);
+                if (stCloudObj && Array.isArray(stCloudObj.operators) && stCloudObj.operators.length > 0) {
+                  stationOps = stCloudObj.operators;
+                }
+              }
+            }
+            const existsInOps = stationOps.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase());
+            if (!existsInOps) {
+              const confirmAdd = await new Promise((resolve) => {
+                const ov = document.createElement('div');
+                ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(2,6,23,0.72);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+                ov.innerHTML = `
+                  <div style="width:100%;max-width:380px;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:16px;padding:18px;box-shadow:0 18px 42px rgba(0,0,0,0.35);border:1px solid var(--line,#e2e8f0);direction:rtl;text-align:right;">
+                    <div style="font-size:0.96rem;font-weight:900;color:var(--accent,#0284c7);margin-bottom:8px;">إضافة مراقب جديد للمحطة</div>
+                    <div style="font-size:0.84rem;line-height:1.6;margin-bottom:14px;">
+                      الاسم <strong>«${normObsClean.replace(/</g,'&lt;')}»</strong> غير مدرج ضمن قائمة مراقبي هذه المحطة.<br>
+                      هل تريد إضافتك كمراقب داخل بيانات المحطة؟
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button type="button" id="gpAddObsYes" class="btn btn-primary" style="flex:1;min-height:40px;font-size:0.80rem;">نعم، أضفني للمحطة</button>
+                      <button type="button" id="gpAddObsNo" class="btn btn-soft" style="min-height:40px;font-size:0.80rem;">إلغاء</button>
+                    </div>
+                  </div>
+                `;
+                document.body.appendChild(ov);
+                ov.querySelector('#gpAddObsYes').addEventListener('click', () => { ov.remove(); resolve(true); });
+                ov.querySelector('#gpAddObsNo').addEventListener('click', () => { ov.remove(); resolve(false); });
+              });
+              if (!confirmAdd) {
+                if (badge) badge.textContent = 'تم الإلغاء';
+                if (typeof showToast === 'function') showToast('يرجى اختيار اسمك من قائمة مراقبي المحطة');
+                return;
+              }
+              shouldAddObsToStation = true;
+            }
+          } catch (e) {}
+
+          const result = await window.gpVerifyObserverPinLogic(normUrl, targetCode, normObsClean, rawPin);
+          if (result && result.ok && shouldAddObsToStation) {
+            try {
+              if (typeof state === 'object' && state) {
+                state.operators = Array.isArray(state.operators) ? state.operators : [];
+                if (!state.operators.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase())) {
+                  state.operators.push(normObsClean);
+                  if (typeof saveState === 'function') saveState();
+                  if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown();
+                }
+              }
+            } catch (e) {}
+          }
+          // [MOD-143.2 END]
+          // [MOD-141.2 END]
           if (!result.ok) {
             const c = loadCfg();
             c.pinVerified = false;
@@ -28639,7 +28867,7 @@ window._gpAdminBlocked = false;
           saveBtn.click();
         } catch (err) {
           if (badge) badge.textContent = 'تعذر التحقق';
-          if (typeof showToast === 'function') showToast('تعذر التحقق من الرمز السري — تأكد من رابط Firebase وقواعد الأمان');
+          if (typeof showToast === 'function') showToast('تعذر التحقق من الرمز السري — تأكد من رابط المطور واتصال الإنترنت');
         }
       }, true);
     }
@@ -28747,7 +28975,7 @@ window._gpAdminBlocked = false;
 /* === [MOD-137.1 + MOD-137.2 END] === */
 
 
-/* === [MOD-138.2 + MOD-139.1 START] Admin Directory Auto-Registration, Live Presence Heartbeat & Remote Stop/Resume === */
+/* === [MOD-138.2 + MOD-139.1 + MOD-141.3 START] Admin Control, Live Presence, Deleted-Station Stop, Canonical Multi-Device Key & Developer WhatsApp Request === */
 (function initGridPulseAdminControlLink() {
   const CFG_KEY = 'gp_cloud_sync_cfg_v1';
   const HEARTBEAT_MS = 30000;
@@ -28768,15 +28996,19 @@ window._gpAdminBlocked = false;
     return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
   }
 
+  function normalizeObs(name) {
+    return String(name || '').trim().replace(/\s+/g, ' ');
+  }
+
   function encodeKey(name) {
-    return encodeURIComponent(String(name || '').trim()).replace(/\./g, '%2E');
+    return encodeURIComponent(normalizeObs(name)).replace(/\./g, '%2E');
   }
 
   function getAdminPaths(cfg) {
     if (!cfg || !cfg.enabled) return null;
     const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
     const code = sanitizeCode(cfg.stationCode);
-    const obs = String(cfg.observerName || '').trim();
+    const obs = normalizeObs(cfg.observerName);
     if (!base || code.length < 4 || !obs) return null;
     const encCode = encodeURIComponent(code);
     const encObs = encodeKey(obs);
@@ -28784,6 +29016,7 @@ window._gpAdminBlocked = false;
       stationNode: `${base}/adminDirectory/stations/${encCode}.json`,
       stationMeta: `${base}/adminDirectory/stations/${encCode}/meta.json`,
       observerNode: `${base}/adminDirectory/stations/${encCode}/observers/${encObs}.json`,
+      deletedNode: `${base}/adminDirectory/deletedStations/${encCode}.json`,
       code,
       obs
     };
@@ -28791,8 +29024,15 @@ window._gpAdminBlocked = false;
 
   function findObserverRecord(observersMap, obsName) {
     if (!observersMap || typeof observersMap !== 'object') return null;
-    const encObs = encodeKey(obsName);
-    return observersMap[obsName] || observersMap[encObs] || null;
+    const norm = normalizeObs(obsName);
+    const encObs = encodeKey(norm);
+    if (observersMap[norm]) return observersMap[norm];
+    if (observersMap[encObs]) return observersMap[encObs];
+    for (const [k, v] of Object.entries(observersMap)) {
+      const cand = normalizeObs((v && v.name) || decodeURIComponent(k));
+      if (cand.toLowerCase() === norm.toLowerCase()) return v;
+    }
+    return null;
   }
 
   function applyBlockedUI(isBlocked, reasonText) {
@@ -28831,10 +29071,58 @@ window._gpAdminBlocked = false;
     _lastBlockedState = !!isBlocked;
   }
 
+  /* === [MOD-142.1 START] Multi-Observer Station Name Lock Helper === */
+  function countDistinctObservers(observersMap, currentObsName) {
+    const names = new Set();
+    if (observersMap && typeof observersMap === 'object') {
+      Object.entries(observersMap).forEach(([k, v]) => {
+        const n = normalizeObs((v && v.name) || decodeURIComponent(k)).toLowerCase();
+        if (n) names.add(n);
+      });
+    }
+    const selfNorm = normalizeObs(currentObsName).toLowerCase();
+    if (selfNorm) names.add(selfNorm);
+    return names.size;
+  }
+
+  function applyStationNameLockUI(isMulti, authoritativeTitle) {
+    window._gpMultiObserverStation = !!isMulti;
+    window._gpStationNameLocked = false;
+    if (isMulti && authoritativeTitle && String(authoritativeTitle).trim()) {
+      window._gpLockedStationTitle = String(authoritativeTitle).trim();
+    } else if (!isMulti) {
+      window._gpLockedStationTitle = '';
+    }
+    const inp = document.getElementById('stationTitleInput');
+    const hint = document.getElementById('gpStationTitleLockHint');
+    if (inp) {
+      inp.readOnly = false;
+      inp.disabled = false;
+      inp.style.opacity = '';
+      inp.style.cursor = '';
+    }
+    if (hint) {
+      hint.style.display = isMulti ? 'block' : 'none';
+    }
+  }
+  window.gpApplyStationNameLockUI = applyStationNameLockUI;
+  /* === [MOD-142.1 END] === */
+
   function evaluateStationData(stationData, obsName) {
     if (!stationData || typeof stationData !== 'object') {
+      applyStationNameLockUI(false, '');
       applyBlockedUI(false);
       return false;
+    }
+    const distinctCount = countDistinctObservers(stationData.observers, obsName);
+    const authTitle = (stationData.meta && stationData.meta.stationTitle && String(stationData.meta.stationTitle).trim())
+      ? String(stationData.meta.stationTitle).trim()
+      : ((typeof state === 'object' && state && state.stationTitle) ? state.stationTitle.trim() : '');
+    applyStationNameLockUI(distinctCount >= 2, authTitle);
+    if (stationData.meta && stationData.meta.deleted) {
+      applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+      stopAdminWatcher();
+      return true;
     }
     const stDisabled = !!(stationData.meta && stationData.meta.disabled);
     const obsRec = findObserverRecord(stationData.observers, obsName);
@@ -28851,7 +29139,19 @@ window._gpAdminBlocked = false;
     return false;
   }
 
+  async function isStationDeleted(paths) {
+    try {
+      const r = await fetch(paths.deletedNode, { cache: 'no-store' });
+      if (r.ok) {
+        const t = await r.text();
+        if (t && t !== 'null') return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function sendPresence(isOnline, useKeepalive) {
+    if (window._gpAdminBlocked) return;
     const cfg = loadCfg();
     const paths = getAdminPaths(cfg);
     if (!paths) return;
@@ -28876,6 +29176,13 @@ window._gpAdminBlocked = false;
     const paths = getAdminPaths(cfg);
     if (!paths || !navigator.onLine) return;
     try {
+      // Check deleted marker first so a deleted station NEVER re-registers!
+      if (await isStationDeleted(paths)) {
+        applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+        stopAdminWatcher();
+        return false;
+      }
+
       const res = await fetch(paths.stationNode, { cache: 'no-store' });
       let stData = null;
       if (res.ok) {
@@ -28883,12 +29190,18 @@ window._gpAdminBlocked = false;
         if (txt && txt !== 'null') stData = JSON.parse(txt);
       }
       const blocked = evaluateStationData(stData, paths.obs);
-      const stTitle = (state && state.stationTitle && state.stationTitle.trim()) ? state.stationTitle.trim() : paths.code;
+      if (stData && stData.meta && stData.meta.deleted) return false;
+
+      const _prevMetaTitle = (stData && stData.meta && stData.meta.stationTitle && String(stData.meta.stationTitle).trim()) ? String(stData.meta.stationTitle).trim() : '';
+      const _obsTotal = countDistinctObservers(stData && stData.observers, paths.obs);
+      const stTitle = (_obsTotal >= 2 && _prevMetaTitle)
+        ? _prevMetaTitle
+        : ((state && state.stationTitle && state.stationTitle.trim()) ? state.stationTitle.trim() : (_prevMetaTitle || paths.code));
+      applyStationNameLockUI(_obsTotal >= 2, stTitle);
       const prevMeta = (stData && stData.meta) || {};
       const prevObs = findObserverRecord(stData && stData.observers, paths.obs) || {};
       const isVisibleNow = (document.visibilityState !== 'hidden') && navigator.onLine;
 
-      // Auto-register station & observer name/station ONLY (preserving any existing disabled flag!)
       await fetch(paths.stationMeta, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -28916,7 +29229,6 @@ window._gpAdminBlocked = false;
 
       return !blocked;
     } catch (e) {
-      // Never block normal sync if adminDirectory rules haven't been published yet
       return true;
     }
   }
@@ -28933,19 +29245,28 @@ window._gpAdminBlocked = false;
     const paths = getAdminPaths(cfg);
     if (!paths || !navigator.onLine) return;
 
+    const checkLive = async () => {
+      const c = loadCfg();
+      const p = getAdminPaths(c);
+      if (!p) { stopAdminWatcher(); return; }
+      if (await isStationDeleted(p)) {
+        applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+        stopAdminWatcher();
+        return;
+      }
+      fetch(p.stationNode, { cache: 'no-store' })
+        .then(r => r.ok ? r.text() : null)
+        .then(txt => {
+          if (!txt || txt === 'null') return;
+          evaluateStationData(JSON.parse(txt), p.obs);
+        }).catch(() => {});
+    };
+
     if (typeof EventSource === 'function') {
       try {
         _adminSse = new EventSource(paths.stationNode);
-        const onUpdate = () => {
-          fetch(paths.stationNode, { cache: 'no-store' })
-            .then(r => r.ok ? r.text() : null)
-            .then(txt => {
-              if (!txt || txt === 'null') return;
-              evaluateStationData(JSON.parse(txt), paths.obs);
-            }).catch(() => {});
-        };
-        _adminSse.addEventListener('put', onUpdate);
-        _adminSse.addEventListener('patch', onUpdate);
+        _adminSse.addEventListener('put', checkLive);
+        _adminSse.addEventListener('patch', checkLive);
         _adminSse.onerror = () => {
           if (_adminSse) { try { _adminSse.close(); } catch (e) {} _adminSse = null; }
         };
@@ -28953,17 +29274,7 @@ window._gpAdminBlocked = false;
     }
 
     _adminPoll = setInterval(() => {
-      if (navigator.onLine && document.visibilityState === 'visible') {
-        const c = loadCfg();
-        const p = getAdminPaths(c);
-        if (!p) { stopAdminWatcher(); return; }
-        fetch(p.stationNode, { cache: 'no-store' })
-          .then(r => r.ok ? r.text() : null)
-          .then(txt => {
-            if (!txt || txt === 'null') return;
-            evaluateStationData(JSON.parse(txt), p.obs);
-          }).catch(() => {});
-      }
+      if (navigator.onLine && document.visibilityState === 'visible') checkLive();
     }, 20000);
 
     _presenceTimer = setInterval(() => {
@@ -28975,7 +29286,7 @@ window._gpAdminBlocked = false;
     }, HEARTBEAT_MS);
   }
 
-  // Live exit / background / resume presence listeners
+  // Live presence exit / resume
   document.addEventListener('visibilitychange', () => {
     const cfg = loadCfg();
     if (!getAdminPaths(cfg)) return;
@@ -28983,26 +29294,18 @@ window._gpAdminBlocked = false;
       sendPresence(false, true);
     } else if (document.visibilityState === 'visible' && navigator.onLine) {
       sendPresence(true, false);
-      if (!_presenceTimer) startAdminWatcher();
+      if (!_presenceTimer && !window._gpAdminBlocked) startAdminWatcher();
     }
   });
-
-  window.addEventListener('pagehide', () => {
-    sendPresence(false, true);
-  });
-
-  window.addEventListener('beforeunload', () => {
-    if (_lastPresenceSent !== false) sendPresence(false, true);
-  });
-
+  window.addEventListener('pagehide', () => { sendPresence(false, true); });
+  window.addEventListener('beforeunload', () => { if (_lastPresenceSent !== false) sendPresence(false, true); });
   window.addEventListener('pageshow', () => {
     const cfg = loadCfg();
-    if (getAdminPaths(cfg) && navigator.onLine && document.visibilityState === 'visible') {
+    if (getAdminPaths(cfg) && navigator.onLine && document.visibilityState === 'visible' && !window._gpAdminBlocked) {
       sendPresence(true, false);
       if (!_presenceTimer) startAdminWatcher();
     }
   });
-
   window.addEventListener('online', () => {
     const cfg = loadCfg();
     if (getAdminPaths(cfg) && document.visibilityState === 'visible') {
@@ -29010,12 +29313,9 @@ window._gpAdminBlocked = false;
       startAdminWatcher();
     }
   });
+  window.addEventListener('offline', () => { stopAdminWatcher(); });
 
-  window.addEventListener('offline', () => {
-    stopAdminWatcher();
-  });
-
-  // Hook local wipe so admin watcher & heartbeat stop cleanly with ZERO network calls
+  // Hook local wipe so admin watcher stops cleanly with ZERO network calls
   const _origWipe = window.gpExecuteLocalSyncDisconnectAndWipe;
   if (typeof _origWipe === 'function') {
     window.gpExecuteLocalSyncDisconnectAndWipe = function () {
@@ -29023,11 +29323,32 @@ window._gpAdminBlocked = false;
       window._gpAdminBlocked = false;
       _lastBlockedState = false;
       _lastPresenceSent = false;
+      applyStationNameLockUI(false, '');
       return _origWipe.apply(this, arguments);
     };
   }
 
+  // Dynamic WhatsApp link request message composer (Requirement 2)
+  function updateDevWaRequestHref() {
+    const waBtn = document.getElementById('gpCloudSyncRequestWaBtn');
+    if (!waBtn) return;
+    const stName = (typeof state === 'object' && state && state.stationTitle) ? state.stationTitle.trim() : '';
+    const obsName = ((document.getElementById('gpCloudSyncObserverInput') || {}).value || '').trim();
+    const lines = ['السلام عليكم، أرغب بالحصول على رابط تفعيل المزامنة السحابية لتطبيق GridPulse.'];
+    if (stName) lines.push('المحطة: ' + stName);
+    if (obsName) lines.push('اسم المراقب: ' + obsName);
+    waBtn.href = 'https://wa.me/mrat9?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
   function bindAdminLink() {
+    updateDevWaRequestHref();
+    const waBtn = document.getElementById('gpCloudSyncRequestWaBtn');
+    if (waBtn) {
+      waBtn.addEventListener('click', updateDevWaRequestHref, true);
+    }
+    const obsInp = document.getElementById('gpCloudSyncObserverInput');
+    if (obsInp) obsInp.addEventListener('input', updateDevWaRequestHref);
+
     const saveBtn = document.getElementById('gpCloudSyncSaveTestBtn');
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
@@ -29040,6 +29361,7 @@ window._gpAdminBlocked = false;
             stopAdminWatcher();
             window._gpAdminBlocked = false;
             _lastBlockedState = false;
+            applyStationNameLockUI(false, '');
           }
         }, 1400);
       });
@@ -29058,8 +29380,390 @@ window._gpAdminBlocked = false;
     setTimeout(bindAdminLink, 120);
   }
 })();
-/* === [MOD-138.2 + MOD-139.1 END] === */
+/* === [MOD-138.2 + MOD-139.1 + MOD-141.3 END] === */
 
+
+/* === [MOD-143.1 + MOD-143.2 + MOD-143.3 + MOD-143.4 START] Unanimous Config Approval, Synced Observer Dropdown, Tiny Home Badge & Forgot PIN WhatsApp === */
+(function initGridPulseConsensusAndObserverUX() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+  const APPLIED_PROP_KEY = 'gp_last_applied_prop_v1';
+  let _propPoll = null;
+  let _activeModalPropId = null;
+  let _seenRejectedId = null;
+  let _latestRequiredObservers = [];
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function sanitizeCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+  function normName(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ');
+  }
+  function getPropEndpoint(cfg) {
+    if (!cfg || !cfg.enabled) return null;
+    const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
+    const code = sanitizeCode(cfg.stationCode);
+    if (!base || code.length < 4) return null;
+    return {
+      base,
+      code,
+      propUrl: `${base}/stations/${encodeURIComponent(code)}/pendingConfigProposal.json`,
+      dirObsUrl: `${base}/adminDirectory/stations/${encodeURIComponent(code)}/observers.json`
+    };
+  }
+
+  // 1) Tiny Observer Name Badge Under Animated Logo on Home Screen (MOD-143.3)
+  function updateHomeObserverTag() {
+    const tag = document.getElementById('gpHomeSyncObsTag');
+    if (!tag) return;
+    const cfg = loadCfg();
+    const obs = normName(cfg.observerName);
+    if (cfg.enabled && obs && !window._gpAdminBlocked) {
+      tag.textContent = obs;
+      tag.style.display = 'inline-block';
+    } else {
+      tag.textContent = '';
+      tag.style.display = 'none';
+    }
+  }
+  window.gpUpdateHomeObserverTag = updateHomeObserverTag;
+
+  // 2) Synced Observer Dropdown Matching state.operators (MOD-143.2)
+  function refreshSyncObserverDropdown() {
+    const sel = document.getElementById('gpCloudSyncObserverSelect');
+    const inp = document.getElementById('gpCloudSyncObserverInput');
+    if (!sel || !inp) return;
+    const ops = (typeof state === 'object' && state && Array.isArray(state.operators))
+      ? state.operators.map(normName).filter(Boolean)
+      : [];
+    const uniqueOps = Array.from(new Set(ops));
+    const curVal = normName(inp.value || loadCfg().observerName || '');
+
+    sel.innerHTML = '';
+    const ph = document.createElement('option');
+    ph.value = '';
+    ph.textContent = uniqueOps.length ? '— اختر اسمك من مراقبي المحطة —' : '— أضف اسم المراقب —';
+    sel.appendChild(ph);
+
+    uniqueOps.forEach(op => {
+      const o = document.createElement('option');
+      o.value = op;
+      o.textContent = op;
+      sel.appendChild(o);
+    });
+
+    const addOpt = document.createElement('option');
+    addOpt.value = '__new__';
+    addOpt.textContent = '+ إضافة مراقب جديد غير مدرج';
+    sel.appendChild(addOpt);
+
+    if (curVal && uniqueOps.some(o => o.toLowerCase() === curVal.toLowerCase())) {
+      const exact = uniqueOps.find(o => o.toLowerCase() === curVal.toLowerCase());
+      sel.value = exact;
+      inp.value = exact;
+      inp.style.display = 'none';
+    } else if (curVal) {
+      sel.value = '__new__';
+      inp.value = curVal;
+      inp.style.display = 'block';
+    } else {
+      sel.value = '';
+      inp.style.display = uniqueOps.length ? 'none' : 'block';
+    }
+  }
+  window.gpRefreshSyncObserverDropdown = refreshSyncObserverDropdown;
+
+  // 3) Forgot PIN WhatsApp Link Composer (MOD-143.4)
+  function updateForgotPinWaHref() {
+    const btn = document.getElementById('gpCloudSyncForgotPinWaBtn');
+    if (!btn) return;
+    const stName = (typeof state === 'object' && state && state.stationTitle) ? state.stationTitle.trim() : '';
+    const stCode = ((document.getElementById('gpCloudSyncCodeInput') || {}).value || loadCfg().stationCode || '').trim();
+    const obsName = ((document.getElementById('gpCloudSyncObserverInput') || {}).value || loadCfg().observerName || '').trim();
+    const lines = ['السلام عليكم، نسيت الرمز السري الخاص بي لتسجيل الدخول في المزامنة السحابية لتطبيق GridPulse، أرجو إعادة تعيينه.'];
+    if (stName) lines.push('المحطة: ' + stName);
+    if (stCode) lines.push('رمز المحطة: ' + stCode);
+    if (obsName) lines.push('اسم المراقب: ' + obsName);
+    btn.href = 'https://wa.me/mrat9?text=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  // 4) Unanimous Config Change Proposal System (MOD-143.1)
+  function applyApprovedPatchToLocalState(patch) {
+    if (!patch || typeof state !== 'object' || !state) return;
+    const loadsById = {};
+    (state.feeders || []).forEach(f => { loadsById[f.id] = f.load || ''; });
+    if (typeof patch.stationTitle === 'string' && patch.stationTitle.trim()) {
+      state.stationTitle = (typeof getCleanStationName === 'function') ? getCleanStationName(patch.stationTitle) : patch.stationTitle.trim();
+    }
+    if (Array.isArray(patch.operators)) state.operators = JSON.parse(JSON.stringify(patch.operators));
+    if (Array.isArray(patch.groups)) state.groups = JSON.parse(JSON.stringify(patch.groups));
+    if (Array.isArray(patch.feedersStruct)) {
+      state.feeders = patch.feedersStruct.map(f => ({
+        ...f,
+        load: Object.prototype.hasOwnProperty.call(loadsById, f.id) ? loadsById[f.id] : ''
+      }));
+    }
+    if (Array.isArray(patch.breakers33kv)) state.breakers33kv = JSON.parse(JSON.stringify(patch.breakers33kv));
+    if (Array.isArray(patch.sectors)) state.sectors = JSON.parse(JSON.stringify(patch.sectors));
+    if (Array.isArray(patch.technicians)) state.technicians = JSON.parse(JSON.stringify(patch.technicians));
+
+    if (typeof saveState === 'function') saveState();
+    if (typeof renderAll === 'function') renderAll();
+    else {
+      const hst = document.getElementById('homeStationName');
+      if (hst) hst.textContent = state.stationTitle;
+      const tvt = document.getElementById('topViewTitle');
+      if (tvt) tvt.textContent = state.stationTitle;
+    }
+    refreshSyncObserverDropdown();
+  }
+
+  window.gpSubmitStationConfigProposal = async function (patch, changedParts) {
+    const cfg = loadCfg();
+    const ep = getPropEndpoint(cfg);
+    if (!ep) return;
+    if (!navigator.onLine) {
+      if (typeof showToast === 'function') showToast('يتطلب اتصالاً بالإنترنت لإرسال طلب التعديل لموافقة بقية المراقبين');
+      return;
+    }
+    const me = normName(cfg.observerName);
+    const meKey = me.toLowerCase();
+    let reqList = [me];
+    try {
+      const r = await fetch(ep.dirObsUrl, { cache: 'no-store' });
+      if (r.ok) {
+        const t = await r.text();
+        if (t && t !== 'null') {
+          const map = JSON.parse(t) || {};
+          const set = new Set();
+          Object.entries(map).forEach(([k, v]) => {
+            const n = normName((v && v.name) || decodeURIComponent(k));
+            if (n) set.add(n);
+          });
+          if (me) set.add(me);
+          reqList = Array.from(set);
+        }
+      }
+    } catch (e) {}
+    _latestRequiredObservers = reqList;
+
+    const proposal = {
+      id: 'prop_' + Date.now(),
+      proposedBy: me,
+      proposedAt: Date.now(),
+      summary: (changedParts || []).join('، ') || 'بيانات المحطة',
+      patch,
+      requiredObservers: reqList,
+      votes: { [encodeURIComponent(meKey)]: 'approve' },
+      status: 'pending'
+    };
+    try {
+      await fetch(ep.propUrl, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(proposal)
+      });
+      if (typeof showToast === 'function') {
+        showToast('تم إرسال طلب التعديل لموافقة جميع مراقبي المحطة — لن يُطبّق إلا بعد موافقة الجميع');
+      }
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('تعذر إرسال طلب التعديل — تحقق من الإنترنت');
+    }
+  };
+
+  function showApprovalModal(prop, ep, myName) {
+    if (_activeModalPropId === prop.id) return;
+    _activeModalPropId = prop.id;
+    const old = document.getElementById('gpConfigApprovalModal');
+    if (old) old.remove();
+
+    const votes = prop.votes || {};
+    const approvedCount = Object.values(votes).filter(v => v === 'approve').length;
+    const totalReq = Array.isArray(prop.requiredObservers) ? prop.requiredObservers.length : 2;
+    const newTitleLine = (prop.patch && prop.patch.stationTitle && prop.patch.stationTitle !== state.stationTitle)
+      ? `<div style="margin-top:6px;padding:6px 8px;border-radius:8px;background:var(--surface2,#f8fafc);font-size:0.78rem;">الاسم المقترح: <strong>${String(prop.patch.stationTitle).replace(/</g,'&lt;')}</strong></div>`
+      : '';
+
+    const ov = document.createElement('div');
+    ov.id = 'gpConfigApprovalModal';
+    ov.style.cssText = 'position:fixed;inset:0;z-index:99998;background:rgba(2,6,23,0.74);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;';
+    ov.innerHTML = `
+      <div style="width:100%;max-width:390px;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:16px;padding:18px;box-shadow:0 18px 42px rgba(0,0,0,0.36);border:1px solid var(--line,#e2e8f0);direction:rtl;text-align:right;">
+        <div style="font-size:0.98rem;font-weight:900;color:#0284c7;margin-bottom:6px;">طلب تعديل بيانات المحطة</div>
+        <div style="font-size:0.83rem;line-height:1.6;margin-bottom:10px;">
+          طلب المراقب <strong>«${String(prop.proposedBy || '').replace(/</g,'&lt;')}»</strong> تعديل: <strong>${String(prop.summary || '').replace(/</g,'&lt;')}</strong>.
+          ${newTitleLine}
+          <div style="font-size:0.74rem;color:var(--muted,#64748b);margin-top:6px;">الموافقات الحالية: ${approvedCount} من ${totalReq}</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" id="gpPropApproveBtn" class="btn btn-primary" style="flex:1;min-height:42px;background:#10b981;">موافق ✓</button>
+          <button type="button" id="gpPropRejectBtn" class="btn btn-bad" style="flex:1;min-height:42px;">رفض ✕</button>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+
+    const myVoteKey = encodeURIComponent(normName(myName).toLowerCase());
+
+    ov.querySelector('#gpPropApproveBtn').addEventListener('click', async () => {
+      try {
+        const freshRes = await fetch(ep.propUrl, { cache: 'no-store' });
+        const fresh = (freshRes.ok ? JSON.parse(await freshRes.text() || 'null') : prop) || prop;
+        if (fresh.status !== 'pending') { ov.remove(); return; }
+        fresh.votes = fresh.votes || {};
+        fresh.votes[myVoteKey] = 'approve';
+
+        const reqs = Array.isArray(fresh.requiredObservers) ? fresh.requiredObservers : [];
+        const allApproved = reqs.length > 0 && reqs.every(rName => {
+          const rk = encodeURIComponent(normName(rName).toLowerCase());
+          return fresh.votes[rk] === 'approve';
+        });
+
+        if (allApproved) {
+          fresh.status = 'approved';
+          fresh.approvedAt = Date.now();
+        }
+        await fetch(ep.propUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(fresh)
+        });
+        ov.remove();
+        if (allApproved) {
+          localStorage.setItem(APPLIED_PROP_KEY, fresh.id);
+          applyApprovedPatchToLocalState(fresh.patch);
+          if (typeof showToast === 'function') showToast('تمت موافقة جميع المراقبين وتطبيق تعديلات المحطة ✓');
+        } else {
+          if (typeof showToast === 'function') showToast('تم تسجيل موافقتك — بانتظار بقية المراقبين');
+        }
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('تعذر إرسال الموافقة — تحقق من الإنترنت');
+      }
+    });
+
+    ov.querySelector('#gpPropRejectBtn').addEventListener('click', async () => {
+      try {
+        prop.status = 'rejected';
+        prop.rejectedBy = myName;
+        prop.rejectedAt = Date.now();
+        await fetch(ep.propUrl, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(prop)
+        });
+        ov.remove();
+        if (typeof showToast === 'function') showToast('تم رفض طلب تعديل بيانات المحطة');
+      } catch (e) {
+        if (typeof showToast === 'function') showToast('تعذر إرسال الرفض — تحقق من الإنترنت');
+      }
+    });
+  }
+
+  async function pollProposals() {
+    const cfg = loadCfg();
+    const ep = getPropEndpoint(cfg);
+    if (!ep || !navigator.onLine || window._gpAdminBlocked) return;
+    const myName = normName(cfg.observerName);
+    if (!myName) return;
+    const myVoteKey = encodeURIComponent(myName.toLowerCase());
+    try {
+      const r = await fetch(ep.propUrl, { cache: 'no-store' });
+      if (!r.ok) return;
+      const t = await r.text();
+      if (!t || t === 'null') return;
+      const prop = JSON.parse(t);
+      if (!prop || !prop.id) return;
+
+      if (prop.status === 'pending') {
+        const myVote = prop.votes && prop.votes[myVoteKey];
+        if (!myVote) {
+          showApprovalModal(prop, ep, myName);
+        }
+      } else if (prop.status === 'approved') {
+        const lastApplied = localStorage.getItem(APPLIED_PROP_KEY) || '';
+        if (lastApplied !== prop.id) {
+          localStorage.setItem(APPLIED_PROP_KEY, prop.id);
+          applyApprovedPatchToLocalState(prop.patch);
+          if (typeof showToast === 'function') showToast('تم تطبيق تعديلات المحطة بعد موافقة جميع المراقبين ✓');
+        }
+      } else if (prop.status === 'rejected') {
+        if (_seenRejectedId !== prop.id && normName(prop.proposedBy).toLowerCase() === myName.toLowerCase()) {
+          _seenRejectedId = prop.id;
+          if (typeof showToast === 'function') {
+            showToast(`تم رفض طلب تعديل بيانات المحطة من قِبل «${prop.rejectedBy || 'أحد المراقبين'}»`);
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  function bindAll() {
+    refreshSyncObserverDropdown();
+    updateHomeObserverTag();
+    updateForgotPinWaHref();
+
+    const sel = document.getElementById('gpCloudSyncObserverSelect');
+    const inp = document.getElementById('gpCloudSyncObserverInput');
+    if (sel && inp) {
+      sel.addEventListener('change', () => {
+        if (sel.value === '__new__') {
+          inp.value = '';
+          inp.style.display = 'block';
+          inp.focus();
+        } else {
+          inp.value = sel.value;
+          inp.style.display = 'none';
+        }
+        updateForgotPinWaHref();
+      });
+    }
+
+    const forgotBtn = document.getElementById('gpCloudSyncForgotPinWaBtn');
+    if (forgotBtn) forgotBtn.addEventListener('click', updateForgotPinWaHref, true);
+
+    const codeInp = document.getElementById('gpCloudSyncCodeInput');
+    if (codeInp) codeInp.addEventListener('input', updateForgotPinWaHref);
+    if (inp) inp.addEventListener('input', updateForgotPinWaHref);
+
+    const saveBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        setTimeout(() => { updateHomeObserverTag(); refreshSyncObserverDropdown(); }, 1500);
+      });
+    }
+
+    const _origWipe = window.gpExecuteLocalSyncDisconnectAndWipe;
+    if (typeof _origWipe === 'function') {
+      window.gpExecuteLocalSyncDisconnectAndWipe = function () {
+        const res = _origWipe.apply(this, arguments);
+        updateHomeObserverTag();
+        refreshSyncObserverDropdown();
+        return res;
+      };
+    }
+
+    if (_propPoll) clearInterval(_propPoll);
+    _propPoll = setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        pollProposals();
+        updateHomeObserverTag();
+      }
+    }, 10000);
+    setTimeout(pollProposals, 2500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindAll);
+  } else {
+    setTimeout(bindAll, 150);
+  }
+})();
+/* === [MOD-143.1 + MOD-143.2 + MOD-143.3 + MOD-143.4 END] === */
 
 /* === [iPhone PWA Service Worker Registration] === */
 if ('serviceWorker' in navigator) {
