@@ -8139,7 +8139,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v15.5</span>
+  <span id="gpFooterAppVersion">© GridPulse v15.7</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8939,10 +8939,17 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           </div>
         </div>
         <!-- [MOD-141.1 END] -->
+        <!-- [MOD-157.2 START] 1-to-1 Station Name & Code Binding (No Duplicate Names or Mismatched Codes) -->
         <div class="field" style="margin-bottom:10px;">
+          <label for="gpCloudSyncStationNameInput">اسم المحطة</label>
+          <input type="text" id="gpCloudSyncStationNameInput" class="input" style="text-align:center;font-weight:800;" placeholder="اكتب اسم المحطة أو أدخل رمزها لجلب الاسم تلقائياً">
+          <div id="gpCloudSyncStationHint" style="display:none;margin-top:5px;padding:6px 9px;border-radius:9px;font-size:0.73rem;font-weight:800;line-height:1.45;"></div>
+        </div>
+        <div class="field" id="gpCloudSyncCodeField" style="margin-bottom:10px;">
           <label for="gpCloudSyncCodeInput">رمز المحطة المشترك (4 أحرف أو أرقام على الأقل)</label>
           <input type="text" id="gpCloudSyncCodeInput" class="input" dir="ltr" style="text-align:center;font-weight:800;letter-spacing:0.6px;" placeholder="مثال: SAMAWA-3311">
         </div>
+        <!-- [MOD-157.2 END] -->
         <!-- [MOD-143.2 START] Synced Observer Dropdown Matching App Operators + New Observer Option -->
         <div class="field" style="margin-bottom:12px;">
           <label for="gpCloudSyncObserverSelect">اسم المراقب على هذا الجهاز</label>
@@ -9191,36 +9198,18 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 
     <!-- Pane 2: بيانات المحطة والمراقبين -->
     <div id="spane-station" class="settings-pane">
-      <!-- [MOD-104.2 START] Merged Station Identity & Logo Collapsible Card -->
+      <!-- [MOD-157.1 START] Station Identity Card (Station Name Permanently Locked; Station Logo Removed) -->
       <div class="card" id="stationIdentityAndLogoCard">
-        <div class="card-head"><h2 class="card-title"><span>هوية وشعار المحطة</span></h2></div>
-        <div class="field" style="margin-bottom:12px;">
-          <label for="stationTitleInput">اسم المحطة (يظهر في الشاشة الرئيسية والتقارير)</label>
-          <input type="text" id="stationTitleInput" class="input" placeholder="مثال: محطة الكفاءات الثانوية">
-          <!-- [MOD-142.1 START] Multi-Observer Station Title Lock Notice -->
-          <div id="gpStationTitleLockHint" style="display:none;margin-top:5px;padding:6px 9px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:#b45309;font-size:0.73rem;font-weight:800;line-height:1.45;">
-            👥 المحطة مشتركة بين أكثر من مراقب — أي تعديل على اسم المحطة أو المغذيات أو المراقبين يتطلب موافقة جميع المراقبين قبل تطبيقه.
-          </div>
-          <!-- [MOD-142.1 END] -->
-        </div>
-        <div style="border-top:1px solid var(--line);padding-top:12px;">
-          <div style="font-size:0.83rem;font-weight:800;margin-bottom:4px;">شعار المحطة (الشريط العلوي)</div>
-          <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;line-height:1.55;">
-            يستبدل الشعار الصغير في الشريط العلوي فقط (ويبقى شعار التطبيق الكبير المتحرك في الشاشة الرئيسية ثابتاً). يدعم الصور المفرّغة (PNG شفافة).
-          </p>
-          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-            <div style="width:56px;height:56px;border-radius:14px;border:1.5px dashed var(--line);background:var(--surface2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
-              <img id="stationLogoPreviewImg" alt="شعار المحطة" style="width:46px;height:46px;object-fit:contain;background:transparent;">
-            </div>
-            <div style="display:flex;gap:8px;flex:1;flex-wrap:wrap;">
-              <input type="file" id="stationLogoFileInput" accept="image/png,image/webp,image/jpeg,image/*" style="display:none;">
-              <button type="button" class="btn btn-primary btn-sm" id="uploadStationLogoBtn" style="flex:1;min-height:40px;">اختيار شعار المحطة</button>
-              <button type="button" class="btn btn-bad btn-sm" id="deleteStationLogoBtn" style="min-height:40px;">حذف الشعار</button>
-            </div>
+        <div class="card-head"><h2 class="card-title"><span>هوية المحطة</span></h2></div>
+        <div class="field" style="margin-bottom:4px;">
+          <label for="stationTitleInput">اسم المحطة (ثابت — للعرض فقط)</label>
+          <input type="text" id="stationTitleInput" class="input" readonly disabled style="opacity:0.78;cursor:not-allowed;font-weight:800;" placeholder="يُحدَّد عند ربط المحطة أو من أداة التفعيل">
+          <div id="gpStationTitleLockHint" style="display:block;margin-top:6px;padding:7px 10px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);color:#b45309;font-size:0.74rem;font-weight:800;line-height:1.5;">
+            🔒 لا يمكن تغيير اسم المحطة من داخل التطبيق (حتى من قِبل المشرف) لضمان عدم تضارب أسماء المحطات.
           </div>
         </div>
       </div>
-      <!-- [MOD-104.2 END] -->
+      <!-- [MOD-157.1 END] -->
       <div class="card">
         <div class="card-head">
           <h2 class="card-title"><span>مراقبو المحطة</span></h2>
@@ -9597,7 +9586,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.5</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.7</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9765,7 +9754,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.5</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.7</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10876,7 +10865,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v15.5';
+const APP_VERSION = 'GridPulse v15.7';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -13197,7 +13186,14 @@ function handleRestoreFile(file) {
     _syncActiveBk = !!(_scBk && JSON.parse(_scBk).enabled);
   } catch (e) {}
   const _isSupBk = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
-  if (_syncActiveBk && window._gpMultiObserverStation && !_isSupBk) {
+  let _persistedMultiBk = false;
+  let _persistedSupBk = '';
+  try {
+    _persistedMultiBk = localStorage.getItem('gp_multi_obs_station_v1') === '1';
+    _persistedSupBk = String(window._gpStationSupervisor || localStorage.getItem('gp_station_supervisor_v1') || '').trim();
+  } catch (e) {}
+  const _isSharedBk = !!(window._gpMultiObserverStation || _persistedMultiBk || ((state && Array.isArray(state.operators) ? state.operators.filter(Boolean).length : 0) >= 2) || !!_persistedSupBk);
+  if (_syncActiveBk && _isSharedBk && !_isSupBk) {
     showToast('استعادة نسخة احتياطية كاملة في محطة متعددة المراقبين متاحة لمشرف المحطة فقط');
     return;
   }
@@ -14817,7 +14813,10 @@ function commitSettingsDraft() {
   if (!settingsDraft) return;
   const currentLoadsById = {}; state.feeders.forEach(f => { currentLoadsById[f.id] = f.load || ''; });
   /* [MOD-143.1 START] Unanimous Multi-Observer Approval Guard for Substation Data Changes */
-  const _proposedTitle = getCleanStationName(settingsDraft.stationTitle);
+  /* [MOD-157.1] Station name & logo cannot be modified from Settings (even by Supervisor) */
+  const _proposedTitle = getCleanStationName(state.stationTitle);
+  settingsDraft.stationTitle = state.stationTitle;
+  settingsDraft.stationLogo = '';
   const _proposedOps = JSON.parse(JSON.stringify(settingsDraft.operators || []));
   const _proposedGroups = JSON.parse(JSON.stringify(settingsDraft.groups || []));
   const _proposedFeedersStruct = (settingsDraft.feeders || []).map(f => {
@@ -14830,7 +14829,7 @@ function commitSettingsDraft() {
   const _proposedSectors = JSON.parse(JSON.stringify(settingsDraft.sectors || []));
   const _proposedTechs = JSON.parse(JSON.stringify(settingsDraft.technicians || []));
   const _proposedEmergencyDepts = JSON.parse(JSON.stringify(settingsDraft.emergencyDepts || []));
-  const _proposedLogo = settingsDraft.stationLogo || '';
+  const _proposedLogo = '';
 
   /* [MOD-152.1] Strict Observer Deletion Guard: ONLY Station Supervisor (or Activation Tool) can delete observers when sync is active */
   const _isStationSupervisor = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
@@ -14858,7 +14857,7 @@ function commitSettingsDraft() {
   }
 
   const _changedParts = [];
-  if (_proposedTitle !== getCleanStationName(state.stationTitle)) _changedParts.push('اسم المحطة');
+  /* [MOD-157.1] Station title cannot be changed inside app */
   if (JSON.stringify(_proposedFeedersStruct) !== JSON.stringify(_currentFeedersStruct)) _changedParts.push('المغذيات');
   if (JSON.stringify(_proposedOps) !== JSON.stringify(state.operators || [])) _changedParts.push('أسماء المراقبين');
   if (JSON.stringify(_proposedGroups) !== JSON.stringify(state.groups || [])) _changedParts.push('المجاميع');
@@ -14866,12 +14865,21 @@ function commitSettingsDraft() {
   if (JSON.stringify(_proposedSectors) !== JSON.stringify(state.sectors || [])) _changedParts.push('القطاعات');
   if (JSON.stringify(_proposedTechs) !== JSON.stringify(state.technicians || [])) _changedParts.push('الكوادر الفنية');
   if (JSON.stringify(_proposedEmergencyDepts) !== JSON.stringify(state.emergencyDepts || [])) _changedParts.push('أرقام الطوارئ');
-  if (_proposedLogo !== (state.stationLogo || '')) _changedParts.push('شعار المحطة');
+  /* [MOD-157.1] Station logo customization removed */
 
-  /* [MOD-146.1 START] Station Supervisor Direct-Apply Bypass (Assigned from Activation Tool) */
-  const _needsConsensus = !!(window._gpMultiObserverStation && !_isStationSupervisor && _changedParts.length > 0 && typeof window.gpSubmitStationConfigProposal === 'function');
+  /* [MOD-146.1 + MOD-156.1 START] Strict Shared-Station Consensus Gate & Station Supervisor Direct-Apply Bypass */
+  let _persistedMultiNow = false;
+  let _persistedSupNow = '';
+  try {
+    _persistedMultiNow = localStorage.getItem('gp_multi_obs_station_v1') === '1';
+    _persistedSupNow = String(window._gpStationSupervisor || localStorage.getItem('gp_station_supervisor_v1') || '').trim();
+  } catch (e) {}
+  const _localOpsCountNow = (state.operators || []).map(s => String(s || '').trim()).filter(Boolean).length;
+  const _isSharedStationNow = !!(_syncActiveNow && (window._gpMultiObserverStation || _persistedMultiNow || _localOpsCountNow >= 2 || !!_persistedSupNow));
+  if (_isSharedStationNow) window._gpMultiObserverStation = true;
+  const _needsConsensus = !!(_isSharedStationNow && !_isStationSupervisor && _changedParts.length > 0 && typeof window.gpSubmitStationConfigProposal === 'function');
   if (_isStationSupervisor && _changedParts.length > 0 && typeof window.gpOnSupervisorDirectApply === 'function') {
-    setTimeout(() => window.gpOnSupervisorDirectApply(_proposedTitle), 150);
+    setTimeout(() => window.gpOnSupervisorDirectApply(''), 150);
   }
   /* [MOD-146.1 END] */
   if (_needsConsensus) {
@@ -18847,17 +18855,10 @@ function exportCutRestoreA4Pdf() {
 
 /* === [MOD-24.1] Custom Transparent Station Logo (Topbar ONLY; Home Hero stays GridPulse) === */
 function gpApplyHeaderLogo() {
+  /* [MOD-157.1] Always keep app logo only; custom station logos are disabled */
+  if (typeof state === 'object' && state && state.stationLogo) state.stationLogo = '';
   const hdr = document.getElementById('headerLogoImg');
-  if (hdr) {
-    hdr.src = (state && state.stationLogo) ? state.stationLogo : EMBEDDED_GRIDPULSE_LOGO;
-  }
-  const prev = document.getElementById('stationLogoPreviewImg');
-  const delBtn = document.getElementById('deleteStationLogoBtn');
-  const activeLogo = (typeof settingsDraft !== 'undefined' && settingsDraft && typeof settingsDraft.stationLogo === 'string')
-    ? settingsDraft.stationLogo
-    : (state && state.stationLogo ? state.stationLogo : '');
-  if (prev) prev.src = activeLogo || EMBEDDED_GRIDPULSE_LOGO;
-  if (delBtn) delBtn.style.display = activeLogo ? '' : 'none';
+  if (hdr) hdr.src = EMBEDDED_GRIDPULSE_LOGO;
 }
 
 function gpProcessTransparentLogoFile(file, onDone) {
@@ -28465,7 +28466,19 @@ window._gpAdminBlocked = false;
             }
           } catch (e) {}
 
-          // Check if observer name already exists in ANOTHER station (or align casing if same station)
+          // [MOD-157.2] Strict 1-to-1 Station Name & Code Enforcement + Cross-Station Duplicate Observer Guard
+          const _normStTitle = (s) => String(s || '')
+            .trim()
+            .replace(/\s+/g, ' ')
+            .replace(/[أإآ]/g, 'ا')
+            .replace(/ة/g, 'ه')
+            .replace(/ى/g, 'ي')
+            .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+            .toLowerCase();
+          const stNameInpEl = document.getElementById('gpCloudSyncStationNameInput');
+          let enteredStName = ((stNameInpEl && stNameInpEl.value) || (typeof state === 'object' && state && state.stationTitle) || '').trim();
+          let matchedExistingByCode = null;
+          let matchedExistingByName = null;
           try {
             const dirRes = await fetch(`${normUrl}/adminDirectory/stations.json`, { cache: 'no-store' });
             if (dirRes.ok) {
@@ -28480,6 +28493,7 @@ window._gpAdminBlocked = false;
                   const stCodeHere = sanitizeStationCode(meta.stationCode || decodeURIComponent(stKey));
                   const stTitleHere = (meta.stationTitle || stCodeHere).trim();
                   if (stCodeHere.toUpperCase() === targetCode.toUpperCase()) {
+                    matchedExistingByCode = { code: stCodeHere, title: stTitleHere };
                     // Same station: align exact canonical casing so 2 devices share 1 node
                     if (stCodeHere !== targetCode) {
                       targetCode = stCodeHere;
@@ -28487,6 +28501,9 @@ window._gpAdminBlocked = false;
                       if (codeInpEl) codeInpEl.value = targetCode;
                     }
                     continue;
+                  }
+                  if (enteredStName && _normStTitle(stTitleHere) === _normStTitle(enteredStName)) {
+                    matchedExistingByName = { code: stCodeHere, title: stTitleHere };
                   }
                   const obsMap = stObj.observers || {};
                   for (const [ok, ov] of Object.entries(obsMap)) {
@@ -28497,6 +28514,52 @@ window._gpAdminBlocked = false;
                     }
                   }
                   if (conflictStation) break;
+                }
+
+                /* [MOD-157.2] Enforce 1-to-1 Station Name <-> Station Code invariant */
+                if (matchedExistingByCode) {
+                  // Code already exists: ALWAYS adopt its authoritative station name (cannot use existing code with a different name!)
+                  if (enteredStName && _normStTitle(enteredStName) !== _normStTitle(matchedExistingByCode.title)) {
+                    if (stNameInpEl) { stNameInpEl.value = matchedExistingByCode.title; stNameInpEl.readOnly = true; }
+                    if (typeof showToast === 'function') showToast(`هذا الرمز تابع لمحطة «${matchedExistingByCode.title}» — تم تثبيت الاسم المعتمد تلقائياً`);
+                  } else if (stNameInpEl) {
+                    stNameInpEl.value = matchedExistingByCode.title;
+                    stNameInpEl.readOnly = true;
+                  }
+                  enteredStName = matchedExistingByCode.title;
+                  if (typeof state === 'object' && state) {
+                    state.stationTitle = matchedExistingByCode.title;
+                    if (typeof saveState === 'function') saveState();
+                    if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader();
+                  }
+                } else if (matchedExistingByName) {
+                  // Station name already exists under a DIFFERENT code -> BLOCK!
+                  if (badge) badge.textContent = 'تعارض اسم المحطة';
+                  const hintEl = document.getElementById('gpCloudSyncStationHint');
+                  if (hintEl) {
+                    hintEl.style.display = 'block';
+                    hintEl.style.background = 'rgba(239,68,68,0.12)';
+                    hintEl.style.border = '1px solid rgba(239,68,68,0.34)';
+                    hintEl.style.color = '#b91c1c';
+                    hintEl.textContent = `⚠️ محطة «${matchedExistingByName.title}» مسجلة مسبقاً برمز مختلف — أدخل رمز المحطة الصحيح للانضمام، ولا يمكن إنشاء محطة ثانية بنفس الاسم.`;
+                  }
+                  const codeInpEl = document.getElementById('gpCloudSyncCodeInput');
+                  if (codeInpEl) { codeInpEl.focus(); codeInpEl.select(); }
+                  if (typeof showToast === 'function') showToast(`محطة «${matchedExistingByName.title}» موجودة مسبقاً — أدخل رمز المحطة الصحيح للاستمرار`);
+                  return;
+                } else {
+                  // Brand-new station: require a station name and store it cleanly
+                  if (!enteredStName) {
+                    if (badge) badge.textContent = 'أدخل اسم المحطة';
+                    if (stNameInpEl) stNameInpEl.focus();
+                    if (typeof showToast === 'function') showToast('يرجى كتابة اسم المحطة الجديدة أولاً');
+                    return;
+                  }
+                  if (typeof state === 'object' && state) {
+                    state.stationTitle = enteredStName;
+                    if (typeof saveState === 'function') saveState();
+                    if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader();
+                  }
                 }
 
                 if (conflictStation) {
@@ -28909,8 +28972,14 @@ window._gpAdminBlocked = false;
     return names.size;
   }
 
+  try {
+    if (typeof window._gpMultiObserverStation === 'undefined' && localStorage.getItem('gp_multi_obs_station_v1') === '1') {
+      window._gpMultiObserverStation = true;
+    }
+  } catch (e) {}
   function applyStationNameLockUI(isMulti, authoritativeTitle) {
     window._gpMultiObserverStation = !!isMulti;
+    try { localStorage.setItem('gp_multi_obs_station_v1', isMulti ? '1' : '0'); } catch (e) {}
     window._gpStationNameLocked = false;
     if (isMulti && authoritativeTitle && String(authoritativeTitle).trim()) {
       window._gpLockedStationTitle = String(authoritativeTitle).trim();
@@ -28919,14 +28988,15 @@ window._gpAdminBlocked = false;
     }
     const inp = document.getElementById('stationTitleInput');
     const hint = document.getElementById('gpStationTitleLockHint');
+    /* [MOD-157.1] Station title input stays permanently locked in Settings */
     if (inp) {
-      inp.readOnly = false;
-      inp.disabled = false;
-      inp.style.opacity = '';
-      inp.style.cursor = '';
+      inp.readOnly = true;
+      inp.disabled = true;
+      inp.style.opacity = '0.78';
+      inp.style.cursor = 'not-allowed';
     }
     if (hint) {
-      hint.style.display = isMulti ? 'block' : 'none';
+      hint.style.display = 'block';
     }
   }
   window.gpApplyStationNameLockUI = applyStationNameLockUI;
@@ -28953,7 +29023,11 @@ window._gpAdminBlocked = false;
     window._gpAdminBlocked = true;
     window._gpObserverRevoked = true;
     window._gpStationSupervisor = '';
-    try { localStorage.removeItem('gp_station_supervisor_v1'); } catch (e) {}
+    window._gpMultiObserverStation = false;
+    try {
+      localStorage.removeItem('gp_station_supervisor_v1');
+      localStorage.removeItem('gp_multi_obs_station_v1');
+    } catch (e) {}
     stopAdminWatcher();
     applyBlockedUI(true, reasonMsg || 'تم حذف حسابك من هذه المحطة من قبل الإدارة');
     if (typeof window.gpExecuteLocalSyncDisconnectAndWipe === 'function') {
@@ -29486,12 +29560,8 @@ window._gpAdminBlocked = false;
     if (!patch || typeof state !== 'object' || !state) return;
     const loadsById = {};
     (state.feeders || []).forEach(f => { loadsById[f.id] = f.load || ''; });
+    /* [MOD-157.1] Station title cannot be changed via in-app proposals */
     let titleChanged = false;
-    if (typeof patch.stationTitle === 'string' && patch.stationTitle.trim()) {
-      const cleanT = (typeof getCleanStationName === 'function') ? getCleanStationName(patch.stationTitle) : patch.stationTitle.trim();
-      if (cleanT !== state.stationTitle) titleChanged = true;
-      state.stationTitle = cleanT;
-    }
     if (Array.isArray(patch.operators)) state.operators = JSON.parse(JSON.stringify(patch.operators));
     if (Array.isArray(patch.groups)) state.groups = JSON.parse(JSON.stringify(patch.groups));
     if (Array.isArray(patch.feedersStruct)) {
@@ -29506,10 +29576,9 @@ window._gpAdminBlocked = false;
     if (Array.isArray(patch.emergencyDepts)) state.emergencyDepts = JSON.parse(JSON.stringify(patch.emergencyDepts));
     if (Array.isArray(patch.deletedEmergencyPresetIds)) state.deletedEmergencyPresetIds = JSON.parse(JSON.stringify(patch.deletedEmergencyPresetIds));
     if (Array.isArray(patch.deletedEmergencyDeptIds)) state.deletedEmergencyDeptIds = JSON.parse(JSON.stringify(patch.deletedEmergencyDeptIds));
-    if (typeof patch.stationLogo === 'string') {
-      state.stationLogo = patch.stationLogo;
-      if (typeof gpApplyHeaderLogo === 'function') gpApplyHeaderLogo();
-    }
+    /* [MOD-157.1] Station logo customization removed */
+    if (state) state.stationLogo = '';
+    if (typeof gpApplyHeaderLogo === 'function') gpApplyHeaderLogo();
 
     /* [MOD-147.3 + MOD-147.4] Suppress redundant peer cloud push; only final approver pushes & syncs stationTitle to Admin Tool */
     const prevSup = window._gpSuppressCloudPush;
@@ -30043,10 +30112,61 @@ window._gpAdminBlocked = false;
 
       const merged = Array.from(new Set([...stateOps, ...dirObsNames]));
       const stationExists = !!(stMeta || stateOps.length > 0);
-      window._gpFetchedStationValid = stationExists;
+      /* [MOD-157.2] Case-insensitive fallback scan of adminDirectory/stations.json so existing stations are ALWAYS detected by code */
+      if (!stMeta) {
+        try {
+          const allR = await fetch(`${base}/adminDirectory/stations.json`, { cache: 'no-store' });
+          if (allR.ok) {
+            const allT = await allR.text();
+            if (allT && allT !== 'null') {
+              const allMap = JSON.parse(allT) || {};
+              for (const [k, v] of Object.entries(allMap)) {
+                if (!v || typeof v !== 'object') continue;
+                const m = v.meta || {};
+                if (m.deleted || m.migratedTo) continue;
+                const c = sanitizeCode(m.stationCode || decodeURIComponent(k));
+                if (c.toUpperCase() === code.toUpperCase()) {
+                  stMeta = m;
+                  delObsMap = (v.deletedObservers && typeof v.deletedObservers === 'object') ? v.deletedObservers : {};
+                  Object.entries(v.observers || {}).forEach(([ok, ov]) => {
+                    const n = normName((ov && ov.name) || decodeURIComponent(ok));
+                    if (n) dirObsNames.push(n);
+                  });
+                  break;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      const mergedFinal = Array.from(new Set([...stateOps, ...dirObsNames]));
+      const stationExistsFinal = !!(stMeta || stateOps.length > 0);
+      window._gpFetchedStationValid = stationExistsFinal;
       window._gpFetchedStationCode = (stMeta && stMeta.stationCode) ? stMeta.stationCode : code;
       window._gpFetchedStationTitle = (stMeta && stMeta.stationTitle) ? stMeta.stationTitle : ((typeof state === 'object' && state && state.stationTitle) || code);
-      window._gpFetchedStationOperators = merged;
+      window._gpFetchedStationOperators = mergedFinal;
+
+      /* [MOD-157.2] Auto-fill & lock Station Name input when existing station code is found */
+      const stNameEl = document.getElementById('gpCloudSyncStationNameInput');
+      const stHintEl = document.getElementById('gpCloudSyncStationHint');
+      if (stNameEl) {
+        if (stMeta && stMeta.stationTitle && String(stMeta.stationTitle).trim()) {
+          stNameEl.value = String(stMeta.stationTitle).trim();
+          stNameEl.readOnly = true;
+          stNameEl.style.opacity = '0.84';
+          if (stHintEl) {
+            stHintEl.style.display = 'block';
+            stHintEl.style.background = 'rgba(16,185,129,0.12)';
+            stHintEl.style.border = '1px solid rgba(16,185,129,0.34)';
+            stHintEl.style.color = '#047857';
+            stHintEl.textContent = `✓ تم العثور على محطة «${String(stMeta.stationTitle).trim()}» وإدراج اسمها تلقائياً — اختر أو أضف اسمك ورمزك السري للانضمام.`;
+          }
+        } else {
+          stNameEl.readOnly = false;
+          stNameEl.style.opacity = '';
+          if (stHintEl && !stNameEl.value.trim()) stHintEl.style.display = 'none';
+        }
+      }
 
       // [MOD-147.2] ALWAYS merge cloud operators + adminDirectory observers + local state.operators (deduplicated)
       const localOps = (typeof state === 'object' && state && Array.isArray(state.operators))
@@ -30054,7 +30174,7 @@ window._gpAdminBlocked = false;
         : [];
       const _seenOps = new Set();
       const listToShow = [];
-      [...merged, ...localOps].forEach(op => {
+      [...mergedFinal, ...localOps].forEach(op => {
         const k = normName(op).toLowerCase();
         if (k && !_seenOps.has(k) && !isDelName(op)) { _seenOps.add(k); listToShow.push(normName(op)); }
       });
@@ -30101,15 +30221,27 @@ window._gpAdminBlocked = false;
   }
   window.gpFetchStationObserversLive = fetchStationObserversLive;
 
-  // Point 3: Push stationTitle to adminDirectory ONLY after live authorization & role verification [MOD-150.5]
+  // Point 3: Push stationTitle to adminDirectory ONLY after live authorization & role verification [MOD-150.5 + MOD-156.2]
   async function syncStationTitleToAdminDirectory(newTitle, isAuthorizedOverride) {
     const cfg = loadCfg();
     if (!cfg || !cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked || !navigator.onLine) return;
-    const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
-    if (window._gpMultiObserverStation && !isSupNow && !isAuthorizedOverride) return;
+    const isSupBefore = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    if (window._gpMultiObserverStation && !isSupBefore && !isAuthorizedOverride) return;
+    let liveStData = null;
     if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
       const auth = await window.gpVerifyLiveObserverAuthorized();
       if (!auth || !auth.ok) return;
+      liveStData = auth.stationData || null;
+    }
+    /* [MOD-156.2] Re-check role & multi-observer status AFTER live fetch so unauthorized observers NEVER patch Activation Tool */
+    const isSupAfter = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    const liveObsCount = (liveStData && liveStData.observers && typeof liveStData.observers === 'object')
+      ? Object.keys(liveStData.observers).length : 0;
+    const liveSupAssigned = !!(liveStData && liveStData.meta && String(liveStData.meta.supervisor || '').trim());
+    const localOpsCount = (typeof state === 'object' && state && Array.isArray(state.operators))
+      ? state.operators.map(s => String(s || '').trim()).filter(Boolean).length : 0;
+    if ((window._gpMultiObserverStation || liveObsCount >= 2 || localOpsCount >= 2 || liveSupAssigned) && !isSupAfter && !isAuthorizedOverride) {
+      return;
     }
     const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
     const code = sanitizeCode(cfg.stationCode);
@@ -30125,12 +30257,12 @@ window._gpAdminBlocked = false;
   }
   window.gpSyncStationTitleToAdminDirectory = syncStationTitleToAdminDirectory;
 
-  /* [MOD-151.2] Sync newly added observers from Settings (or approved proposal) directly into Admin Tool directory */
+  /* [MOD-151.2 + MOD-156.2] Sync newly added observers from Settings (or approved proposal) directly into Admin Tool directory */
   async function syncAddedOperatorsToAdminDirectory(addedOps, isAuthorizedOverride) {
     const cfg = loadCfg();
     if (!cfg || !cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked || !navigator.onLine) return;
-    const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
-    if (window._gpMultiObserverStation && !isSupNow && !isAuthorizedOverride) return;
+    const isSupBefore = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    if (window._gpMultiObserverStation && !isSupBefore && !isAuthorizedOverride) return;
     const list = (Array.isArray(addedOps) ? addedOps : []).map(normName).filter(Boolean);
     if (!list.length) return;
     let stData = null;
@@ -30138,6 +30270,13 @@ window._gpAdminBlocked = false;
       const auth = await window.gpVerifyLiveObserverAuthorized();
       if (!auth || !auth.ok) return;
       stData = auth.stationData || null;
+    }
+    const isSupAfter = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    const liveObsCount = (stData && stData.observers && typeof stData.observers === 'object')
+      ? Object.keys(stData.observers).length : 0;
+    const liveSupAssigned = !!(stData && stData.meta && String(stData.meta.supervisor || '').trim());
+    if ((window._gpMultiObserverStation || liveObsCount >= 2 || liveSupAssigned) && !isSupAfter && !isAuthorizedOverride) {
+      return;
     }
     const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
     const code = sanitizeCode(cfg.stationCode);
@@ -30792,13 +30931,18 @@ window._gpAdminBlocked = false;
       const addedOps = nextOps.filter(op => !prevOpsSet.has(op.toLowerCase()) && !renamedNewLow.has(op.toLowerCase()));
       const removedOps = prevOpsArr.filter(op => !nextOpsSet.has(op.toLowerCase()) && !renamedOldLow.has(op.toLowerCase()));
       const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
-      if (nextTitle && nextTitle !== prevTitle && (!window._gpMultiObserverStation || isSupNow)) {
-        syncStationTitleToAdminDirectory(nextTitle);
-      }
+      let persistedMultiWrap = false;
+      let persistedSupWrap = '';
+      try {
+        persistedMultiWrap = localStorage.getItem('gp_multi_obs_station_v1') === '1';
+        persistedSupWrap = String(window._gpStationSupervisor || localStorage.getItem('gp_station_supervisor_v1') || '').trim();
+      } catch (e) {}
+      const isSharedWrap = !!(window._gpMultiObserverStation || persistedMultiWrap || prevOpsArr.length >= 2 || !!persistedSupWrap);
+      /* [MOD-157.1] Station title cannot be pushed from Settings */
       if (renamedPairs.length > 0 && isSupNow) {
         syncRenamedOperatorsBySupervisor(renamedPairs);
       }
-      if (addedOps.length > 0 && (!window._gpMultiObserverStation || isSupNow)) {
+      if (addedOps.length > 0 && (!isSharedWrap || isSupNow)) {
         syncAddedOperatorsToAdminDirectory(addedOps);
       }
       if (removedOps.length > 0 && isSupNow) {
@@ -30828,8 +30972,87 @@ window._gpAdminBlocked = false;
       clearTimeout(_fetchDebounce);
       _fetchDebounce = setTimeout(fetchStationObserversLive, 450);
     };
-    if (urlInp) { urlInp.addEventListener('input', scheduleFetch); urlInp.addEventListener('blur', fetchStationObserversLive); }
-    if (codeInp) { codeInp.addEventListener('input', scheduleFetch); codeInp.addEventListener('blur', fetchStationObserversLive); }
+    /* [MOD-157.2] Live Station Name duplicate check + reveal/highlight Station Code field */
+    const stNameSyncInp = document.getElementById('gpCloudSyncStationNameInput');
+    const stHintSyncEl = document.getElementById('gpCloudSyncStationHint');
+    let _nameCheckTimer = null;
+    const _normTitleLive = (s) => String(s || '')
+      .trim().replace(/\s+/g, ' ')
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '').toLowerCase();
+    async function checkStationNameLive() {
+      if (!stNameSyncInp || stNameSyncInp.readOnly || !urlInp) return;
+      const typedName = stNameSyncInp.value.trim();
+      const base = window.gpResolveFirebaseDbUrl(urlInp.value);
+      if (!typedName || !base || !navigator.onLine) {
+        if (stHintSyncEl && !stNameSyncInp.readOnly) stHintSyncEl.style.display = 'none';
+        return;
+      }
+      try {
+        const r = await fetch(`${base}/adminDirectory/stations.json`, { cache: 'no-store' });
+        if (!r.ok) return;
+        const t = await r.text();
+        if (!t || t === 'null') return;
+        const map = JSON.parse(t) || {};
+        const normTyped = _normTitleLive(typedName);
+        let found = null;
+        for (const [k, v] of Object.entries(map)) {
+          if (!v || typeof v !== 'object') continue;
+          const m = v.meta || {};
+          if (m.deleted || m.migratedTo) continue;
+          const titleHere = String(m.stationTitle || decodeURIComponent(k)).trim();
+          if (_normTitleLive(titleHere) === normTyped) {
+            found = { code: sanitizeCode(m.stationCode || decodeURIComponent(k)), title: titleHere };
+            break;
+          }
+        }
+        const curCode = sanitizeCode(codeInp ? codeInp.value : '');
+        if (found) {
+          if (curCode && curCode.toUpperCase() === found.code.toUpperCase()) {
+            if (stHintSyncEl) {
+              stHintSyncEl.style.display = 'block';
+              stHintSyncEl.style.background = 'rgba(16,185,129,0.12)';
+              stHintSyncEl.style.border = '1px solid rgba(16,185,129,0.34)';
+              stHintSyncEl.style.color = '#047857';
+              stHintSyncEl.textContent = `✓ اسم المحطة ورمزها متطابقان — أضف اسمك ورمزك السري للانضمام تلقائياً.`;
+            }
+          } else {
+            if (stHintSyncEl) {
+              stHintSyncEl.style.display = 'block';
+              stHintSyncEl.style.background = 'rgba(245,158,11,0.14)';
+              stHintSyncEl.style.border = '1px solid rgba(245,158,11,0.38)';
+              stHintSyncEl.style.color = '#b45309';
+              stHintSyncEl.textContent = `⚠️ محطة «${found.title}» مسجلة مسبقاً — أدخل رمز المحطة في الخانة أدناه للاستمرار بإضافة اسمك ورمزك الخاص (لا يمكن تكرار اسم المحطة برمز آخر).`;
+            }
+            if (codeInp) {
+              codeInp.style.borderColor = '#f59e0b';
+              codeInp.style.boxShadow = '0 0 0 3px rgba(245,158,11,0.22)';
+            }
+          }
+        } else {
+          if (codeInp) { codeInp.style.borderColor = ''; codeInp.style.boxShadow = ''; }
+          if (stHintSyncEl) {
+            stHintSyncEl.style.display = 'block';
+            stHintSyncEl.style.background = 'rgba(2,132,199,0.10)';
+            stHintSyncEl.style.border = '1px solid rgba(2,132,199,0.28)';
+            stHintSyncEl.style.color = '#0369a1';
+            stHintSyncEl.textContent = 'محطة جديدة — أدخل رمز المحطة الخاص بها ثم اسمك ورمزك السري لتسجيلها.';
+          }
+        }
+      } catch (e) {}
+    }
+    if (stNameSyncInp) {
+      if (!stNameSyncInp.value.trim() && typeof state === 'object' && state && state.stationTitle) {
+        stNameSyncInp.value = state.stationTitle;
+      }
+      stNameSyncInp.addEventListener('input', () => {
+        clearTimeout(_nameCheckTimer);
+        _nameCheckTimer = setTimeout(checkStationNameLive, 450);
+      });
+      stNameSyncInp.addEventListener('blur', checkStationNameLive);
+    }
+    if (urlInp) { urlInp.addEventListener('input', () => { scheduleFetch(); clearTimeout(_nameCheckTimer); _nameCheckTimer = setTimeout(checkStationNameLive, 500); }); urlInp.addEventListener('blur', () => { fetchStationObserversLive(); checkStationNameLive(); }); }
+    if (codeInp) { codeInp.addEventListener('input', () => { codeInp.style.borderColor = ''; codeInp.style.boxShadow = ''; scheduleFetch(); }); codeInp.addEventListener('blur', () => { fetchStationObserversLive(); checkStationNameLive(); }); }
 
     if (sel) {
       sel.addEventListener('focus', () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gridpulse-pwa-v15-5';
+const CACHE_NAME = 'gridpulse-pwa-v15-7';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
