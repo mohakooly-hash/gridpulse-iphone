@@ -8139,7 +8139,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v15.7</span>
+  <span id="gpFooterAppVersion">© GridPulse v15.8</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9586,7 +9586,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.7</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.8</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9754,7 +9754,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.7</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.8</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10865,7 +10865,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v15.7';
+const APP_VERSION = 'GridPulse v15.8';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -26945,6 +26945,22 @@ window._gpAdminBlocked = false;
   let cfg = loadCfg();
 
   function saveCfg() {
+    /* [MOD-158.1] Never wipe adminRegisteredAt / adminRegisteredForObs / pinVerified written by admin-watcher or PIN module */
+    try {
+      const prevRaw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      if (prevRaw) {
+        const prev = JSON.parse(prevRaw);
+        if (prev && typeof prev === 'object' && cfg.enabled) {
+          const sameSt = String(prev.stationCode || '').trim().toLowerCase() === String(cfg.stationCode || '').trim().toLowerCase();
+          const sameObs = String(prev.observerName || '').trim().toLowerCase() === String(cfg.observerName || '').trim().toLowerCase();
+          if (sameSt && sameObs) {
+            if (prev.adminRegisteredAt && !cfg.adminRegisteredAt) cfg.adminRegisteredAt = prev.adminRegisteredAt;
+            if (prev.adminRegisteredForObs && !cfg.adminRegisteredForObs) cfg.adminRegisteredForObs = prev.adminRegisteredForObs;
+            if (prev.pinVerified && typeof cfg.pinVerified === 'undefined') cfg.pinVerified = prev.pinVerified;
+          }
+        }
+      }
+    } catch (e) {}
     const str = JSON.stringify(cfg);
     try { localStorage.setItem(CFG_KEY, str); } catch (e) {}
     try { sessionStorage.setItem(CFG_KEY, str); } catch (e) {}
@@ -28683,6 +28699,23 @@ window._gpAdminBlocked = false;
               if (!cloudOps.length && typeof state === 'object' && state && Array.isArray(state.operators)) {
                 cloudOps = [...state.operators];
               }
+              /* [MOD-158.2] Merge existing active observers from adminDirectory so no peer observer is ever dropped */
+              try {
+                const dirObsR = await fetch(`${normUrl}/adminDirectory/stations/${encodeURIComponent(targetCode)}/observers.json`, { cache: 'no-store' });
+                if (dirObsR.ok) {
+                  const dirObsT = await dirObsR.text();
+                  if (dirObsT && dirObsT !== 'null') {
+                    const dirObsMap = JSON.parse(dirObsT) || {};
+                    Object.entries(dirObsMap).forEach(([ok, ov]) => {
+                      let n = '';
+                      try { n = String((ov && ov.name) || decodeURIComponent(ok)).trim().replace(/\s+/g, ' '); } catch (e) { n = String((ov && ov.name) || ok).trim(); }
+                      if (n && !cloudOps.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === n.toLowerCase())) {
+                        cloudOps.push(n);
+                      }
+                    });
+                  }
+                }
+              } catch (e) {}
               if (!cloudOps.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase())) {
                 cloudOps.push(normObsClean);
               }
@@ -28690,6 +28723,11 @@ window._gpAdminBlocked = false;
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(cloudOps)
+              }).catch(() => {});
+              await fetch(`${normUrl}/stations/${encodeURIComponent(targetCode)}/syncMeta.json`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ syncId: 'obs_join_' + Date.now(), updatedAt: Date.now(), updatedBy: normObsClean })
               }).catch(() => {});
               if (typeof state === 'object' && state) {
                 state.operators = cloudOps;
@@ -28746,6 +28784,9 @@ window._gpAdminBlocked = false;
           // Re-dispatch click so v13.4 + v13.5 handlers complete connection & listeners
           saveBtn.dataset.pinPassOnce = '1';
           saveBtn.click();
+          setTimeout(() => {
+            if (typeof window.gpTriggerAdminRegisterNow === 'function') window.gpTriggerAdminRegisterNow();
+          }, 700);
         } catch (err) {
           if (badge) badge.textContent = 'تعذر التحقق';
           if (typeof showToast === 'function') showToast('تعذر التحقق من الرمز السري — تأكد من رابط المطور واتصال الإنترنت');
@@ -29117,6 +29158,45 @@ window._gpAdminBlocked = false;
       ? String(stationData.meta.stationTitle).trim()
       : ((typeof state === 'object' && state && state.stationTitle) ? state.stationTitle.trim() : '');
     applyStationNameLockUI(distinctCount >= 2, authTitle);
+    /* [MOD-158.2] Immediately mirror all active observers from adminDirectory into local state.operators & Settings UI */
+    try {
+      if (typeof state === 'object' && state && stationData.observers && typeof stationData.observers === 'object') {
+        const curOps = Array.isArray(state.operators) ? state.operators : [];
+        const curSet = new Set(curOps.map(o => normalizeObs(o).toLowerCase()).filter(Boolean));
+        let opsAdded = false;
+        Object.entries(stationData.observers).forEach(([ok, ov]) => {
+          let rawN = '';
+          try { rawN = normalizeObs((ov && ov.name) || decodeURIComponent(ok)); } catch (e) { rawN = normalizeObs((ov && ov.name) || ok); }
+          if (!rawN) return;
+          if (isObserverInDeletedMap(stationData.deletedObservers, rawN)) return;
+          const low = rawN.toLowerCase();
+          if (!curSet.has(low)) {
+            curSet.add(low);
+            curOps.push(rawN);
+            opsAdded = true;
+          }
+        });
+        if (opsAdded) {
+          state.operators = curOps;
+          const prevSupPush = window._gpSuppressCloudPush;
+          window._gpSuppressCloudPush = true;
+          try { if (typeof saveState === 'function') saveState(true); } finally { window._gpSuppressCloudPush = prevSupPush; }
+          if (typeof settingsDraft === 'object' && settingsDraft && Array.isArray(settingsDraft.operators)) {
+            const draftSet = new Set(settingsDraft.operators.map(o => normalizeObs(o).toLowerCase()).filter(Boolean));
+            curOps.forEach(op => {
+              const low = normalizeObs(op).toLowerCase();
+              if (low && !draftSet.has(low)) {
+                draftSet.add(low);
+                settingsDraft.operators.push(op);
+                if (Array.isArray(settingsDraft._opOrigNames)) settingsDraft._opOrigNames.push(op);
+              }
+            });
+            if (typeof renderOperatorsSettingsList === 'function') renderOperatorsSettingsList();
+          }
+          if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown();
+        }
+      }
+    } catch (e) {}
     /* [MOD-147.1] Immediately sync Station Supervisor on every device boot & SSE event */
     try {
       const supRaw = String((stationData.meta && stationData.meta.supervisor) || '').trim().replace(/\s+/g, ' ');
@@ -29176,10 +29256,15 @@ window._gpAdminBlocked = false;
     }
   };
 
+  let _registeredInSession = false;
   function sendPresence(isOnline, useKeepalive) {
     if (window._gpAdminBlocked || window._gpObserverRevoked) return;
     const cfg = loadCfg();
-    if (!cfg || !cfg.enabled || !cfg.adminRegisteredAt) return;
+    if (!cfg || !cfg.enabled) return;
+    if (!cfg.adminRegisteredAt && !_registeredInSession) {
+      if (isOnline && navigator.onLine) registerAndCheckAdminStatus();
+      return;
+    }
     const paths = getAdminPaths(cfg);
     if (!paths) return;
     if (isOnline && !navigator.onLine) return;
@@ -29257,6 +29342,7 @@ window._gpAdminBlocked = false;
       }).catch(() => null);
       _lastPresenceSent = isVisibleNow;
 
+      if (regObsRes && regObsRes.ok) _registeredInSession = true;
       const regKey = paths.code + '::' + paths.obs.toLowerCase();
       if (regObsRes && regObsRes.ok && (cfg.adminRegisteredForObs !== regKey || !cfg.adminRegisteredAt)) {
         cfg.adminRegisteredForObs = regKey;
@@ -29318,6 +29404,10 @@ window._gpAdminBlocked = false;
       if (navigator.onLine && document.visibilityState === 'visible') checkLive();
     }, 20000);
 
+    /* [MOD-158.1] Send immediate presence ping on watcher start so Activation Tool turns online right away */
+    if (navigator.onLine && document.visibilityState === 'visible') {
+      sendPresence(true, false);
+    }
     _presenceTimer = setInterval(() => {
       if (navigator.onLine && document.visibilityState === 'visible') {
         const c = loadCfg();
@@ -29326,6 +29416,9 @@ window._gpAdminBlocked = false;
       }
     }, HEARTBEAT_MS);
   }
+  window.gpTriggerAdminRegisterNow = function () {
+    registerAndCheckAdminStatus().then(() => startAdminWatcher()).catch(() => {});
+  };
 
   // Live presence exit / resume
   document.addEventListener('visibilitychange', () => {
@@ -29365,6 +29458,7 @@ window._gpAdminBlocked = false;
       window._gpObserverRevoked = false;
       _lastBlockedState = false;
       _lastPresenceSent = false;
+      _registeredInSession = false;
       applyStationNameLockUI(false, '');
       return _origWipe.apply(this, arguments);
     };
