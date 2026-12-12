@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.0</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.1</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.0</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.1</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.0</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.1</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.0';
+const APP_VERSION = 'GridPulse v16.1';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -14897,6 +14897,9 @@ function commitSettingsDraft() {
   const _isSharedStationNow = !!(_syncActiveNow && (window._gpMultiObserverStation || _persistedMultiNow || _localOpsCountNow >= 2 || !!_persistedSupNow));
   if (_isSharedStationNow) window._gpMultiObserverStation = true;
   const _needsConsensus = !!(_isSharedStationNow && !_isStationSupervisor && _changedParts.length > 0 && typeof window.gpSubmitStationConfigProposal === 'function');
+  if (_syncActiveNow && !_needsConsensus && _changedParts.length > 0 && typeof window.gpPushSyncEventNow === 'function') {
+    window.gpPushSyncEventNow('تحديث إعدادات المحطة', 'تم تعديل: ' + _changedParts.join('، '), 'config');
+  }
   if (_isStationSupervisor && _changedParts.length > 0 && typeof window.gpOnSupervisorDirectApply === 'function') {
     setTimeout(() => window.gpOnSupervisorDirectApply(''), 150);
   }
@@ -27863,16 +27866,23 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
-  /* === [MOD-159.4 START] Unified Device Notification Engine (Android APK + iPhone/Web PWA + Background Sync Config Bridge) === */
+  /* === [MOD-159.4 + MOD-161.1 START] Unified Device Notification Engine (Real window.AndroidPrint Bridge + Resolved URL + iPhone/Web PWA) === */
+  function _getNativeNotifBridge161() {
+    if (window.AndroidPrint && typeof window.AndroidPrint.showInstantNotification === 'function') return window.AndroidPrint;
+    if (window.GridPulseNative && typeof window.GridPulseNative.showInstantNotification === 'function') return window.GridPulseNative;
+    return null;
+  }
+
   window.gpSendDeviceNotification = function(title, body, tag) {
     try {
       const t = String(title || 'إشعار المحطة').trim();
       const b = String(body || '').trim();
       const tg = String(tag || ('gp_notif_' + Date.now()));
-      // 1. Native Android APK bridge (works in foreground, background & lock screen)
-      if (window.GridPulseNative && typeof window.GridPulseNative.showInstantNotification === 'function') {
+      // 1. Native Android APK bridge (window.AndroidPrint — works in foreground, background & lock screen)
+      const nativeBridge = _getNativeNotifBridge161();
+      if (nativeBridge) {
         try {
-          window.GridPulseNative.showInstantNotification(t, b, tg);
+          nativeBridge.showInstantNotification(t, b, tg);
           return true;
         } catch (eNative) {}
       }
@@ -27907,12 +27917,43 @@ window._gpAdminBlocked = false;
 
   window.gpSyncNativeNotifBridge = function(cfgObj) {
     try {
-      if (!window.GridPulseNative || typeof window.GridPulseNative.saveSyncNotifConfig !== 'function') return;
+      const bridge = (window.AndroidPrint && typeof window.AndroidPrint.saveSyncNotifConfig === 'function')
+        ? window.AndroidPrint
+        : ((window.GridPulseNative && typeof window.GridPulseNative.saveSyncNotifConfig === 'function') ? window.GridPulseNative : null);
+      if (!bridge) return;
       const c = cfgObj || (function() { try { return JSON.parse(localStorage.getItem('gp_cloud_sync_cfg_v1') || '{}'); } catch (e) { return {}; } })();
-      const dbUrl = (c && c.enabled && c.dbUrl) ? String(c.dbUrl).trim().replace(/\/+$/, '') : '';
-      const code = (c && c.enabled && c.stationCode) ? String(c.stationCode).trim() : '';
+      const isEnabled = !!(c && c.enabled && !window._gpAdminBlocked && !window._gpObserverRevoked);
+      let resolvedDb = '';
+      if (isEnabled && c.dbUrl) {
+        if (typeof window.gpResolveFirebaseDbUrl === 'function') resolvedDb = window.gpResolveFirebaseDbUrl(c.dbUrl) || '';
+        else if (typeof normalizeDbUrl === 'function') resolvedDb = normalizeDbUrl(c.dbUrl) || '';
+        else resolvedDb = String(c.dbUrl).trim().replace(/\/+$/, '');
+      }
+      let cleanCode = '';
+      if (isEnabled && c.stationCode) {
+        cleanCode = (typeof sanitizeStationCode === 'function') ? sanitizeStationCode(c.stationCode) : String(c.stationCode).trim();
+      }
       const obs = (c && c.observerName) ? String(c.observerName).trim() : '';
-      window.GridPulseNative.saveSyncNotifConfig(dbUrl, code, obs);
+      bridge.saveSyncNotifConfig(resolvedDb, cleanCode, obs);
+    } catch (e) {}
+  };
+
+  /* [MOD-161.1] Push immediate sync notification event (e.g. when Supervisor updates Settings directly) */
+  window.gpPushSyncEventNow = function(title, detail, type) {
+    try {
+      const cfg = getSyncCfg();
+      if (!cfg || !cfg.enabled) return;
+      const actor = String(cfg.observerName || (state && state.currentOperator) || 'مراقب').trim();
+      const nowTs = Date.now();
+      pushNewEventsToCloud([{
+        id: 'ev_' + nowTs + '_' + Math.random().toString(36).slice(2, 6),
+        ts: nowTs,
+        type: type || 'config',
+        title: String(title || 'تحديث بيانات المحطة'),
+        detail: String(detail || ''),
+        actor: actor,
+        deviceId: (typeof getDeviceId === 'function') ? getDeviceId() : 'dev'
+      }]);
     } catch (e) {}
   };
 
@@ -27935,10 +27976,13 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
-  // Push initial sync config to Android native background monitor on boot
+  // Push initial & periodic sync config to Android native background monitor so it never goes stale
   setTimeout(function() {
     if (typeof window.gpSyncNativeNotifBridge === 'function') window.gpSyncNativeNotifBridge();
-  }, 1800);
+  }, 1500);
+  setInterval(function() {
+    if (typeof window.gpSyncNativeNotifBridge === 'function') window.gpSyncNativeNotifBridge();
+  }, 30000);
   /* === [MOD-159.4 END] === */
 
   // Snapshot tracking for automatic detailed event detection + ownership stamping
@@ -31370,7 +31414,7 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-160.1] iPhone PWA Service Worker Registration */
+/* [MOD-161.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});
