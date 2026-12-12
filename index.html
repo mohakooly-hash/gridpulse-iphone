@@ -8140,7 +8140,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v14.9</span>
+  <span id="gpFooterAppVersion">© GridPulse v15.0</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9598,7 +9598,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.9</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.0</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9766,7 +9766,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.9</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10877,7 +10877,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v14.9';
+const APP_VERSION = 'GridPulse v15.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -27047,7 +27047,7 @@ window._gpAdminBlocked = false;
   }
 
   async function pushLocalState(forceNow) {
-    if (!cfg.enabled || window._gpAdminBlocked) return false;
+    if (!cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked) return false;
     const ep = getEndpoints();
     if (!ep) return false;
     if (!navigator.onLine) {
@@ -27064,6 +27064,14 @@ window._gpAdminBlocked = false;
     _syncBusy = true;
     updateSyncUI('syncing');
     try {
+      /* [MOD-150.1] Strict live server authorization gate before ANY cloud payload write */
+      if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
+        const authRes = await window.gpVerifyLiveObserverAuthorized();
+        if (!authRes || !authRes.ok) {
+          _syncBusy = false;
+          return false;
+        }
+      }
       // If reconnecting after offline edits, union-merge remote logs first so zero logs are lost
       if (cfg.pendingPush) {
         const remoteMeta = await fetchJson(ep.meta).catch(() => null);
@@ -27124,7 +27132,7 @@ window._gpAdminBlocked = false;
   }
 
   async function pullIfNewer(manualTrigger) {
-    if (!cfg.enabled || window._gpAdminBlocked) return false;
+    if (!cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked) return false;
     const ep = getEndpoints();
     if (!ep) return false;
     if (!navigator.onLine) {
@@ -27606,6 +27614,7 @@ window._gpAdminBlocked = false;
 
   async function pushNewEventsToCloud(newEvents) {
     if (!newEvents || newEvents.length === 0) return;
+    if (window._gpAdminBlocked || window._gpObserverRevoked) return;
     const ep = getEventsEndpoint();
     if (!ep || !navigator.onLine) return;
     try {
@@ -28325,6 +28334,29 @@ window._gpAdminBlocked = false;
             }
           } catch (e) {}
 
+          // [MOD-150.3] Block deleted observer from re-connecting or re-registering on this station
+          try {
+            const delObsRes = await fetch(`${normUrl}/adminDirectory/stations/${encodeURIComponent(targetCode)}/deletedObservers.json`, { cache: 'no-store' });
+            if (delObsRes.ok) {
+              const delObsTxt = await delObsRes.text();
+              if (delObsTxt && delObsTxt !== 'null') {
+                const delMap = JSON.parse(delObsTxt) || {};
+                const normTarget = normObsClean.toLowerCase();
+                const isDeletedObs = Object.entries(delMap).some(([k, v]) => {
+                  const n1 = String((v && v.name) || '').trim().replace(/\s+/g, ' ').toLowerCase();
+                  let n2 = '';
+                  try { n2 = decodeURIComponent(k).trim().replace(/\s+/g, ' ').toLowerCase(); } catch (e) { n2 = String(k || '').toLowerCase(); }
+                  return (n1 && n1 === normTarget) || (n2 && n2 === normTarget);
+                });
+                if (isDeletedObs) {
+                  if (badge) badge.textContent = 'الحساب محذوف';
+                  if (typeof showToast === 'function') showToast('تم حذف حسابك من هذه المحطة من قبل الإدارة ولا يمكنك إعادة الاتصال بها');
+                  return;
+                }
+              }
+            }
+          } catch (e) {}
+
           // Check if observer name already exists in ANOTHER station (or align casing if same station)
           try {
             const dirRes = await fetch(`${normUrl}/adminDirectory/stations.json`, { cache: 'no-store' });
@@ -28760,11 +28792,83 @@ window._gpAdminBlocked = false;
   window.gpApplyStationNameLockUI = applyStationNameLockUI;
   /* === [MOD-142.1 END] === */
 
+  function isObserverInDeletedMap(deletedMap, obsName) {
+    if (!deletedMap || typeof deletedMap !== 'object' || !obsName) return false;
+    const norm = normalizeObs(obsName).toLowerCase();
+    const enc = encodeKey(obsName);
+    if (deletedMap[norm] || deletedMap[obsName] || deletedMap[enc]) return true;
+    for (const [k, v] of Object.entries(deletedMap)) {
+      const n1 = normalizeObs((v && v.name) || '').toLowerCase();
+      let n2 = '';
+      try { n2 = normalizeObs(decodeURIComponent(k)).toLowerCase(); } catch (e) { n2 = normalizeObs(k).toLowerCase(); }
+      if ((n1 && n1 === norm) || (n2 && n2 === norm)) return true;
+    }
+    return false;
+  }
+
+  let _revocationInProgress = false;
+  function revokeDeletedObserverAndWipe(reasonMsg) {
+    if (_revocationInProgress) return;
+    _revocationInProgress = true;
+    window._gpAdminBlocked = true;
+    window._gpObserverRevoked = true;
+    window._gpStationSupervisor = '';
+    try { localStorage.removeItem('gp_station_supervisor_v1'); } catch (e) {}
+    stopAdminWatcher();
+    applyBlockedUI(true, reasonMsg || 'تم حذف حسابك من هذه المحطة من قبل الإدارة');
+    if (typeof window.gpExecuteLocalSyncDisconnectAndWipe === 'function') {
+      try { window.gpExecuteLocalSyncDisconnectAndWipe(); } catch (e) {}
+    } else if (typeof window.gpCloudSyncHardStopAndClear === 'function') {
+      try { window.gpCloudSyncHardStopAndClear(); } catch (e) {}
+    }
+    try {
+      const oldOv = document.getElementById('gpRevokedNoticeOverlay');
+      if (oldOv) oldOv.remove();
+      const ov = document.createElement('div');
+      ov.id = 'gpRevokedNoticeOverlay';
+      ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(2,6,23,0.78);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:18px;';
+      ov.innerHTML = `
+        <div style="width:100%;max-width:390px;background:var(--surface,#fff);color:var(--ink,#0f172a);border-radius:16px;padding:20px;box-shadow:0 20px 48px rgba(0,0,0,0.4);border:1px solid var(--line,#e2e8f0);direction:rtl;text-align:right;">
+          <div style="font-size:1.02rem;font-weight:900;color:#dc2626;margin-bottom:8px;">تم إنهاء ارتباطك بالمحطة</div>
+          <div style="font-size:0.86rem;line-height:1.7;margin-bottom:16px;">
+            ${String(reasonMsg || 'تم حذف حسابك من هذه المحطة من قبل الإدارة.').replace(/</g, '&lt;')}<br>
+            تم إيقاف المزامنة وفصل هذا الجهاز ومسح بيانات المحطة منه تلقائياً.
+          </div>
+          <button type="button" id="gpRevokedNoticeOk" class="btn btn-primary" style="width:100%;min-height:42px;font-size:0.86rem;">حسناً</button>
+        </div>
+      `;
+      document.body.appendChild(ov);
+      ov.querySelector('#gpRevokedNoticeOk').addEventListener('click', () => {
+        ov.remove();
+        _revocationInProgress = false;
+      });
+    } catch (e) {
+      _revocationInProgress = false;
+    }
+  }
+  window.gpRevokeDeletedObserverAndWipe = revokeDeletedObserverAndWipe;
+
   function evaluateStationData(stationData, obsName) {
     if (!stationData || typeof stationData !== 'object') {
       applyStationNameLockUI(false, '');
       applyBlockedUI(false);
       return false;
+    }
+    if (stationData.meta && stationData.meta.deleted) {
+      revokeDeletedObserverAndWipe('تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+      return true;
+    }
+    /* [MOD-150.4] CRITICAL: Deleted observer MUST be immediately revoked & wiped — NEVER unblocked! */
+    if (isObserverInDeletedMap(stationData.deletedObservers, obsName)) {
+      revokeDeletedObserverAndWipe('تم حذف حسابك من هذه المحطة من قبل الإدارة');
+      return true;
+    }
+    const cfgNow = loadCfg();
+    const obsRec = findObserverRecord(stationData.observers, obsName);
+    const hasCloudObservers = !!(stationData.observers && typeof stationData.observers === 'object' && Object.keys(stationData.observers).length > 0);
+    if (!obsRec && hasCloudObservers && (cfgNow.adminRegisteredAt || cfgNow.lastSyncAt)) {
+      revokeDeletedObserverAndWipe('لم يعد حسابك مدرجاً ضمن قائمة مراقبي هذه المحطة');
+      return true;
     }
     const distinctCount = countDistinctObservers(stationData.observers, obsName);
     const authTitle = (stationData.meta && stationData.meta.stationTitle && String(stationData.meta.stationTitle).trim())
@@ -28780,13 +28884,7 @@ window._gpAdminBlocked = false;
       }
       if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
     } catch (e) {}
-    if (stationData.meta && stationData.meta.deleted) {
-      applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
-      stopAdminWatcher();
-      return true;
-    }
     const stDisabled = !!(stationData.meta && stationData.meta.disabled);
-    const obsRec = findObserverRecord(stationData.observers, obsName);
     const obsDisabled = !!(obsRec && obsRec.disabled);
     if (stDisabled) {
       applyBlockedUI(true, 'تم إيقاف المزامنة لهذه المحطة من قبل الإدارة');
@@ -28811,9 +28909,35 @@ window._gpAdminBlocked = false;
     return false;
   }
 
-  function sendPresence(isOnline, useKeepalive) {
-    if (window._gpAdminBlocked) return;
+  /* [MOD-150.1] Live server authorization verification before ANY cloud write */
+  window.gpVerifyLiveObserverAuthorized = async function () {
+    if (window._gpAdminBlocked || window._gpObserverRevoked) return { ok: false, reason: 'blocked' };
     const cfg = loadCfg();
+    const paths = getAdminPaths(cfg);
+    if (!paths || !navigator.onLine) return { ok: false, reason: 'offline' };
+    try {
+      if (await isStationDeleted(paths)) {
+        revokeDeletedObserverAndWipe('تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
+        return { ok: false, reason: 'station_deleted' };
+      }
+      const res = await fetch(paths.stationNode, { cache: 'no-store' });
+      if (!res.ok) return { ok: false, reason: 'network' };
+      const txt = await res.text();
+      const stData = (txt && txt !== 'null') ? JSON.parse(txt) : null;
+      const blocked = evaluateStationData(stData, paths.obs);
+      if (blocked || window._gpAdminBlocked || window._gpObserverRevoked) {
+        return { ok: false, reason: 'revoked_or_disabled' };
+      }
+      return { ok: true, stationData: stData };
+    } catch (e) {
+      return { ok: false, reason: 'error' };
+    }
+  };
+
+  function sendPresence(isOnline, useKeepalive) {
+    if (window._gpAdminBlocked || window._gpObserverRevoked) return;
+    const cfg = loadCfg();
+    if (!cfg || !cfg.enabled || !cfg.adminRegisteredAt) return;
     const paths = getAdminPaths(cfg);
     if (!paths) return;
     if (isOnline && !navigator.onLine) return;
@@ -28839,8 +28963,7 @@ window._gpAdminBlocked = false;
     try {
       // Check deleted marker first so a deleted station NEVER re-registers!
       if (await isStationDeleted(paths)) {
-        applyBlockedUI(true, 'تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
-        stopAdminWatcher();
+        revokeDeletedObserverAndWipe('تم حذف هذه المحطة وإيقاف المزامنة من قبل الإدارة');
         return false;
       }
 
@@ -28851,13 +28974,16 @@ window._gpAdminBlocked = false;
         if (txt && txt !== 'null') stData = JSON.parse(txt);
       }
       const blocked = evaluateStationData(stData, paths.obs);
+      /* [MOD-150.4] CRITICAL: NEVER patch stationMeta or observerNode if blocked, disabled, or deleted! */
+      if (blocked || window._gpAdminBlocked || window._gpObserverRevoked) return false;
       if (stData && stData.meta && stData.meta.deleted) return false;
 
       const _prevMetaTitle = (stData && stData.meta && stData.meta.stationTitle && String(stData.meta.stationTitle).trim()) ? String(stData.meta.stationTitle).trim() : '';
       const _obsTotal = countDistinctObservers(stData && stData.observers, paths.obs);
-      const stTitle = (_obsTotal >= 2 && _prevMetaTitle)
+      /* [MOD-150.4] Always preserve existing authoritative cloud stationTitle during registration/heartbeat */
+      const stTitle = _prevMetaTitle
         ? _prevMetaTitle
-        : ((state && state.stationTitle && state.stationTitle.trim()) ? state.stationTitle.trim() : (_prevMetaTitle || paths.code));
+        : ((state && state.stationTitle && state.stationTitle.trim()) ? state.stationTitle.trim() : paths.code);
       applyStationNameLockUI(_obsTotal >= 2, stTitle);
       const prevMeta = (stData && stData.meta) || {};
       const prevObs = findObserverRecord(stData && stData.observers, paths.obs) || {};
@@ -28889,7 +29015,16 @@ window._gpAdminBlocked = false;
       }).catch(() => {});
       _lastPresenceSent = isVisibleNow;
 
-      return !blocked;
+      if (!cfg.adminRegisteredAt) {
+        cfg.adminRegisteredAt = Date.now();
+        try {
+          const s = JSON.stringify(cfg);
+          localStorage.setItem(CFG_KEY, s);
+          sessionStorage.setItem(CFG_KEY, s);
+        } catch (e) {}
+      }
+
+      return true;
     } catch (e) {
       return true;
     }
@@ -28984,6 +29119,7 @@ window._gpAdminBlocked = false;
     window.gpExecuteLocalSyncDisconnectAndWipe = function () {
       stopAdminWatcher();
       window._gpAdminBlocked = false;
+      window._gpObserverRevoked = false;
       _lastBlockedState = false;
       _lastPresenceSent = false;
       applyStationNameLockUI(false, '');
@@ -29214,7 +29350,7 @@ window._gpAdminBlocked = false;
       if (tvt) tvt.textContent = state.stationTitle;
     }
     if (isFinalApprover && titleChanged && typeof window.gpSyncStationTitleToAdminDirectory === 'function') {
-      window.gpSyncStationTitleToAdminDirectory(state.stationTitle);
+      window.gpSyncStationTitleToAdminDirectory(state.stationTitle, true);
     }
     refreshSyncObserverDropdown();
   }
@@ -29260,6 +29396,11 @@ window._gpAdminBlocked = false;
       status: 'pending'
     };
     try {
+      if (window._gpAdminBlocked || window._gpObserverRevoked) return;
+      if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
+        const auth = await window.gpVerifyLiveObserverAuthorized();
+        if (!auth || !auth.ok) return;
+      }
       await fetch(ep.propUrl, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
@@ -29489,11 +29630,15 @@ window._gpAdminBlocked = false;
   window.gpOnSupervisorDirectApply = async function (newTitle) {
     try {
       const cfg = loadCfg();
-      if (!cfg || !cfg.enabled || !navigator.onLine) return;
+      if (!cfg || !cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked || !navigator.onLine) return;
+      if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
+        const auth = await window.gpVerifyLiveObserverAuthorized();
+        if (!auth || !auth.ok) return;
+      }
       const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
       const code = sanitizeCode(cfg.stationCode);
       if (!base || code.length < 4) return;
-      if (newTitle) await syncStationTitleToAdminDirectory(newTitle);
+      if (newTitle) await syncStationTitleToAdminDirectory(newTitle, true);
       // Clear any stale pending proposal since supervisor has direct authority
       await fetch(`${base}/stations/${encodeURIComponent(code)}/pendingConfigProposal.json`, { method: 'DELETE' }).catch(() => {});
       if (typeof showToast === 'function') showToast('تم حفظ وتطبيق تعديلات المشرف على جميع المراقبين ✓');
@@ -29601,12 +29746,14 @@ window._gpAdminBlocked = false;
 
       let stMeta = null;
       let dirObsNames = [];
+      let delObsMap = {};
       if (metaRes.ok) {
         const mt = await metaRes.text();
         if (mt && mt !== 'null') {
           const parsed = JSON.parse(mt);
           if (parsed && typeof parsed === 'object' && !(parsed.meta && parsed.meta.deleted)) {
             stMeta = parsed.meta || {};
+            delObsMap = (parsed.deletedObservers && typeof parsed.deletedObservers === 'object') ? parsed.deletedObservers : {};
             Object.entries(parsed.observers || {}).forEach(([k, v]) => {
               const n = normName((v && v.name) || decodeURIComponent(k));
               if (n) dirObsNames.push(n);
@@ -29614,6 +29761,15 @@ window._gpAdminBlocked = false;
           }
         }
       }
+      const isDelName = (nm) => {
+        const t = normName(nm).toLowerCase();
+        return Object.entries(delObsMap).some(([dk, dv]) => {
+          const n1 = normName((dv && dv.name) || '').toLowerCase();
+          let n2 = '';
+          try { n2 = normName(decodeURIComponent(dk)).toLowerCase(); } catch (e) { n2 = normName(dk).toLowerCase(); }
+          return (n1 && n1 === t) || (n2 && n2 === t);
+        });
+      };
 
       let stateOps = [];
       if (opsRes.ok) {
@@ -29639,7 +29795,7 @@ window._gpAdminBlocked = false;
       const listToShow = [];
       [...merged, ...localOps].forEach(op => {
         const k = normName(op).toLowerCase();
-        if (k && !_seenOps.has(k)) { _seenOps.add(k); listToShow.push(normName(op)); }
+        if (k && !_seenOps.has(k) && !isDelName(op)) { _seenOps.add(k); listToShow.push(normName(op)); }
       });
       const curSelected = normName(obsInp ? obsInp.value : '') || normName(loadCfg().observerName || '');
       const hasExistingMatch = curSelected && listToShow.some(o => o.toLowerCase() === curSelected.toLowerCase());
@@ -29684,10 +29840,16 @@ window._gpAdminBlocked = false;
   }
   window.gpFetchStationObserversLive = fetchStationObserversLive;
 
-  // Point 3: Push stationTitle to adminDirectory whenever approved or saved solo
-  async function syncStationTitleToAdminDirectory(newTitle) {
+  // Point 3: Push stationTitle to adminDirectory ONLY after live authorization & role verification [MOD-150.5]
+  async function syncStationTitleToAdminDirectory(newTitle, isAuthorizedOverride) {
     const cfg = loadCfg();
-    if (!cfg || !cfg.enabled || !navigator.onLine) return;
+    if (!cfg || !cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked || !navigator.onLine) return;
+    const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    if (window._gpMultiObserverStation && !isSupNow && !isAuthorizedOverride) return;
+    if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
+      const auth = await window.gpVerifyLiveObserverAuthorized();
+      if (!auth || !auth.ok) return;
+    }
     const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
     const code = sanitizeCode(cfg.stationCode);
     const title = String(newTitle || '').trim();
@@ -29721,24 +29883,27 @@ window._gpAdminBlocked = false;
     if (!base || code.length < 4) return;
 
     try {
-      // 1) Check if THIS observer was deleted by Admin (MOD-147.4: full stop of background timers/SSE)
+      // 1) Check if THIS observer was deleted by Admin [MOD-150.4]: full normalized scan + immediate disconnect & local data wipe
       if (myObs) {
-        const encObs = encodeURIComponent(myObs).replace(/\./g, '%2E');
-        const delObsRes = await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}/deletedObservers/${encObs}.json`, { cache: 'no-store' });
-        if (delObsRes.ok) {
-          const dt = await delObsRes.text();
+        const delMapRes = await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}/deletedObservers.json`, { cache: 'no-store' });
+        if (delMapRes.ok) {
+          const dt = await delMapRes.text();
           if (dt && dt !== 'null') {
-            window._gpAdminBlocked = true;
-            window._gpStationSupervisor = '';
-            try { localStorage.removeItem(SUP_KEY); } catch (e) {}
-            if (typeof window.gpStopAdminWatcher === 'function') window.gpStopAdminWatcher();
-            if (_adminSyncTimer) { clearInterval(_adminSyncTimer); _adminSyncTimer = null; }
-            const badge = document.getElementById('gpCloudSyncStatusBadge');
-            const stateTxt = document.getElementById('gpCloudSyncStateText');
-            if (badge) badge.textContent = 'تم الحذف من الإدارة';
-            if (stateTxt) stateTxt.textContent = 'تم حذف حسابك من هذه المحطة من قبل الإدارة';
-            if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
-            return;
+            const delMap = JSON.parse(dt) || {};
+            const myLow = myObs.toLowerCase();
+            const matchedDel = Object.entries(delMap).some(([k, v]) => {
+              const n1 = normName((v && v.name) || '').toLowerCase();
+              let n2 = '';
+              try { n2 = normName(decodeURIComponent(k)).toLowerCase(); } catch (e) { n2 = normName(k).toLowerCase(); }
+              return (n1 && n1 === myLow) || (n2 && n2 === myLow);
+            });
+            if (matchedDel) {
+              if (_adminSyncTimer) { clearInterval(_adminSyncTimer); _adminSyncTimer = null; }
+              if (typeof window.gpRevokeDeletedObserverAndWipe === 'function') {
+                window.gpRevokeDeletedObserverAndWipe('تم حذف حسابك من هذه المحطة من قبل الإدارة');
+              }
+              return;
+            }
           }
         }
       }
@@ -29934,20 +30099,8 @@ window._gpAdminBlocked = false;
       });
     }
 
-    // Also sync stationTitle to Admin Tool when a unanimous proposal gets approved!
-    const _origSaveState = window.saveState;
-    if (typeof _origSaveState === 'function') {
-      let _lastKnownTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
-      window.saveState = function () {
-        const r = _origSaveState.apply(this, arguments);
-        const curT = (typeof state === 'object' && state) ? state.stationTitle : '';
-        if (curT && curT !== _lastKnownTitle) {
-          _lastKnownTitle = curT;
-          syncStationTitleToAdminDirectory(curT);
-        }
-        return r;
-      };
-    }
+    /* [MOD-150.5] Removed unconditional saveState -> syncStationTitleToAdminDirectory hook;
+       stationTitle updates now ONLY sync to Admin Directory via verified solo/supervisor/approved-proposal paths! */
 
     if (_adminSyncTimer) clearInterval(_adminSyncTimer);
     _adminSyncTimer = setInterval(() => {
