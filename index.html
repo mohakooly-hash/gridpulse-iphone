@@ -8312,7 +8312,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.1</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.2</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9804,7 +9804,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.1</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.2</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9972,7 +9972,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.1</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.2</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -11084,7 +11084,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.1';
+const APP_VERSION = 'GridPulse v17.2';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -31987,12 +31987,17 @@ window._gpAdminBlocked = false;
     return 0;
   }
 
+  /* [MOD-172.1] Resolve short link codes (GP1/GP2/GP3/...) to full DB URL */
   function _getSyncDbBase() {
     try {
       const raw = localStorage.getItem('gp_cloud_sync_cfg_v1') || sessionStorage.getItem('gp_cloud_sync_cfg_v1');
       if (!raw) return '';
       const c = JSON.parse(raw);
-      const u = String((c && c.dbUrl) || '').trim().replace(/\/+$/, '');
+      let u = String((c && c.dbUrl) || '').trim();
+      if (u && typeof window.gpResolveFirebaseDbUrl === 'function') {
+        u = window.gpResolveFirebaseDbUrl(u);
+      }
+      u = String(u || '').trim().replace(/\/+$/, '');
       return /^https?:\/\//i.test(u) ? u : '';
     } catch (e) { return ''; }
   }
@@ -32002,7 +32007,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.1';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.2';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -32062,7 +32067,7 @@ window._gpAdminBlocked = false;
       if (_isIosDevice()) return;
       if (!navigator.onLine) return;
       const now = Date.now();
-      if (!force && (now - _lastCheckTs) < 1800000) return;
+      if (!force && (now - _lastCheckTs) < 60000) return;
       const base = _getSyncDbBase();
       if (!base) return;
       _lastCheckTs = now;
@@ -32075,7 +32080,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.1';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.2';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -32088,6 +32093,7 @@ window._gpAdminBlocked = false;
 
   window.gpCheckAppUpdateNow = () => checkForAppUpdate(true);
   setTimeout(() => checkForAppUpdate(true), 2200);
+  setInterval(() => checkForAppUpdate(false), 180000);
   window.addEventListener('online', () => setTimeout(() => checkForAppUpdate(false), 1500));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') setTimeout(() => checkForAppUpdate(false), 1200);
