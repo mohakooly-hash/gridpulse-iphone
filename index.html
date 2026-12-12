@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.8</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.8</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.8</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.9</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.8';
+const APP_VERSION = 'GridPulse v16.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -31741,7 +31741,146 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-168.1] iPhone PWA Service Worker Registration */
+/* === [MOD-169.1 START] Isolated Read-Only In-App Update Checker (Direct APK Link via Activation Tool) === */
+(function () {
+  const DISMISS_KEY = 'gp_update_dismissed_ver_v1';
+  let _lastCheckTs = 0;
+
+  function _isIosDevice() {
+    try {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    } catch (e) { return false; }
+  }
+
+  function _parseVerParts(vStr) {
+    const m = String(vStr || '').match(/\d+(?:\.\d+)*/);
+    if (!m) return [0];
+    return m[0].split('.').map(n => parseInt(n, 10) || 0);
+  }
+
+  function _compareVer(a, b) {
+    const pa = _parseVerParts(a);
+    const pb = _parseVerParts(b);
+    const len = Math.max(pa.length, pb.length);
+    for (let i = 0; i < len; i++) {
+      const va = pa[i] || 0;
+      const vb = pb[i] || 0;
+      if (va > vb) return 1;
+      if (va < vb) return -1;
+    }
+    return 0;
+  }
+
+  function _getSyncDbBase() {
+    try {
+      const raw = localStorage.getItem('gp_cloud_sync_cfg_v1') || sessionStorage.getItem('gp_cloud_sync_cfg_v1');
+      if (!raw) return '';
+      const c = JSON.parse(raw);
+      const u = String((c && c.dbUrl) || '').trim().replace(/\/+$/, '');
+      return /^https?:\/\//i.test(u) ? u : '';
+    } catch (e) { return ''; }
+  }
+
+  function _showUpdateModal(info) {
+    if (!info || !info.latestVersion || !info.apkUrl) return;
+    if (document.getElementById('gpAppUpdateModal')) return;
+    const isMandatory = !!info.mandatory;
+    const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v16.9';
+    const notesTxt = String(info.notes || '').trim();
+    const esc = (typeof escapeHtml === 'function')
+      ? escapeHtml
+      : (s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+
+    const ov = document.createElement('div');
+    ov.id = 'gpAppUpdateModal';
+    ov.className = 'modal-backdrop open';
+    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9850;overflow-y:auto;');
+    ov.innerHTML = `
+      <div class="modal-box" style="width:100%;max-width:410px;margin:auto;position:relative;border-radius:20px;padding:20px 18px;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+          <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#10b981);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </div>
+          <div style="min-width:0;flex:1;">
+            <h3 style="margin:0;font-size:1.06rem;font-weight:900;color:var(--ink);line-height:1.35;">يتوفر تحديث جديد (${esc(verLabel)})</h3>
+            <div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">الإصدار الحالي: <strong class="num">${esc(curLabel)}</strong></div>
+          </div>
+        </div>
+        ${notesTxt ? `<div style="padding:11px 12px;border-radius:12px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.28);font-size:0.86rem;line-height:1.65;color:var(--ink);margin-bottom:12px;white-space:pre-line;">${esc(notesTxt)}</div>` : ''}
+        ${isMandatory ? `<div style="padding:9px 11px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.8rem;font-weight:800;color:var(--ink);line-height:1.5;margin-bottom:12px;">هذا التحديث إجباري لضمان استقرار المزامنة وعمل التطبيق بشكل صحيح.</div>` : ''}
+        <div style="font-size:0.77rem;color:var(--muted);line-height:1.55;margin-bottom:14px;">بعد اكتمال التنزيل، اضغط على الملف في إشعارات الهاتف ثم اختر «تحديث»؛ ستبقى جميع بيانات المحطة وسجلاتها محفوظة بالكامل.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="btn btn-primary" id="gpAppUpdateGoBtn" style="width:100%;min-height:44px;font-size:0.92rem;font-weight:900;">تحميل التحديث الآن</button>
+          ${isMandatory ? '' : '<button type="button" class="btn btn-soft" id="gpAppUpdateLaterBtn" style="width:100%;min-height:40px;font-size:0.85rem;font-weight:800;">لاحقاً</button>'}
+        </div>
+      </div>
+    `;
+    document.body.appendChild(ov);
+
+    const goBtn = ov.querySelector('#gpAppUpdateGoBtn');
+    if (goBtn) {
+      goBtn.addEventListener('click', () => {
+        const targetUrl = String(info.apkUrl || '').trim();
+        if (!/^https?:\/\//i.test(targetUrl)) return;
+        try {
+          const opened = window.open(targetUrl, '_blank', 'noopener');
+          if (!opened) window.location.href = targetUrl;
+        } catch (e) {
+          try { window.location.href = targetUrl; } catch (_) {}
+        }
+      });
+    }
+    const laterBtn = ov.querySelector('#gpAppUpdateLaterBtn');
+    if (laterBtn) {
+      laterBtn.addEventListener('click', () => {
+        try { sessionStorage.setItem(DISMISS_KEY, String(info.latestVersion)); } catch (e) {}
+        ov.classList.remove('open');
+        setTimeout(() => { try { ov.remove(); } catch (e) {} }, 140);
+      });
+    }
+  }
+
+  async function checkForAppUpdate(force) {
+    try {
+      if (_isIosDevice()) return;
+      if (!navigator.onLine) return;
+      const now = Date.now();
+      if (!force && (now - _lastCheckTs) < 1800000) return;
+      const base = _getSyncDbBase();
+      if (!base) return;
+      _lastCheckTs = now;
+      const res = await fetch(`${base}/adminDirectory/appUpdate.json`, { cache: 'no-store' });
+      if (!res || !res.ok) return;
+      const txt = await res.text();
+      if (!txt || txt === 'null') return;
+      const data = JSON.parse(txt);
+      if (!data || data.enabled !== true) return;
+      const latest = String(data.latestVersion || '').trim();
+      const apkUrl = String(data.apkUrl || '').trim();
+      if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '16.9';
+      if (_compareVer(latest, cur) <= 0) return;
+      if (!data.mandatory) {
+        try {
+          if (sessionStorage.getItem(DISMISS_KEY) === latest) return;
+        } catch (e) {}
+      }
+      _showUpdateModal(data);
+    } catch (e) {}
+  }
+
+  window.gpCheckAppUpdateNow = () => checkForAppUpdate(true);
+  setTimeout(() => checkForAppUpdate(true), 2200);
+  window.addEventListener('online', () => setTimeout(() => checkForAppUpdate(false), 1500));
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') setTimeout(() => checkForAppUpdate(false), 1200);
+  });
+})();
+/* === [MOD-169.1 END] === */
+
+/* [MOD-169.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});

@@ -1,5 +1,5 @@
-/* GridPulse iPhone PWA Service Worker — v16.8 */
-const CACHE_NAME = 'gridpulse-pwa-v16-8';
+/* GridPulse iPhone PWA Service Worker — v16.9 */
+const CACHE_NAME = 'gridpulse-pwa-v16-9';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
