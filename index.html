@@ -283,11 +283,9 @@
 <meta name="theme-color" content="#14213D">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="GridPulse">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
+
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -8142,7 +8140,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v16.9</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.0</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9086,6 +9084,51 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </div>
       <!-- [MOD-51.5 END] -->
 
+      <!-- [MOD-170.1 START] Personal Fingerprint Attendance Reminder (Local Only — Never Synced) -->
+      <div class="card" id="fingerprintAlarmCard">
+        <div class="card-head">
+          <h2 class="card-title" style="display:flex;align-items:center;gap:8px;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:rgba(16,185,129,0.14);color:#059669;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+                <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+                <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+                <path d="M2 12a10 10 0 0 1 18-6"/>
+                <path d="M2 16h.01"/>
+                <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+                <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+                <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+                <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+              </svg>
+            </span>
+            <span>تنبيه البصمة</span>
+          </h2>
+          <label class="switch-wrap" aria-label="تفعيل أو إيقاف تنبيه البصمة الخاص بك">
+            <input type="checkbox" id="fingerprintAlarmToggle">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+        <p style="font-size:0.80rem;color:var(--muted);margin:0 0 8px;line-height:1.55;">
+          ينبّهك قبل كل موعد بصمة بدقيقتين مع إشعار ورنين في وضع التراكب. هذا الإعداد <strong>خاص بجهازك فقط</strong> ولا يتزامن مع بقية المراقبين.
+        </p>
+        <div class="gp-fp-schedule-grid" aria-label="أوقات البصمة الثابتة">
+          <span class="gp-fp-slot-pill"><span class="fp-dot"></span>08:00 ص</span>
+          <span class="gp-fp-slot-pill"><span class="fp-dot"></span>15:00 (3:00 م)</span>
+          <span class="gp-fp-slot-pill"><span class="fp-dot"></span>20:00 (8:00 م)</span>
+          <span class="gp-fp-slot-pill"><span class="fp-dot"></span>02:00 ص</span>
+          <span class="gp-fp-slot-pill"><span class="fp-dot"></span>08:00 ص</span>
+        </div>
+        <div class="gp-fp-next-box">
+          <span id="fpAlarmStatusText">الحالة: متوقف</span>
+          <span id="fpAlarmNextText" style="color:#1d4ed8;">—</span>
+        </div>
+        <div class="gp-fp-actions-row">
+          <button type="button" class="btn btn-soft btn-sm" id="fpTestAlarmBtn">تجربة تنبيه البصمة الآن</button>
+          <button type="button" class="btn btn-soft btn-sm" id="fpOverlayPermBtn">صلاحية التراكب فوق التطبيقات</button>
+        </div>
+      </div>
+      <!-- [MOD-170.1 END] -->
+
       <!-- [MOD-56.4 START] Periodic Repeating Interval Alarm (Every X Hours, Start/End, Manual Silence) -->
       <div class="card" id="periodicAlarmCard">
         <div class="card-head">
@@ -9589,7 +9632,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.9</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.0</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9800,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.9</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10912,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v16.9';
+const APP_VERSION = 'GridPulse v17.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -24771,6 +24814,177 @@ function gpBuildTablePrintHtml(jobTitle) {
 @page { size: A4 portrait; margin: 6mm; }
 html, body { margin: 0; padding: 8px; background: #FFFFFF; text-align: center; font-family: Tahoma, Arial, sans-serif; }
 img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
+
+/* === [MOD-170.1 START] Fingerprint Attendance Reminder UI & Overlay === */
+.gp-fp-schedule-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+.gp-fp-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--ink, #0f172a);
+  font-size: 0.80rem;
+  font-weight: 800;
+}
+.gp-fp-slot-pill .fp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+.gp-fp-next-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.20);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.gp-fp-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gp-fp-actions-row .btn {
+  flex: 1 1 140px;
+  justify-content: center;
+}
+
+#gpFingerprintOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2150000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22), rgba(7, 13, 28, 0.94) 68%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#gpFingerprintOverlay.open {
+  display: flex;
+}
+.gp-fp-modal-card {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 26px;
+  padding: 28px 22px 24px;
+  background: linear-gradient(165deg, #0f1c36 0%, #162645 60%, #0d182e 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  color: #f8fafc;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gp-fp-emblem-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gp-fp-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 211, 153, 0.55);
+  animation: gpFpPulse 1.8s ease-out infinite;
+}
+.gp-fp-pulse-ring.r2 {
+  animation-delay: 0.9s;
+}
+@keyframes gpFpPulse {
+  0% { transform: scale(0.76); opacity: 0.9; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+.gp-fp-emblem-core {
+  position: relative;
+  z-index: 2;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 95, 70, 0.52));
+  border: 2px solid #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+}
+.gp-fp-emblem-core svg {
+  width: 48px;
+  height: 48px;
+  color: #6ee7b7;
+  filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.55));
+}
+.gp-fp-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.gp-fp-headline {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: #ffffff;
+}
+.gp-fp-subtime {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+.gp-fp-dismiss-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.gp-fp-dismiss-btn:active {
+  transform: scale(0.98);
+}
+/* === [MOD-170.1 END] === */
+
 </style></head><body><img src="${dataUrl}" alt="${escapeHtml(jobTitle || 'جدول الأحمال')}"></body></html>`;
 }
 
@@ -31787,7 +32001,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v16.9';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.0';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -31860,7 +32074,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '16.9';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.0';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -31880,15 +32094,302 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-169.1 END] === */
 
-/* [MOD-169.1] iPhone PWA Service Worker Registration */
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').catch(function() {});
-  });
-}
+/* === [MOD-170.1 START] Personal Fingerprint Attendance Reminder (Local Only, 5 Fixed Shift Slots) === */
+(function () {
+  const FP_STORAGE_KEY = 'gp_fingerprint_alarm_v1';
+  const FP_FIRED_KEY = 'gp_fingerprint_fired_slot_v1';
+  const FP_ALARM_CODE_START = 8100;
+  const FP_ALARM_CODE_END = 8119;
+
+  // Fixed non-editable shift fingerprint slots (8:00 - 15:00 - 20:00 - 02:00 - 08:00)
+  // Trigger fires exactly 2 minutes before each slot: 07:58, 14:58, 19:58, 01:58
+  const FP_SLOTS = [
+    { trigH: 1,  trigM: 58, slotH: 2,  slotM: 0,  label: '02:00 فجراً (2:00 ص)' },
+    { trigH: 7,  trigM: 58, slotH: 8,  slotM: 0,  label: '08:00 صباحاً (8:00 ص)' },
+    { trigH: 14, trigM: 58, slotH: 15, slotM: 0,  label: '15:00 عصراً (3:00 م)' },
+    { trigH: 19, trigM: 58, slotH: 20, slotM: 0,  label: '20:00 مساءً (8:00 م)' }
+  ];
+
+  let _fpAudioTimer = null;
+  let _fpAutoStopTimer = null;
+  let _fpAudioCtx = null;
+
+  function loadFpEnabled() {
+    try {
+      const raw = localStorage.getItem(FP_STORAGE_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return !!(parsed && parsed.enabled);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function saveFpEnabled(enabled) {
+    try {
+      localStorage.setItem(FP_STORAGE_KEY, JSON.stringify({ enabled: !!enabled, updatedAt: Date.now() }));
+    } catch (e) {}
+  }
+
+  function getUpcomingFpTriggers(count) {
+    const now = Date.now();
+    const out = [];
+    const base = new Date();
+    base.setSeconds(0, 0);
+    for (let dayOffset = 0; dayOffset <= 3; dayOffset++) {
+      for (let i = 0; i < FP_SLOTS.length; i++) {
+        const s = FP_SLOTS[i];
+        const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + dayOffset, s.trigH, s.trigM, 0, 0);
+        if (d.getTime() > now + 2000) {
+          out.push({ ts: d.getTime(), slot: s });
+        }
+      }
+    }
+    out.sort((a, b) => a.ts - b.ts);
+    return out.slice(0, count || 12);
+  }
+
+  function scheduleNativeFpAlarms(enabled) {
+    if (!window.AndroidPrint) return;
+    try {
+      if (typeof window.AndroidPrint.cancelAlarm === 'function') {
+        for (let c = FP_ALARM_CODE_START; c <= FP_ALARM_CODE_END; c++) {
+          window.AndroidPrint.cancelAlarm(c);
+        }
+      }
+      if (!enabled) {
+        if (typeof window.AndroidPrint.stopActiveAlarm === 'function') {
+          try { window.AndroidPrint.stopActiveAlarm(); } catch (e) {}
+        }
+        return;
+      }
+      if (typeof window.AndroidPrint.scheduleAlarm === 'function') {
+        const upcoming = getUpcomingFpTriggers(12);
+        let code = FP_ALARM_CODE_START;
+        upcoming.forEach(item => {
+          if (code > FP_ALARM_CODE_END) return;
+          const title = 'تنبيه البصمة — GridPulse';
+          const body = `موعد البصمة القادمة بعد دقيقتين (${item.slot.label})`;
+          window.AndroidPrint.scheduleAlarm(code++, item.ts, 'fingerprint_alarm', title, body, true);
+        });
+      }
+    } catch (e) {}
+  }
+
+  function playFpChimeOnce() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!_fpAudioCtx) _fpAudioCtx = new AC();
+      if (_fpAudioCtx.state === 'suspended') {
+        _fpAudioCtx.resume().catch(() => {});
+      }
+      const now = _fpAudioCtx.currentTime;
+      const notes = [880, 1174.66, 1318.51];
+      notes.forEach((freq, idx) => {
+        const osc = _fpAudioCtx.createOscillator();
+        const gain = _fpAudioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + idx * 0.18);
+        gain.gain.setValueAtTime(0.001, now + idx * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.24, now + idx * 0.18 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.18 + 0.32);
+        osc.connect(gain);
+        gain.connect(_fpAudioCtx.destination);
+        osc.start(now + idx * 0.18);
+        osc.stop(now + idx * 0.18 + 0.34);
+      });
+    } catch (e) {}
+    try {
+      if (navigator.vibrate) navigator.vibrate([320, 180, 320, 180, 420]);
+    } catch (e) {}
+  }
+
+  function stopFpRinging() {
+    if (_fpAudioTimer) { clearInterval(_fpAudioTimer); _fpAudioTimer = null; }
+    if (_fpAutoStopTimer) { clearTimeout(_fpAutoStopTimer); _fpAutoStopTimer = null; }
+    try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
+    try {
+      if (window.AndroidPrint && typeof window.AndroidPrint.stopActiveAlarm === 'function') {
+        window.AndroidPrint.stopActiveAlarm();
+      }
+    } catch (e) {}
+  }
+
+  function showFpOverlay(slotLabel, isTest) {
+    const ov = document.getElementById('gpFingerprintOverlay');
+    const sub = document.getElementById('gpFpSubtime');
+    if (!ov) return;
+    if (sub) {
+      sub.textContent = isTest
+        ? `تجربة التنبيه — الموعد القادم: ${slotLabel}`
+        : `موعد البصمة: ${slotLabel}`;
+    }
+    ov.classList.add('open');
+    stopFpRinging();
+    playFpChimeOnce();
+    _fpAudioTimer = setInterval(playFpChimeOnce, 2600);
+    _fpAutoStopTimer = setTimeout(stopFpRinging, 60000);
+
+    // Also send device notification
+    const nTitle = 'تنبيه البصمة — GridPulse';
+    const nBody = `موعد البصمة القادمة بعد دقيقتين (${slotLabel})`;
+    try {
+      if (window.AndroidPrint && typeof window.AndroidPrint.showInstantNotification === 'function') {
+        window.AndroidPrint.showInstantNotification(nTitle, nBody, 'fp_' + Date.now());
+      } else if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+        new Notification(nTitle, { body: nBody });
+      }
+    } catch (e) {}
+  }
+
+  function closeFpOverlay() {
+    stopFpRinging();
+    const ov = document.getElementById('gpFingerprintOverlay');
+    if (ov) ov.classList.remove('open');
+  }
+
+  function renderFpSettingsUI() {
+    const enabled = loadFpEnabled();
+    const toggle = document.getElementById('fingerprintAlarmToggle');
+    const stText = document.getElementById('fpAlarmStatusText');
+    const nextText = document.getElementById('fpAlarmNextText');
+    if (toggle) toggle.checked = enabled;
+    if (stText) {
+      stText.textContent = enabled ? 'الحالة: مفعّل على جهازك ✓' : 'الحالة: متوقف';
+      stText.style.color = enabled ? '#059669' : 'var(--muted, #64748b)';
+    }
+    if (nextText) {
+      const next = getUpcomingFpTriggers(1)[0];
+      nextText.textContent = enabled && next
+        ? `البصمة القادمة: ${next.slot.label}`
+        : '5 بصمات يومية ثابتة';
+    }
+  }
+
+  function checkFpClockTick() {
+    if (!loadFpEnabled()) return;
+    const now = new Date();
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const matched = FP_SLOTS.find(s => s.trigH === h && s.trigM === m);
+    if (!matched) return;
+    const stamp = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}_${h}:${m}`;
+    try {
+      if (localStorage.getItem(FP_FIRED_KEY) === stamp) return;
+      localStorage.setItem(FP_FIRED_KEY, stamp);
+    } catch (e) {}
+    showFpOverlay(matched.label, false);
+    scheduleNativeFpAlarms(true);
+    renderFpSettingsUI();
+  }
+
+  function initFingerprintReminder() {
+    const toggle = document.getElementById('fingerprintAlarmToggle');
+    if (toggle) {
+      toggle.addEventListener('change', () => {
+        const on = !!toggle.checked;
+        saveFpEnabled(on);
+        if (on && window.AndroidPrint && typeof window.AndroidPrint.hasNotificationPermission === 'function') {
+          try {
+            if (!window.AndroidPrint.hasNotificationPermission() && typeof window.AndroidPrint.requestNotificationPermission === 'function') {
+              window.AndroidPrint.requestNotificationPermission();
+            }
+          } catch (e) {}
+        }
+        scheduleNativeFpAlarms(on);
+        renderFpSettingsUI();
+        if (typeof showToast === 'function') {
+          showToast(on ? 'تم تفعيل تنبيه البصمة على جهازك فقط ✓' : 'تم إيقاف تنبيه البصمة');
+        }
+      });
+    }
+
+    const testBtn = document.getElementById('fpTestAlarmBtn');
+    if (testBtn) {
+      testBtn.addEventListener('click', () => {
+        const next = getUpcomingFpTriggers(1)[0];
+        showFpOverlay(next ? next.slot.label : '08:00 صباحاً (8:00 ص)', true);
+      });
+    }
+
+    const ovBtn = document.getElementById('fpOverlayPermBtn');
+    if (ovBtn) {
+      ovBtn.addEventListener('click', () => {
+        if (window.AndroidPrint && typeof window.AndroidPrint.requestOverlayPermission === 'function') {
+          window.AndroidPrint.requestOverlayPermission();
+        } else if (typeof showToast === 'function') {
+          showToast('صلاحية التراكب فوق التطبيقات متاحة داخل تطبيق الأندرويد المثبّت');
+        }
+      });
+    }
+
+    const dismissBtn = document.getElementById('gpFpDismissBtn');
+    if (dismissBtn) {
+      dismissBtn.addEventListener('click', closeFpOverlay);
+    }
+
+    renderFpSettingsUI();
+    if (loadFpEnabled()) {
+      scheduleNativeFpAlarms(true);
+    }
+    setInterval(checkFpClockTick, 10000);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        renderFpSettingsUI();
+        if (loadFpEnabled()) scheduleNativeFpAlarms(true);
+      }
+    });
+  }
+
+  window.gpScheduleFingerprintAlarms = () => scheduleNativeFpAlarms(loadFpEnabled());
+  window.gpTestFingerprintOverlay = () => {
+    const next = getUpcomingFpTriggers(1)[0];
+    showFpOverlay(next ? next.slot.label : '08:00 صباحاً (8:00 ص)', true);
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFingerprintReminder);
+  } else {
+    initFingerprintReminder();
+  }
+})();
+/* === [MOD-170.1 END] === */
+
+
+/* iPhone PWA Service Worker */
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
 </script>
 
 
+
+<!-- [MOD-170.1 START] Fingerprint Attendance Full-Screen Overlay -->
+<div id="gpFingerprintOverlay" role="dialog" aria-modal="true" aria-labelledby="gpFpHeadline">
+  <div class="gp-fp-modal-card">
+    <div class="gp-fp-emblem-wrap" aria-hidden="true">
+      <div class="gp-fp-pulse-ring"></div>
+      <div class="gp-fp-pulse-ring r2"></div>
+      <div class="gp-fp-emblem-core">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+          <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+          <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+          <path d="M2 12a10 10 0 0 1 18-6"/>
+          <path d="M2 16h.01"/>
+          <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+          <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+          <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+          <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+        </svg>
+      </div>
+    </div>
+    <div class="gp-fp-badge-top">تنبيه البصمة الواجبة</div>
+    <h2 class="gp-fp-headline" id="gpFpHeadline">موعد البصمة القادمة بعد دقيقتين</h2>
+    <div class="gp-fp-subtime" id="gpFpSubtime">موعد البصمة: 08:00 صباحاً</div>
+    <button type="button" class="gp-fp-dismiss-btn" id="gpFpDismissBtn">تم أداء البصمة — إيقاف التنبيه</button>
+  </div>
+</div>
+<!-- [MOD-170.1 END] -->
 
 </body>
 </html>
