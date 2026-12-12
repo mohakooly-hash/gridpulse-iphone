@@ -8133,6 +8133,178 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 /* === [MOD-145.1 END] === */
 
 </style>
+
+<style id="gpMod170Style">
+/* === [MOD-170.1 START] Fingerprint Attendance Reminder UI & Overlay === */
+.gp-fp-schedule-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 10px 0 12px;
+}
+.gp-fp-slot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.10);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  color: var(--ink, #0f172a);
+  font-size: 0.80rem;
+  font-weight: 800;
+}
+.gp-fp-slot-pill .fp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+.gp-fp-next-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.20);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.gp-fp-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gp-fp-actions-row .btn {
+  flex: 1 1 140px;
+  justify-content: center;
+}
+
+#gpFingerprintOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2150000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22), rgba(7, 13, 28, 0.94) 68%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+#gpFingerprintOverlay.open {
+  display: flex;
+}
+.gp-fp-modal-card {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 26px;
+  padding: 28px 22px 24px;
+  background: linear-gradient(165deg, #0f1c36 0%, #162645 60%, #0d182e 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.42);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  color: #f8fafc;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.gp-fp-emblem-wrap {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gp-fp-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 211, 153, 0.55);
+  animation: gpFpPulse 1.8s ease-out infinite;
+}
+.gp-fp-pulse-ring.r2 {
+  animation-delay: 0.9s;
+}
+@keyframes gpFpPulse {
+  0% { transform: scale(0.76); opacity: 0.9; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+.gp-fp-emblem-core {
+  position: relative;
+  z-index: 2;
+  width: 86px;
+  height: 86px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 95, 70, 0.52));
+  border: 2px solid #34d399;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+}
+.gp-fp-emblem-core svg {
+  width: 48px;
+  height: 48px;
+  color: #6ee7b7;
+  filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.55));
+}
+.gp-fp-badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #a7f3d0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+.gp-fp-headline {
+  margin: 0 0 10px;
+  font-size: 1.32rem;
+  font-weight: 900;
+  line-height: 1.45;
+  color: #ffffff;
+}
+.gp-fp-subtime {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+.gp-fp-dismiss-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1.02rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.gp-fp-dismiss-btn:active {
+  transform: scale(0.98);
+}
+/* === [MOD-170.1 END] === */
+</style>
 </head>
 <body>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Global Background Watermark & Bottom Metadata -->
@@ -8140,7 +8312,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.0</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.1</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9632,7 +9804,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.0</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.1</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9800,7 +9972,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.0</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.1</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10912,7 +11084,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.0';
+const APP_VERSION = 'GridPulse v17.1';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -24814,177 +24986,6 @@ function gpBuildTablePrintHtml(jobTitle) {
 @page { size: A4 portrait; margin: 6mm; }
 html, body { margin: 0; padding: 8px; background: #FFFFFF; text-align: center; font-family: Tahoma, Arial, sans-serif; }
 img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 6px; }
-
-/* === [MOD-170.1 START] Fingerprint Attendance Reminder UI & Overlay === */
-.gp-fp-schedule-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 10px 0 12px;
-}
-.gp-fp-slot-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 10px;
-  background: rgba(16, 185, 129, 0.10);
-  border: 1px solid rgba(16, 185, 129, 0.28);
-  color: var(--ink, #0f172a);
-  font-size: 0.80rem;
-  font-weight: 800;
-}
-.gp-fp-slot-pill .fp-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-  flex-shrink: 0;
-}
-.gp-fp-next-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.20);
-  font-size: 0.82rem;
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.gp-fp-actions-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.gp-fp-actions-row .btn {
-  flex: 1 1 140px;
-  justify-content: center;
-}
-
-#gpFingerprintOverlay {
-  position: fixed;
-  inset: 0;
-  z-index: 2150000;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.22), rgba(7, 13, 28, 0.94) 68%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-#gpFingerprintOverlay.open {
-  display: flex;
-}
-.gp-fp-modal-card {
-  width: 100%;
-  max-width: 390px;
-  border-radius: 26px;
-  padding: 28px 22px 24px;
-  background: linear-gradient(165deg, #0f1c36 0%, #162645 60%, #0d182e 100%);
-  border: 1.5px solid rgba(52, 211, 153, 0.42);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-  color: #f8fafc;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-.gp-fp-emblem-wrap {
-  position: relative;
-  width: 112px;
-  height: 112px;
-  margin: 0 auto 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gp-fp-pulse-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid rgba(52, 211, 153, 0.55);
-  animation: gpFpPulse 1.8s ease-out infinite;
-}
-.gp-fp-pulse-ring.r2 {
-  animation-delay: 0.9s;
-}
-@keyframes gpFpPulse {
-  0% { transform: scale(0.76); opacity: 0.9; }
-  100% { transform: scale(1.42); opacity: 0; }
-}
-.gp-fp-emblem-core {
-  position: relative;
-  z-index: 2;
-  width: 86px;
-  height: 86px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(6, 95, 70, 0.52));
-  border: 2px solid #34d399;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
-}
-.gp-fp-emblem-core svg {
-  width: 48px;
-  height: 48px;
-  color: #6ee7b7;
-  filter: drop-shadow(0 0 8px rgba(110, 231, 183, 0.55));
-}
-.gp-fp-badge-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.18);
-  border: 1px solid rgba(52, 211, 153, 0.42);
-  color: #a7f3d0;
-  font-size: 0.82rem;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-.gp-fp-headline {
-  margin: 0 0 10px;
-  font-size: 1.32rem;
-  font-weight: 900;
-  line-height: 1.45;
-  color: #ffffff;
-}
-.gp-fp-subtime {
-  display: inline-block;
-  padding: 7px 16px;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #e2e8f0;
-  font-size: 0.94rem;
-  font-weight: 800;
-  margin-bottom: 20px;
-}
-.gp-fp-dismiss-btn {
-  width: 100%;
-  padding: 14px 18px;
-  border: 0;
-  border-radius: 16px;
-  background: linear-gradient(135deg, #10b981, #059669);
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 1.02rem;
-  font-weight: 900;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(16, 185, 129, 0.38);
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-.gp-fp-dismiss-btn:active {
-  transform: scale(0.98);
-}
-/* === [MOD-170.1 END] === */
-
 </style></head><body><img src="${dataUrl}" alt="${escapeHtml(jobTitle || 'جدول الأحمال')}"></body></html>`;
 }
 
@@ -32001,7 +32002,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.0';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.1';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -32074,7 +32075,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.0';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.1';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -32225,7 +32226,7 @@ window._gpAdminBlocked = false;
         ? `تجربة التنبيه — الموعد القادم: ${slotLabel}`
         : `موعد البصمة: ${slotLabel}`;
     }
-    ov.classList.add('open');
+    ov.style.display = 'flex'; ov.classList.add('open');
     stopFpRinging();
     playFpChimeOnce();
     _fpAudioTimer = setInterval(playFpChimeOnce, 2600);
@@ -32246,7 +32247,7 @@ window._gpAdminBlocked = false;
   function closeFpOverlay() {
     stopFpRinging();
     const ov = document.getElementById('gpFingerprintOverlay');
-    if (ov) ov.classList.remove('open');
+    if (ov) { ov.classList.remove('open'); ov.style.display = 'none'; }
   }
 
   function renderFpSettingsUI() {
@@ -32364,13 +32365,13 @@ if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navi
 
 
 <!-- [MOD-170.1 START] Fingerprint Attendance Full-Screen Overlay -->
-<div id="gpFingerprintOverlay" role="dialog" aria-modal="true" aria-labelledby="gpFpHeadline">
+<div id="gpFingerprintOverlay" role="dialog" aria-modal="true" aria-labelledby="gpFpHeadline" style="display:none;">
   <div class="gp-fp-modal-card">
     <div class="gp-fp-emblem-wrap" aria-hidden="true">
       <div class="gp-fp-pulse-ring"></div>
       <div class="gp-fp-pulse-ring r2"></div>
       <div class="gp-fp-emblem-core">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
           <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
           <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
