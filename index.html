@@ -861,7 +861,7 @@ body {
 .modal-body-text { font-size: 0.9rem; line-height: 1.65; color: var(--muted); margin: 0 0 15px; }
 .modal-actions { display: flex; flex-direction: column; gap: 8px; }
 
-.toast { position: fixed; bottom: calc(24px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(10px); background: var(--rail); color: var(--rail-ink); border: 1px solid var(--gold-bright); padding: 9px 18px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 0 20px color-mix(in srgb, var(--gold-bright) 28%, transparent), var(--shadow-md); white-space: nowrap; }
+.toast { position: fixed; bottom: calc(24px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(10px); background: var(--rail); color: var(--rail-ink); border: 1px solid var(--gold-bright); padding: 11px 16px; border-radius: 16px; font-size: 0.84rem; font-weight: 700; z-index: 2200000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; box-shadow: 0 8px 26px rgba(2, 6, 23, 0.35), 0 0 18px color-mix(in srgb, var(--gold-bright) 26%, transparent); max-width: calc(100vw - 24px); width: max-content; white-space: normal; word-break: break-word; text-align: center; line-height: 1.55; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
@@ -8305,6 +8305,114 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 }
 /* === [MOD-170.1 END] === */
 </style>
+
+<style id="gpMod175Style">
+/* === [MOD-175.4 START] Non-Overlapping Longer-Duration Live Sync Toast Stack === */
+#gpSyncLiveStack {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  right: 12px;
+  z-index: 2190000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  align-items: center;
+}
+.gp-sync-live-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #f8fafc;
+  border: 1.5px solid rgba(245, 215, 127, 0.65);
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 14px 32px rgba(2, 6, 23, 0.48);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: auto;
+  animation: gpSyncSlideIn 0.25s ease-out;
+  box-sizing: border-box;
+}
+@keyframes gpSyncSlideIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.gp-sync-live-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+.gp-sync-live-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #fde68a;
+  line-height: 1.4;
+  word-break: break-word;
+  margin-bottom: 3px;
+}
+.gp-sync-live-detail {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.5;
+  word-break: break-word;
+}
+.gp-sync-live-actor {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #93c5fd;
+  margin-top: 3px;
+}
+.gp-sync-live-close {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* === [MOD-175.4 END] === */
+/* === [MOD-175.5 START] Loads Entry Full Feeder Name Wrap + Compact Group Label === */
+#loadsListContainer .load-row {
+  align-items: center;
+}
+#loadsListContainer .load-row-info {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#loadsListContainer .load-row-name {
+  white-space: normal !important;
+  overflow: visible !important;
+  line-height: 1.38 !important;
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+}
+#loadsListContainer .load-row-name > span:first-child {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
+  line-height: 1.38;
+}
+#loadsListContainer .load-row-group {
+  font-size: 0.70rem !important;
+  font-weight: 800 !important;
+  line-height: 1.25 !important;
+}
+/* === [MOD-175.5 END] === */
+</style>
 </head>
 <body>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Global Background Watermark & Bottom Metadata -->
@@ -8312,7 +8420,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.4</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.5</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8444,15 +8552,6 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         <span class="dash-badge num" id="homeDutyBadge">تواصل فوري</span>
       </button>
 
-      <button type="button" class="dash-card" data-nav="view-fault-scenarios">
-        <div class="dash-icon" style="background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.44);color:#F59E0B;">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        </div>
-        <h3 class="dash-title">محاكي ومكونات المحطة</h3>
-        <p class="dash-desc">محاكي التشغيل التفاعلي 33/11 kV، شرح مكونات المحطة، وبنك الأسئلة والأجوبة.</p>
-        <span class="dash-badge">33/11 kV</span>
-      </button>
-
       <button type="button" class="dash-card" data-nav="view-settings">
         <div class="dash-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -8460,6 +8559,15 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         <h3 class="dash-title">الإعدادات والتنظيم</h3>
         <p class="dash-desc">التنبيهات، المحطة، المغذيات، القطاعات، السمة والنسخ الاحتياطي.</p>
         <span class="dash-badge">تخصيص كامل</span>
+      </button>
+
+      <button type="button" class="dash-card" data-nav="view-fault-scenarios">
+        <div class="dash-icon" style="background:rgba(245,158,11,0.14);border-color:rgba(245,158,11,0.44);color:#F59E0B;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <h3 class="dash-title">محاكي ومكونات المحطة</h3>
+        <p class="dash-desc">محاكي التشغيل التفاعلي 33/11 kV، شرح مكونات المحطة، وبنك الأسئلة والأجوبة.</p>
+        <span class="dash-badge">33/11 kV</span>
       </button>
 
       <button type="button" class="dash-card" data-nav="view-guide">
@@ -9186,7 +9294,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </button>
       <button type="button" class="set-tab-btn" data-spane="grp-alerts">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        <span>التنبيهات والودجت والرسائل</span>
+        <span>التنبيهات والودجت</span>
       </button>
       <button type="button" class="set-tab-btn" data-spane="grp-system">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
@@ -9575,81 +9683,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </div>
     </div>
 
-    <!-- [MOD-96.6 START] Pane 7: تصفير العمليات (3-Step Strict Confirmation) -->
-    <div id="spane-reset-ops" class="settings-pane">
-      <div class="card" style="border-color:rgba(220,38,38,0.34);">
-        <div class="card-head">
-          <h2 class="card-title" style="color:var(--bad);">
-            <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            <span>تصفير العمليات والسجلات</span>
-          </h2>
-          <span class="tag-pill tag-danger">إجراء حساس</span>
-        </div>
-        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 14px;line-height:1.65;">
-          يتيح لك هذا القسم تصفير سجلات التشغيل بشكل مستقل. نظراً لحساسية البيانات التشغيلية، سيتطلب كل إجراء تصفير <strong>ثلاث موافقات تحذيرية صارمة متتالية</strong> قبل المسح النهائي. يُنصح بأخذ نسخة احتياطية قبل التصفير.
-        </p>
-
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
-                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل الصيانات والأعطال</strong>
-                <span class="tag-pill num" id="resetMaintCountBadge">0 سجل</span>
-              </div>
-              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف جميع سجلات الصيانة والأعطال وفصل (Trip) والخطورة المعلّقة والمنجزة نهائياً.</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" id="btnResetMaintOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
-              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
-              <span>تصفير الصيانات</span>
-            </button>
-          </div>
-
-          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
-                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل القطع والإعادة</strong>
-                <span class="tag-pill num" id="resetCutCountBadge">0 سجل</span>
-              </div>
-              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف سجل عمليات القطع والإعادة اليومي والسنوي وجدولة المجموعات النشطة نهائياً.</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" id="btnResetCutOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
-              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
-              <span>تصفير القطع والإعادة</span>
-            </button>
-          </div>
-
-          <div style="padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
-                <strong style="font-size:0.92rem;color:var(--ink);">تصفير سجل الأحمال</strong>
-                <span class="tag-pill num" id="resetLoadsCountBadge">0 سجل</span>
-              </div>
-              <div style="font-size:0.77rem;color:var(--muted);line-height:1.5;">حذف جميع جداول قراءات الأحمال المحفوظة في السجل التاريخي نهائياً.</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" id="btnResetLoadsOps" style="min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;">
-              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
-              <span>تصفير سجل الأحمال</span>
-            </button>
-          </div>
-          <!-- [MOD-122.1 START] Full Factory Reset (Back to First Install) -->
-          <div style="padding:13px 14px;border-radius:14px;border:1.5px solid rgba(220,38,38,0.45);background:rgba(220,38,38,0.06);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:4px;">
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:3px;">
-                <strong style="font-size:0.93rem;color:var(--bad);">تصفير التطبيق بالكامل (إعادة ضبط المصنع)</strong>
-                <span class="tag-pill tag-danger">مسح شامل</span>
-              </div>
-              <div style="font-size:0.77rem;color:var(--muted);line-height:1.55;">حذف جميع البيانات والإعدادات والقطاعات والمغذيات والكوادر والسجلات والعودة إلى صفحة البداية كأنه أول تثبيت للتطبيق.</div>
-            </div>
-            <button type="button" class="btn btn-bad btn-sm" id="btnResetFactoryAll" style="min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:800;">
-              <svg class="gp-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
-              <span>تصفير التطبيق بالكامل</span>
-            </button>
-          </div>
-          <!-- [MOD-122.1 END] -->
-        </div>
-      </div>
-    </div>
-    <!-- [MOD-96.6 END] -->
+    <!-- [MOD-175.3] Local Reset Operations removed from Settings (Cloud Sync reset only) -->
   
     <!-- [MOD-31.2 START] Pane 8: Multi-Widget Manager & Customizer -->
     <div id="spane-widget" class="settings-pane">
@@ -9778,7 +9812,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.4</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.5</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9946,7 +9980,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.4</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.5</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -9988,7 +10022,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <!-- [MOD-38.5 START] Persistent Full-Screen Cut & Restore Cycle Alert Modal -->
 <div id="cutAutoFullAlertModal" class="modal-backdrop" style="z-index:960;background:rgba(2,6,23,0.88);backdrop-filter:blur(12px);" role="dialog" aria-modal="true">
   <div class="modal-box" style="max-width:440px;border:2px solid #22D3EE;box-shadow:0 0 36px rgba(34,211,238,0.38);text-align:center;padding:22px 18px;">
-    <div style="width:54px;height:54px;margin:0 auto 12px;border-radius:50%;background:rgba(34,211,238,0.16);border:1.5px solid #22D3EE;display:flex;align-items:center;justify-content:center;color:#22D3EE;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+    <div style="width:88px;height:88px;margin:0 auto 14px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,0.28),rgba(34,211,238,0.08));border:2px solid #22D3EE;box-shadow:0 0 28px rgba(34,211,238,0.45);display:flex;align-items:center;justify-content:center;color:#22D3EE;"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
     <h3 id="cutFullAlertTitle" style="margin:0 0 8px;font-size:1.12rem;font-weight:900;color:#22D3EE;">موعد تبديل برنامج التشغيل</h3>
     <div id="cutFullAlertTimeBadge" class="tag-pill num" style="display:inline-block;margin-bottom:12px;font-size:0.95rem;padding:4px 12px;border-color:#F5D77F;color:#F5D77F;">00:00</div>
     <div id="cutFullAlertBody" style="font-size:0.95rem;font-weight:800;line-height:1.7;padding:12px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);margin-bottom:14px;"></div>
@@ -11058,7 +11092,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.4';
+const APP_VERSION = 'GridPulse v17.5';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -12858,6 +12892,12 @@ document.addEventListener('click', (e) => {
 
 let gpLastHomeBackTs = 0;
 window.gpHandleAndroidBack = function() {
+  /* [MOD-175.1] Block hardware Back button when a mandatory update modal is active */
+  const _mandUpd = document.getElementById('gpAppUpdateModal');
+  if (_mandUpd && _mandUpd.classList.contains('open') && _mandUpd.dataset.mandatory === '1') {
+    if (typeof showToast === 'function') showToast('هذا التحديث إجباري — اضغط «تحميل التحديث الآن» للمتابعة');
+    return;
+  }
   const selModal = document.getElementById('gpSelectModal');
   if (selModal && selModal.classList.contains('open')) {
     selModal.classList.remove('open');
@@ -14073,7 +14113,7 @@ function formatArabicDateLine(date) { return `${ARABIC_DAYS[date.getDay()]} \u20
 function getTheme(themeId) { const raw = themeId || state.themeId; const resolved = (typeof LEGACY_THEME_MAP_123 !== 'undefined' && LEGACY_THEME_MAP_123[raw]) ? LEGACY_THEME_MAP_123[raw] : raw; return COLOR_THEMES.find(t => t.id === resolved) || COLOR_THEMES[0]; }
 function getGroupById(id, groupsArr) { const list = groupsArr || state.groups; return list.find(g => g.id === id) || list[0] || { id: 'g1', name: 'المجموعة الأولى', shortName: 'الأولى', color: '#982330', showInFooter: true }; }
 function getActiveFooterGroups(feedersArr, groupsArr) { const fList = feedersArr || state.feeders; const gList = groupsArr || state.groups; const usedIds = new Set(fList.map(f => f.groupId)); return gList.filter(g => usedIds.has(g.id) && g.showInFooter !== false); }
-function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(showToast._timer); showToast._timer = setTimeout(() => el.classList.remove('show'), 2500); }
+function showToast(msg, durationMs) { const el = document.getElementById('toast'); if (!el) return; el.textContent = msg; el.classList.add('show'); clearTimeout(showToast._timer); const ms = Number(durationMs) > 0 ? Number(durationMs) : (String(msg || '').length > 55 ? 4200 : 3000); showToast._timer = setTimeout(() => el.classList.remove('show'), ms); }
 function uid(prefix) { return prefix + '_' + Math.random().toString(36).slice(2, 8); }
 
 document.addEventListener('pointerdown', (e) => {
@@ -14855,7 +14895,8 @@ function renderLoadsUI() {
     const bar = document.createElement('div'); bar.className = 'load-row-bar' + (_isDarkCritCol ? ' gp-crit-bar' : ''); bar.style.background = group.color;
     const info = document.createElement('div'); info.className = 'load-row-info';
     /* [MOD-127.7] Move overload badge to second line beside group name */
-    info.innerHTML = `<div class="load-row-name"><span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(feeder.name)}</span><span class="filled-check">✓</span></div><div class="load-row-sub"><span class="load-row-group${_isDarkCritCol ? ' gp-crit-label' : ''}" style="color:${group.color};"><span class="group-dot${_isDarkCritCol ? ' gp-crit-dot' : ''}" style="background:${group.color};"></span>${escapeHtml(group.name)}</span></div>`;
+    const _shortGrpName175 = String(group.name || '').trim().replace(/^المجموعة\s+/, '').trim() || group.name; /* [MOD-175.5] */
+    info.innerHTML = `<div class="load-row-name"><span>${escapeHtml(feeder.name)}</span><span class="filled-check">✓</span></div><div class="load-row-sub"><span class="load-row-group${_isDarkCritCol ? ' gp-crit-label' : ''}" style="color:${group.color};"><span class="group-dot${_isDarkCritCol ? ' gp-crit-dot' : ''}" style="background:${group.color};"></span>${escapeHtml(_shortGrpName175)}</span></div>`;
     const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'decimal'; input.className = 'load-input num'; input.placeholder = '—'; input.value = feeder.load || '';
     /* === [MOD-30.8 + MOD-30.10 + MOD-127.7 + MOD-127.11 START] 3 Horizontal Status Buttons + Overload Badge + Input Validation === */
     const initNum = parseLoadNumber(valTrim);
@@ -15225,7 +15266,7 @@ const SETTINGS_GROUPS_14_1 = {
   'grp-station': ['spane-station', 'spane-feeders'],
   'grp-staff':   ['spane-techs'],
   'grp-alerts':  ['spane-alerts', 'spane-widget'], /* [MOD-174.1] */
-  'grp-system':  ['spane-theme', 'spane-reset-ops']
+  'grp-system':  ['spane-theme'] /* [MOD-175.3] */
 };
 /* === [MOD-103.2 START] Exclusive Accordion Controller for All Settings Cards === */
 function gpInitSettingsAccordions(collapseAll = true) {
@@ -15278,7 +15319,7 @@ function switchSettingsPane(paneId) {
   document.querySelectorAll('.settings-pane').forEach(p => p.classList.toggle('active', panesToShow.includes(p.id)));
   document.querySelectorAll('.set-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.spane === paneId));
   if (typeof gpInitSettingsAccordions === 'function') gpInitSettingsAccordions(isChangingTab); /* [MOD-105.1] */
-  if (panesToShow.includes('spane-reset-ops') && typeof gpRefreshResetOpsCounts === 'function') gpRefreshResetOpsCounts();
+  /* [MOD-175.3] spane-reset-ops removed */
   if (panesToShow.includes('spane-alerts')) { gpRefreshNotifSettingsUI(); gpRefreshAllAlertSettings(); }
   /* [MOD-174.1] spane-templates removed */
   if (panesToShow.includes('spane-station')) gpApplyHeaderLogo();
@@ -18361,17 +18402,7 @@ function gpScheduleAllBackgroundAlarms() {
     if (fireAt > 0) {
       window.AndroidPrint.scheduleAlarm(idxCode++, fireAt, 'cut_restore', title, body, true);
     }
-    // Req 7: Peak Loads Alert (17:00-21:00) if enabled
-    if (state.loadsAlertEnabled && gpTimeInWindow(b.timeStr, state.loadsWindowStart || '17:00', state.loadsWindowEnd || '21:00')) {
-      const lLeadMs = Math.max(1, parseInt(state.loadsAlertLeadMin || 10, 10) || 10) * 60000;
-      const lTrig = b.cuts.length ? (b.nextTs - lLeadMs) : (b.nextTs + 2 * 60000); /* [MOD-80.4] */
-      if (lTrig > Date.now() + 2000 && idxCode < 7820) {
-        const lBody = b.cuts.length
-          ? `تذكير برفع وتدوين الأحمال قبل إطفاء (${b.cuts.join('، ')}) الساعة ${b.timeStr}`
-          : `تذكير برفع وتدوين الأحمال بعد إعادة (${b.restores.join('، ')}) الساعة ${b.timeStr}`;
-        window.AndroidPrint.scheduleAlarm(idxCode++, lTrig, 'loads_window', 'GridPulse — تنبيه أخذ الأحمال', lBody, true);
-      }
-    }
+    /* [MOD-175.6] Removed unlisted Peak-Window loads alarm so ONLY user-defined customLoadAlarms fire */
   });
 
   /* [MOD-56.4 START] Schedule Periodic Repeating Interval Alarms (Codes 7950..7979) */
@@ -28651,7 +28682,23 @@ window._gpAdminBlocked = false;
         playSyncAlertChime();
         fireSystemNotification(topEv);
         if (typeof showToast === 'function') {
-          showToast(`${topEv.title} — ${topEv.detail} (${topEv.actor || 'مراقب'})`);
+          (function(){
+            let stack = document.getElementById('gpSyncLiveStack');
+            if (!stack) {
+              stack = document.createElement('div');
+              stack.id = 'gpSyncLiveStack';
+              document.body.appendChild(stack);
+            }
+            while (stack.children.length >= 3) stack.removeChild(stack.firstChild);
+            const card = document.createElement('div');
+            card.className = 'gp-sync-live-card';
+            const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || ''));
+            card.innerHTML = `<div class="gp-sync-live-body"><div class="gp-sync-live-title">${esc(topEv.title || 'إشعار المزامنة')}</div><div class="gp-sync-live-detail">${esc(topEv.detail || '')}</div><div class="gp-sync-live-actor">بواسطة: ${esc(topEv.actor || 'مراقب')}</div></div><button type="button" class="gp-sync-live-close" aria-label="إغلاق">×</button>`;
+            const rm = () => { try { card.remove(); } catch (e) {} };
+            card.querySelector('.gp-sync-live-close').addEventListener('click', rm);
+            stack.appendChild(card);
+            setTimeout(rm, 8000);
+          })();
         }
       } else if (maxListTs > _lastAlertedTs) {
         _saveLastAlertedTs162(maxListTs);
@@ -31983,7 +32030,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.4';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.5';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -31992,7 +32039,33 @@ window._gpAdminBlocked = false;
     const ov = document.createElement('div');
     ov.id = 'gpAppUpdateModal';
     ov.className = 'modal-backdrop open';
-    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:9850;overflow-y:auto;');
+    ov.dataset.mandatory = isMandatory ? '1' : '0';
+    ov.setAttribute('style', 'position:fixed;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,0.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:2180000;overflow-y:auto;');
+    if (isMandatory) {
+      document.body.style.overflow = 'hidden';
+      try {
+        history.pushState({ gpMandatoryUpdate: true }, '');
+        if (!window._gpMandPopBound) {
+          window._gpMandPopBound = true;
+          window.addEventListener('popstate', () => {
+            const m = document.getElementById('gpAppUpdateModal');
+            if (m && m.classList.contains('open') && m.dataset.mandatory === '1') {
+              try { history.pushState({ gpMandatoryUpdate: true }, ''); } catch (e) {}
+              if (typeof showToast === 'function') showToast('هذا التحديث إجباري — اضغط «تحميل التحديث الآن» للمتابعة');
+            }
+          });
+          document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') {
+              const m = document.getElementById('gpAppUpdateModal');
+              if (m && m.classList.contains('open') && m.dataset.mandatory === '1') {
+                ev.preventDefault();
+                ev.stopPropagation();
+              }
+            }
+          }, true);
+        }
+      } catch (e) {}
+    }
     ov.innerHTML = `
       <div class="modal-box" style="width:100%;max-width:410px;margin:auto;position:relative;border-radius:20px;padding:20px 18px;">
         <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
@@ -32056,7 +32129,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.4';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.5';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
