@@ -8312,7 +8312,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.3</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.4</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8458,7 +8458,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </div>
         <h3 class="dash-title">الإعدادات والتنظيم</h3>
-        <p class="dash-desc">التنبيهات، المحطة، المغذيات، القطاعات، القوالب، السمة والنسخ الاحتياطي.</p>
+        <p class="dash-desc">التنبيهات، المحطة، المغذيات، القطاعات، السمة والنسخ الاحتياطي.</p>
         <span class="dash-badge">تخصيص كامل</span>
       </button>
 
@@ -9528,34 +9528,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       <!-- [MOD-35.6 END] -->
     </div>
 
-    <!-- Pane 5: قوالب رسائل السيطرة التلقائية (Req 30) -->
-    <div id="spane-templates" class="settings-pane">
-      <div class="card">
-        <div class="card-head">
-          <h2 class="card-title"><span>تخصيص صياغة رسائل السيطرة</span></h2>
-          <button type="button" class="btn btn-soft btn-sm" id="resetMsgTemplatesBtn">استعادة الصياغة</button>
-        </div>
-        <p style="font-size:0.78rem;color:var(--muted);margin:0 0 12px;line-height:1.6;">
-          المتغيرات المتاحة: <code class="num">{time}</code> الوقت، <code class="num">{feeder}</code> اسم المغذي، <code class="num">{tech}</code> الفني، <code class="num">{reason}</code> السبب، <code class="num">{sector}</code> القطاع، <code class="num">{duration}</code> المدة.
-        </p>
-        <div class="field">
-          <label for="tplMaintInput">صياغة رسالة (صيانة)</label>
-          <textarea id="tplMaintInput" class="textarea" rows="2"></textarea>
-        </div>
-        <div class="field">
-          <label for="tplTripInput">صياغة رسالة (Trip)</label>
-          <textarea id="tplTripInput" class="textarea" rows="2"></textarea>
-        </div>
-        <div class="field">
-          <label for="tplDangerInput">صياغة رسالة (خطورة)</label>
-          <textarea id="tplDangerInput" class="textarea" rows="2"></textarea>
-        </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="tplRestoreInput">صياغة رسالة (إعادة المغذي للعمل)</label>
-          <textarea id="tplRestoreInput" class="textarea" rows="2"></textarea>
-        </div>
-      </div>
-    </div>
+    <!-- [MOD-174.1] Removed spane-templates (adaptive automatic control messages) -->
 
     <!-- Pane 6: سمة التطبيق وألوان جدول الأحمال (Req 13) -->
     <div id="spane-theme" class="settings-pane">
@@ -9805,7 +9778,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.3</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.4</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9973,7 +9946,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.3</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.4</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -11085,7 +11058,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.3';
+const APP_VERSION = 'GridPulse v17.4';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -15251,7 +15224,7 @@ function commitSettingsDraft() {
 const SETTINGS_GROUPS_14_1 = {
   'grp-station': ['spane-station', 'spane-feeders'],
   'grp-staff':   ['spane-techs'],
-  'grp-alerts':  ['spane-alerts', 'spane-templates', 'spane-widget'],
+  'grp-alerts':  ['spane-alerts', 'spane-widget'], /* [MOD-174.1] */
   'grp-system':  ['spane-theme', 'spane-reset-ops']
 };
 /* === [MOD-103.2 START] Exclusive Accordion Controller for All Settings Cards === */
@@ -15307,7 +15280,7 @@ function switchSettingsPane(paneId) {
   if (typeof gpInitSettingsAccordions === 'function') gpInitSettingsAccordions(isChangingTab); /* [MOD-105.1] */
   if (panesToShow.includes('spane-reset-ops') && typeof gpRefreshResetOpsCounts === 'function') gpRefreshResetOpsCounts();
   if (panesToShow.includes('spane-alerts')) { gpRefreshNotifSettingsUI(); gpRefreshAllAlertSettings(); }
-  if (panesToShow.includes('spane-templates')) gpRefreshTemplatesUI();
+  /* [MOD-174.1] spane-templates removed */
   if (panesToShow.includes('spane-station')) gpApplyHeaderLogo();
 }
 /* === [MOD-14.1 END] === */
@@ -32010,7 +31983,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.3';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.4';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -32083,7 +32056,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.3';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.4';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
