@@ -281,8 +281,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#14213D">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="GridPulse">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
 <script>
@@ -8139,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v15.8</span>
+  <span id="gpFooterAppVersion">© GridPulse v15.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9256,8 +9259,8 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </div>
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title"><span>(فني / ملاحظ / مهندس)</span></h2>
-          <button type="button" class="btn btn-soft btn-sm" id="addTechBtn">+ إضافة (فني / ملاحظ / مهندس)</button>
+          <h2 class="card-title"><span>الكوادر</span></h2>
+          <button type="button" class="btn btn-soft btn-sm" id="addTechBtn">+ إضافة كادر</button>
         </div>
         <div id="techsSettingsList"></div>
       </div>
@@ -9586,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.8</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9754,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.8</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.9</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -9920,18 +9923,19 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="addTechModal" class="modal-backdrop" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>إضافة (فني / ملاحظ / مهندس)</h3>
+      <h3>إضافة كادر</h3>
       <button type="button" class="btn btn-soft btn-sq" id="closeAddTechModalBtn">×</button>
     </div>
     <div class="field" style="margin-top:8px;">
       <label for="modalNewTechName">الاسم</label>
-      <input type="text" id="modalNewTechName" class="input" placeholder="اكتب اسم الفني أو الملاحظ أو المهندس">
+      <input type="text" id="modalNewTechName" class="input" placeholder="اكتب الاسم">
     </div>
     <div class="form-row-2 stack-xs">
       <div class="field">
         <label for="modalNewTechRole">الصفة</label>
         <select id="modalNewTechRole" class="select">
-          <option value="فني">فني</option>
+          <option value="مسؤول قطاع">مسؤول قطاع</option>
+          <option value="فني" selected>فني</option>
           <option value="ملاحظ">ملاحظ</option>
           <option value="مهندس">مهندس</option>
         </select>
@@ -10865,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v15.8';
+const APP_VERSION = 'GridPulse v15.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -11761,7 +11765,7 @@ function gpOpenEditFaultModal(recId, opts) {
           <select id="gpEditFaultSectorSel" class="select">${sectorOpts}</select>
         </div>
         <div class="field">
-          <label for="gpEditFaultTechSel">المسؤول (فني / ملاحظ / مهندس)</label>
+          <label for="gpEditFaultTechSel">الكادر المنفّذ</label>
           <select id="gpEditFaultTechSel" class="select"></select>
         </div>
       </div>
@@ -13444,7 +13448,8 @@ function gpClassifyTechDept122(tech) {
 }
 
 function gpGetRoutedTechs122(deptId) {
-  const allTechs = (state.technicians || []).filter(t => t && t.name && t.name.trim() !== '');
+  const _rk = (r) => r === 'مسؤول قطاع' ? 0 : (r === 'مهندس' ? 1 : (r === 'ملاحظ' ? 2 : 3));
+  const allTechs = (state.technicians || []).filter(t => t && t.name && t.name.trim() !== '').sort((a, b) => _rk(a.role) - _rk(b.role));
   if (deptId === 'em_stations') return allTechs.filter(t => gpClassifyTechDept122(t) === 'em_stations');
   if (deptId === 'em_cables') return allTechs.filter(t => gpClassifyTechDept122(t) === 'em_cables');
   if (deptId === 'em_sectors') return allTechs.filter(t => gpClassifyTechDept122(t) === 'em_sectors');
@@ -13455,9 +13460,11 @@ function gpBuildTechEmergencyCard122(t) {
   const card = document.createElement('div');
   card.className = 'contact-row-card';
   const hasPhone = t.phone && t.phone.trim() !== '';
+  const isHead159 = (t.role === 'مسؤول قطاع');
+  const headStyle159 = isHead159 ? ' style="background:rgba(217,119,6,0.16);color:#b45309;border:1px solid rgba(217,119,6,0.4);font-weight:800;"' : '';
   card.innerHTML = `
     <div style="min-width:0;flex:1 1 160px;">
-      <div style="font-weight:800;font-size:0.92rem;">${escapeHtml(t.name)} <span class="tag-pill tag-maint">${escapeHtml(t.role || 'فني')}</span></div>
+      <div style="font-weight:800;font-size:0.92rem;">${escapeHtml(t.name)} <span class="tag-pill tag-maint"${headStyle159}>${escapeHtml(t.role || 'فني')}</span></div>
       <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${escapeHtml(getSectorName(t.sectorId))} • <span class="num">${hasPhone ? escapeHtml(t.phone) : 'لم يُضف رقم في الإعدادات'}</span></div>
     </div>
     ${hasPhone ? `<div class="call-actions">
@@ -13696,7 +13703,7 @@ function renderEmergencyUI() {
 function promptAddEmergencyContact() {
   const dept = (state.emergencyDepts || []).find(d => d.id === activeEmergencyDeptId);
   if (!dept) return;
-  if (dept.syncTechs) { showToast('تُدار أسماء وأرقام (فني / ملاحظ / مهندس) من الإعدادات والتنظيم فقط'); return; } /* [MOD-99.1] */
+  if (dept.syncTechs) { showToast('تُدار أسماء وأرقام الكوادر من الإعدادات فقط'); return; } /* [MOD-99.1][MOD-159.3] */
   const backdrop = document.getElementById('confirmModal');
   document.getElementById('confirmModalTitle').textContent = `إضافة رقم إلى: ${dept.name}`;
   document.getElementById('confirmModalMsg').innerHTML = `
@@ -15260,7 +15267,7 @@ function renderSettingsUI() {
   if (!window.__gpOpenTechSectors) window.__gpOpenTechSectors = {};
   const allTechs = d.technicians || [];
   if (allTechs.length === 0) {
-    techList.innerHTML = '<div style="text-align:center;padding:12px;color:var(--muted);font-size:0.82rem;">لا توجد أسماء مضافة بعد. اضغط «+ إضافة (فني / ملاحظ / مهندس)» بالأعلى.</div>';
+    techList.innerHTML = '<div style="text-align:center;padding:12px;color:var(--muted);font-size:0.82rem;">لا توجد أسماء مضافة بعد. اضغط «+ إضافة كادر» بالأعلى.</div>';
   } else {
     const groupsMap = [];
     const seenIds = new Set();
@@ -15293,15 +15300,20 @@ function renderSettingsUI() {
         window.__gpOpenTechSectors[grp.id] = isOpen;
       });
 
+      /* [MOD-159.2] Sort مسؤول قطاع first within each sector */
+      const _roleRank159 = (r) => r === 'مسؤول قطاع' ? 0 : (r === 'مهندس' ? 1 : (r === 'ملاحظ' ? 2 : 3));
+      grp.members.sort((a, b) => _roleRank159(a.t.role) - _roleRank159(b.t.role));
       grp.members.forEach(({ t, idx }) => {
         const strip = document.createElement('div');
         strip.className = 'slim-strip-row';
         const roleLabel = t.role || 'فني';
+        const isHead159 = roleLabel === 'مسؤول قطاع';
+        const pillStyle159 = isHead159 ? ' style="background:rgba(217,119,6,0.16);color:#b45309;border-color:rgba(217,119,6,0.4);font-weight:800;"' : '';
         strip.innerHTML = `
           <div class="slim-strip-main">
             <div class="slim-strip-top">
               <span class="slim-strip-name">${escapeHtml(t.name || 'بدون اسم')}</span>
-              <span class="slim-strip-pill">${escapeHtml(roleLabel)}</span>
+              <span class="slim-strip-pill"${pillStyle159}>${escapeHtml(roleLabel)}</span>
             </div>
             ${t.phone ? `<div class="slim-strip-phone num">${escapeHtml(t.phone)}</div>` : '<div class="slim-strip-phone" style="opacity:0.65;">بدون رقم هاتف</div>'}
           </div>
@@ -15363,11 +15375,43 @@ function renderSettingsEmergencyManager() {
     settingsActiveEmDeptId = d.emergencyDepts[0].id;
   }
 
+  /* [MOD-159.1] Helper to resolve draft sector staff routed to each Emergency dept */
+  const _getDraftSectorName159 = (secId) => {
+    const secs = Array.isArray(d.sectors) ? d.sectors : (state.sectors || []);
+    const found = secs.find(s => s && s.id === secId);
+    return found && found.name ? found.name : 'بدون قطاع';
+  };
+  const _classifyDraftTech159 = (t) => {
+    const sName = _getDraftSectorName159(t.sectorId).trim();
+    if (/(قابلوات|القابلوات|قابلو|كابلات|الكابلات|كابل)/.test(sName)) return 'em_cables';
+    if (/(صيانة\s*المحطات|شعبة\s*صيانة\s*المحطات|المحطات|محطات)/.test(sName)) return 'em_stations';
+    return 'em_sectors';
+  };
+  const _roleRankEm159 = (r) => r === 'مسؤول قطاع' ? 0 : (r === 'مهندس' ? 1 : (r === 'ملاحظ' ? 2 : 3));
+  const _getDraftRoutedTechs159 = (dept) => {
+    if (!dept) return [];
+    const target = (dept.id === 'em_sectors' || dept.syncTechs) ? 'em_sectors'
+      : (dept.id === 'em_stations' ? 'em_stations' : (dept.id === 'em_cables' ? 'em_cables' : ''));
+    if (!target) return [];
+    const list = [];
+    (d.technicians || []).forEach((t, origIdx) => {
+      if (!t || !t.name || !t.name.trim()) return;
+      if (_classifyDraftTech159(t) === target) list.push({ t, origIdx, secName: _getDraftSectorName159(t.sectorId) });
+    });
+    list.sort((a, b) => {
+      const sCmp = a.secName.localeCompare(b.secName, 'ar');
+      if (sCmp !== 0) return sCmp;
+      return _roleRankEm159(a.t.role) - _roleRankEm159(b.t.role);
+    });
+    return list;
+  };
+
   d.emergencyDepts.forEach(dept => {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'em-cat-btn' + (dept.id === settingsActiveEmDeptId ? ' active' : '');
-    const cnt = (dept.contacts ? dept.contacts.length : 0);
+    const routedCnt = _getDraftRoutedTechs159(dept).length;
+    const cnt = (dept.contacts ? dept.contacts.length : 0) + routedCnt;
     btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;">${escapeHtml(dept.name || 'بدون اسم')}</span><span class="em-cat-count num">${cnt}</span>`;
     btn.addEventListener('click', () => {
       settingsActiveEmDeptId = dept.id;
@@ -15381,11 +15425,11 @@ function renderSettingsEmergencyManager() {
   wrap.style.display = 'block';
   if (nameEl) nameEl.textContent = activeDept.name || 'بدون اسم';
   if (hintEl) {
-    if (activeDept.syncTechs) {
-      hintEl.textContent = 'تُدار أسماء الفنيين تلقائياً من بطاقة (فني / ملاحظ / مهندس) أعلاه، ويمكنك إدارة الأرقام الثابتة أدناه.';
+    if (activeDept.syncTechs || activeDept.id === 'em_sectors') {
+      hintEl.textContent = 'تظهر هنا كوادر القطاعات المضافة من بطاقة «الكوادر» أعلاه مع الأرقام الثابتة تلقائياً.';
       hintEl.style.display = 'block';
     } else if (activeDept.hasDutyEngine) {
-      hintEl.textContent = 'هذا القسم مرتبط تلقائياً بجدول مناوبات صيانة المحطات.';
+      hintEl.textContent = 'هذا القسم مرتبط تلقائياً بجدول مناوبات صيانة المحطات وكوادرها.';
       hintEl.style.display = 'block';
     } else {
       hintEl.style.display = 'none';
@@ -15393,11 +15437,45 @@ function renderSettingsEmergencyManager() {
   }
 
   listEl.innerHTML = '';
+  const routedTechs = _getDraftRoutedTechs159(activeDept);
   const contacts = Array.isArray(activeDept.contacts) ? activeDept.contacts : [];
-  if (contacts.length === 0) {
+  if (routedTechs.length === 0 && contacts.length === 0) {
     listEl.innerHTML = '<div style="text-align:center;padding:12px;color:var(--muted);font-size:0.82rem;">لا توجد أرقام مضافة في هذه البطاقة بعد. اضغط «+ إضافة رقم» بالأعلى.</div>';
     return;
   }
+
+  /* [MOD-159.1] Render routed sector staff directly inside Settings Emergency Numbers */
+  routedTechs.forEach(({ t, origIdx, secName }) => {
+    const strip = document.createElement('div');
+    strip.className = 'slim-strip-row';
+    const roleLabel = t.role || 'فني';
+    const isHead = roleLabel === 'مسؤول قطاع';
+    const pillStyle = isHead ? ' style="background:rgba(217,119,6,0.16);color:#b45309;border-color:rgba(217,119,6,0.4);font-weight:800;"' : '';
+    strip.innerHTML = `
+      <div class="slim-strip-main">
+        <div class="slim-strip-top">
+          <span class="slim-strip-name">${escapeHtml(t.name || 'بدون اسم')}</span>
+          <span class="slim-strip-pill"${pillStyle}>${escapeHtml(roleLabel)}</span>
+          <span class="slim-strip-pill">${escapeHtml(secName)}</span>
+        </div>
+        <div class="slim-strip-phone num">${t.phone ? escapeHtml(t.phone) : 'بدون رقم هاتف'}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <button type="button" class="btn btn-soft btn-sq slim-em-tech-edit-btn" title="تعديل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></button>
+        <button type="button" class="btn btn-bad btn-sq slim-em-tech-del-btn" title="حذف"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
+      </div>
+    `;
+    strip.querySelector('.slim-em-tech-edit-btn').addEventListener('click', () => {
+      if (typeof gpOpenEditTechnicianModal === 'function') gpOpenEditTechnicianModal(origIdx);
+    });
+    strip.querySelector('.slim-em-tech-del-btn').addEventListener('click', () => {
+      openConfirmModal('تأكيد حذف كادر', `هل أنت متأكد من حذف «${t.name || 'هذا الشخص'}»؟`, [
+        { label: 'نعم، حذف', className: 'btn-bad', onClick: () => { d.technicians.splice(origIdx, 1); markSettingsDirty(); renderSettingsUI(); showToast('تم الحذف (اضغط حفظ لتثبيت التعديل)'); } },
+        { label: 'إلغاء', className: 'btn-soft' }
+      ]);
+    });
+    listEl.appendChild(strip);
+  });
 
   contacts.forEach((c, cIdx) => {
     const isLink = /^https?:\/\//i.test(String(c.phone || '').trim());
@@ -16646,14 +16724,14 @@ function gpFormatPersonWithRole(rawTech) {
   if (!raw || raw === '—' || raw === '-' || /بدون تحديد/i.test(raw)) return '';
   let role = '';
   let name = raw;
-  const m = raw.match(/^\s*(الفني|فني|المهندس|مهندس|الملاحظ|ملاحظ|مسؤول)\s*[:\-–]?\s*(.+)$/);
+  const m = raw.match(/^\s*(مسؤول\s+القطاع|مسؤول\s+قطاع|الفني|فني|المهندس|مهندس|الملاحظ|ملاحظ|مسؤول)\s*[:\-–]?\s*(.+)$/);
   if (m) {
     const r = m[1];
     name = m[2].trim();
-    if (/فني/.test(r)) role = 'الفني';
+    if (/مسؤول/.test(r)) role = 'مسؤول القطاع';
+    else if (/فني/.test(r)) role = 'الفني';
     else if (/مهندس/.test(r)) role = 'المهندس';
     else if (/ملاحظ/.test(r)) role = 'الملاحظ';
-    else if (/مسؤول/.test(r)) role = 'المسؤول';
   } else {
     role = 'الفني';
   }
@@ -16951,7 +17029,7 @@ function gpOpenAuthorizedEntryModal(rec) {
       </div>
       <div class="field" style="margin:0;">
         <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">أو اكتب الاسم يدوياً (اختياري)</label>
-        <input type="text" id="gpEntryTechManual" class="input" placeholder="مثال: الفني أحمد أو المهندس علي">
+        <input type="text" id="gpEntryTechManual" class="input" placeholder="مثال: أحمد علي">
       </div>
       <div class="field" style="margin:0;">
         <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">وقت الدخول</label>
@@ -25667,6 +25745,7 @@ function gpOpenEditTechnicianModal(techIdx) {
     <div class="field"><label>الاسم</label><input type="text" id="gpEditTechName" class="input" value="${escapeHtml(t.name || '')}"></div>
     <div class="field"><label>الصفة</label>
       <select id="gpEditTechRole" class="select">
+        <option value="مسؤول قطاع" ${t.role === 'مسؤول قطاع' ? 'selected' : ''}>مسؤول قطاع</option>
         <option value="فني" ${(t.role || 'فني') === 'فني' ? 'selected' : ''}>فني</option>
         <option value="ملاحظ" ${t.role === 'ملاحظ' ? 'selected' : ''}>ملاحظ</option>
         <option value="مهندس" ${t.role === 'مهندس' ? 'selected' : ''}>مهندس</option>
@@ -27772,15 +27851,83 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
-  function fireSystemNotification(ev) {
+  /* === [MOD-159.4 START] Unified Device Notification Engine (Android APK + iPhone/Web PWA + Background Sync Config Bridge) === */
+  window.gpSendDeviceNotification = function(title, body, tag) {
     try {
+      const t = String(title || 'إشعار المحطة').trim();
+      const b = String(body || '').trim();
+      const tg = String(tag || ('gp_notif_' + Date.now()));
+      // 1. Native Android APK bridge (works in foreground, background & lock screen)
+      if (window.GridPulseNative && typeof window.GridPulseNative.showInstantNotification === 'function') {
+        try {
+          window.GridPulseNative.showInstantNotification(t, b, tg);
+          return true;
+        } catch (eNative) {}
+      }
+      // 2. Service Worker notification (required for iPhone PWA & Android Chrome)
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification(ev.title || 'تحديث من مراقب المحطة', {
-          body: `${ev.detail || ''} — بواسطة: ${ev.actor || 'مراقب آخر'}`
-        });
+        if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+          navigator.serviceWorker.ready.then(function(reg) {
+            if (reg && typeof reg.showNotification === 'function') {
+              reg.showNotification(t, {
+                body: b,
+                tag: tg,
+                icon: './icon-180.png',
+                badge: './icon-180.png',
+                dir: 'rtl',
+                lang: 'ar',
+                renotify: true
+              });
+            } else {
+              try { new Notification(t, { body: b, tag: tg, dir: 'rtl', lang: 'ar' }); } catch (e2) {}
+            }
+          }).catch(function() {
+            try { new Notification(t, { body: b, tag: tg, dir: 'rtl', lang: 'ar' }); } catch (e3) {}
+          });
+          return true;
+        }
+        new Notification(t, { body: b, tag: tg, dir: 'rtl', lang: 'ar' });
+        return true;
       }
     } catch (e) {}
+    return false;
+  };
+
+  window.gpSyncNativeNotifBridge = function(cfgObj) {
+    try {
+      if (!window.GridPulseNative || typeof window.GridPulseNative.saveSyncNotifConfig !== 'function') return;
+      const c = cfgObj || (function() { try { return JSON.parse(localStorage.getItem('gp_cloud_sync_cfg_v1') || '{}'); } catch (e) { return {}; } })();
+      const dbUrl = (c && c.enabled && c.dbUrl) ? String(c.dbUrl).trim().replace(/\/+$/, '') : '';
+      const code = (c && c.enabled && c.stationCode) ? String(c.stationCode).trim() : '';
+      const obs = (c && c.observerName) ? String(c.observerName).trim() : '';
+      window.GridPulseNative.saveSyncNotifConfig(dbUrl, code, obs);
+    } catch (e) {}
+  };
+
+  window.gpRequestDeviceNotifPermission = function() {
+    try {
+      if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission().catch(function() {});
+      }
+    } catch (e) {}
+  };
+
+  function fireSystemNotification(ev) {
+    try {
+      const title = (ev && ev.title) ? ev.title : 'تحديث من مراقب المحطة';
+      const detail = (ev && ev.detail) ? ev.detail : '';
+      const actor = (ev && ev.actor) ? ev.actor : 'مراقب آخر';
+      const body = detail ? `${detail} — بواسطة: ${actor}` : `بواسطة: ${actor}`;
+      const tag = 'gp_ev_' + ((ev && ev.id) ? ev.id : Date.now());
+      window.gpSendDeviceNotification(title, body, tag);
+    } catch (e) {}
   }
+
+  // Push initial sync config to Android native background monitor on boot
+  setTimeout(function() {
+    if (typeof window.gpSyncNativeNotifBridge === 'function') window.gpSyncNativeNotifBridge();
+  }, 1800);
+  /* === [MOD-159.4 END] === */
 
   // Snapshot tracking for automatic detailed event detection + ownership stamping
   function captureStateSnapshot() {
@@ -29941,6 +30088,20 @@ window._gpAdminBlocked = false;
         if (typeof window.gpRefreshSyncBellAndList === 'function') window.gpRefreshSyncBellAndList();
         const myVote = getVoteVal(prop.votes, myName);
         if (!myVote) {
+          /* [MOD-159.4] Fire real phone notification once per pending proposal so observer is alerted even outside the app */
+          try {
+            const notifKey = 'gp_notified_prop_id_v1';
+            if (localStorage.getItem(notifKey) !== prop.id) {
+              localStorage.setItem(notifKey, prop.id);
+              if (typeof window.gpSendDeviceNotification === 'function') {
+                window.gpSendDeviceNotification(
+                  'طلب موافقة على تعديل المحطة',
+                  `طلب المراقب «${prop.proposedBy || 'أحد المراقبين'}» تعديل: ${prop.summary || 'إعدادات المحطة'} — افتح التطبيق للموافقة أو الرفض`,
+                  'gp_prop_' + prop.id
+                );
+              }
+            }
+          } catch (eNotif) {}
           showApprovalModal(prop, ep, myName);
         }
       } else if (prop.status === 'approved') {
@@ -29953,6 +30114,9 @@ window._gpAdminBlocked = false;
           localStorage.setItem(APPLIED_PROP_KEY, prop.id);
           applyApprovedPatchToLocalState(prop.patch, false);
           if (typeof showToast === 'function') showToast('تم تطبيق تعديلات المحطة بعد الموافقة ✓');
+          if (typeof window.gpSendDeviceNotification === 'function') {
+            window.gpSendDeviceNotification('تم اعتماد تعديل المحطة ✓', `تمت الموافقة وتطبيق: ${prop.summary || 'تعديلات المحطة'}`, 'gp_prop_ok_' + prop.id);
+          }
         }
       } else if (prop.status === 'rejected') {
         if (window._gpActivePendingProposal) {
@@ -29961,8 +30125,10 @@ window._gpAdminBlocked = false;
         }
         if (_seenRejectedId !== prop.id && normName(prop.proposedBy).toLowerCase() === myName.toLowerCase()) {
           _seenRejectedId = prop.id;
-          if (typeof showToast === 'function') {
-            showToast(`تم رفض طلب تعديل بيانات المحطة من قِبل «${prop.rejectedBy || 'أحد المراقبين'}»`);
+          const rejMsg = `تم رفض طلب تعديل بيانات المحطة من قِبل «${prop.rejectedBy || 'أحد المراقبين'}»`;
+          if (typeof showToast === 'function') showToast(rejMsg);
+          if (typeof window.gpSendDeviceNotification === 'function') {
+            window.gpSendDeviceNotification('تم رفض طلب التعديل', rejMsg, 'gp_prop_rej_' + prop.id);
           }
         }
       }
@@ -30000,7 +30166,12 @@ window._gpAdminBlocked = false;
     const saveBtn = document.getElementById('gpCloudSyncSaveTestBtn');
     if (saveBtn) {
       saveBtn.addEventListener('click', () => {
-        setTimeout(() => { updateHomeObserverTag(); refreshSyncObserverDropdown(); }, 1500);
+        if (typeof window.gpRequestDeviceNotifPermission === 'function') window.gpRequestDeviceNotifPermission();
+        setTimeout(() => {
+          updateHomeObserverTag();
+          refreshSyncObserverDropdown();
+          if (typeof window.gpSyncNativeNotifBridge === 'function') window.gpSyncNativeNotifBridge();
+        }, 1500);
       });
     }
 
@@ -31187,9 +31358,10 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
+/* [MOD-159.4] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function() {});
   });
 }
 </script>
