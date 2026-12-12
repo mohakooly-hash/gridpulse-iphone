@@ -8113,7 +8113,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v14.3</span>
+  <span id="gpFooterAppVersion">© GridPulse v14.4</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8184,16 +8184,18 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         <div class="home-hero-date" id="homeDateLine">جاري التحديث...</div>
         <div class="home-live-clock" id="homeLiveClock">00:00:00</div>
       </div>
-      <div class="logo-3d-wrap" style="position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;">
+      <div class="logo-3d-wrap" style="position:relative;z-index:2;">
         <img id="homeHeroLogoImg" class="home-hero-logo" alt="GridPulse">
-        <!-- [MOD-143.3 START] Tiny Synced Observer Name Under Animated Logo -->
-        <div id="gpHomeSyncObsTag" style="display:none;margin-top:4px;padding:1px 7px;border-radius:999px;background:rgba(15,23,42,0.45);border:1px solid rgba(255,255,255,0.16);font-size:0.61rem;font-weight:800;color:rgba(241,245,249,0.92);max-width:116px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;"></div>
-        <!-- [MOD-143.3 END] -->
       </div>
     </div>
 
     <!-- [MOD-14.2 START] Reversible Home Dashboard Layout: 4 Core Operations + Support Tools -->
-    <div class="gp-home-sec-label">العمليات التشغيلية اليومية</div>
+    <!-- [MOD-144.1 START] Home Section Label + Theme-Matched Synced Observer Tag Opposite It -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+      <div class="gp-home-sec-label" style="margin:0;">العمليات التشغيلية اليومية</div>
+      <div id="gpHomeSyncObsTag" style="display:none;padding:2px 9px;border-radius:999px;background:var(--surface2,rgba(148,163,184,0.14));border:1px solid var(--line,rgba(148,163,184,0.28));font-size:0.65rem;font-weight:800;color:var(--ink,#0f172a);max-width:155px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;"></div>
+    </div>
+    <!-- [MOD-144.1 END] -->
     <div class="dash-grid">
       <button type="button" class="dash-card" data-nav="view-loads">
         <div class="dash-icon">
@@ -8897,6 +8899,8 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <strong style="font-size:0.86rem;">تفعيل المزامنة السحابية التلقائية</strong>
           <label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label>
         </div>
+        <!-- [MOD-144.3 START] Cloud Sync Fields Container (Active Only When Toggle ON) -->
+        <div id="gpCloudSyncFieldsWrap">
         <!-- [MOD-141.1 START] Developer Link Input + Small WhatsApp Request Button (Zero Firebase Mentions) -->
         <div class="field" style="margin-bottom:10px;">
           <label for="gpCloudSyncUrlInput">رابط المطور (رمز التفعيل)</label>
@@ -8927,7 +8931,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <!-- [MOD-143.4 START] PIN Input + Forgot PIN WhatsApp Button -->
           <div style="display:flex;align-items:center;gap:6px;">
             <input type="password" inputmode="numeric" maxlength="8" id="gpCloudSyncPinInput" class="input num" dir="ltr" style="flex:1;min-width:0;text-align:center;font-weight:800;letter-spacing:3px;" placeholder="••••">
-            <a id="gpCloudSyncForgotPinWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" title="طلب إعادة تعيين الرمز السري من المطور عبر واتساب" style="display:inline-flex;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 10px;border-radius:11px;background:#16a34a;color:#fff;font-size:0.74rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(22,163,74,0.28);">
+            <a id="gpCloudSyncForgotPinWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" title="طلب إعادة تعيين الرمز السري من المطور عبر واتساب" style="display:none;align-items:center;justify-content:center;gap:4px;height:40px;padding:0 10px;border-radius:11px;background:#16a34a;color:#fff;font-size:0.74rem;font-weight:800;text-decoration:none;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 8px rgba(22,163,74,0.28);">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <span>نسيت الرمز</span>
             </a>
@@ -8950,15 +8954,15 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncNowBtn" style="min-height:40px;">مزامنة الآن (سحب وإرسال)</button>
           <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncPushInitBtn" style="min-height:40px;">رفع بياناتي الحالية للسحابة</button>
         </div>
-        <!-- [MOD-136.2 START] Supervisor Observer PIN Management Button -->
-        <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncSupervisorBtn" style="width:100%;min-height:38px;margin-top:8px;">إدارة رموز المراقبين (للمشرف)</button>
-        <!-- [MOD-136.2 END] -->
+<!-- [MOD-144.2] Supervisor PIN management moved exclusively to Activation Tool -->
         <!-- [MOD-137.2 START] Local-Only Disconnect & Wipe Button (Zero Impact on Cloud or Other Observers) -->
         <button type="button" class="btn btn-bad btn-sm" id="gpCloudSyncLocalWipeBtn" style="width:100%;min-height:40px;margin-top:8px;">حذف بيانات المزامنة وتصفير التطبيق محلياً</button>
         <div style="font-size:0.71rem;color:var(--muted);margin-top:4px;line-height:1.45;text-align:center;">
           يحذف الرابط ورمز المحطة ويصفّر بيانات التطبيق على جهازك فقط دون أي تأثير على بقية المراقبين أو العمليات المعلّقة.
         </div>
         <!-- [MOD-137.2 END] -->
+        </div>
+        <!-- [MOD-144.3 END] -->
       </div>
       <!-- [MOD-134.2 END] -->
     </div>
@@ -9567,7 +9571,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.3</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.4</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9735,7 +9739,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.3</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.4</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10846,7 +10850,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v14.3';
+const APP_VERSION = 'GridPulse v14.4';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -28491,8 +28495,9 @@ window._gpAdminBlocked = false;
       if (!mockDoc) await savePinsDoc(getPinsEndpoint(dbUrl, stationCode), doc);
       return { ok: true, mode: 'registered', pinHash: h };
     }
-    if (existing.pinHash === h) {
-      return { ok: true, mode: 'verified', pinHash: h };
+    const hOld = existing.renamedFrom ? hashPin(stationCode, existing.renamedFrom, pin) : '';
+    if (existing.pinHash === h || (hOld && existing.pinHash === hOld)) {
+      return { ok: true, mode: 'verified', pinHash: existing.pinHash };
     }
     return { ok: false, reason: `الرمز السري غير صحيح للمراقب «${name}» — لا يمكن الدخول باسم مراقب آخر دون رمزه السري` };
   };
@@ -28833,14 +28838,45 @@ window._gpAdminBlocked = false;
           const result = await window.gpVerifyObserverPinLogic(normUrl, targetCode, normObsClean, rawPin);
           if (result && result.ok && shouldAddObsToStation) {
             try {
+              window._gpMustIncludeObserver = normObsClean;
+              // 1) Update local state.operators
               if (typeof state === 'object' && state) {
                 state.operators = Array.isArray(state.operators) ? state.operators : [];
                 if (!state.operators.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase())) {
                   state.operators.push(normObsClean);
                   if (typeof saveState === 'function') saveState();
-                  if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown();
                 }
               }
+              // 2) Immediately persist to cloud /stations/{code}/state/operators.json so pullRemoteState never overwrites it!
+              const opsEp = `${normUrl}/stations/${encodeURIComponent(targetCode)}/state/operators.json`;
+              let cloudOps = [];
+              try {
+                const rOps = await fetch(opsEp, { cache: 'no-store' });
+                if (rOps.ok) {
+                  const tOps = await rOps.text();
+                  if (tOps && tOps !== 'null') {
+                    const parsedOps = JSON.parse(tOps);
+                    if (Array.isArray(parsedOps)) cloudOps = parsedOps;
+                  }
+                }
+              } catch (e) {}
+              if (!cloudOps.length && typeof state === 'object' && state && Array.isArray(state.operators)) {
+                cloudOps = [...state.operators];
+              }
+              if (!cloudOps.some(op => String(op || '').trim().replace(/\s+/g, ' ').toLowerCase() === normObsClean.toLowerCase())) {
+                cloudOps.push(normObsClean);
+              }
+              await fetch(opsEp, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cloudOps)
+              }).catch(() => {});
+              if (typeof state === 'object' && state) {
+                state.operators = cloudOps;
+                if (typeof saveState === 'function') saveState();
+                if (typeof renderAll === 'function') renderAll();
+              }
+              if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown();
             } catch (e) {}
           }
           // [MOD-143.2 END]
@@ -29764,6 +29800,396 @@ window._gpAdminBlocked = false;
   }
 })();
 /* === [MOD-143.1 + MOD-143.2 + MOD-143.3 + MOD-143.4 END] === */
+
+/* === [MOD-144.4 START] Live Toggle Gate, Cloud Observer Auto-Fetch, Forgot-PIN Security Gate, Two-Way Station Rename & Admin Observer Rename/Delete Sync === */
+(function initGridPulseV144SyncEngine() {
+  const CFG_KEY = 'gp_cloud_sync_cfg_v1';
+  const ADMIN_ACT_KEY = 'gp_last_admin_act_v1';
+  const ADMIN_TITLE_KEY = 'gp_last_admin_title_ts_v1';
+
+  let _fetchDebounce = null;
+  let _adminSyncTimer = null;
+  window._gpFetchedStationValid = false;
+  window._gpFetchedStationTitle = '';
+  window._gpFetchedStationCode = '';
+  window._gpFetchedStationOperators = [];
+
+  function loadCfg() {
+    try {
+      const raw = localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY);
+      return raw ? JSON.parse(raw) : {};
+    } catch (e) { return {}; }
+  }
+  function saveCfg(cfg) {
+    try {
+      const s = JSON.stringify(cfg || {});
+      localStorage.setItem(CFG_KEY, s);
+      sessionStorage.setItem(CFG_KEY, s);
+    } catch (e) {}
+  }
+  function sanitizeCode(raw) {
+    return String(raw || '').trim().replace(/[.#$\[\]\/\\]/g, '_');
+  }
+  function normName(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ');
+  }
+
+  // Point 7: Enable/Show sync fields ONLY when #gpCloudSyncEnabledToggle is ON
+  function applySyncToggleGate() {
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const wrap = document.getElementById('gpCloudSyncFieldsWrap');
+    if (!tg || !wrap) return;
+    const isOn = !!tg.checked;
+    wrap.style.display = isOn ? 'block' : 'none';
+    wrap.querySelectorAll('input, select, button').forEach(el => {
+      el.disabled = !isOn;
+    });
+    updateForgotPinVisibility();
+  }
+  window.gpApplySyncToggleGate = applySyncToggleGate;
+
+  // Point 9: Strict Security Gate for Forgot PIN WhatsApp button
+  function updateForgotPinVisibility() {
+    const btn = document.getElementById('gpCloudSyncForgotPinWaBtn');
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const urlInp = document.getElementById('gpCloudSyncUrlInput');
+    const codeInp = document.getElementById('gpCloudSyncCodeInput');
+    const sel = document.getElementById('gpCloudSyncObserverSelect');
+    if (!btn) return;
+
+    const isOn = !!(tg && tg.checked);
+    const resolvedUrl = urlInp ? window.gpResolveFirebaseDbUrl(urlInp.value) : '';
+    const cleanCode = codeInp ? sanitizeCode(codeInp.value) : '';
+    const selectedObs = sel ? normName(sel.value) : '';
+
+    const codeMatchesFetched = window._gpFetchedStationValid &&
+      window._gpFetchedStationCode &&
+      window._gpFetchedStationCode.toUpperCase() === cleanCode.toUpperCase();
+
+    const obsInRealStation = selectedObs && selectedObs !== '__new__' &&
+      window._gpFetchedStationOperators.some(op => normName(op).toLowerCase() === selectedObs.toLowerCase());
+
+    if (isOn && resolvedUrl && cleanCode.length >= 4 && codeMatchesFetched && obsInRealStation) {
+      const lines = ['السلام عليكم، نسيت الرمز السري الخاص بي لتسجيل الدخول في المزامنة السحابية لتطبيق GridPulse، أرجو إعادة تعيينه.'];
+      if (window._gpFetchedStationTitle) lines.push('المحطة: ' + window._gpFetchedStationTitle);
+      lines.push('رمز المحطة: ' + window._gpFetchedStationCode);
+      lines.push('اسم المراقب: ' + selectedObs);
+      btn.href = 'https://wa.me/mrat9?text=' + encodeURIComponent(lines.join('\n'));
+      btn.style.display = 'inline-flex';
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+  window.gpUpdateForgotPinVisibility = updateForgotPinVisibility;
+
+  // Point 6: Auto-fetch real station observers immediately when Developer Link + Station Code are entered
+  async function fetchStationObserversLive() {
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const urlInp = document.getElementById('gpCloudSyncUrlInput');
+    const codeInp = document.getElementById('gpCloudSyncCodeInput');
+    const sel = document.getElementById('gpCloudSyncObserverSelect');
+    const obsInp = document.getElementById('gpCloudSyncObserverInput');
+    if (!tg || !tg.checked || !urlInp || !codeInp || !sel) return;
+
+    const base = window.gpResolveFirebaseDbUrl(urlInp.value);
+    const code = sanitizeCode(codeInp.value);
+    if (!base || code.length < 4 || !navigator.onLine) {
+      window._gpFetchedStationValid = false;
+      window._gpFetchedStationOperators = [];
+      updateForgotPinVisibility();
+      return;
+    }
+
+    try {
+      const [metaRes, opsRes] = await Promise.all([
+        fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}.json`, { cache: 'no-store' }),
+        fetch(`${base}/stations/${encodeURIComponent(code)}/state/operators.json`, { cache: 'no-store' })
+      ]);
+
+      let stMeta = null;
+      let dirObsNames = [];
+      if (metaRes.ok) {
+        const mt = await metaRes.text();
+        if (mt && mt !== 'null') {
+          const parsed = JSON.parse(mt);
+          if (parsed && typeof parsed === 'object' && !(parsed.meta && parsed.meta.deleted)) {
+            stMeta = parsed.meta || {};
+            Object.entries(parsed.observers || {}).forEach(([k, v]) => {
+              const n = normName((v && v.name) || decodeURIComponent(k));
+              if (n) dirObsNames.push(n);
+            });
+          }
+        }
+      }
+
+      let stateOps = [];
+      if (opsRes.ok) {
+        const ot = await opsRes.text();
+        if (ot && ot !== 'null') {
+          const parsed = JSON.parse(ot);
+          if (Array.isArray(parsed)) stateOps = parsed.map(normName).filter(Boolean);
+        }
+      }
+
+      const merged = Array.from(new Set([...stateOps, ...dirObsNames]));
+      const stationExists = !!(stMeta || stateOps.length > 0);
+      window._gpFetchedStationValid = stationExists;
+      window._gpFetchedStationCode = (stMeta && stMeta.stationCode) ? stMeta.stationCode : code;
+      window._gpFetchedStationTitle = (stMeta && stMeta.stationTitle) ? stMeta.stationTitle : ((typeof state === 'object' && state && state.stationTitle) || code);
+      window._gpFetchedStationOperators = merged;
+
+      // Populate dropdown with fetched station observers (plus local ones if brand new station)
+      const localOps = (typeof state === 'object' && state && Array.isArray(state.operators))
+        ? state.operators.map(normName).filter(Boolean)
+        : [];
+      const listToShow = merged.length > 0 ? merged : Array.from(new Set(localOps));
+      const curSelected = normName(obsInp ? obsInp.value : '') || normName(loadCfg().observerName || '');
+      const hasExistingMatch = curSelected && listToShow.some(o => o.toLowerCase() === curSelected.toLowerCase());
+
+      sel.innerHTML = '';
+      const ph = document.createElement('option');
+      ph.value = '';
+      ph.textContent = listToShow.length ? '— اختر اسمك من مراقبي المحطة —' : '— أضف اسم المراقب —';
+      sel.appendChild(ph);
+
+      listToShow.forEach(op => {
+        const o = document.createElement('option');
+        o.value = op;
+        o.textContent = op;
+        sel.appendChild(o);
+      });
+
+      // Point 6: Hide "Add New Observer" option once user has selected a real existing observer!
+      if (!hasExistingMatch) {
+        const addOpt = document.createElement('option');
+        addOpt.value = '__new__';
+        addOpt.textContent = '+ إضافة مراقب جديد للمحطة';
+        sel.appendChild(addOpt);
+      }
+
+      if (hasExistingMatch) {
+        const exact = listToShow.find(o => o.toLowerCase() === curSelected.toLowerCase());
+        sel.value = exact;
+        if (obsInp) { obsInp.value = exact; obsInp.style.display = 'none'; }
+      } else if (curSelected) {
+        sel.value = '__new__';
+        if (obsInp) { obsInp.value = curSelected; obsInp.style.display = 'block'; }
+      } else {
+        sel.value = '';
+        if (obsInp) obsInp.style.display = listToShow.length ? 'none' : 'block';
+      }
+
+      updateForgotPinVisibility();
+    } catch (e) {
+      updateForgotPinVisibility();
+    }
+  }
+  window.gpFetchStationObserversLive = fetchStationObserversLive;
+
+  // Point 3: Push stationTitle to adminDirectory whenever approved or saved solo
+  async function syncStationTitleToAdminDirectory(newTitle) {
+    const cfg = loadCfg();
+    if (!cfg || !cfg.enabled || !navigator.onLine) return;
+    const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
+    const code = sanitizeCode(cfg.stationCode);
+    const title = String(newTitle || '').trim();
+    if (!base || code.length < 4 || !title) return;
+    try {
+      await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}/meta.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ stationTitle: title, updatedAt: Date.now() })
+      });
+    } catch (e) {}
+  }
+  window.gpSyncStationTitleToAdminDirectory = syncStationTitleToAdminDirectory;
+
+  // Points 2 & 4: Poll Admin Tool overrides (Station Rename, Observer Rename, Observer Delete)
+  async function checkAdminOverridesAndActions() {
+    const cfg = loadCfg();
+    if (!cfg || !cfg.enabled || !navigator.onLine) return;
+    const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
+    const code = sanitizeCode(cfg.stationCode);
+    const myObs = normName(cfg.observerName);
+    if (!base || code.length < 4) return;
+
+    try {
+      // 1) Check if THIS observer was deleted by Admin
+      if (myObs) {
+        const encObs = encodeURIComponent(myObs).replace(/\./g, '%2E');
+        const delObsRes = await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}/deletedObservers/${encObs}.json`, { cache: 'no-store' });
+        if (delObsRes.ok) {
+          const dt = await delObsRes.text();
+          if (dt && dt !== 'null') {
+            window._gpAdminBlocked = true;
+            const badge = document.getElementById('gpCloudSyncStatusBadge');
+            const stateTxt = document.getElementById('gpCloudSyncStateText');
+            if (badge) badge.textContent = 'تم الحذف من الإدارة';
+            if (stateTxt) stateTxt.textContent = 'تم حذف حسابك من هذه المحطة من قبل الإدارة';
+            if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
+            return;
+          }
+        }
+      }
+
+      // 2) Check Station Meta for Admin Station Rename (Point 4)
+      const stRes = await fetch(`${base}/adminDirectory/stations/${encodeURIComponent(code)}.json`, { cache: 'no-store' });
+      if (!stRes.ok) return;
+      const stTxt = await stRes.text();
+      if (!stTxt || stTxt === 'null') return;
+      const stObj = JSON.parse(stTxt) || {};
+      const meta = stObj.meta || {};
+
+      if (meta.adminTitleOverride && meta.adminTitleOverride.title && meta.adminTitleOverride.at) {
+        const lastAppliedTs = Number(localStorage.getItem(ADMIN_TITLE_KEY) || 0);
+        if (Number(meta.adminTitleOverride.at) > lastAppliedTs) {
+          localStorage.setItem(ADMIN_TITLE_KEY, String(meta.adminTitleOverride.at));
+          const newT = String(meta.adminTitleOverride.title).trim();
+          if (newT && typeof state === 'object' && state && state.stationTitle !== newT) {
+            state.stationTitle = newT;
+            if (typeof saveState === 'function') saveState();
+            if (typeof renderAll === 'function') renderAll();
+            else {
+              const hst = document.getElementById('homeStationName');
+              if (hst) hst.textContent = newT;
+              const tvt = document.getElementById('topViewTitle');
+              if (tvt) tvt.textContent = newT;
+            }
+            if (typeof showToast === 'function') showToast('تم تحديث اسم المحطة من الإدارة ✓');
+          }
+        }
+      }
+
+      // 3) Check Admin Observer Actions (Rename / Delete Observer -> sync to state.operators & current device)
+      const act = stObj.adminOps && stObj.adminOps.lastAction;
+      if (act && act.at) {
+        const lastActTs = Number(localStorage.getItem(ADMIN_ACT_KEY) || 0);
+        if (Number(act.at) > lastActTs) {
+          localStorage.setItem(ADMIN_ACT_KEY, String(act.at));
+          if (act.type === 'rename_obs' && act.oldName && act.newName) {
+            const oldN = normName(act.oldName);
+            const newN = normName(act.newName);
+            if (typeof state === 'object' && state && Array.isArray(state.operators)) {
+              state.operators = state.operators.map(op => normName(op).toLowerCase() === oldN.toLowerCase() ? newN : op);
+              if (typeof saveState === 'function') saveState();
+              if (typeof renderAll === 'function') renderAll();
+            }
+            if (myObs && myObs.toLowerCase() === oldN.toLowerCase()) {
+              cfg.observerName = newN;
+              saveCfg(cfg);
+              const obsInp = document.getElementById('gpCloudSyncObserverInput');
+              if (obsInp) obsInp.value = newN;
+              if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
+              if (typeof showToast === 'function') showToast(`تم تعديل اسمك إلى «${newN}» من الإدارة ✓`);
+            }
+          } else if (act.type === 'delete_obs' && act.name) {
+            const delN = normName(act.name);
+            if (typeof state === 'object' && state && Array.isArray(state.operators)) {
+              state.operators = state.operators.filter(op => normName(op).toLowerCase() !== delN.toLowerCase());
+              if (typeof saveState === 'function') saveState();
+              if (typeof renderAll === 'function') renderAll();
+            }
+          }
+        }
+      }
+
+      // Point 8 safety net: ensure newly added observer never disappears from state.operators
+      if (window._gpMustIncludeObserver && typeof state === 'object' && state) {
+        state.operators = Array.isArray(state.operators) ? state.operators : [];
+        const target = normName(window._gpMustIncludeObserver);
+        if (target && !state.operators.some(op => normName(op).toLowerCase() === target.toLowerCase())) {
+          state.operators.push(target);
+          if (typeof saveState === 'function') saveState();
+          if (typeof renderAll === 'function') renderAll();
+        }
+      }
+    } catch (e) {}
+  }
+
+  // Hook commitSettingsDraft so solo stationTitle changes also update Admin Tool immediately (Point 3)
+  if (typeof window.commitSettingsDraft === 'function') {
+    const _origCommit = window.commitSettingsDraft;
+    window.commitSettingsDraft = function () {
+      const prevTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
+      const res = _origCommit.apply(this, arguments);
+      const nextTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
+      if (nextTitle && nextTitle !== prevTitle && !window._gpMultiObserverStation) {
+        syncStationTitleToAdminDirectory(nextTitle);
+      }
+      return res;
+    };
+  }
+
+  function bindV144() {
+    applySyncToggleGate();
+
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const urlInp = document.getElementById('gpCloudSyncUrlInput');
+    const codeInp = document.getElementById('gpCloudSyncCodeInput');
+    const sel = document.getElementById('gpCloudSyncObserverSelect');
+    const obsInp = document.getElementById('gpCloudSyncObserverInput');
+
+    if (tg) {
+      tg.addEventListener('change', () => {
+        applySyncToggleGate();
+        if (tg.checked) fetchStationObserversLive();
+      });
+    }
+
+    const scheduleFetch = () => {
+      clearTimeout(_fetchDebounce);
+      _fetchDebounce = setTimeout(fetchStationObserversLive, 450);
+    };
+    if (urlInp) { urlInp.addEventListener('input', scheduleFetch); urlInp.addEventListener('blur', fetchStationObserversLive); }
+    if (codeInp) { codeInp.addEventListener('input', scheduleFetch); codeInp.addEventListener('blur', fetchStationObserversLive); }
+
+    if (sel) {
+      sel.addEventListener('focus', () => {
+        if (!window._gpFetchedStationValid) fetchStationObserversLive();
+      });
+      sel.addEventListener('change', () => {
+        if (sel.value && sel.value !== '__new__') {
+          // Point 6: Hide "Add New Observer" once user picks an existing observer
+          const addOpt = sel.querySelector('option[value="__new__"]');
+          if (addOpt) addOpt.remove();
+          if (obsInp) { obsInp.value = sel.value; obsInp.style.display = 'none'; }
+        }
+        updateForgotPinVisibility();
+      });
+    }
+
+    // Also sync stationTitle to Admin Tool when a unanimous proposal gets approved!
+    const _origSaveState = window.saveState;
+    if (typeof _origSaveState === 'function') {
+      let _lastKnownTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
+      window.saveState = function () {
+        const r = _origSaveState.apply(this, arguments);
+        const curT = (typeof state === 'object' && state) ? state.stationTitle : '';
+        if (curT && curT !== _lastKnownTitle) {
+          _lastKnownTitle = curT;
+          syncStationTitleToAdminDirectory(curT);
+        }
+        return r;
+      };
+    }
+
+    if (_adminSyncTimer) clearInterval(_adminSyncTimer);
+    _adminSyncTimer = setInterval(() => {
+      if (document.visibilityState === 'visible') checkAdminOverridesAndActions();
+    }, 10000);
+    setTimeout(() => {
+      if (tg && tg.checked) fetchStationObserversLive();
+      checkAdminOverridesAndActions();
+    }, 1500);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindV144);
+  } else {
+    setTimeout(bindV144, 200);
+  }
+})();
+/* === [MOD-144.4 END] === */
 
 /* === [iPhone PWA Service Worker Registration] === */
 if ('serviceWorker' in navigator) {
