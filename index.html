@@ -8140,7 +8140,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v15.0</span>
+  <span id="gpFooterAppVersion">© GridPulse v15.1</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9598,7 +9598,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.0</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.1</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9766,7 +9766,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.0</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.1</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10877,7 +10877,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v15.0';
+const APP_VERSION = 'GridPulse v15.1';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -28541,6 +28541,9 @@ window._gpAdminBlocked = false;
           c.pinVerified = true;
           c.savedPin = rawPin;
           c.verifiedObserver = rawObs;
+          /* [MOD-151.1] Clear stale registration marker before connecting new/switched observer */
+          c.adminRegisteredForObs = '';
+          c.adminRegisteredAt = 0;
           saveCfg(c);
 
           if (result.mode === 'registered' && typeof showToast === 'function') {
@@ -28866,7 +28869,16 @@ window._gpAdminBlocked = false;
     const cfgNow = loadCfg();
     const obsRec = findObserverRecord(stationData.observers, obsName);
     const hasCloudObservers = !!(stationData.observers && typeof stationData.observers === 'object' && Object.keys(stationData.observers).length > 0);
-    if (!obsRec && hasCloudObservers && (cfgNow.adminRegisteredAt || cfgNow.lastSyncAt)) {
+    /* [MOD-151.1] NEVER kick a brand-new connecting observer due to pullIfNewer's lastSyncAt!
+       Only treat missing-from-observers as revoked if THIS exact (code::observer) was confirmed registered >15s ago. */
+    const curRegKey = sanitizeCode(cfgNow.stationCode) + '::' + normalizeObs(obsName).toLowerCase();
+    const isConfirmedPriorReg = !!(
+      cfgNow.adminRegisteredForObs &&
+      cfgNow.adminRegisteredForObs === curRegKey &&
+      Number(cfgNow.adminRegisteredAt || 0) > 0 &&
+      (Date.now() - Number(cfgNow.adminRegisteredAt || 0)) > 15000
+    );
+    if (!obsRec && hasCloudObservers && isConfirmedPriorReg) {
       revokeDeletedObserverAndWipe('لم يعد حسابك مدرجاً ضمن قائمة مراقبي هذه المحطة');
       return true;
     }
@@ -29001,7 +29013,7 @@ window._gpAdminBlocked = false;
         })
       }).catch(() => {});
 
-      await fetch(paths.observerNode, {
+      const regObsRes = await fetch(paths.observerNode, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -29012,10 +29024,12 @@ window._gpAdminBlocked = false;
           online: isVisibleNow,
           lastSeenAt: Date.now()
         })
-      }).catch(() => {});
+      }).catch(() => null);
       _lastPresenceSent = isVisibleNow;
 
-      if (!cfg.adminRegisteredAt) {
+      const regKey = paths.code + '::' + paths.obs.toLowerCase();
+      if (regObsRes && regObsRes.ok && (cfg.adminRegisteredForObs !== regKey || !cfg.adminRegisteredAt)) {
+        cfg.adminRegisteredForObs = regKey;
         cfg.adminRegisteredAt = Date.now();
         try {
           const s = JSON.stringify(cfg);
@@ -29351,6 +29365,9 @@ window._gpAdminBlocked = false;
     }
     if (isFinalApprover && titleChanged && typeof window.gpSyncStationTitleToAdminDirectory === 'function') {
       window.gpSyncStationTitleToAdminDirectory(state.stationTitle, true);
+    }
+    if (isFinalApprover && Array.isArray(patch.operators) && patch.operators.length > 0 && typeof window.gpSyncAddedOperatorsToAdminDirectory === 'function') {
+      window.gpSyncAddedOperatorsToAdminDirectory(patch.operators, true);
     }
     refreshSyncObserverDropdown();
   }
@@ -29863,6 +29880,67 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
   window.gpSyncStationTitleToAdminDirectory = syncStationTitleToAdminDirectory;
+
+  /* [MOD-151.2] Sync newly added observers from Settings (or approved proposal) directly into Admin Tool directory */
+  async function syncAddedOperatorsToAdminDirectory(addedOps, isAuthorizedOverride) {
+    const cfg = loadCfg();
+    if (!cfg || !cfg.enabled || window._gpAdminBlocked || window._gpObserverRevoked || !navigator.onLine) return;
+    const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    if (window._gpMultiObserverStation && !isSupNow && !isAuthorizedOverride) return;
+    const list = (Array.isArray(addedOps) ? addedOps : []).map(normName).filter(Boolean);
+    if (!list.length) return;
+    let stData = null;
+    if (typeof window.gpVerifyLiveObserverAuthorized === 'function') {
+      const auth = await window.gpVerifyLiveObserverAuthorized();
+      if (!auth || !auth.ok) return;
+      stData = auth.stationData || null;
+    }
+    const base = window.gpResolveFirebaseDbUrl(cfg.dbUrl);
+    const code = sanitizeCode(cfg.stationCode);
+    if (!base || code.length < 4) return;
+    const encCode = encodeURIComponent(code);
+    const existingObs = (stData && stData.observers && typeof stData.observers === 'object') ? stData.observers : {};
+    const existingNames = new Set(
+      Object.entries(existingObs).map(([k, v]) => {
+        try { return normName((v && v.name) || decodeURIComponent(k)).toLowerCase(); } catch (e) { return normName(k).toLowerCase(); }
+      }).filter(Boolean)
+    );
+    const stTitle = (stData && stData.meta && stData.meta.stationTitle && String(stData.meta.stationTitle).trim())
+      ? String(stData.meta.stationTitle).trim()
+      : ((typeof state === 'object' && state && state.stationTitle) ? String(state.stationTitle).trim() : code);
+
+    for (const opName of list) {
+      const low = opName.toLowerCase();
+      const encObs = encodeURIComponent(opName).replace(/\./g, '%2E');
+      // Clear any old deletedObservers tombstone when explicitly re-added by Supervisor / authorized team
+      try {
+        const delMap = (stData && stData.deletedObservers && typeof stData.deletedObservers === 'object') ? stData.deletedObservers : {};
+        for (const [dk, dv] of Object.entries(delMap)) {
+          const n1 = normName((dv && dv.name) || '').toLowerCase();
+          let n2 = '';
+          try { n2 = normName(decodeURIComponent(dk)).toLowerCase(); } catch (e) { n2 = normName(dk).toLowerCase(); }
+          if ((n1 && n1 === low) || (n2 && n2 === low)) {
+            await fetch(`${base}/adminDirectory/stations/${encCode}/deletedObservers/${encodeURIComponent(dk)}.json`, { method: 'DELETE' }).catch(() => {});
+          }
+        }
+      } catch (e) {}
+      if (existingNames.has(low)) continue;
+      await fetch(`${base}/adminDirectory/stations/${encCode}/observers/${encObs}.json`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: opName,
+          stationCode: code,
+          stationTitle: stTitle,
+          disabled: false,
+          online: false,
+          lastSeenAt: 0
+        })
+      }).catch(() => {});
+      existingNames.add(low);
+    }
+  }
+  window.gpSyncAddedOperatorsToAdminDirectory = syncAddedOperatorsToAdminDirectory;
   /* [MOD-147.1] Clear cached Station Supervisor on local disconnect/wipe */
   const _origWipeV147 = window.gpExecuteLocalSyncDisconnectAndWipe;
   if (typeof _origWipeV147 === 'function') {
@@ -30046,16 +30124,26 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
-  // Hook commitSettingsDraft so solo stationTitle changes also update Admin Tool immediately (Point 3)
+  // Hook commitSettingsDraft so authorized stationTitle & newly added observers update Admin Tool immediately [MOD-151.2]
   if (typeof window.commitSettingsDraft === 'function') {
     const _origCommit = window.commitSettingsDraft;
     window.commitSettingsDraft = function () {
       const prevTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
+      const prevOpsSet = new Set(
+        ((typeof state === 'object' && state && Array.isArray(state.operators)) ? state.operators : [])
+          .map(normName).filter(Boolean).map(s => s.toLowerCase())
+      );
       const res = _origCommit.apply(this, arguments);
       const nextTitle = (typeof state === 'object' && state) ? state.stationTitle : '';
+      const nextOps = ((typeof state === 'object' && state && Array.isArray(state.operators)) ? state.operators : [])
+        .map(normName).filter(Boolean);
+      const addedOps = nextOps.filter(op => !prevOpsSet.has(op.toLowerCase()));
       const isSupNow = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
       if (nextTitle && nextTitle !== prevTitle && (!window._gpMultiObserverStation || isSupNow)) {
         syncStationTitleToAdminDirectory(nextTitle);
+      }
+      if (addedOps.length > 0 && (!window._gpMultiObserverStation || isSupNow)) {
+        syncAddedOperatorsToAdminDirectory(addedOps);
       }
       return res;
     };
