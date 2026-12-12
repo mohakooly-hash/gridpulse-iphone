@@ -4002,16 +4002,16 @@ html[data-theme="light"] .gp-cut-24h-strip.is-off { background: rgba(244,63,94,0
   padding: 4px 4px;
 }
 /* === [MOD-66.2 + MOD-66.4 + MOD-66.5 START] Neon Clock Dynamic Font Scaling, Compact Widget Triggers & Top-Layer Time Wheel === */
-/* === [MOD-70.1 + MOD-70.5 START] Top-Layer Z-Index Hierarchy: Toast (13000) > TimeWheel (12000) > ConfirmModal (11000) === */
+/* === [MOD-70.1 + MOD-70.5 + MOD-160.1 START] Top-Layer Z-Index Hierarchy: Toast (2200000) > SelectDropdown (2100000) > TimeWheel (2000000) > All Modals === */
 .toast {
-  z-index: 13000 !important;
+  z-index: 2200000 !important;
 }
 #confirmModal {
   z-index: 11000 !important;
 }
 /* === [MOD-70.1 + MOD-70.5 END] === */
 #gpTimeWheelModal {
-  z-index: 12000 !important;
+  z-index: 2000000 !important;
   touch-action: pan-y !important;
 }
 .gp-wc-clock-neo {
@@ -6913,7 +6913,7 @@ html[data-theme="light"] .fs-qa-answer {
 }
 
 /* === [MOD-125.3 START] Proper Z-Index Layering Above First-Run Wizard === */
-#gpSelectModal { z-index: 10050 !important; }
+#gpSelectModal { z-index: 2100000 !important; } /* [MOD-160.1] Always above #confirmModal and every dynamic modal */
 #gpIosFileExportModal { z-index: 10500 !important; }
 .gp-wiz-btn-locked { opacity: 0.62; }
 .gp-wiz-pulse-attn { animation: gpWizPulse125 0.55s ease 2; }
@@ -8142,7 +8142,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v15.9</span>
+  <span id="gpFooterAppVersion">© GridPulse v16.0</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9589,7 +9589,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v15.9</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v16.0</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9757,7 +9757,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v15.9</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v16.0</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10869,7 +10869,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v15.9';
+const APP_VERSION = 'GridPulse v16.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -12531,11 +12531,16 @@ function gpOpenCustomSelect(selectEl) {
   if (!modal || !listEl || !selectEl) return;
   gpActiveSelectEl = selectEl;
 
-  // Find label text
+  // Find label text (supports both label[for] and parent .field > label inside dynamic modals)
   let labelTxt = 'اختر من القائمة';
   if (selectEl.id) {
     const lbl = document.querySelector(`label[for="${selectEl.id}"]`);
     if (lbl && lbl.textContent.trim()) labelTxt = lbl.textContent.trim();
+  }
+  if (labelTxt === 'اختر من القائمة' && selectEl.closest) {
+    const fieldWrap = selectEl.closest('.field');
+    const nearLbl = fieldWrap ? fieldWrap.querySelector('label') : null;
+    if (nearLbl && nearLbl.textContent.trim()) labelTxt = nearLbl.textContent.trim();
   }
   titleEl.textContent = labelTxt;
   listEl.innerHTML = '';
@@ -12550,6 +12555,8 @@ function gpOpenCustomSelect(selectEl) {
       selectEl.value = opt.value;
       selectEl.dispatchEvent(new Event('change', { bubbles: true }));
       modal.classList.remove('open');
+      const twOpen = document.getElementById('gpTimeWheelModal')?.classList.contains('open');
+      if (!twOpen) document.body.classList.remove('gp-wheel-lock');
       gpActiveSelectEl = null;
     });
     return btn;
@@ -12566,6 +12573,11 @@ function gpOpenCustomSelect(selectEl) {
       listEl.appendChild(buildOptBtn(child));
     }
   });
+  /* [MOD-160.1] Ensure #gpSelectModal is always the last child on body & topmost z-index above every modal */
+  if (modal.parentNode !== document.body || document.body.lastElementChild !== modal) {
+    document.body.appendChild(modal);
+  }
+  modal.style.setProperty('z-index', '2100000', 'important');
   modal.classList.add('open');
   document.body.classList.add('gp-wheel-lock');
 }
@@ -31358,7 +31370,7 @@ window._gpAdminBlocked = false;
 })();
 /* === [MOD-144.4 END] === */
 
-/* [MOD-159.4] iPhone PWA Service Worker Registration */
+/* [MOD-160.1] iPhone PWA Service Worker Registration */
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function() {
     navigator.serviceWorker.register('./sw.js').catch(function() {});

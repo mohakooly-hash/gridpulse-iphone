@@ -1,5 +1,5 @@
-/* GridPulse iPhone PWA Service Worker — v15.9 */
-const CACHE_NAME = 'gridpulse-pwa-v15-9';
+/* GridPulse iPhone PWA Service Worker — v16.0 */
+const CACHE_NAME = 'gridpulse-pwa-v16-0';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +20,6 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  /* Never intercept cross-origin sync / external requests */
   if (url.origin !== self.location.origin) return;
   event.respondWith(
     fetch(req).then((res) => {
@@ -33,7 +32,6 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-/* [MOD-159.4] Focus or open app when tapping a notification */
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   event.waitUntil(
