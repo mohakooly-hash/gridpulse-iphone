@@ -8312,7 +8312,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.2</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.3</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9209,6 +9209,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </p>
       <div class="widget-toggles-list" style="margin-bottom:10px;">
         <label class="widget-toggle-row"><input type="checkbox" id="cutAutoAlertEnabledInp" checked> <span>تفعيل تنبيهات القطع والإعادة التلقائية</span></label>
+          <div style="font-size:0.75rem;color:var(--muted);margin:2px 0 6px;line-height:1.45;">تفعيل أو إيقاف التنبيهات والمنبهات خاص بجهازك فقط ولا يُطبّق على بقية المراقبين، بينما تستمر الإشعارات الفورية بالوصول للجميع.</div>
         <label class="widget-toggle-row"><input type="checkbox" id="cutAutoAlternateEnabledInp" checked> <span>اكتشاف التناوب التلقائي (إطفاء مجموعة وإعادة أخرى)</span></label>
         <label class="widget-toggle-row"><input type="checkbox" id="cutFullScreenAlertEnabledInp" checked> <span>إظهار نافذة تنبيه مستمرة ملء الشاشة حتى الموافقة</span></label>
       </div>
@@ -9804,7 +9805,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.2</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.3</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9972,7 +9973,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.2</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.3</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -11084,7 +11085,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.2';
+const APP_VERSION = 'GridPulse v17.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -27381,8 +27382,10 @@ window._gpAdminBlocked = false;
     'uiTheme', 'uiPalette', 'uiFontScale',
     'v26LuxuryDefaultApplied', 'v27LuxuryDefaultApplied', 'v121SilverLightDefaultApplied',
     'widgetConfig', 'widgets', 'activeWidgetId',
+    /* [MOD-173.1] All in-app alert/alarm settings are strictly per-observer local-only (live sync notifications remain active for all) */
     'reminderEnabled', 'reminderDelayMin', 'periodicAlarm',
-    'loadsAlertEnabled', 'loadsWindowStart', 'loadsWindowEnd', 'loadsAlertLeadMin',
+    'loadsAlertEnabled', 'loadsWindowStart', 'loadsWindowEnd', 'loadsAlertLeadMin', 'customLoadAlarms',
+    'cutAutoAlertEnabled', 'cutFullScreenAlertEnabled', 'cutLeadMinutes',
     'shiftAlarmEnabled', 'shiftPattern', 'shiftAnchorDate', 'shiftWakeTime',
     'backupFolder', 'lastBackupTs', 'themeId', 'tableTemplate'
   ]);
@@ -32007,7 +32010,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.2';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.3';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -32080,7 +32083,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.2';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '17.3';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
