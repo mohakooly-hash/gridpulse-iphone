@@ -8140,7 +8140,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v14.6</span>
+  <span id="gpFooterAppVersion">© GridPulse v14.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -9598,7 +9598,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.4</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v14.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9766,7 +9766,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.4</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v14.9</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -10877,7 +10877,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v14.7';
+const APP_VERSION = 'GridPulse v14.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -11182,7 +11182,7 @@ function loadStateSync() {
 
 let state = loadStateSync();
 
-function saveState(silentBadge = false) {
+function saveState(silentBadge = false, skipCloudNotify = false) { /* [MOD-149.1] */
   const now = new Date();
   state.lastSavedAt = formatTime24(now);
   state.lastSavedIso = now.getTime();
@@ -11205,14 +11205,14 @@ function saveState(silentBadge = false) {
     const txt = document.getElementById('autoSaveText'); if (txt) txt.textContent = `محفوظ تلقائياً ✓ (${state.lastSavedAt})`;
     const elTime = document.getElementById('statLastTime'); if (elTime) elTime.textContent = state.lastSavedAt;
   }
-  /* [MOD-134.1] Notify Cloud Sync Engine on local state save */
-  try { if (typeof window.gpCloudSyncNotifyLocalSave === 'function') window.gpCloudSyncNotifyLocalSave(); } catch (e) {}
+  /* [MOD-134.1 + MOD-149.1] Notify Cloud Sync Engine ONLY on real data edits (never on background hide/unload) */
+  if (!skipCloudNotify) { try { if (typeof window.gpCloudSyncNotifyLocalSave === 'function') window.gpCloudSyncNotifyLocalSave(); } catch (e) {} }
 }
 
-window.addEventListener('pagehide', () => saveState(true));
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(true); });
+window.addEventListener('pagehide', () => saveState(true, true)); /* [MOD-149.1] Local-only save */
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveState(true, true); });
 window.addEventListener('beforeunload', (e) => {
-  saveState(true);
+  saveState(true, true);
   if (settingsDirty) { e.preventDefault(); e.returnValue = 'لديك تعديلات غير محفوظة في الإعدادات.'; return e.returnValue; }
 });
 
@@ -18800,6 +18800,8 @@ function gpInitV21Events() {
   if (verBadge) verBadge.textContent = APP_VERSION;
   const verBadge2 = document.getElementById('supportBackupVersionBadge');
   if (verBadge2) verBadge2.textContent = APP_VERSION;
+  const verFooter = document.getElementById('gpFooterAppVersion');
+  if (verFooter) verFooter.textContent = '© ' + APP_VERSION;
 
   // Auto-select Feeder's Sector in Maintenance screen (Req 27)
   const mFdr = document.getElementById('maintFeederSelect');
@@ -26799,6 +26801,8 @@ window._gpAdminBlocked = false;
       lastSyncAt: 0,
       lastSyncBy: '',
       lastAppliedSyncTs: 0,
+      lastAppliedSyncId: '',
+      lastSyncedHash: '',
       pendingPush: false
     }, parsed || {});
     if (!cfg.deviceId) cfg.deviceId = genDeviceId();
@@ -26922,6 +26926,23 @@ window._gpAdminBlocked = false;
     return out;
   }
 
+  /* [MOD-149.2] Fast deterministic fingerprint of shared station payload (ignores volatile save timestamps) */
+  function computeSharedPayloadHash(srcState) {
+    try {
+      const p = extractSharedPayload(srcState);
+      delete p.lastSavedAt;
+      delete p.lastSavedIso;
+      const s = JSON.stringify(p);
+      let h1 = 0xdeadbeef ^ s.length, h2 = 0x41c6ce57 ^ s.length;
+      for (let i = 0; i < s.length; i++) {
+        const ch = s.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      return (h2 >>> 0).toString(16) + ':' + (h1 >>> 0).toString(16) + ':' + s.length;
+    } catch (e) { return ''; }
+  }
+
   function mergeLogArrays(localArr, remoteArr) {
     const a = Array.isArray(localArr) ? localArr : [];
     const b = Array.isArray(remoteArr) ? remoteArr : [];
@@ -26953,13 +26974,15 @@ window._gpAdminBlocked = false;
     try { if (typeof renderCut24hTimeline === 'function') renderCut24hTimeline(); } catch (e) {}
     try { if (typeof renderCompensationRecordsUI === 'function') renderCompensationRecordsUI(); } catch (e) {}
     try { if (typeof renderGroupTimesUI === 'function') renderGroupTimesUI(); } catch (e) {}
+    /* [MOD-149.2] Always sync settingsDraft, Settings UI, accordion counts & Sync observer dropdown when not dirty */
     try {
-      const activePanel = document.querySelector('.view-panel.active');
-      if (activePanel && activePanel.id === 'view-settings' && typeof settingsDirty !== 'undefined' && !settingsDirty) {
+      if (typeof settingsDirty === 'undefined' || !settingsDirty) {
         if (typeof initSettingsDraft === 'function') initSettingsDraft();
         if (typeof renderSettingsUI === 'function') renderSettingsUI();
+        if (typeof gpUpdateSettingsAccordionCounts === 'function') gpUpdateSettingsAccordionCounts();
       }
     } catch (e) {}
+    try { if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown(); } catch (e) {}
     refreshObserverDatalist();
   }
 
@@ -26997,6 +27020,8 @@ window._gpAdminBlocked = false;
 
     const updatedAt = (meta && Number(meta.updatedAt)) || Date.now();
     cfg.lastAppliedSyncTs = Math.max(cfg.lastAppliedSyncTs || 0, updatedAt);
+    if (meta && meta.syncId) cfg.lastAppliedSyncId = String(meta.syncId);
+    cfg.lastSyncedHash = computeSharedPayloadHash(state);
     cfg.lastSyncAt = Date.now();
     cfg.lastSyncBy = (meta && meta.updatedBy) ? String(meta.updatedBy) : 'مراقب آخر';
     saveCfg();
@@ -27055,9 +27080,12 @@ window._gpAdminBlocked = false;
       }
 
       const nowTs = Date.now();
+      const syncId = 'sync_' + nowTs.toString(36) + '_' + Math.random().toString(36).slice(2, 7);
       const actor = (cfg.observerName || '').trim() || 'مراقب المحطة';
       const payload = extractSharedPayload(state);
+      const payloadHash = computeSharedPayloadHash(state);
       const meta = {
+        syncId,
         updatedAt: nowTs,
         updatedBy: actor,
         deviceId: cfg.deviceId,
@@ -27079,6 +27107,8 @@ window._gpAdminBlocked = false;
       cfg.pendingPush = false;
       cfg.lastSyncAt = nowTs;
       cfg.lastAppliedSyncTs = nowTs;
+      cfg.lastAppliedSyncId = syncId;
+      cfg.lastSyncedHash = payloadHash;
       cfg.lastSyncBy = actor;
       saveCfg();
       updateSyncUI('synced');
@@ -27118,7 +27148,14 @@ window._gpAdminBlocked = false;
       }
 
       const remoteTs = Number(meta.updatedAt || 0);
-      if (meta.deviceId !== cfg.deviceId && remoteTs > Number(cfg.lastAppliedSyncTs || 0)) {
+      const remoteSyncId = meta.syncId ? String(meta.syncId) : '';
+      /* [MOD-149.2] Clock-skew-proof change detection: pull if syncId differs OR timestamp is newer OR manual sync requested */
+      const isNewRemote = (meta.deviceId !== cfg.deviceId) && (
+        (remoteSyncId && remoteSyncId !== String(cfg.lastAppliedSyncId || '')) ||
+        remoteTs > Number(cfg.lastAppliedSyncTs || 0) ||
+        (!!manualTrigger && (!remoteSyncId || remoteSyncId !== String(cfg.lastAppliedSyncId || '')))
+      );
+      if (isNewRemote) {
         const remotePayload = await fetchJson(ep.payload);
         if (remotePayload) {
           applyRemotePayload(remotePayload, meta, !!cfg.pendingPush);
@@ -27167,7 +27204,12 @@ window._gpAdminBlocked = false;
             const data = msg && msg.data;
             if (!data || typeof data !== 'object') return;
             const rTs = Number(data.updatedAt || 0);
-            if (data.deviceId && data.deviceId !== cfg.deviceId && rTs > Number(cfg.lastAppliedSyncTs || 0)) {
+            const rSyncId = data.syncId ? String(data.syncId) : '';
+            const isNewSse = data.deviceId && data.deviceId !== cfg.deviceId && (
+              (rSyncId && rSyncId !== String(cfg.lastAppliedSyncId || '')) ||
+              rTs > Number(cfg.lastAppliedSyncTs || 0)
+            );
+            if (isNewSse) {
               pullIfNewer(false);
             } else {
               updateSyncUI('synced');
@@ -27201,6 +27243,9 @@ window._gpAdminBlocked = false;
     if (_applyingRemote || window._gpSuppressCloudPush || window._gpAdminBlocked || !cfg.enabled) return;
     const ep = getEndpoints();
     if (!ep) return;
+    /* [MOD-149.1] Ignore local-only saves (theme/font/widget/background) that did not change shared station data */
+    const curHash = computeSharedPayloadHash(state);
+    if (curHash && cfg.lastSyncedHash && curHash === cfg.lastSyncedHash) return;
     cfg.pendingPush = true;
     saveCfg();
     if (!navigator.onLine) {
