@@ -10349,6 +10349,78 @@ body:not(.gp-on-home) .gp-hb-viewport {
   color: var(--muted, #CBD5E1) !important;
 }
 </style>
+<style id="gpMod194WizLoginCss">
+/* [MOD-194.1] First-Run Existing Station Login Styles */
+.gp-wiz-op-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 185px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding: 2px;
+}
+.gp-wiz-op-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line, rgba(148, 163, 184, 0.28));
+  background: var(--surface2, rgba(148, 163, 184, 0.10));
+  color: var(--ink, #F8FAFC);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: right;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.gp-wiz-op-btn.is-selected {
+  border-color: var(--gold-bright, #F3D37A);
+  background: color-mix(in srgb, var(--gold, #C69749) 22%, var(--surface2, #111827));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold-bright, #F3D37A) 45%, transparent);
+}
+.gp-wiz-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gp-wiz-mode-tab {
+  padding: 9px 10px;
+  border-radius: 11px;
+  border: 1.5px solid var(--line, rgba(148, 163, 184, 0.28));
+  background: var(--surface2, rgba(148, 163, 184, 0.10));
+  color: var(--muted, #94A3B8);
+  font-family: inherit;
+  font-size: 0.80rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.gp-wiz-mode-tab.active {
+  border-color: var(--gold-bright, #F3D37A);
+  background: color-mix(in srgb, var(--gold, #C69749) 24%, var(--surface2, #111827));
+  color: var(--ink, #F8FAFC);
+}
+.gp-wiz-err {
+  display: none;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #FCA5A5;
+  font-size: 0.80rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+:root[data-theme="light"] .gp-wiz-err {
+  background: rgba(220, 38, 38, 0.08);
+  color: #B91C1C;
+}
+</style>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -10380,7 +10452,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.3</span>
+  <span id="gpFooterAppVersion">© GridPulse v19.5</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -11937,7 +12009,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.3</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.5</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12854,6 +12926,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-191.2: Immediately stop/cancel loads reminder alarms for ALL operators when Loads table is cleared; restrict active loads draft reminders strictly to the draft owner only.
  * - MOD-192.1: Fixed VELOQ footer logo visibility across all exported A4 PDFs and print paths (replaced tfoot flex with proven position:fixed in gpBuildStandaloneReportHtml, fixed @media print specificity override for #gpPrintVeloqFooter, and enlarged canvas PDF stamp to 36px height).
  * - MOD-193.1: Fixed First-Run Setup Wizard (.gp-wiz-card) contrast bug where undefined --card/--surface-2 CSS variables forced a white card background in dark mode; now uses --surface/--surface2 with explicit dark/light contrast rules.
+ * - MOD-195.1: 100% transparent cutout HD app icons (32-bit RGBA PNG) across iPhone PWA & Android (mdpi..xxxhdpi + adaptive transparent XML)
+ * - MOD-194.1: Added 'Login to Existing Station' option on the First-Run Welcome screen (enter developer link/code, station name, and station code -> discover registered operators -> select existing name with PIN OR register a new operator name with PIN -> pull station data & connect live sync).
  * - MOD-186.3: Fixed Topbar Horizontal Brand <-> Live Clock+Date slider auto-start (immediate smooth slide-in on boot and continuous 10s alternating cycle).
  * - MOD-185.1: Replaced GridPulse app logo everywhere with new multi-palette logo + animated Circuit Cascade loop in Home Hero (10s hold -> reverse exit -> immediate re-enter).
  * - MOD-185.2: Replaced Splash Screen app logo with new animated Circuit Cascade logo synced to active palette.
@@ -13180,7 +13254,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.3';
+const APP_VERSION = 'GridPulse v19.5';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -29425,21 +29499,371 @@ function gpRenderFirstRunWizard() {
   const w = window.__gpWizData;
 
   if (w.step === 0) {
-    /* [MOD-125.1] Removed first-run header badge */
+    /* [MOD-125.1 + MOD-194.1] First-Run Welcome with Existing Station Login option */
     host.innerHTML = `
       <div class="gp-wiz-head">
         <h2 class="gp-wiz-title">أهلاً بك في GridPulse</h2>
-        <p class="gp-wiz-sub">اختر «البدء من جديد» لإدخال بيانات محطتك خطوة بخطوة، أو «استعادة نسخة احتياطية» لاسترجاع بياناتك الجاهزة فوراً.</p>
+        <p class="gp-wiz-sub">يمكنك فتح حساب محطة موجودة مسبقاً، أو البدء بإعداد محطة جديدة خطوة بخطوة، أو استعادة نسخة احتياطية.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;margin-top:16px;">
+        <button type="button" class="btn btn-good" id="gpWizLoginExistingBtn" style="width:100%;padding:13px;">تسجيل الدخول إلى محطة قائمة</button>
         <button type="button" class="btn btn-primary" id="gpWizStartFreshBtn" style="width:100%;padding:13px;">البدء من جديد (إعداد المحطة)</button>
         <button type="button" class="btn btn-rail" id="gpWizRestoreBtn" style="width:100%;padding:13px;">استعادة نسخة احتياطية</button>
       </div>
     `;
+    document.getElementById('gpWizLoginExistingBtn').addEventListener('click', () => {
+      if (!w.loginData) w.loginData = { rawUrl: '', normUrl: '', stationNameInput: '', stationTitle: '', stationCode: '', operators: [], payload: null, mode: 'existing', selectedOp: '' };
+      w.step = 'login_1';
+      gpRenderFirstRunWizard();
+    });
     document.getElementById('gpWizStartFreshBtn').addEventListener('click', () => { w.step = 1; gpRenderFirstRunWizard(); });
     document.getElementById('gpWizRestoreBtn').addEventListener('click', () => { triggerImportBackup(); });
     return;
   }
+
+  /* === [MOD-194.1 START] Existing Station Login Flow (Step 1: Verify & Discover Operators) === */
+  if (w.step === 'login_1') {
+    const ld = w.loginData || (w.loginData = { rawUrl: '', normUrl: '', stationNameInput: '', stationTitle: '', stationCode: '', operators: [], payload: null, mode: 'existing', selectedOp: '' });
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">تسجيل الدخول • 1 من 2</div>
+        <h2 class="gp-wiz-title">تسجيل الدخول إلى محطة قائمة</h2>
+        <p class="gp-wiz-sub">أدخل رابط المطور واسم المحطة ورمز المحطة لاكتشاف أسماء المراقبين المسجلين والدخول مباشرةً.</p>
+      </div>
+      <div class="field">
+        <label>رابط المطور (أو رمز التفعيل)</label>
+        <input type="text" id="gpWizLoginUrlInp" class="input" dir="ltr" value="${escapeHtml(ld.rawUrl || '')}" placeholder="أدخل رابط المطور أو رمز التفعيل...">
+      </div>
+      <div class="field">
+        <label>اسم المحطة</label>
+        <input type="text" id="gpWizLoginStationInp" class="input" value="${escapeHtml(ld.stationNameInput || '')}" placeholder="مثال: محطة الكفاءات الثانوية">
+      </div>
+      <div class="field">
+        <label>رمز المحطة</label>
+        <input type="text" id="gpWizLoginCodeInp" class="input" dir="ltr" value="${escapeHtml(ld.stationCode || '')}" placeholder="أدخل رمز المحطة...">
+      </div>
+      <div id="gpWizLoginErr1" class="gp-wiz-err"></div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-primary" id="gpWizLoginCheckBtn">التحقق واكتشاف المراقبين</button>
+        <button type="button" class="btn btn-soft" id="gpWizLoginBack0Btn">رجوع</button>
+      </div>
+    `;
+    document.getElementById('gpWizLoginBack0Btn').addEventListener('click', () => { w.step = 0; gpRenderFirstRunWizard(); });
+    const checkBtn = document.getElementById('gpWizLoginCheckBtn');
+    const errBox = document.getElementById('gpWizLoginErr1');
+    const showErr = (msg) => { if (errBox) { errBox.textContent = msg; errBox.style.display = 'block'; } };
+
+    checkBtn.addEventListener('click', async () => {
+      if (errBox) errBox.style.display = 'none';
+      const rawUrl = (document.getElementById('gpWizLoginUrlInp').value || '').trim();
+      const rawStation = (document.getElementById('gpWizLoginStationInp').value || '').trim();
+      const rawCode = (document.getElementById('gpWizLoginCodeInp').value || '').trim();
+      if (!rawUrl) { showErr('يرجى إدخال رابط المطور أو رمز التفعيل'); return; }
+      if (!rawStation) { showErr('يرجى إدخال اسم المحطة'); return; }
+      if (!rawCode || rawCode.length < 4) { showErr('يرجى إدخال رمز المحطة الصحيح (4 أحرف أو أرقام على الأقل)'); return; }
+
+      const resolved = (typeof window.gpResolveFirebaseDbUrl === 'function')
+        ? window.gpResolveFirebaseDbUrl(rawUrl)
+        : rawUrl.replace(/\/+$/, '');
+      const normUrl = String(resolved || '').trim().replace(/\/+$/, '');
+      if (!normUrl || !/^https?:\/\//i.test(normUrl)) {
+        showErr('رابط المطور أو رمز التفعيل غير صالح — يرجى التأكد والمحاولة مجدداً');
+        return;
+      }
+      const cleanCode = rawCode.replace(/[^a-zA-Z0-9_\-]/g, '');
+      if (cleanCode.length < 4) { showErr('رمز المحطة غير صالح'); return; }
+
+      checkBtn.disabled = true;
+      const origLbl = checkBtn.textContent;
+      checkBtn.textContent = 'جاري التحقق واكتشاف المراقبين...';
+      try {
+        const baseStation = `${normUrl}/stations/${encodeURIComponent(cleanCode)}`;
+        const [pRes, pinsRes, dirRes] = await Promise.all([
+          fetch(`${baseStation}/payload.json`, { cache: 'no-store' }),
+          fetch(`${baseStation}/observerPins.json`, { cache: 'no-store' }).catch(() => null),
+          fetch(`${normUrl}/adminDirectory/stations/${encodeURIComponent(cleanCode)}/observers.json`, { cache: 'no-store' }).catch(() => null)
+        ]);
+        if (!pRes.ok) {
+          showErr('تعذر الاتصال ببيانات المحطة — تأكد من رابط المطور واتصال الإنترنت');
+          return;
+        }
+        const pTxt = await pRes.text();
+        if (!pTxt || pTxt === 'null') {
+          showErr('لم يتم العثور على محطة مسجلة بهذا الرمز — يرجى التأكد من رمز المحطة');
+          return;
+        }
+        const payload = JSON.parse(pTxt);
+        if (!payload || typeof payload !== 'object') {
+          showErr('بيانات المحطة غير مكتملة أو غير صالحة');
+          return;
+        }
+        // Verify station name matches (flexible normalization for Arabic station prefixes/whitespace)
+        const normAr = (s) => String(s || '')
+          .trim()
+          .replace(/\s+/g, ' ')
+          .replace(/[أإآ]/g, 'ا')
+          .replace(/ة/g, 'ه')
+          .replace(/ى/g, 'ي')
+          .replace(/^محطه\s+/, '')
+          .replace(/\s+الثانويه$/, '')
+          .replace(/\s*33\s*\/\s*11\s*(?:kv)?/gi, '')
+          .trim()
+          .toLowerCase();
+        const remoteTitle = String(payload.stationTitle || '').trim();
+        const nIn = normAr(rawStation);
+        const nRem = normAr(remoteTitle);
+        if (remoteTitle && nIn && nRem && nIn !== nRem && !nRem.includes(nIn) && !nIn.includes(nRem)) {
+          showErr(`اسم المحطة المدخل لا يطابق المحطة المسجلة بهذا الرمز`);
+          return;
+        }
+
+        // Discover all registered operator names across payload.operators, observerPins, and adminDirectory
+        const opsSet = [];
+        const addOp = (nm) => {
+          const clean = String(nm || '').trim().replace(/\s+/g, ' ');
+          if (!clean) return;
+          if (!opsSet.some(x => x.toLowerCase() === clean.toLowerCase())) opsSet.push(clean);
+        };
+        if (Array.isArray(payload.operators)) payload.operators.forEach(addOp);
+        if (pinsRes && pinsRes.ok) {
+          try {
+            const pinsTxt = await pinsRes.text();
+            if (pinsTxt && pinsTxt !== 'null') {
+              const pinsDoc = JSON.parse(pinsTxt);
+              if (pinsDoc && pinsDoc.pins && typeof pinsDoc.pins === 'object') {
+                Object.values(pinsDoc.pins).forEach(entry => { if (entry && entry.name) addOp(entry.name); });
+              }
+            }
+          } catch (e) {}
+        }
+        if (dirRes && dirRes.ok) {
+          try {
+            const dirTxt = await dirRes.text();
+            if (dirTxt && dirTxt !== 'null') {
+              const dirMap = JSON.parse(dirTxt) || {};
+              Object.entries(dirMap).forEach(([k, v]) => {
+                if (v && v.revoked) return;
+                let n = '';
+                try { n = (v && v.name) ? v.name : decodeURIComponent(k); } catch (e) { n = (v && v.name) ? v.name : k; }
+                addOp(n);
+              });
+            }
+          } catch (e) {}
+        }
+
+        ld.rawUrl = rawUrl;
+        ld.normUrl = normUrl;
+        ld.stationNameInput = rawStation;
+        ld.stationTitle = remoteTitle || rawStation;
+        ld.stationCode = cleanCode;
+        ld.operators = opsSet;
+        ld.payload = payload;
+        ld.mode = opsSet.length > 0 ? 'existing' : 'new';
+        ld.selectedOp = opsSet.length > 0 ? opsSet[0] : '';
+        w.step = 'login_2';
+        gpRenderFirstRunWizard();
+      } catch (e) {
+        showErr('تعذر الاتصال حالياً — يرجى التحقق من الإنترنت وصحة البيانات ثم المحاولة مجدداً');
+      } finally {
+        if (checkBtn) { checkBtn.disabled = false; checkBtn.textContent = origLbl; }
+      }
+    });
+    return;
+  }
+
+  /* === [MOD-194.1] Existing Station Login Flow (Step 2: Pick Operator + PIN OR Add New Operator) === */
+  if (w.step === 'login_2') {
+    const ld = w.loginData || {};
+    const ops = Array.isArray(ld.operators) ? ld.operators : [];
+    const mode = ld.mode === 'new' ? 'new' : 'existing';
+    const opsListHtml = ops.length
+      ? ops.map(op => {
+          const sel = (ld.selectedOp === op) ? 'is-selected' : '';
+          return `<button type="button" class="gp-wiz-op-btn ${sel}" data-wiz-pick-op="${escapeHtml(op)}"><span>${escapeHtml(op)}</span><span style="font-size:0.78rem;opacity:0.85;">${sel ? '✓ محدد' : 'اختيار'}</span></button>`;
+        }).join('')
+      : '<div style="text-align:center;color:var(--muted);font-size:0.82rem;padding:10px;">لم يُعثر على أسماء مراقبين مسجلة — أضف اسمك الجديد أدناه.</div>';
+
+    host.innerHTML = `
+      <div class="gp-wiz-head">
+        <div class="gp-wiz-step-pill">${escapeHtml(ld.stationTitle || ld.stationNameInput || 'المحطة')}</div>
+        <h2 class="gp-wiz-title">اختيار المراقب والدخول</h2>
+        <p class="gp-wiz-sub">اختر اسمك من قائمة مراقبي المحطة وأدخل رقمك السري، أو أضف اسماً جديداً للدخول به.</p>
+      </div>
+      <div class="gp-wiz-mode-tabs">
+        <button type="button" class="gp-wiz-mode-tab ${mode === 'existing' ? 'active' : ''}" id="gpWizModeExistBtn">اختيار اسم موجود (${ops.length})</button>
+        <button type="button" class="gp-wiz-mode-tab ${mode === 'new' ? 'active' : ''}" id="gpWizModeNewBtn">+ إضافة اسم جديد</button>
+      </div>
+      ${mode === 'existing' ? `
+        <div class="gp-wiz-op-grid" id="gpWizLoginOpsList">${opsListHtml}</div>
+        <div class="field">
+          <label>الرقم السري للمراقب</label>
+          <input type="password" id="gpWizLoginPinInp" class="input" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="أدخل الرقم السري (4 أرقام على الأقل)">
+        </div>
+      ` : `
+        <div class="field">
+          <label>اسم المراقب الجديد</label>
+          <input type="text" id="gpWizLoginNewObsInp" class="input" placeholder="اكتب اسم المراقب الجديد...">
+        </div>
+        <div class="field">
+          <label>الرقم السري الجديد للمراقب</label>
+          <input type="password" id="gpWizLoginNewPinInp" class="input" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="اختر رقماً سرياً (4 أرقام على الأقل)">
+        </div>
+      `}
+      <div id="gpWizLoginErr2" class="gp-wiz-err"></div>
+      <div class="gp-wiz-actions">
+        <button type="button" class="btn btn-good" id="gpWizLoginSubmitBtn">${mode === 'existing' ? 'تأكيد الدخول للمحطة' : 'إضافة الاسم والدخول للمحطة'}</button>
+        <button type="button" class="btn btn-soft" id="gpWizLoginBack1Btn">رجوع</button>
+      </div>
+    `;
+
+    document.getElementById('gpWizModeExistBtn').addEventListener('click', () => { ld.mode = 'existing'; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizModeNewBtn').addEventListener('click', () => { ld.mode = 'new'; gpRenderFirstRunWizard(); });
+    document.getElementById('gpWizLoginBack1Btn').addEventListener('click', () => { w.step = 'login_1'; gpRenderFirstRunWizard(); });
+
+    host.querySelectorAll('[data-wiz-pick-op]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ld.selectedOp = btn.getAttribute('data-wiz-pick-op') || '';
+        gpRenderFirstRunWizard();
+      });
+    });
+
+    const submitBtn = document.getElementById('gpWizLoginSubmitBtn');
+    const errBox2 = document.getElementById('gpWizLoginErr2');
+    const showErr2 = (msg) => { if (errBox2) { errBox2.textContent = msg; errBox2.style.display = 'block'; } };
+
+    submitBtn.addEventListener('click', async () => {
+      if (errBox2) errBox2.style.display = 'none';
+      const isNew = (ld.mode === 'new');
+      const finalObs = isNew
+        ? (document.getElementById('gpWizLoginNewObsInp').value || '').trim().replace(/\s+/g, ' ')
+        : String(ld.selectedOp || '').trim();
+      const rawPin = isNew
+        ? (document.getElementById('gpWizLoginNewPinInp').value || '').trim()
+        : (document.getElementById('gpWizLoginPinInp').value || '').trim();
+
+      if (!finalObs) { showErr2(isNew ? 'يرجى كتابة اسم المراقب الجديد' : 'يرجى اختيار اسمك من قائمة المراقبين'); return; }
+      if (rawPin.length < 4) { showErr2('يرجى إدخال رقم سري مكوّن من 4 أرقام على الأقل'); return; }
+      if (isNew && ops.some(x => x.toLowerCase() === finalObs.toLowerCase())) {
+        showErr2('هذا الاسم مسجل مسبقاً في المحطة — اختره من قائمة «اختيار اسم موجود» وأدخل رقمه السري');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const origLbl = submitBtn.textContent;
+      submitBtn.textContent = 'جاري التحقق وتجهيز المحطة...';
+      try {
+        const res = await window.gpVerifyObserverPinLogic(ld.normUrl, ld.stationCode, finalObs, rawPin);
+        if (!res || !res.ok) {
+          showErr2((res && res.reason) || 'الرقم السري غير صحيح — يرجى المحاولة مرة أخرى');
+          return;
+        }
+
+        // If new operator, persist to cloud /payload/operators.json immediately so peers receive the new name
+        const finalOps = [...ops];
+        if (!finalOps.some(x => x.toLowerCase() === finalObs.toLowerCase())) {
+          finalOps.push(finalObs);
+        }
+        if (isNew) {
+          window._gpMustIncludeObserver = finalObs;
+          try {
+            await fetch(`${ld.normUrl}/stations/${encodeURIComponent(ld.stationCode)}/payload/operators.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(finalOps)
+            });
+            await fetch(`${ld.normUrl}/stations/${encodeURIComponent(ld.stationCode)}/syncMeta.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ syncId: 'obs_join_' + Date.now(), updatedAt: Date.now(), updatedBy: finalObs })
+            });
+          } catch (e) {}
+        }
+
+        // Apply fetched cloud station payload to local state
+        const p = ld.payload || {};
+        const sharedKeys = [
+          'stationTitle', 'operators', 'groups', 'feeders', 'emergencyNumbers',
+          'historyRecords', 'faultRecords', 'cutRestoreLogs', 'cutYearlyDutyLogs',
+          'compensationRecords', 'dailyNotes', 'shiftRoster', 'cutProgramId',
+          'cutGroupTimes', 'groupTimes', 'loadsDraftOwner'
+        ];
+        sharedKeys.forEach(k => {
+          if (p[k] !== undefined && p[k] !== null) {
+            state[k] = JSON.parse(JSON.stringify(p[k]));
+          }
+        });
+        state.operators = finalOps;
+        if (!state.stationTitle) state.stationTitle = ld.stationTitle || ld.stationNameInput;
+        state.setupCompleted = true;
+        state.onboardingV30Done = true;
+        saveState(true);
+
+        // Save verified Cloud Sync configuration and activate live sync immediately
+        try {
+          const cfgKey = 'gp_cloud_sync_cfg_v1';
+          let cfgObj = {};
+          try { cfgObj = JSON.parse(localStorage.getItem(cfgKey) || '{}') || {}; } catch (e) {}
+          if (!cfgObj.deviceId) cfgObj.deviceId = 'dev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+          cfgObj.enabled = true;
+          cfgObj.dbUrl = ld.rawUrl;
+          cfgObj.stationCode = ld.stationCode;
+          cfgObj.observerName = finalObs;
+          cfgObj.pinVerified = true;
+          cfgObj.savedPinHash = res.pinHash || '';
+          cfgObj.verifiedObserver = finalObs;
+          cfgObj.adminRegisteredForObs = '';
+          cfgObj.adminRegisteredAt = 0;
+          delete cfgObj.savedPin;
+          localStorage.setItem(cfgKey, JSON.stringify(cfgObj));
+          try { sessionStorage.setItem(cfgKey, JSON.stringify(cfgObj)); } catch (e) {}
+        } catch (e) {}
+
+        // Sync Cloud Sync UI inputs and invoke official live sync connect handler
+        try {
+          const tg = document.getElementById('gpCloudSyncEnabledToggle');
+          const uInp = document.getElementById('gpCloudSyncUrlInput');
+          const cInp = document.getElementById('gpCloudSyncCodeInput');
+          const sInp = document.getElementById('gpCloudSyncStationNameInput');
+          const oInp = document.getElementById('gpCloudSyncObserverInput');
+          const pInp = document.getElementById('gpCloudSyncPinInput');
+          const svBtn = document.getElementById('gpCloudSyncSaveTestBtn');
+          if (tg) tg.checked = true;
+          if (uInp) uInp.value = ld.rawUrl;
+          if (cInp) cInp.value = ld.stationCode;
+          if (sInp) sInp.value = state.stationTitle || '';
+          if (oInp) oInp.value = finalObs;
+          if (pInp) pInp.value = rawPin;
+          if (svBtn) {
+            svBtn.dataset.pinPassOnce = '1';
+            svBtn.click();
+          }
+        } catch (e) {}
+
+        const wizEl = document.getElementById('gpFirstRunWizard');
+        if (wizEl) wizEl.classList.remove('open');
+        try { if (typeof applyUiTheme === 'function') applyUiTheme(); } catch (e) {}
+        try { if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader(); } catch (e) {}
+        try { if (typeof renderLoadsUI === 'function') renderLoadsUI(); } catch (e) {}
+        try { if (typeof renderAll === 'function') renderAll(); } catch (e) {}
+        try { if (typeof window.gpRefreshSyncObserverDropdown === 'function') window.gpRefreshSyncObserverDropdown(); } catch (e) {}
+        try { if (typeof window.gpEnsureAdminSyncTimer === 'function') window.gpEnsureAdminSyncTimer(); } catch (e) {}
+        setTimeout(() => {
+          try { if (typeof window.gpTriggerAdminRegisterNow === 'function') window.gpTriggerAdminRegisterNow(); } catch (e) {}
+        }, 700);
+        if (typeof showToast === 'function') {
+          showToast(isNew
+            ? `تمت إضافة «${finalObs}» وفتح حساب المحطة بنجاح ✓`
+            : `أهلاً بك ${finalObs} — تم فتح حساب المحطة بنجاح ✓`);
+        }
+      } catch (err) {
+        showErr2('تعذر إتمام تسجيل الدخول — يرجى التحقق من الاتصال والمحاولة مجدداً');
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = origLbl; }
+      }
+    });
+    return;
+  }
+  /* === [MOD-194.1 END] === */
 
   if (w.step === 1) {
     const opsListHtml = w.operators.length
@@ -36114,7 +36538,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.3'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.5'),
   fields: [
     {
       id: 'whatsapp',
