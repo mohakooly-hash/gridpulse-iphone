@@ -10518,7 +10518,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.7</span>
+  <span id="gpFooterAppVersion">© GridPulse v19.8</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12075,7 +12075,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.7</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.8</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12992,6 +12992,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-191.2: Immediately stop/cancel loads reminder alarms for ALL operators when Loads table is cleared; restrict active loads draft reminders strictly to the draft owner only.
  * - MOD-192.1: Fixed VELOQ footer logo visibility across all exported A4 PDFs and print paths (replaced tfoot flex with proven position:fixed in gpBuildStandaloneReportHtml, fixed @media print specificity override for #gpPrintVeloqFooter, and enlarged canvas PDF stamp to 36px height).
  * - MOD-193.1: Fixed First-Run Setup Wizard (.gp-wiz-card) contrast bug where undefined --card/--surface-2 CSS variables forced a white card background in dark mode; now uses --surface/--surface2 with explicit dark/light contrast rules.
+ * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
  * - MOD-196.1: Complete revert of MOD-195.1 (restored original opaque navy-gold PWA icons, manifest.json, and original Android patch_widgets.py)
@@ -13322,7 +13323,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.7';
+const APP_VERSION = 'GridPulse v19.8';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -36611,7 +36612,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.7'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.8'),
   fields: [
     {
       id: 'whatsapp',
