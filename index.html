@@ -9888,7 +9888,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v18.1</span>
+  <span id="gpFooterAppVersion">© GridPulse v18.2</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -11332,7 +11332,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v18.1</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v18.2</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12556,7 +12556,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v18.1';
+const APP_VERSION = 'GridPulse v18.2';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -31256,10 +31256,11 @@ window._gpAdminBlocked = false;
           /* [MOD-154.8] Switching to a DIFFERENT station starts clean — never transfer old station records! */
           const prevStCode = sanitizeStationCode(c.stationCode || '');
           if (prevStCode && prevStCode.toLowerCase() !== targetCode.toLowerCase()) {
-            ['gp_prev_obs_names_v1', 'gp_last_applied_prop_v1', 'gp_sync_events_cache_v1', 'gp_sync_dismissed_notifs_v1', 'gp_station_supervisor_v1'].forEach(k => {
+            ['gp_prev_obs_names_v1', 'gp_last_applied_prop_v1', 'gp_sync_events_cache_v1', 'gp_sync_dismissed_notifs_v1', 'gp_station_supervisor_v1', 'gp_station_supervisors_v1'].forEach(k => {
               try { localStorage.removeItem(k); } catch (e) {}
             });
             window._gpStationSupervisor = '';
+            window._gpStationSupervisors = [];
             c.lastAppliedSyncTs = 0;
             c.lastAppliedSyncId = '';
             c.lastSyncedHash = '';
@@ -31592,9 +31593,11 @@ window._gpAdminBlocked = false;
     window._gpAdminBlocked = true;
     window._gpObserverRevoked = true;
     window._gpStationSupervisor = '';
+    window._gpStationSupervisors = [];
     window._gpMultiObserverStation = false;
     try {
       localStorage.removeItem('gp_station_supervisor_v1');
+      localStorage.removeItem('gp_station_supervisors_v1');
       localStorage.removeItem('gp_multi_obs_station_v1');
     } catch (e) {}
     stopAdminWatcher();
@@ -31725,12 +31728,26 @@ window._gpAdminBlocked = false;
         }
       }
     } catch (e) {}
-    /* [MOD-147.1] Immediately sync Station Supervisor on every device boot & SSE event */
+    /* [MOD-147.1 + MOD-182.1] Immediately sync Station Supervisors (up to 2) on every device boot & SSE event */
     try {
-      const supRaw = String((stationData.meta && stationData.meta.supervisor) || '').trim().replace(/\s+/g, ' ');
-      if (supRaw !== String(window._gpStationSupervisor || '').trim().replace(/\s+/g, ' ')) {
-        window._gpStationSupervisor = supRaw;
-        localStorage.setItem('gp_station_supervisor_v1', supRaw);
+      const metaSup = (stationData && stationData.meta) || {};
+      const nextSups = (typeof window.gpExtractStationSupervisors === 'function')
+        ? window.gpExtractStationSupervisors(metaSup)
+        : (() => {
+            const out = [], seen = new Set();
+            const add = (v) => { const c = String(v || '').trim().replace(/\s+/g, ' '); if (!c) return; const l = c.toLowerCase(); if (!seen.has(l) && out.length < 2) { seen.add(l); out.push(c); } };
+            const raw = Array.isArray(metaSup.supervisors) ? metaSup.supervisors : (metaSup.supervisors && typeof metaSup.supervisors === 'object' ? Object.values(metaSup.supervisors) : []);
+            raw.forEach(add);
+            if (!out.length && metaSup.supervisor) add(metaSup.supervisor);
+            return out;
+          })();
+      if (typeof window.gpSetStationSupervisors === 'function') {
+        window.gpSetStationSupervisors(nextSups);
+      } else {
+        window._gpStationSupervisors = nextSups;
+        window._gpStationSupervisor = nextSups[0] || '';
+        localStorage.setItem('gp_station_supervisors_v1', JSON.stringify(nextSups));
+        localStorage.setItem('gp_station_supervisor_v1', nextSups[0] || '');
       }
       if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
     } catch (e) {}
@@ -32358,8 +32375,10 @@ window._gpAdminBlocked = false;
     if (!prop || !ep || !myName) return false;
     const myVoteKey = encodeVoteKey(myName);
     const isSup = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
-    const stationSupName = normName(window._gpStationSupervisor || localStorage.getItem('gp_station_supervisor_v1') || '');
-    const hasStationSupervisor = !!stationSupName;
+    const stationSups = (typeof window.gpGetStationSupervisors === 'function')
+      ? window.gpGetStationSupervisors()
+      : [normName(window._gpStationSupervisor || localStorage.getItem('gp_station_supervisor_v1') || '')].filter(Boolean);
+    const hasStationSupervisor = stationSups.length > 0;
 
     try {
       /* [MOD-154.14] Verify live observer authorization before casting any vote */
@@ -32602,16 +32621,72 @@ window._gpAdminBlocked = false;
   const CFG_KEY = 'gp_cloud_sync_cfg_v1';
   const ADMIN_ACT_KEY = 'gp_last_admin_act_v1';
   const ADMIN_TITLE_KEY = 'gp_last_admin_title_ts_v1';
+  /* === [MOD-182.1 START] Multi-Supervisor Engine (Up to 2 Equal Supervisors per Station) === */
   const SUP_KEY = 'gp_station_supervisor_v1';
-  window._gpStationSupervisor = (localStorage.getItem(SUP_KEY) || '').trim();
+  const SUPS_KEY = 'gp_station_supervisors_v1';
+
+  function normalizeSupervisorsList(rawList) {
+    const out = [];
+    const seen = new Set();
+    const arr = Array.isArray(rawList)
+      ? rawList
+      : (rawList && typeof rawList === 'object' ? Object.values(rawList) : (rawList ? [rawList] : []));
+    arr.forEach(v => {
+      const clean = normName(v);
+      if (!clean) return;
+      const low = clean.toLowerCase();
+      if (seen.has(low) || out.length >= 2) return;
+      seen.add(low);
+      out.push(clean);
+    });
+    return out;
+  }
+
+  window.gpExtractStationSupervisors = function (meta) {
+    if (!meta || typeof meta !== 'object') return [];
+    const list = normalizeSupervisorsList(meta.supervisors);
+    if (list.length > 0) return list;
+    return normalizeSupervisorsList(meta.supervisor);
+  };
+
+  window.gpGetStationSupervisors = function () {
+    if (Array.isArray(window._gpStationSupervisors) && window._gpStationSupervisors.length > 0) {
+      return normalizeSupervisorsList(window._gpStationSupervisors);
+    }
+    try {
+      const raw = localStorage.getItem(SUPS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        const list = normalizeSupervisorsList(parsed);
+        if (list.length > 0) return list;
+      }
+    } catch (e) {}
+    return normalizeSupervisorsList(window._gpStationSupervisor || localStorage.getItem(SUP_KEY) || '');
+  };
+
+  window.gpSetStationSupervisors = function (rawList) {
+    const cleanList = normalizeSupervisorsList(rawList);
+    window._gpStationSupervisors = cleanList;
+    window._gpStationSupervisor = cleanList[0] || '';
+    try {
+      localStorage.setItem(SUPS_KEY, JSON.stringify(cleanList));
+      localStorage.setItem(SUP_KEY, cleanList[0] || '');
+    } catch (e) {}
+    return cleanList;
+  };
+
+  window._gpStationSupervisors = window.gpGetStationSupervisors();
+  window._gpStationSupervisor = window._gpStationSupervisors[0] || '';
 
   window.gpIsCurrentObserverSupervisor = function () {
     const cfg = loadCfg();
     if (!cfg || !cfg.enabled || window._gpAdminBlocked) return false;
     const myObs = normName(cfg.observerName);
-    const sup = normName(window._gpStationSupervisor || localStorage.getItem(SUP_KEY) || '');
-    return !!(myObs && sup && myObs.toLowerCase() === sup.toLowerCase());
+    if (!myObs) return false;
+    const myLow = myObs.toLowerCase();
+    return window.gpGetStationSupervisors().some(s => s.toLowerCase() === myLow);
   };
+  /* === [MOD-182.1 END] === */
 
   window.gpOnSupervisorDirectApply = async function (newTitle) {
     try {
@@ -32896,7 +32971,7 @@ window._gpAdminBlocked = false;
     const isSupAfter = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
     const liveObsCount = (liveStData && liveStData.observers && typeof liveStData.observers === 'object')
       ? Object.keys(liveStData.observers).length : 0;
-    const liveSupAssigned = !!(liveStData && liveStData.meta && String(liveStData.meta.supervisor || '').trim());
+    const liveSupAssigned = !!(liveStData && liveStData.meta && window.gpExtractStationSupervisors(liveStData.meta).length > 0);
     const localOpsCount = (typeof state === 'object' && state && Array.isArray(state.operators))
       ? state.operators.map(s => String(s || '').trim()).filter(Boolean).length : 0;
     if ((window._gpMultiObserverStation || liveObsCount >= 2 || localOpsCount >= 2 || liveSupAssigned) && !isSupAfter && !isAuthorizedOverride) {
@@ -32933,7 +33008,7 @@ window._gpAdminBlocked = false;
     const isSupAfter = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
     const liveObsCount = (stData && stData.observers && typeof stData.observers === 'object')
       ? Object.keys(stData.observers).length : 0;
-    const liveSupAssigned = !!(stData && stData.meta && String(stData.meta.supervisor || '').trim());
+    const liveSupAssigned = !!(stData && stData.meta && window.gpExtractStationSupervisors(stData.meta).length > 0);
     if ((window._gpMultiObserverStation || liveObsCount >= 2 || liveSupAssigned) && !isSupAfter && !isAuthorizedOverride) {
       return;
     }
@@ -33059,6 +33134,24 @@ window._gpAdminBlocked = false;
         }
       }
       await fetch(`${base}/adminDirectory/stations/${encCode}/observers/${encObs}.json`, { method: 'DELETE' }).catch(() => {});
+      // [MOD-182.1] If deleted observer was also a supervisor, remove ONLY them from station supervisors
+      const curSupsRem = window.gpExtractStationSupervisors(stData && stData.meta);
+      if (curSupsRem.some(s => s.toLowerCase() === low)) {
+        const nextSupsRem = curSupsRem.filter(s => s.toLowerCase() !== low);
+        if (stData && stData.meta) {
+          stData.meta.supervisors = nextSupsRem;
+          stData.meta.supervisor = nextSupsRem[0] || '';
+        }
+        await fetch(`${base}/adminDirectory/stations/${encCode}/meta.json`, {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ supervisor: nextSupsRem[0] || '', supervisors: nextSupsRem.length ? nextSupsRem : null, supervisorUpdatedAt: now })
+        }).catch(() => {});
+        await fetch(`${base}/stations/${encCode}/supervisor.json`, {
+          method: 'PUT', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(nextSupsRem.length ? { name: nextSupsRem[0], names: nextSupsRem, updatedAt: now } : null)
+        }).catch(() => {});
+        window.gpSetStationSupervisors(nextSupsRem);
+      }
       // 3) Clear old PIN so rejoining requires a brand-new PIN
       try {
         const pinsEp = `${base}/stations/${encCode}/observerPins.json`;
@@ -33231,19 +33324,24 @@ window._gpAdminBlocked = false;
         }
       } catch (e) {}
 
-      /* [MOD-154.4] If Supervisor renamed themselves, keep supervisor role synced in cloud & local! */
-      const curSupCloud = normName((stData && stData.meta && stData.meta.supervisor) || window._gpStationSupervisor || '').toLowerCase();
-      if (curSupCloud && curSupCloud === oldLow) {
+      /* [MOD-154.4 + MOD-182.1] If any Supervisor (self or co-supervisor) was renamed, update ONLY their name in the supervisors list! */
+      const curSupsCloud = window.gpExtractStationSupervisors(stData && stData.meta);
+      const effectiveSups = curSupsCloud.length ? curSupsCloud : window.gpGetStationSupervisors();
+      if (effectiveSups.some(s => s.toLowerCase() === oldLow)) {
+        const nextSupsRen = normalizeSupervisorsList(effectiveSups.map(s => (s.toLowerCase() === oldLow ? newN : s)));
+        if (stData && stData.meta) {
+          stData.meta.supervisors = nextSupsRen;
+          stData.meta.supervisor = nextSupsRen[0] || '';
+        }
         await fetch(`${base}/adminDirectory/stations/${encCode}/meta.json`, {
           method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ supervisor: newN, supervisorUpdatedAt: now })
+          body: JSON.stringify({ supervisor: nextSupsRen[0] || '', supervisors: nextSupsRen.length ? nextSupsRen : null, supervisorUpdatedAt: now })
         }).catch(() => {});
         await fetch(`${base}/stations/${encCode}/supervisor.json`, {
           method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: newN, updatedAt: now })
+          body: JSON.stringify(nextSupsRen.length ? { name: nextSupsRen[0], names: nextSupsRen, updatedAt: now } : null)
         }).catch(() => {});
-        window._gpStationSupervisor = newN;
-        try { localStorage.setItem(SUP_KEY, newN); } catch (e) {}
+        window.gpSetStationSupervisors(nextSupsRen);
         if (normName(cfg.observerName).toLowerCase() === oldLow) {
           try {
             const prevL = JSON.parse(localStorage.getItem('gp_prev_obs_names_v1') || '[]');
@@ -33295,15 +33393,17 @@ window._gpAdminBlocked = false;
               await fetch(`${base}/adminDirectory/stations/${encCode}/observers/${encodeURIComponent(ok)}.json`, { method: 'DELETE' }).catch(() => {});
             }
           }
-          // Clear supervisor ONLY if this self-resetting observer was the supervisor
-          const curSup = normName((stObj.meta && stObj.meta.supervisor) || '').toLowerCase();
-          if (curSup && curSup === low) {
+          // [MOD-182.1] Remove ONLY this self-resetting observer from supervisors list (preserving co-supervisor if any)
+          const curSupsSelf = window.gpExtractStationSupervisors(stObj.meta);
+          if (curSupsSelf.some(s => s.toLowerCase() === low)) {
+            const nextSupsSelf = curSupsSelf.filter(s => s.toLowerCase() !== low);
             await fetch(`${base}/adminDirectory/stations/${encCode}/meta.json`, {
               method: 'PATCH', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ supervisor: '', supervisorUpdatedAt: now })
+              body: JSON.stringify({ supervisor: nextSupsSelf[0] || '', supervisors: nextSupsSelf.length ? nextSupsSelf : null, supervisorUpdatedAt: now })
             }).catch(() => {});
             await fetch(`${base}/stations/${encCode}/supervisor.json`, {
-              method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: 'null'
+              method: 'PUT', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(nextSupsSelf.length ? { name: nextSupsSelf[0], names: nextSupsSelf, updatedAt: now } : null)
             }).catch(() => {});
           }
         }
@@ -33362,7 +33462,8 @@ window._gpAdminBlocked = false;
   if (typeof _origWipeV147 === 'function') {
     window.gpExecuteLocalSyncDisconnectAndWipe = function () {
       window._gpStationSupervisor = '';
-      try { localStorage.removeItem(SUP_KEY); localStorage.removeItem('gp_prev_obs_names_v1'); } catch (e) {}
+      window._gpStationSupervisors = [];
+      try { localStorage.removeItem(SUP_KEY); localStorage.removeItem(SUPS_KEY); localStorage.removeItem('gp_prev_obs_names_v1'); } catch (e) {}
       return _origWipeV147.apply(this, arguments);
     };
   }
@@ -33410,11 +33511,11 @@ window._gpAdminBlocked = false;
       const stObj = JSON.parse(stTxt) || {};
       const meta = stObj.meta || {};
 
-      // [MOD-146.3] Sync Station Supervisor assignment from Activation Tool (optional — may be empty)
-      const cloudSup = normName(meta.supervisor || '');
-      if (cloudSup !== normName(window._gpStationSupervisor || '')) {
-        window._gpStationSupervisor = cloudSup;
-        try { localStorage.setItem(SUP_KEY, cloudSup); } catch (e) {}
+      // [MOD-146.3 + MOD-182.1] Sync Station Supervisors (up to 2) from Activation Tool (optional — may be empty)
+      const cloudSups = window.gpExtractStationSupervisors(meta);
+      const curLocalSups = window.gpGetStationSupervisors();
+      if (JSON.stringify(cloudSups) !== JSON.stringify(curLocalSups)) {
+        window.gpSetStationSupervisors(cloudSups);
         if (typeof window.gpUpdateHomeObserverTag === 'function') window.gpUpdateHomeObserverTag();
       }
 
@@ -35053,7 +35154,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v18.1'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v18.2'),
   fields: [
     {
       id: 'whatsapp',
