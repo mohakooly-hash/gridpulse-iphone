@@ -10311,6 +10311,44 @@ body:not(.gp-on-home) .gp-hb-viewport {
   }
 }
 </style>
+<style id="gpMod193WizContrastCss">
+/* [MOD-193.1] Fix First-Run Setup Wizard & Settings Add Modal Contrast (use --surface / --surface2 instead of undefined --card / --surface-2) */
+.gp-wiz-card {
+  background: var(--surface, #FFFFFF) !important;
+  color: var(--ink, #0F172A) !important;
+  border: 1.5px solid var(--line, #CBD5E1) !important;
+}
+:root[data-theme="dark"] .gp-wiz-card {
+  background: linear-gradient(165deg, var(--surface, #0F172A) 0%, var(--bg, #070B14) 100%) !important;
+  color: var(--ink, #F8FAFC) !important;
+  border: 1.5px solid var(--line, rgba(212, 175, 55, 0.32)) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72) !important;
+}
+.gp-wiz-step-pill {
+  background: var(--surface2, rgba(148, 163, 184, 0.18)) !important;
+  color: var(--ink, #0F172A) !important;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.28)) !important;
+}
+.gp-wiz-title {
+  color: var(--ink, #0F172A) !important;
+}
+.gp-wiz-sub {
+  color: var(--muted, #64748B) !important;
+}
+.gp-wiz-item {
+  background: var(--surface2, rgba(148, 163, 184, 0.12)) !important;
+  color: var(--ink, #0F172A) !important;
+  border: 1px solid var(--line, rgba(148, 163, 184, 0.25)) !important;
+}
+:root[data-theme="dark"] .gp-wiz-step-pill,
+:root[data-theme="dark"] .gp-wiz-title,
+:root[data-theme="dark"] .gp-wiz-item {
+  color: var(--ink, #F8FAFC) !important;
+}
+:root[data-theme="dark"] .gp-wiz-sub {
+  color: var(--muted, #CBD5E1) !important;
+}
+</style>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -10342,7 +10380,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.2</span>
+  <span id="gpFooterAppVersion">© GridPulse v19.3</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -11899,7 +11937,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.2</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.3</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12815,6 +12853,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-191.1: Emit synced notification in Notifications center whenever any operator clears the Loads table; clicking opens Loads view directly with one-tap Restore Pre-Clear Loads snapshot.
  * - MOD-191.2: Immediately stop/cancel loads reminder alarms for ALL operators when Loads table is cleared; restrict active loads draft reminders strictly to the draft owner only.
  * - MOD-192.1: Fixed VELOQ footer logo visibility across all exported A4 PDFs and print paths (replaced tfoot flex with proven position:fixed in gpBuildStandaloneReportHtml, fixed @media print specificity override for #gpPrintVeloqFooter, and enlarged canvas PDF stamp to 36px height).
+ * - MOD-193.1: Fixed First-Run Setup Wizard (.gp-wiz-card) contrast bug where undefined --card/--surface-2 CSS variables forced a white card background in dark mode; now uses --surface/--surface2 with explicit dark/light contrast rules.
  * - MOD-186.3: Fixed Topbar Horizontal Brand <-> Live Clock+Date slider auto-start (immediate smooth slide-in on boot and continuous 10s alternating cycle).
  * - MOD-185.1: Replaced GridPulse app logo everywhere with new multi-palette logo + animated Circuit Cascade loop in Home Hero (10s hold -> reverse exit -> immediate re-enter).
  * - MOD-185.2: Replaced Splash Screen app logo with new animated Circuit Cascade logo synced to active palette.
@@ -13141,7 +13180,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.2';
+const APP_VERSION = 'GridPulse v19.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -36075,7 +36114,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.2'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.3'),
   fields: [
     {
       id: 'whatsapp',
