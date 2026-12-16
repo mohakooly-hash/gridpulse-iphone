@@ -279,7 +279,7 @@
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#14213D">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
@@ -10421,6 +10421,72 @@ body:not(.gp-on-home) .gp-hb-viewport {
   color: #B91C1C;
 }
 </style>
+<style id="gpMod197Style">
+/* === [MOD-197.1 START] Crystal-Sharp Topbar on iPhone (Zero Backdrop/Status-Bar Blur) === */
+.topbar {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  filter: none !important;
+  background: linear-gradient(135deg, var(--rail) 0%, var(--rail-2) 100%);
+  padding: max(10px, env(safe-area-inset-top, 0px)) 10px 8px !important;
+  isolation: isolate;
+}
+.topbar .gp-hb-slide {
+  will-change: auto !important;
+}
+.topbar .gp-hb-emblem-img,
+.topbar .gp-hb-name-img,
+.topbar .gp-hb-sub-img {
+  image-rendering: -webkit-optimize-contrast;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* === [MOD-197.1 END] === */
+
+/* === [MOD-197.2 START] Completely Hide Scrollbars (Including iOS Left RTL Scrollbar) === */
+@media screen {
+  html {
+    height: 100% !important;
+    overflow: hidden !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  body {
+    height: 100% !important;
+    min-height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+  }
+  html.gp-modal-open,
+  body.gp-modal-open,
+  html.gp-modal-scroll-lock,
+  body.gp-modal-scroll-lock,
+  body.gp-wheel-lock,
+  body.fs-subwin-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+}
+*,
+html,
+body {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+*::-webkit-scrollbar,
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  background: transparent !important;
+}
+/* === [MOD-197.2 END] === */
+</style>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -10452,7 +10518,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.6</span>
+  <span id="gpFooterAppVersion">© GridPulse v19.7</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12009,7 +12075,7 @@ body:not(.gp-on-home) .gp-hb-viewport {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.6</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.7</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12926,6 +12992,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-191.2: Immediately stop/cancel loads reminder alarms for ALL operators when Loads table is cleared; restrict active loads draft reminders strictly to the draft owner only.
  * - MOD-192.1: Fixed VELOQ footer logo visibility across all exported A4 PDFs and print paths (replaced tfoot flex with proven position:fixed in gpBuildStandaloneReportHtml, fixed @media print specificity override for #gpPrintVeloqFooter, and enlarged canvas PDF stamp to 36px height).
  * - MOD-193.1: Fixed First-Run Setup Wizard (.gp-wiz-card) contrast bug where undefined --card/--surface-2 CSS variables forced a white card background in dark mode; now uses --surface/--surface2 with explicit dark/light contrast rules.
+ * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
+ * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
  * - MOD-196.1: Complete revert of MOD-195.1 (restored original opaque navy-gold PWA icons, manifest.json, and original Android patch_widgets.py)
  * - MOD-194.1: Added 'Login to Existing Station' option on the First-Run Welcome screen (enter developer link/code, station name, and station code -> discover registered operators -> select existing name with PIN OR register a new operator name with PIN -> pull station data & connect live sync).
  * - MOD-186.3: Fixed Topbar Horizontal Brand <-> Live Clock+Date slider auto-start (immediate smooth slide-in on boot and continuous 10s alternating cycle).
@@ -13254,7 +13322,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.6';
+const APP_VERSION = 'GridPulse v19.7';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -18676,7 +18744,7 @@ function initEvents() {
       updateHomeAndHeader();
       renderMaintenanceUI();
       showToast(`تم تسجيل إطفاء ${feederObj.name} وتعليق الصيانة `);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      try { if (document.body && document.body.scrollTo) document.body.scrollTo({ top: 0, behavior: 'smooth' }); } catch(_) {} try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(_) {} /* [MOD-197.2] */
       if (typeof gpOpenControlMsgModal === 'function') gpOpenControlMsgModal({ type: selectedMaintCategory, time: offTime, feeder: feederObj.name, tech: technician, reason: finalMaintReason, sector: sectorName, stationTargetType });
     } catch (err) {
       showToast('تعذر التسجيل: ' + (err && err.message ? err.message : 'خطأ غير متوقع'));
@@ -23078,11 +23146,13 @@ function gpInitV30Events() {
       cutDrawerCard.classList.toggle('is-open', openNow);
       cutDrawerToggle.setAttribute('aria-expanded', openNow ? 'true' : 'false');
     });
-    let _lastScrollY = window.scrollY || 0;
-    window.addEventListener('scroll', () => {
+    /* === [MOD-197.2 START] Track both body and window scroll === */
+    const _getGpScrollY = () => Math.max(window.scrollY || 0, (document.body && document.body.scrollTop) || 0, (document.documentElement && document.documentElement.scrollTop) || 0);
+    let _lastScrollY = _getGpScrollY();
+    const _onGpCutScroll = () => {
       const viewCut = document.getElementById('view-cut-restore');
       if (!viewCut || !viewCut.classList.contains('active')) return;
-      const curY = window.scrollY || 0;
+      const curY = _getGpScrollY();
       if (cutDrawerCard.classList.contains('is-open') && curY < _lastScrollY - 35) {
         const rect = cutDrawerCard.getBoundingClientRect();
         if (curY < 140 || rect.top > window.innerHeight * 0.65) {
@@ -23091,7 +23161,10 @@ function gpInitV30Events() {
         }
       }
       _lastScrollY = curY;
-    }, { passive: true });
+    };
+    window.addEventListener('scroll', _onGpCutScroll, { passive: true });
+    if (document.body) document.body.addEventListener('scroll', _onGpCutScroll, { passive: true });
+    /* === [MOD-197.2 END] === */
   }
   /* === [MOD-81.5 + MOD-81.8 END] === */
   /* === [MOD-38.3 + MOD-38.5 END] === */
@@ -36538,7 +36611,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.6'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.7'),
   fields: [
     {
       id: 'whatsapp',
