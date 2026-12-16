@@ -281,11 +281,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#14213D">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icon-180.png">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -8413,6 +8412,241 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 }
 /* === [MOD-175.5 END] === */
 </style>
+<style>
+
+/* === [MOD-176.1 + MOD-176.2 + MOD-176.7 + MOD-176.9 + MOD-176.11 + MOD-176.12 START] v17.7 UI & Responsive Styles === */
+#waMsgModal .wa-msg-box > div:first-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+}
+#waMsgModalTitle {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  line-height: 1.35 !important;
+  word-break: break-word !important;
+}
+#waMsgCloseBtn {
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  min-width: 68px !important;
+  min-height: 36px !important;
+  padding: 5px 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  letter-spacing: 0 !important;
+}
+
+/* [MOD-176.2] Technician Authorized Entry attached badge */
+.gp-tech-entry-box {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(14, 165, 233, 0.09);
+  border: 1px solid rgba(14, 165, 233, 0.30);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.gp-tech-entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.gp-tech-entry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 165, 233, 0.16);
+  color: #0369a1;
+  font-weight: 800;
+  font-size: 0.71rem;
+}
+[data-theme="dark"] .gp-tech-entry-pill {
+  color: #7dd3fc;
+  background: rgba(56, 189, 248, 0.18);
+}
+
+/* [MOD-176.7] Cloud Sync Toggle Status Indicator */
+.gp-sync-toggle-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--muted);
+  transition: all 0.2s ease;
+}
+.gp-sync-toggle-status.is-on {
+  background: rgba(16, 185, 129, 0.16);
+  color: #059669;
+}
+[data-theme="dark"] .gp-sync-toggle-status.is-on {
+  color: #34d399;
+}
+#gpCloudSyncEnabledToggle:checked + .switch-track {
+  background: #10b981 !important;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+/* [MOD-176.9] Duty Observers Selector in Loads & Shift Roster Card */
+.gp-load-obs-card {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: var(--card-bg, var(--surface));
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+}
+.gp-load-obs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.gp-load-obs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.gp-obs-pick-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.gp-obs-pick-pill.active {
+  border-color: var(--gold-bright, #0284c7);
+  background: rgba(2, 132, 199, 0.13);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.16);
+}
+.gp-obs-pick-pill.is-self::after {
+  content: 'أنت';
+  font-size: 0.65rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #059669;
+}
+.gp-shift-group-card {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 9px;
+}
+.gp-shift-group-card.is-today {
+  border-color: #10b981;
+  background: rgba(16, 185, 129, 0.06);
+}
+.gp-shift-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.gp-shift-member-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(2, 132, 199, 0.11);
+  border: 1px solid rgba(2, 132, 199, 0.28);
+  font-size: 0.77rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+/* [MOD-176.11] Clickable Notification Cards */
+.gp-notif-item.is-clickable {
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+}
+.gp-notif-item.is-clickable:active {
+  transform: scale(0.985);
+}
+.gp-notif-jump-hint {
+  font-size: 0.70rem;
+  font-weight: 800;
+  color: #0284c7;
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+[data-theme="dark"] .gp-notif-jump-hint {
+  color: #38bdf8;
+}
+
+/* [MOD-176.12] Vivid Glowing Cut/Restore Buttons & State-Colored Thin Card Border */
+#cutControlCard.is-locked,
+#cutControlCard.is-locked .gp-cut-lock-target {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  filter: none !important;
+}
+.cut-group-card.status-on {
+  border: 1.5px solid rgba(16, 185, 129, 0.85) !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.09), rgba(16, 185, 129, 0.02)) !important;
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18), 0 6px 18px rgba(16, 185, 129, 0.12) !important;
+}
+.cut-group-card.status-off {
+  border: 1.5px solid rgba(239, 68, 68, 0.85) !important;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.09), rgba(239, 68, 68, 0.02)) !important;
+  box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.18), 0 6px 18px rgba(239, 68, 68, 0.12) !important;
+}
+.cut-group-card.status-on .gp-cut-act-btn[data-cut-exec="on"] {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #34d399 !important;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.65), 0 0 4px rgba(52, 211, 153, 0.8) !important;
+  opacity: 1 !important;
+}
+.cut-group-card.status-on .gp-cut-act-btn[data-cut-exec="off"] {
+  opacity: 0.78 !important;
+  box-shadow: none !important;
+}
+.cut-group-card.status-off .gp-cut-act-btn[data-cut-exec="off"] {
+  background: linear-gradient(135deg, #ef4444, #dc2626) !important;
+  color: #ffffff !important;
+  border: 1.5px solid #f87171 !important;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.65), 0 0 4px rgba(248, 113, 113, 0.8) !important;
+  opacity: 1 !important;
+}
+.cut-group-card.status-off .gp-cut-act-btn[data-cut-exec="on"] {
+  opacity: 0.78 !important;
+  box-shadow: none !important;
+}
+/* === [MOD-176.1..12 END] === */
+</style>
+
 </head>
 <body>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 START] Global Background Watermark & Bottom Metadata -->
@@ -8420,7 +8654,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
 <div id="gpGlobalBgFooter" aria-hidden="true">
   <span id="gpFooterLastBackup">آخر نسخ: لم يتم بعد</span>
   <div id="gpBgDevWatermark"></div>
-  <span id="gpFooterAppVersion">© GridPulse v17.5</span>
+  <span id="gpFooterAppVersion">© GridPulse v17.7</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -8822,6 +9056,16 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       <div id="groupProgressBar" class="group-progress-bar"></div>
     </div>
 
+    <!-- [MOD-176.9 START] Per-Observer Local Duty Observers Selector for Loads Table -->
+    <div class="gp-load-obs-card" id="gpLoadObserversSelectorCard">
+      <div class="gp-load-obs-head">
+        <strong style="font-size:0.84rem;">المراقبون المدرجون في جدول الأحمال</strong>
+        <span id="gpLoadObsHintBadge" style="font-size:0.72rem;color:var(--muted);font-weight:700;">خاص بجهازك فقط</span>
+      </div>
+      <div id="gpLoadObserversPills" class="gp-load-obs-pills"></div>
+    </div>
+    <!-- [MOD-176.9 END] -->
+
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>إدخال أحمال المغذيات</span></h2>
@@ -9204,7 +9448,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         </p>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
           <strong style="font-size:0.86rem;">تفعيل المزامنة السحابية التلقائية</strong>
-          <label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><span id="gpCloudSyncToggleStateText" class="gp-sync-toggle-status">متوقفة</span><label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label></div>
         </div>
         <!-- [MOD-144.3 START] Cloud Sync Fields Container (Active Only When Toggle ON) -->
         <div id="gpCloudSyncFieldsWrap">
@@ -9298,7 +9542,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
       </button>
       <button type="button" class="set-tab-btn" data-spane="grp-system">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5"></circle><circle cx="17.5" cy="10.5" r=".5"></circle><circle cx="8.5" cy="7.5" r=".5"></circle><circle cx="6.5" cy="12.5" r=".5"></circle><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"></path></svg>
-        <span>المظهر والنسخ والتصفير</span>
+        <span>سمة التطبيق</span>
       </button>
     </div>
     <!-- [MOD-14.1 END] -->
@@ -9405,6 +9649,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         </div>
         <div class="gp-fp-actions-row">
           <button type="button" class="btn btn-soft btn-sm" id="fpTestAlarmBtn">تجربة تنبيه البصمة الآن</button>
+          <button type="button" class="btn btn-soft btn-sm" data-pick-rt="fingerprint_alarm">نغمة البصمة</button>
           <button type="button" class="btn btn-soft btn-sm" id="fpOverlayPermBtn">صلاحية التراكب فوق التطبيقات</button>
         </div>
       </div>
@@ -9512,13 +9757,19 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
           <button type="button" class="btn btn-soft btn-sm" data-pick-rt="shift_wakeup" style="min-height:36px;">تغيير النغمة</button>
         </div>
         <!-- [MOD-56.4 START] Periodic Repeating Alarm Custom Ringtone Row -->
-        <div class="ringtone-row" style="margin-bottom:0;">
+        <div class="ringtone-row">
           <div><div style="font-size:0.83rem;font-weight:800;">نغمة المنبّه الدوري المتكرر</div><div id="rtLabel_periodic_repeat" style="font-size:0.75rem;color:var(--muted);">النغمة الافتراضية</div></div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-soft btn-sm" id="testPeriodicRingtoneBtn" style="min-height:36px;">تجربة</button>
             <button type="button" class="btn btn-soft btn-sm" data-pick-rt="periodic_repeat" style="min-height:36px;">تغيير النغمة</button>
           </div>
         </div>
+        <!-- [MOD-176.6 START] Fingerprint Alarm Custom Ringtone Row -->
+        <div class="ringtone-row" style="margin-bottom:0;">
+          <div><div style="font-size:0.83rem;font-weight:800;">نغمة تنبيه البصمة</div><div id="rtLabel_fingerprint_alarm" style="font-size:0.75rem;color:var(--muted);">النغمة الافتراضية</div></div>
+          <button type="button" class="btn btn-soft btn-sm" data-pick-rt="fingerprint_alarm" style="min-height:36px;">تغيير النغمة</button>
+        </div>
+        <!-- [MOD-176.6 END] -->
         <!-- [MOD-56.4 END] -->
       </div>
     </div>
@@ -9544,6 +9795,41 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
         </div>
         <div id="operatorsSettingsList"></div>
       </div>
+      <!-- [MOD-176.9 START] Shift Roster Management Card (خفارات المراقبون) -->
+      <div class="card" id="gpShiftRosterSettingsCard">
+        <div class="card-head">
+          <h2 class="card-title"><span>خفارات المراقبون</span></h2>
+          <button type="button" class="btn btn-soft btn-sm" id="gpRequestShiftTransferBtn">طلب انتقال خفارة</button>
+        </div>
+        <p style="font-size:0.78rem;color:var(--muted);margin:0 0 10px;line-height:1.55;">
+          قسّم مراقبي المحطة إلى مجموعات خافرة وحدّد تاريخ بداية الخفارة الأولى ليُطبّق الترتيب تلقائياً على بقية المجموعات ويُدرج شريك الخفارة تلقائياً في جدول الأحمال.
+        </p>
+        <div class="form-row-2 stack-xs" style="margin-bottom:10px;">
+          <div class="field" style="margin:0;">
+            <label for="gpShiftCountSelect">عدد الخفارات (المناوبات)</label>
+            <select id="gpShiftCountSelect" class="select">
+              <option value="2">2 مناوبات</option>
+              <option value="3">3 مناوبات</option>
+              <option value="4" selected>4 مناوبات</option>
+              <option value="5">5 مناوبات</option>
+              <option value="6">6 مناوبات</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="gpFirstShiftDateInput">تاريخ يوم الخفارة الأولى</label>
+            <input type="text" readonly inputmode="none" id="gpFirstShiftDateInput" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="تاريخ الخفارة الأولى" placeholder="اختر التاريخ">
+          </div>
+        </div>
+        <div id="gpShiftTransferPendingBox"></div>
+        <div id="gpShiftGroupsList"></div>
+        <!-- [MOD-177.2 START] Dedicated Save Bar for Shift Roster Changes -->
+        <div id="gpShiftRosterSaveRow" style="display:none;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);gap:8px;align-items:center;">
+          <button type="button" class="btn btn-primary" id="gpSaveShiftRosterBtn" style="flex:1;min-height:42px;font-weight:800;">حفظ تعديلات خفارات المراقبون ✓</button>
+          <button type="button" class="btn btn-soft btn-sm" id="gpDiscardShiftRosterBtn" style="min-height:42px;">تراجع</button>
+        </div>
+        <!-- [MOD-177.2 END] -->
+      </div>
+      <!-- [MOD-176.9 END] -->
 
     </div>
 
@@ -9812,7 +10098,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.5</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v17.7</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -9980,7 +10266,7 @@ html[data-theme="light"] #fsQaWindow .fs-qa-cat {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
             <span>نسخة احتياطية سريعة</span>
           </span>
-          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.5</span>
+          <span class="gp-sup-count-pill" id="supportBackupVersionBadge">GridPulse v17.7</span>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" class="gp-sup-btn ok" id="exportBackupBtn2">تصدير نسخة</button>
@@ -11092,7 +11378,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v17.5';
+const APP_VERSION = 'GridPulse v17.7';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -11700,6 +11986,7 @@ function renderMaintenanceUI() {
           <div>وقت الإطفاء: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.offTime)}</strong></div>
           <div>التاريخ: <strong class="num" style="color:var(--ink);">${escapeHtml(rec.isoDate)}</strong></div>
         </div>
+        ${(Array.isArray(rec.authorizedEntries) && rec.authorizedEntries.length > 0) ? `<div class="gp-tech-entry-box">${rec.authorizedEntries.map(en => `<div class="gp-tech-entry-row"><span class="gp-tech-entry-pill">دخول للمحطة</span><span><strong>${escapeHtml(en.unit || '')}</strong>${en.person ? ' — ' + escapeHtml(en.person) : ''}</span><span class="num" style="font-weight:800;">${escapeHtml(en.time || '')}</span></div>`).join('')}</div>` : ''}
         <div class="field" style="margin-bottom:9px;">
           <input type="text" class="input" data-pnote="${rec.id}" value="${escapeHtml(rec.notes || '')}" placeholder="أضف أو عدّل الملاحظات..." style="height:38px;font-size:0.84rem;">
         </div>
@@ -11819,6 +12106,22 @@ function renderMaintenanceUI() {
                     updateHomeAndHeader();
                     renderMaintenanceUI();
                     showToast(`تم إكمال الصيانة وإبقاء ${rec.feederName} بالتخفيض (${onTime} • ${rec.duration}) ✓`);
+                    /* === [MOD-177.1 START] Open Control Report Modal with Cut/Reduction Completion Wording === */
+                    if (typeof gpOpenControlMsgModal === 'function') {
+                      gpOpenControlMsgModal({
+                        type: 'restore',
+                        heldCutProgram: true,
+                        time: onTime,
+                        feeder: rec.feederName,
+                        tech: rec.technician,
+                        reason: rec.reason,
+                        sector: rec.sectorName || '—',
+                        category: rec.category,
+                        duration: rec.duration,
+                        stationTargetType: rec.stationTargetType || ''
+                      });
+                    }
+                    /* === [MOD-177.1 END] === */
                   }
                 },
                 { label: 'إلغاء (العمل مستمر)', className: 'btn-soft' }
@@ -11977,6 +12280,7 @@ function renderMaintShiftLogUI() {
         </div>
         <div class="ops-log-meta num">إطفاء: ${escapeHtml(r.offTime || '—')}${r.onTime ? ` • إعادة: ${escapeHtml(r.onTime)} (${escapeHtml(r.duration || '')})` : ''} • ${escapeHtml(r.isoDate || '')}</div>
         <div class="ops-log-meta">${escapeHtml(r.technician || '—')} • ${escapeHtml(r.sectorName || '—')}${r.notes ? ' — ' + escapeHtml(r.notes) : ''} • ${remLabel}</div>
+        ${(Array.isArray(r.authorizedEntries) && r.authorizedEntries.length > 0) ? `<div class="gp-tech-entry-box">${r.authorizedEntries.map(en => `<div class="gp-tech-entry-row"><span class="gp-tech-entry-pill">دخول فني للمحطة</span><span><strong>${escapeHtml(en.unit || '')}</strong>${en.person ? ' — ' + escapeHtml(en.person) : ''}</span><span class="num" style="font-weight:800;">${escapeHtml(en.time || '')}</span></div>`).join('')}</div>` : ''}
       </div>
       <div class="cut-log-actions-col">
         ${compEligible
@@ -12330,7 +12634,7 @@ function recordPrintedHistorySnapshot(skipOpsLog) {
   const snapshot = {
     id: uid('hist'), timestamp: now.getTime(), isoDate, dateLine: formatArabicDateLine(now), timeStr,
     stationTitle: state.stationTitle, themeId: state.themeId,
-    operators: JSON.parse(JSON.stringify(state.operators)),
+    operators: (typeof gpGetActiveLoadOperators === 'function') ? gpGetActiveLoadOperators() : JSON.parse(JSON.stringify(state.operators)), /* [MOD-176.9] */
     groups: JSON.parse(JSON.stringify(state.groups)),
     feeders: JSON.parse(JSON.stringify(state.feeders)),
     groupTimes: JSON.parse(JSON.stringify(state.groupTimes || {})),
@@ -12696,14 +13000,17 @@ async function gpNativeSaveAndShare(filename, dataStr, isBase64, shareTitle, sha
 
 
 /* === [MOD-17] Custom Select Picker + Incomplete Ops Warning Modal + Native Android Notifications === */
+/* === [MOD-176.4 START] Strict Incomplete Operations Detection (No False Positives & Excludes Cut/Restore) === */
 function gpGetIncompleteSummary() {
   const pendingFaults = (typeof state !== 'undefined' && state && Array.isArray(state.faultRecords))
-    ? state.faultRecords.filter(r => r.status === 'pending')
+    ? state.faultRecords.filter(r => r && r.status === 'pending' && !String(r.onTime || '').trim())
     : [];
   const filledLoads = (typeof state !== 'undefined' && state && Array.isArray(state.feeders))
-    ? state.feeders.filter(f => String(f.load || '').trim() !== '')
+    ? state.feeders.filter(f => f && String(f.load || '').trim() !== '')
     : [];
-  const hasSettingsDirty = (typeof settingsDirty !== 'undefined' && !!settingsDirty);
+  // Only treat settingsDirty as incomplete if user is actively inside Settings with unsaved station edits
+  const hasSettingsDirty = (typeof settingsDirty !== 'undefined' && !!settingsDirty && typeof currentViewId !== 'undefined' && currentViewId === 'view-settings');
+  // Cut & Restore active programs are NEVER included in incomplete/pending operations
   const parts = [];
   let targetView = 'view-loads';
   if (pendingFaults.length > 0) {
@@ -12720,6 +13027,7 @@ function gpGetIncompleteSummary() {
   }
   return { hasIncomplete: parts.length > 0, parts, targetView, pendingCount: pendingFaults.length, loadsCount: filledLoads.length };
 }
+/* === [MOD-176.4 END] === */
 
 function gpSyncReminderState() {
   if (!window.AndroidPrint) return;
@@ -14405,7 +14713,7 @@ function drawGlassFitText126(ctx, text, x, y, maxW, maxFont, minFont, color, ali
 function renderArtisticTableCanvas(canvas, src, theme) {
   const feeders = src.feeders || [];
   const groups = src.groups || state.groups || [];
-  const operators = src.operators || state.operators || [];
+  const operators = (src && src !== state && Array.isArray(src.operators) && src.operators.length) ? src.operators : ((typeof gpGetActiveLoadOperators === 'function') ? gpGetActiveLoadOperators() : (state.operators || [])); /* [MOD-176.9] */
   const groupTimes = src.groupTimes || {};
   const N = Math.max(1, feeders.length);
   const isDarkBg = gpIsDarkHex122(theme.bgColor);
@@ -14772,7 +15080,7 @@ function renderTableCanvas(sourceObj = null) {
   const tplMode = (src && src.tableTemplate) || (state && state.tableTemplate) || 'classic';
   if (tplMode === 'artistic') { renderArtisticTableCanvas(canvas, src, theme); return; }
   const feeders = src.feeders || []; const groups = src.groups || state.groups;
-  const operators = src.operators || state.operators; const groupTimes = src.groupTimes || {};
+  const operators = (src && src !== state && Array.isArray(src.operators) && src.operators.length) ? src.operators : ((typeof gpGetActiveLoadOperators === 'function') ? gpGetActiveLoadOperators() : (state.operators || [])); const groupTimes = src.groupTimes || {}; /* [MOD-176.9] */
   const N = Math.max(1, feeders.length);
 
   const LOGICAL_W = 714; const MARGIN_X = 29; const CARD_W = LOGICAL_W - MARGIN_X * 2;
@@ -17292,8 +17600,21 @@ function gpFormatControlMessage(info) {
     return `الساعة ${timeVal}، حدث عطل في ${target}، وتم إبلاغ ${notifyDept}.`;
   }
 
-  // 4. Restoration to Work for Feeders (إعادة إلى العمل مع مدة العمل)
+  // 4. Restoration to Work for Feeders (إعادة إلى العمل أو إكمال الصيانة مع بقاء المغذي بالتخفيض)
   if (info.type === 'restore') {
+    /* === [MOD-177.1 START] Dedicated Professional Wording When Feeder Remains in Cut/Reduction === */
+    if (info.heldCutProgram) {
+      const _fClean177 = String(info.feeder || '').trim().replace(/^مغذي\s+/, '').trim();
+      const _fLbl177 = _fClean177 ? `مغذي ${_fClean177}` : feederPhrase;
+      if (info.category === 'Trip') {
+        return `الساعة ${timeVal}، تمت معالجة العطل وإكمال العمل على ${_fLbl177}، ولم يُعد إلى العمل لكون مجموعته بالتخفيض حالياً ضمن برنامج القطع والتشغيل.${durSuffix}`;
+      }
+      if (info.category === 'خطورة') {
+        return `الساعة ${timeVal}، تمت إزالة الخطورة وإكمال العمل على ${_fLbl177}، ولم يُعد إلى العمل لكون مجموعته بالتخفيض حالياً ضمن برنامج القطع والتشغيل.${durSuffix}`;
+      }
+      return `الساعة ${timeVal}، تم إكمال الصيانة على ${_fLbl177}، ولم يُعد إلى العمل لكون مجموعته بالتخفيض حالياً ضمن برنامج القطع والتشغيل.${durSuffix}`;
+    }
+    /* === [MOD-177.1 END] === */
     if (info.category === 'Trip') {
       return `الساعة ${timeVal}، تمت إعادة ${feederPhrase} إلى العمل بعد معالجة العطل.${durSuffix}`;
     }
@@ -17303,28 +17624,71 @@ function gpFormatControlMessage(info) {
     return `الساعة ${timeVal}، تمت إعادة ${feederPhrase} إلى العمل بعد إكمال الصيانة.${durSuffix}`;
   }
 
-  // 5. Trip (فصل تلقائي — علامة O.C / E.F / O.C + E.F فقط، بدون «ارتفاع الحمل»/«أرضي» وبدون اسم الفني)
-  if (info.type === 'Trip') {
-    const tripFlag = gpExtractTripFlag(rawReason);
-    const notifyPart = unitName ? `، وتم إبلاغ ${unitName}` : '';
-    if (tripFlag) {
-      return `الساعة ${timeVal}، حدث Trip ل${feederPhrase} بعلامة (${tripFlag})${notifyPart}.`;
+  /* === [MOD-176.3 START] Exact Field Control Message Templates (صيانة / Trip / خطورة) === */
+  const rawFeederClean = String(info.feeder || '').trim().replace(/^مغذي\s+/, '').trim();
+  const feederLabel176 = rawFeederClean ? `مغذي ${rawFeederClean}` : feederPhrase;
+  const rawSec176 = String(info.sector || '').trim().replace(/^(?:ال)?قطاع\s+/, '').trim();
+  const maintUnit176 = rawSec176
+    ? (/^صيانة\s+/.test(rawSec176) ? rawSec176 : `صيانة ${rawSec176}`)
+    : (unitName || '');
+  const normR176 = gpNormReasonAr(rawReason);
+  const cleanTechRaw176 = String(info.tech || '').trim();
+  let techTail176 = '';
+  if (cleanTechRaw176 && cleanTechRaw176 !== '—' && cleanTechRaw176 !== '-') {
+    const mRole = cleanTechRaw176.match(/^(فني|ملاحظ|مهندس|مراقب)\s*[:：\-]?\s*(.+)$/);
+    if (mRole) {
+      const rWord = mRole[1] === 'فني' ? 'الفني' : (mRole[1] === 'ملاحظ' ? 'الملاحظ' : mRole[1]);
+      techTail176 = ` ${rWord} ${mRole[2].trim()}`;
+    } else {
+      techTail176 = ` الفني ${cleanTechRaw176}`;
     }
-    const safeReason = cleanReason.replace(/ارتفاع الحمل/g, '').replace(/أرضي|ارضي/g, '').replace(/\s{2,}/g, ' ').trim();
-    const causePart = safeReason ? ` بسبب ${safeReason}` : '';
-    return `الساعة ${timeVal}، حدث Trip ل${feederPhrase}${causePart}${notifyPart}.`;
   }
 
-  // 6. Maintenance & Hazard (بطلب من القائم بالعمل — مع قاعدة لغرض / بسبب وبدون كلمة «قطاع»)
-  const normR = gpNormReasonAr(rawReason);
-  const connector = GP_PURPOSE_REASONS_111.has(normR) ? 'لغرض' : (GP_CAUSE_REASONS_111.has(normR) ? 'بسبب' : (info.type === 'خطورة' ? 'بسبب' : 'لغرض'));
-  let requesterPart = '';
-  if (personName && unitName) requesterPart = ` بناءً على طلب ${personName} (${unitName})`;
-  else if (personName) requesterPart = ` بناءً على طلب ${personName}`;
-  else if (unitName) requesterPart = ` بناءً على طلب ${unitName}`;
+  // 5. Trip (فصل تلقائي — الصياغة المعتمدة الدقيقة لكل سبب)
+  if (info.type === 'Trip') {
+    const notifyStr = maintUnit176 ? ` وتم ابلاغ ${maintUnit176}` : '';
+    if (/لم\s*يقبل\s*ال[إا]عادة/.test(rawReason) || normR176.includes('لم يقبل الاعاده')) {
+      return `الساعة ${timeVal} عند اعادة ${feederLabel176} الى العمل حدث Trip و(لم يقبل الاعادة)${notifyStr}`;
+    }
+    const rUp = rawReason.toUpperCase();
+    const hasOC = /O\.?C/.test(rUp);
+    const hasEF = /E\.?F/.test(rUp);
+    if (hasOC && hasEF) {
+      return `الساعة ${timeVal} حدث Trip على ${feederLabel176} بالعلامتين (E.F + O.C)${notifyStr}`;
+    }
+    if (hasOC) {
+      return `الساعة ${timeVal} حدث Trip على ${feederLabel176} وبالعلامة (O.C)${notifyStr}`;
+    }
+    if (hasEF) {
+      return `الساعة ${timeVal} حدث Trip على ${feederLabel176} وبالعلامة (E.F)${notifyStr}`;
+    }
+    const rDisp = rawReason || cleanReason || 'غير معروف';
+    return `الساعة ${timeVal} حدث Trip على ${feederLabel176} بسبب (${rDisp})${notifyStr}`;
+  }
 
-  const reasonPart = cleanReason ? ` ${connector} ${cleanReason}` : '';
-  return `الساعة ${timeVal}، تم إطفاء ${feederPhrase}${requesterPart}${reasonPart}.`;
+  // 6. Hazard (خطورة — الصياغة المعتمدة الدقيقة)
+  if (info.type === 'خطورة') {
+    const reqPart = maintUnit176 ? ` حسب طلب ${maintUnit176}` : '';
+    const rDisp = rawReason || cleanReason || 'خطورة';
+    if (/حريق/.test(rDisp)) {
+      return `الساعة ${timeVal} تم اطفاء ${feederLabel176}${reqPart} بسبب وجود (${rDisp})`;
+    }
+    return `الساعة ${timeVal} تم اطفاء ${feederLabel176}${reqPart} بسبب (${rDisp})`;
+  }
+
+  // 7. Maintenance (صيانة — الصياغة المعتمدة الدقيقة)
+  const reqMaintPart = maintUnit176 ? ` حسب طلب ${maintUnit176}` : '';
+  if (/سبار|شرارة/.test(rawReason)) {
+    return `الساعة ${timeVal} تم اطفاء ${feederLabel176}${reqMaintPart} بسبب حدوث سبارك (شرارة)${techTail176}`;
+  }
+  if (/نقص\s*فيز/.test(rawReason)) {
+    return `الساعة ${timeVal} تم اطفاء ${feederLabel176}${reqMaintPart} بسبب (نقص فيز)${techTail176}`;
+  }
+  const rMaintDisp = rawReason || cleanReason || 'صيانة شبكة';
+  const useCauseMaint = GP_CAUSE_REASONS_111.has(normR176);
+  const connMaint = useCauseMaint ? 'بسبب' : 'لغرض';
+  return `الساعة ${timeVal} تم اطفاء ${feederLabel176}${reqMaintPart} ${connMaint} (${rMaintDisp})${techTail176}`;
+  /* === [MOD-176.3 END] === */
 }
 /* === [MOD-111.1 END] === */
 
@@ -17389,7 +17753,33 @@ function gpOpenAuthorizedEntryModal(rec) {
           const selTech = (document.getElementById('gpEntryTechSel')?.value || '').trim();
           const entryPerson = manualTech || selTech;
           const entryTime = (document.getElementById('gpEntryTimeInput')?.value || formatTime24(new Date())).trim();
-          gpRecordOperation('دخول مخوّل إلى المحطة', `${entryUnit}${entryPerson ? ' - ' + entryPerson : ''} (${entryTime})`);
+          /* === [MOD-176.2 START] Attach Technician Station Entry to Maintenance Record, Sync & Notify === */
+          const entryObj176 = {
+            id: uid('ent'),
+            unit: entryUnit,
+            person: entryPerson || '',
+            time: entryTime,
+            isoDate: getLocalIsoDate(new Date()),
+            by: (typeof window.gpGetCurrentObserverName === 'function') ? window.gpGetCurrentObserverName() : '',
+            createdAt: Date.now()
+          };
+          if (!Array.isArray(rec.authorizedEntries)) rec.authorizedEntries = [];
+          rec.authorizedEntries.push(entryObj176);
+          rec.lastAuthorizedEntry = entryObj176;
+          gpRecordOperation('دخول فني/مخوّل إلى المحطة', `${rec.feederName || ''} — ${entryUnit}${entryPerson ? ' - ' + entryPerson : ''} (${entryTime})`);
+          saveState(true);
+          try { renderMaintenanceUI(); } catch (e) {}
+          try { renderMaintShiftLogUI(); } catch (e) {}
+          try { renderFaultsLogUI(); } catch (e) {}
+          try { if (typeof renderOpsSummaryUI === 'function') renderOpsSummaryUI(); } catch (e) {}
+          if (typeof window.gpEmitCloudEvent === 'function') {
+            window.gpEmitCloudEvent(
+              'tech_entry',
+              'دخول فني إلى المحطة لإكمال الصيانة',
+              `المغذي: ${rec.feederName || '—'} • ${entryUnit}${entryPerson ? ' — ' + entryPerson : ''} • الساعة ${entryTime}`
+            );
+          }
+          /* === [MOD-176.2 END] === */
           gpOpenControlMsgModal({
             type: 'entry',
             time: entryTime,
@@ -17420,7 +17810,7 @@ function gpOpenControlMsgModal(info) {
   const isStRestore = info.type === 'restore' && (info.category === 'صيانة المحطات والقابلوات' || info.category === 'صيانة داخل المحطة' || info.category === 'صيانة المحطات');
   titleEl.textContent = info.type === 'entry'
     ? 'رسالة دخول المخوّل للسيطرة'
-    : (isStRestore ? 'رسالة إكمال الصيانة للسيطرة' : (info.type === 'restore' ? 'رسالة إعادة المغذي للعمل' : `رسالة إبلاغ السيطرة (${info.type})`));
+    : (isStRestore ? 'رسالة إكمال الصيانة للسيطرة' : (info.type === 'restore' ? (info.heldCutProgram ? 'رسالة إكمال الصيانة (بالتخفيض)' : 'رسالة إعادة المغذي للعمل') : `رسالة إبلاغ السيطرة (${info.type})`));
   const modeRow = document.getElementById('waMsgStationModeRow');
   if (modeRow) {
     modeRow.style.display = isStRestore ? 'flex' : 'none';
@@ -17460,15 +17850,12 @@ function gpRefreshTemplatesUI() {
 window.gpOnRingtonePickedFor = function(category, title) {
   const lbl = document.getElementById('rtLabel_' + category);
   if (lbl && title) lbl.textContent = title;
-  if (typeof settingsDraft !== 'undefined') {
-    if (!settingsDraft) initSettingsDraft();
-    markSettingsDirty(true);
-  }
+  /* [MOD-176.4] Ringtone selection persists immediately on device — do not mark settingsDirty */
   showToast(`تم اختيار النغمة: ${title || 'مخصصة'}`);
 };
 
 function gpRefreshAllAlertSettings() {
-  const cats = ['incomplete', 'cut_restore', 'loads_window', 'shift_wakeup'];
+  const cats = ['incomplete', 'cut_restore', 'loads_window', 'shift_wakeup', 'periodic_repeat', 'fingerprint_alarm']; /* [MOD-176.6] */
   cats.forEach(cat => {
     const lbl = document.getElementById('rtLabel_' + cat);
     if (lbl && window.AndroidPrint && typeof window.AndroidPrint.getSavedRingtoneTitleFor === 'function') {
@@ -18236,7 +18623,8 @@ function gpApplyCutAlertBucket(bucket) {
 
 function gpCheckDueCutAutoAlerts() {
   try { if (typeof gpProcessNativeApprovedCutAlarm === 'function' && gpProcessNativeApprovedCutAlarm()) return; } catch (e) {}
-  if (state.cutAutoAlertEnabled === false || state.cutFullScreenAlertEnabled === false) return;
+  if (typeof gpShouldFireCutAlarmLocally === 'function' ? !gpShouldFireCutAlarmLocally() : (state.cutAutoAlertEnabled === false)) return;
+  if (state.cutFullScreenAlertEnabled === false) return;
   const prog = CUT_PROGRAMS[state.cutProgram || ''];
   if (!prog || !prog.onMin || !prog.offMin) return;
   const modal = document.getElementById('cutAutoFullAlertModal');
@@ -18390,7 +18778,8 @@ function gpScheduleAllBackgroundAlarms() {
   const leadMs = Math.max(1, parseInt(state.cutLeadMinutes || 5, 10) || 5) * 60000;
   const _activeCutProg = CUT_PROGRAMS[state.cutProgram || ''] || null;
   const _isAutoCutProg = !!(_activeCutProg && _activeCutProg.onMin > 0 && _activeCutProg.offMin > 0);
-  const timelineBuckets = (!_isAutoCutProg || state.cutAutoAlertEnabled === false) ? [] : (typeof gpBuild24hTimeline === 'function' ? gpBuild24hTimeline().slice(0, 18) : gpBuildCutEventBuckets()); /* [MOD-83.3] */
+  const _allowCutAlarm176 = (typeof gpShouldFireCutAlarmLocally === 'function') ? gpShouldFireCutAlarmLocally() : (state.cutAutoAlertEnabled !== false);
+  const timelineBuckets = (!_isAutoCutProg || !_allowCutAlarm176) ? [] : (typeof gpBuild24hTimeline === 'function' ? gpBuild24hTimeline().slice(0, 18) : gpBuildCutEventBuckets()); /* [MOD-83.3 + MOD-176.5] */
 
   let idxCode = 7800;
   timelineBuckets.forEach(b => {
@@ -18621,10 +19010,12 @@ function gpExecuteCutGroupAction(gid, chosenAct, pickedTime, skipChronoCheck) {
   const groups = gpGetCutRestoreGroups();
   const g = groups.find(x => x.id === gid);
   if (!g) return;
+  /* === [MOD-176.12 START] Allow Direct Group Cut/Restore Logging Without Active Program === */
   const progKey = state.cutProgram || '';
   const prog = CUT_PROGRAMS[progKey] || null;
-  if (!prog) { showToast('يرجى اختيار برنامج تشغيل أولاً'); return; }
-  const isManualProg = (progKey === 'no_prog');
+  const isManualProg = (!prog || progKey === 'no_prog');
+  const progLabel176 = prog ? prog.label : 'تحكم مباشر';
+  /* === [MOD-176.12 END] === */
   const nowD = new Date();
   const timeStr = (pickedTime || formatTime24(nowD)).trim();
   const entryIso = `${nowD.getFullYear()}-${pad2(nowD.getMonth() + 1)}-${pad2(nowD.getDate())}`; /* [MOD-97.2] Exact execution date */
@@ -18680,7 +19071,7 @@ function gpExecuteCutGroupAction(gid, chosenAct, pickedTime, skipChronoCheck) {
     groupId: g.id,
     groupName: g.name,
     action: actLabel,
-    program: prog.label
+    program: progLabel176
   };
   state.cutRestoreLogs.push(entry);
   gpRecordYearlyDutyCutLog(entry, nowD);
@@ -18700,7 +19091,7 @@ function gpExecuteCutGroupAction(gid, chosenAct, pickedTime, skipChronoCheck) {
   renderCutRestoreUI();
   if (typeof renderCutYearlyHistoryUI === 'function') renderCutYearlyHistoryUI();
 
-  const nxt = (!isManualProg && prog.onMin && prog.offMin) ? gpGetGroupUpcomingEvent(g, false) : null;
+  const nxt = (!isManualProg && prog && prog.onMin && prog.offMin) ? gpGetGroupUpcomingEvent(g, false) : null;
   if (nxt) {
     const nWord = nxt.nextAction === 'restore' ? 'إعادة' : 'قطع';
     showToast(`تم تسجيل ${actLabel} لـ ${g.name} (${timeStr}) — الموعد القادم: ${nWord} ${nxt.nextTimeStr}`);
@@ -18936,15 +19327,20 @@ function renderCutRestoreUI() {
   const chgWrap = document.getElementById('cutChangeProgWrap');
   if (chgWrap) chgWrap.style.display = (isAutoProg && hasActiveOps) ? 'flex' : 'none';
 
+  /* === [MOD-176.12 START] Always Unlock Direct Group Control & Hide Reset Button When No Program Active === */
   const ctrlCard = document.getElementById('cutControlCard');
   const lockBan = document.getElementById('cutLockNoticeBanner');
-  if (ctrlCard) ctrlCard.classList.toggle('is-locked', !hasProgram);
-  if (lockBan) lockBan.style.display = hasProgram ? 'none' : 'flex';
+  if (ctrlCard) ctrlCard.classList.remove('is-locked');
+  if (lockBan) lockBan.style.display = 'none';
+
+  const resetTimesBtn176 = document.getElementById('cutResetTimesBtn');
+  if (resetTimesBtn176) resetTimesBtn176.style.display = hasProgram ? '' : 'none';
 
   const summaryBadge = document.getElementById('cutLiveSummaryBadge');
   if (summaryBadge) {
-    summaryBadge.textContent = !hasProgram ? 'بانتظار اختيار برنامج' : (isAutoProg ? 'حفظ وجدولة فورية' : (isContinuousProg ? 'تشغيل مستمر' : 'تحكم يدوي مباشر'));
+    summaryBadge.textContent = !hasProgram ? 'تحكم مباشر (بدون برنامج)' : (isAutoProg ? 'حفظ وجدولة فورية' : (isContinuousProg ? 'تشغيل مستمر' : 'تحكم يدوي مباشر'));
   }
+  /* === [MOD-176.12 END] === */
 
   const helperBar = document.getElementById('cutModeHelperBar');
   if (helperBar) {
@@ -19335,8 +19731,18 @@ function gpInitV21Events() {
   document.querySelectorAll('.cut-prog-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const nextP = btn.dataset.cutprog;
-      gpRecordOperation('تغيير برنامج القطع والإعادة', (CUT_PROGRAMS[nextP] || {}).label || nextP);
+      const _pLabel176 = (CUT_PROGRAMS[nextP] || {}).label || nextP;
+      gpRecordOperation('تغيير برنامج القطع والإعادة', _pLabel176);
       state.cutProgram = nextP;
+      state.cutProgramActivatedBy = (typeof window.gpGetCurrentObserverName === 'function') ? window.gpGetCurrentObserverName() : '';
+      state.cutProgramActivatedAt = Date.now();
+      try {
+        if (nextP && nextP !== 'no_prog' && nextP !== 'continuous') {
+          localStorage.setItem('gp_cut_prog_activator_v1', String(nextP) + '|' + String(state.cutProgramActivatedAt));
+        } else {
+          localStorage.removeItem('gp_cut_prog_activator_v1');
+        }
+      } catch (e) {}
       if (nextP === 'no_prog' || nextP === 'continuous') {
         state.cutPendingSchedules = {};
         window.__gpCutDraft = {};
@@ -19345,6 +19751,9 @@ function gpInitV21Events() {
         if (am) am.classList.remove('open');
       }
       saveState(true);
+      if (typeof window.gpEmitCloudEvent === 'function') {
+        window.gpEmitCloudEvent('cut', 'تفعيل برنامج قطع وإعادة', `البرنامج: ${_pLabel176}`);
+      }
       gpScheduleAllBackgroundAlarms();
       gpSyncWidgetData();
       renderCutRestoreUI();
@@ -19375,10 +19784,10 @@ function gpInitV21Events() {
     if (!el) return;
     const handler = (e) => {
       fn(e);
-      if (!settingsDraft) initSettingsDraft();
-      markSettingsDirty();
+      /* [MOD-176.4] Local alert settings save immediately — do not mark settingsDirty */
       saveState(true);
       gpScheduleAllBackgroundAlarms();
+      if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
     };
     el.addEventListener('change', handler);
     if (el.type === 'number') el.addEventListener('input', handler);
@@ -20523,9 +20932,11 @@ function gpInitV30Events() {
     cAutoEl.checked = state.cutAutoAlertEnabled !== false;
     cAutoEl.addEventListener('change', () => {
       state.cutAutoAlertEnabled = !!cAutoEl.checked;
+      state.cutAutoAlertExplicit = !!cAutoEl.checked; /* [MOD-176.5] Explicit local opt-in */
+      try { localStorage.setItem('gp_cut_alarm_explicit_v1', cAutoEl.checked ? '1' : '0'); } catch (e) {}
       saveState(true);
       gpScheduleAllBackgroundAlarms();
-      showToast(state.cutAutoAlertEnabled ? 'تم تفعيل تنبيهات برنامج التشغيل' : 'تم إيقاف تنبيهات برنامج التشغيل');
+      showToast(state.cutAutoAlertEnabled ? 'تم تفعيل تنبيهات برنامج التشغيل على جهازك' : 'تم إيقاف تنبيهات برنامج التشغيل على جهازك');
     });
   }
   const cAltEl = document.getElementById('cutAutoAlternateEnabledInp');
@@ -24311,6 +24722,7 @@ function renderOpsSummaryUI() {
             <span>${escapeHtml(metaParts.join(' • ') || '—')}</span>
             <span class="num">${escapeHtml(f.isoDate || '')} • ${escapeHtml(timeRange)}</span>
           </div>
+          ${(Array.isArray(f.authorizedEntries) && f.authorizedEntries.length > 0) ? `<div class="gp-tech-entry-box">${f.authorizedEntries.map(en => `<div class="gp-tech-entry-row"><span class="gp-tech-entry-pill">دخول فني للمحطة</span><span><strong>${escapeHtml(en.unit || '')}</strong>${en.person ? ' — ' + escapeHtml(en.person) : ''}</span><span class="num" style="font-weight:800;">${escapeHtml(en.time || '')}</span></div>`).join('')}</div>` : ''}
         </div>`;
     }).join('');
     parts.push(`
@@ -24322,31 +24734,49 @@ function renderOpsSummaryUI() {
       </div>`);
   }
 
-  // Section 3: Loads History Readings (Completely Isolated)
+  /* === [MOD-176.13 START] Enhanced Loads Section in Operations Log (Day/Month/Year + Duty Observers + Open Table) === */
   if ((activeCat === 'all' || activeCat === 'load') && loadsSorted.length > 0) {
-    const loadItemsHtml = loadsSorted.slice().reverse().map(h => `
+    const loadItemsHtml = loadsSorted.slice().reverse().map(h => {
+      const opsNames = Array.isArray(h.operators) ? h.operators.filter(Boolean).join('، ') : '';
+      return `
       <div class="gp-ops-feed-item">
         <div class="gp-ops-feed-top">
           <span class="gp-ops-feed-title">توثيق أحمال المحطة (<span class="num">${Number(h.totalLoad) || 0} A</span>)</span>
-          <span class="tag-pill tag-done num" style="font-size:0.7rem;">${h.filledCount || 0} مغذي</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="tag-pill tag-done num" style="font-size:0.7rem;">${h.filledCount || 0} مغذي</span>
+            <button type="button" class="btn btn-soft btn-sm" data-ops-open-load="${escapeHtml(h.id || '')}" style="min-height:28px;padding:2px 9px;font-size:0.72rem;">عرض الجدول</button>
+          </div>
         </div>
         <div class="gp-ops-feed-meta">
-          <span>سجل قراءة الأحمال الرسمي</span>
+          <span>${opsNames ? 'المراقبون: ' + escapeHtml(opsNames) : 'سجل قراءة الأحمال الرسمي'}</span>
           <span class="num">${escapeHtml(h.isoDate || '')} • ${escapeHtml(h.timeStr || '')}</span>
         </div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
     parts.push(`
       <div class="gp-ops-sec-block">
         <div class="gp-ops-sec-head is-loads" style="justify-content:center;">
-          <span>جدول قراءات الأحمال</span>
+          <span>سجل قراءات الأحمال (${loadsSorted.length})</span>
         </div>
         <div class="gp-ops-sec-body">${loadItemsHtml}</div>
       </div>`);
   }
+  /* === [MOD-176.13 END] === */
 
   feed.innerHTML = parts.length
     ? parts.join('')
     : '<div style="text-align:center;padding:18px;color:var(--muted);font-size:0.83rem;">لا توجد عمليات ضمن هذا التصنيف في الفترة المحددة.</div>';
+  /* [MOD-176.13] Open loads table directly from Operations Log */
+  feed.querySelectorAll('[data-ops-open-load]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const hid = btn.getAttribute('data-ops-open-load');
+      const rec = (state.historyRecords || []).find(x => x && x.id === hid);
+      if (rec) {
+        previewSourceRecord = rec;
+        performViewSwitch('view-preview');
+      }
+    });
+  });
 }
 
 function gpExportOpsSummaryA4Pdf() {
@@ -27391,7 +27821,7 @@ window._gpAdminBlocked = false;
     'loadsAlertEnabled', 'loadsWindowStart', 'loadsWindowEnd', 'loadsAlertLeadMin', 'customLoadAlarms',
     'cutAutoAlertEnabled', 'cutFullScreenAlertEnabled', 'cutLeadMinutes',
     'shiftAlarmEnabled', 'shiftPattern', 'shiftAnchorDate', 'shiftWakeTime',
-    'backupFolder', 'lastBackupTs', 'themeId', 'tableTemplate'
+    'backupFolder', 'lastBackupTs', 'themeId', 'tableTemplate', 'selectedLoadOperators', 'cutAutoAlertExplicit' /* [MOD-176.5 + MOD-176.9] */
   ]);
   const UNION_LOG_KEYS = ['historyRecords', 'faultRecords', 'cutRestoreLogs', 'cutYearlyDutyLogs', 'compensationRecords'];
 
@@ -27539,6 +27969,8 @@ window._gpAdminBlocked = false;
       topBtn.title = customText || info.text;
     }
     if (topLabel) topLabel.textContent = info.top;
+    /* [MOD-176.7] Pure UI sync for Cloud Sync toggle visual state */
+    try { if (typeof window.gpSyncCloudToggleVisual === 'function') window.gpSyncCloudToggleVisual(cfg.enabled); } catch (e) {}
   }
 
   function populateSettingsInputs() {
@@ -27547,6 +27979,7 @@ window._gpAdminBlocked = false;
     const codeInp = document.getElementById('gpCloudSyncCodeInput');
     const obsInp = document.getElementById('gpCloudSyncObserverInput');
     if (tg) tg.checked = !!cfg.enabled;
+    try { if (typeof window.gpSyncCloudToggleVisual === 'function') window.gpSyncCloudToggleVisual(cfg.enabled); } catch (e) {}
     if (urlInp) urlInp.value = cfg.dbUrl || '';
     if (codeInp) codeInp.value = cfg.stationCode || '';
     if (obsInp) obsInp.value = cfg.observerName || '';
@@ -28695,7 +29128,9 @@ window._gpAdminBlocked = false;
             const esc = (typeof escapeHtml === 'function') ? escapeHtml : (s => String(s || ''));
             card.innerHTML = `<div class="gp-sync-live-body"><div class="gp-sync-live-title">${esc(topEv.title || 'إشعار المزامنة')}</div><div class="gp-sync-live-detail">${esc(topEv.detail || '')}</div><div class="gp-sync-live-actor">بواسطة: ${esc(topEv.actor || 'مراقب')}</div></div><button type="button" class="gp-sync-live-close" aria-label="إغلاق">×</button>`;
             const rm = () => { try { card.remove(); } catch (e) {} };
-            card.querySelector('.gp-sync-live-close').addEventListener('click', rm);
+            card.querySelector('.gp-sync-live-close').addEventListener('click', (e) => { e.stopPropagation(); rm(); });
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => { rm(); if (typeof window.gpNavigateToNotifOperation === 'function') window.gpNavigateToNotifOperation(topEv); });
             stack.appendChild(card);
             setTimeout(rm, 8000);
           })();
@@ -28754,13 +29189,75 @@ window._gpAdminBlocked = false;
     maint: 'صيانة',
     trip: 'إطفاء / فصل',
     restore: 'إغلاق صيانة',
+    tech_entry: 'دخول فني للمحطة',
     cut: 'قطع وإعادة',
     comp: 'تعويض',
     loads: 'أحمال',
+    shift_transfer: 'طلب انتقال خفارة',
     config: 'إعدادات',
     member: 'مراقب جديد',
     general: 'تحديث'
   };
+
+  /* [MOD-176.2 + MOD-176.5 + MOD-176.9] Public helper to emit live cloud notification events */
+  window.gpEmitCloudEvent = function(type, title, detail, extra) {
+    try {
+      const cfgNow = getSyncCfg();
+      if (!cfgNow || !cfgNow.enabled) return;
+      const ev = Object.assign({
+        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        ts: Date.now(),
+        type: type || 'general',
+        title: title || 'تحديث المحطة',
+        detail: detail || '',
+        actor: (cfgNow.observerName || '').trim() || 'مراقب',
+        deviceId: cfgNow.deviceId || ''
+      }, extra || {});
+      pushNewEventsToCloud([ev]);
+    } catch (e) {}
+  };
+
+  /* [MOD-176.9] Dismiss/purge shift transfer notifications by requestId */
+  window.gpPurgeShiftTransferNotifs = function(reqId) {
+    if (!reqId) return;
+    try {
+      const setObj = getDismissedSet();
+      (_cachedEvents || []).forEach(ev => {
+        if (ev && ev.reqId === reqId) setObj.add(ev.id);
+      });
+      saveDismissedSet(setObj);
+      updateBellBadge();
+      renderNotificationsModalList();
+    } catch (e) {}
+  };
+
+  /* [MOD-176.11] Navigate user directly to the relevant operation when clicking a notification */
+  function gpNavigateToNotifOperation(ev) {
+    if (!ev || typeof performViewSwitch !== 'function') return;
+    const t = String(ev.type || '').trim();
+    if (t === 'loads') {
+      performViewSwitch('view-history');
+    } else if (t === 'maint' || t === 'trip' || t === 'tech_entry') {
+      const hasPend = (typeof state !== 'undefined' && Array.isArray(state.faultRecords))
+        ? state.faultRecords.some(r => r && r.status === 'pending' && !String(r.onTime || '').trim())
+        : false;
+      performViewSwitch(hasPend ? 'view-maintenance' : 'view-faults-log');
+    } else if (t === 'restore') {
+      performViewSwitch('view-faults-log');
+    } else if (t === 'cut') {
+      performViewSwitch('view-cut-restore');
+    } else if (t === 'comp') {
+      performViewSwitch('view-compensation-log');
+    } else if (t === 'shift_transfer' || t === 'config' || t === 'member') {
+      performViewSwitch('view-settings');
+      if (typeof switchSettingsGroup === 'function') {
+        try { switchSettingsGroup('grp-station'); } catch (e) {}
+      }
+    } else {
+      performViewSwitch('view-ops-summary');
+    }
+  }
+  window.gpNavigateToNotifOperation = gpNavigateToNotifOperation;
 
   function formatEvTime(ts) {
     if (!ts) return '';
@@ -28781,7 +29278,11 @@ window._gpAdminBlocked = false;
     }
     const activeP = window._gpActivePendingProposal;
     const hasPendingProp = !!(activeP && activeP.prop && activeP.prop.status === 'pending');
-    if (items.length === 0 && !hasPendingProp) {
+    const pendingTransfers176 = (typeof window.gpGetMyPendingShiftTransfers === 'function') ? window.gpGetMyPendingShiftTransfers() : [];
+    // Filter out any shift_transfer notifications whose request was already deleted/rejected
+    const activeReqIds176 = new Set(((typeof state !== 'undefined' && state.shiftRoster && Array.isArray(state.shiftRoster.transferRequests)) ? state.shiftRoster.transferRequests : []).map(r => r && r.id).filter(Boolean));
+    const visibleItems176 = items.filter(ev => !(ev && ev.type === 'shift_transfer' && ev.reqId && !activeReqIds176.has(ev.reqId)));
+    if (visibleItems176.length === 0 && !hasPendingProp && pendingTransfers176.length === 0) {
       listEl.innerHTML = `<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:0.84rem;">لا توجد إشعارات جديدة من المراقبين الآخرين حالياً.</div>`;
       return;
     }
@@ -28813,11 +29314,26 @@ window._gpAdminBlocked = false;
         </div>
       `;
     }
-    listEl.innerHTML = propBannerHtml + items.map(ev => {
+    const transferBannersHtml176 = pendingTransfers176.map(tr => `
+      <div class="gp-notif-item" style="border:1.5px solid #f59e0b;background:rgba(245,158,11,0.09);margin-bottom:10px;">
+        <div class="gp-notif-item-top">
+          <span class="gp-notif-cat general" style="background:#d97706;color:#fff;">طلب انتقال إلى خفارتكم</span>
+          <span class="num" style="font-size:0.71rem;color:var(--muted);">${formatEvTime(tr.requestedAt)}</span>
+        </div>
+        <div style="font-weight:800;font-size:0.86rem;">المراقب: ${escapeHtml(tr.observerName || '')}</div>
+        <div style="font-size:0.79rem;color:var(--muted);line-height:1.5;">يرغب بالانتقال من <strong>${escapeHtml(tr.fromShiftName || 'خفارته')}</strong> إلى <strong>${escapeHtml(tr.toShiftName || '')}</strong>.</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button type="button" class="btn btn-good btn-sm" data-shift-tr-act="approve" data-shift-tr-id="${escapeHtml(tr.id)}" style="flex:1;">موافقة ✓</button>
+          <button type="button" class="btn btn-bad btn-sm" data-shift-tr-act="reject" data-shift-tr-id="${escapeHtml(tr.id)}" style="flex:1;">رفض ✕</button>
+        </div>
+      </div>
+    `).join('');
+
+    listEl.innerHTML = propBannerHtml + transferBannersHtml176 + visibleItems176.map(ev => {
       const cat = CAT_LABELS[ev.type] || 'تحديث';
       const cls = CAT_LABELS[ev.type] ? ev.type : 'general';
       return `
-        <div class="gp-notif-item">
+        <div class="gp-notif-item is-clickable" data-open-notif-id="${escapeHtml(ev.id)}">
           <div class="gp-notif-item-top">
             <span class="gp-notif-cat ${cls}">${cat}</span>
             <button type="button" class="gp-notif-del-btn" data-dismiss-ev="${escapeHtml(ev.id)}">حذف لديّ</button>
@@ -28828,6 +29344,7 @@ window._gpAdminBlocked = false;
             <span>بواسطة: <strong style="color:var(--text);">${escapeHtml(ev.actor || 'مراقب آخر')}</strong></span>
             <span class="num">${formatEvTime(ev.ts)}</span>
           </div>
+          <div class="gp-notif-jump-hint">اضغط للانتقال إلى العملية ◂</div>
         </div>
       `;
     }).join('');
@@ -28840,14 +29357,36 @@ window._gpAdminBlocked = false;
     if (bellRejBtn && typeof window.gpCastProposalVote === 'function') {
       bellRejBtn.addEventListener('click', () => { bellRejBtn.disabled = true; window.gpCastProposalVote('reject'); });
     }
+    listEl.querySelectorAll('[data-shift-tr-act]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const reqId = btn.getAttribute('data-shift-tr-id');
+        const decision = btn.getAttribute('data-shift-tr-act');
+        if (typeof window.gpDecideShiftTransfer === 'function') {
+          window.gpDecideShiftTransfer(reqId, decision);
+        }
+        renderNotificationsModalList();
+        updateBellBadge();
+      });
+    });
     listEl.querySelectorAll('[data-dismiss-ev]').forEach(btn => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
         const id = btn.getAttribute('data-dismiss-ev');
         const setObj = getDismissedSet();
         setObj.add(id);
         saveDismissedSet(setObj);
         updateBellBadge();
         renderNotificationsModalList();
+      });
+    });
+    listEl.querySelectorAll('[data-open-notif-id]').forEach(card => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-open-notif-id');
+        const ev = visibleItems176.find(x => x && x.id === id);
+        const modal = document.getElementById('gpSyncNotifModal');
+        if (modal) { modal.classList.remove('open'); setTimeout(() => modal.remove(), 120); }
+        if (ev) gpNavigateToNotifOperation(ev);
       });
     });
   }
@@ -28890,14 +29429,35 @@ window._gpAdminBlocked = false;
       e.currentTarget.textContent = next ? 'صوت التنبيه: مفعّل' : 'صوت التنبيه: صامت';
       if (next) playSyncAlertChime();
     });
+    /* === [MOD-176.10 START] Require Explicit Confirmation Before Clearing All Notifications === */
     ov.querySelector('#gpNotifClearAllBtn').addEventListener('click', () => {
-      const setObj = getDismissedSet();
-      getVisibleOtherEvents().forEach(ev => setObj.add(ev.id));
-      saveDismissedSet(setObj);
-      updateBellBadge();
-      renderNotificationsModalList();
-      if (typeof showToast === 'function') showToast('تم مسح إشعاراتك المحلية فقط ✓');
+      const visibleNow = getVisibleOtherEvents();
+      if (!visibleNow.length) {
+        if (typeof showToast === 'function') showToast('لا توجد إشعارات لمسحها');
+        return;
+      }
+      const doClear = () => {
+        const setObj = getDismissedSet();
+        getVisibleOtherEvents().forEach(ev => setObj.add(ev.id));
+        saveDismissedSet(setObj);
+        updateBellBadge();
+        renderNotificationsModalList();
+        if (typeof showToast === 'function') showToast('تم مسح إشعاراتك المحلية فقط ✓');
+      };
+      if (typeof openConfirmModal === 'function') {
+        openConfirmModal(
+          'تأكيد مسح جميع الإشعارات',
+          `هل أنت متأكد من مسح جميع إشعاراتك (${visibleNow.length} إشعار) من هذا الجهاز؟ لن يؤثر ذلك على بقية المراقبين أو سجلات المحطة.`,
+          [
+            { label: 'نعم، مسح الكل', className: 'btn-bad', onClick: doClear },
+            { label: 'إلغاء', className: 'btn-soft' }
+          ]
+        );
+      } else {
+        doClear();
+      }
     });
+    /* === [MOD-176.10 END] === */
   }
 
   // [MOD-135.4] Top Settings Dual Bar (Backup + Cloud Sync) wiring
@@ -32030,7 +32590,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.5';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v17.7';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -32413,7 +32973,709 @@ window._gpAdminBlocked = false;
 /* === [MOD-170.1 END] === */
 
 
-/* iPhone PWA Service Worker */
+
+/* === [MOD-176.4 + MOD-176.5 + MOD-176.7 + MOD-176.9 START] GridPulse v17.7 Core Engine === */
+(function () {
+  // Helper: current logged-in observer name
+  function gpGetCurrentObserverName() {
+    try {
+      const raw = localStorage.getItem('gp_cloud_sync_cfg_v1') || sessionStorage.getItem('gp_cloud_sync_cfg_v1');
+      if (raw) {
+        const c = JSON.parse(raw);
+        if (c && c.observerName && String(c.observerName).trim()) return String(c.observerName).trim();
+      }
+    } catch (e) {}
+    if (typeof state !== 'undefined' && Array.isArray(state.operators)) {
+      const first = state.operators.find(x => String(x || '').trim());
+      if (first) return String(first).trim();
+    }
+    return '';
+  }
+  window.gpGetCurrentObserverName = gpGetCurrentObserverName;
+
+  function normObs(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+
+  // [MOD-176.5] Selective Local Cut/Restore Alarm Guard:
+  // Only the observer who activated the active program OR an observer who explicitly enabled Cut/Restore alerts gets alarmed.
+  function gpShouldFireCutAlarmLocally() {
+    if (typeof state === 'undefined' || !state) return false;
+    const progKey = state.cutProgram || '';
+    const prog = (typeof CUT_PROGRAMS !== 'undefined' && CUT_PROGRAMS[progKey]) ? CUT_PROGRAMS[progKey] : null;
+    if (!prog || !prog.onMin || !prog.offMin) return false;
+    if (state.cutAutoAlertEnabled === false) return false;
+
+    let explicitOn = state.cutAutoAlertExplicit === true;
+    try {
+      const storedExp = localStorage.getItem('gp_cut_alarm_explicit_v1');
+      if (storedExp === '1') explicitOn = true;
+      else if (storedExp === '0') explicitOn = false;
+    } catch (e) {}
+    if (explicitOn) return true;
+
+    // Check if THIS device/observer activated the currently active program
+    let isLocalActivator = false;
+    try {
+      const actTag = localStorage.getItem('gp_cut_prog_activator_v1') || '';
+      if (actTag && actTag.startsWith(String(progKey) + '|')) isLocalActivator = true;
+    } catch (e) {}
+    const myName = normObs(gpGetCurrentObserverName());
+    const actBy = normObs(state.cutProgramActivatedBy || '');
+    if (myName && actBy && myName === actBy) isLocalActivator = true;
+
+    return isLocalActivator;
+  }
+  window.gpShouldFireCutAlarmLocally = gpShouldFireCutAlarmLocally;
+
+  // [MOD-176.7] Pure UI Sync for Cloud Sync Toggle Visual (never modifies sync networking)
+  function gpSyncCloudToggleVisual(forceCfgEnabled) {
+    const tg = document.getElementById('gpCloudSyncEnabledToggle');
+    const pill = document.getElementById('gpCloudSyncToggleStateText');
+    if (!tg) return;
+    let cfgEnabled = forceCfgEnabled;
+    if (typeof cfgEnabled !== 'boolean') {
+      try {
+        const raw = localStorage.getItem('gp_cloud_sync_cfg_v1') || sessionStorage.getItem('gp_cloud_sync_cfg_v1');
+        if (raw) cfgEnabled = !!(JSON.parse(raw) || {}).enabled;
+      } catch (e) {}
+    }
+    if (cfgEnabled === true && !tg.checked) {
+      tg.checked = true;
+    }
+    const isOn = !!tg.checked;
+    if (pill) {
+      pill.textContent = isOn ? 'مفعّلة' : 'متوقفة';
+      pill.classList.toggle('is-on', isOn);
+    }
+    if (typeof window.gpApplySyncToggleGate === 'function') {
+      try { window.gpApplySyncToggleGate(); } catch (e) {}
+    }
+  }
+  window.gpSyncCloudToggleVisual = gpSyncCloudToggleVisual;
+
+  // [MOD-176.4] Cancel stale incomplete-operation reminders on resume & boot when nothing is incomplete
+  function gpClearStaleIncompleteReminder() {
+    try {
+      if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) gpClearStaleIncompleteReminder();
+  });
+
+  // =========================================================================
+  // [MOD-176.9] Shift Roster («خفارات المراقبون»), Shift Transfer Requests & Duty Observers in Loads
+  // =========================================================================
+  const SHIFT_ORDINAL_NAMES = [
+    'الخفارة الأولى', 'الخفارة الثانية', 'الخفارة الثالثة',
+    'الخفارة الرابعة', 'الخفارة الخامسة', 'الخفارة السادسة'
+  ];
+
+  function ensureShiftRoster() {
+    if (typeof state === 'undefined' || !state) return null;
+    if (!state.shiftRoster || typeof state.shiftRoster !== 'object') {
+      state.shiftRoster = { shiftCount: 4, firstShiftDate: '', groups: [], transferRequests: [] };
+    }
+    const sr = state.shiftRoster;
+    const cnt = Math.max(2, Math.min(6, parseInt(sr.shiftCount || 4, 10) || 4));
+    sr.shiftCount = cnt;
+    if (typeof sr.firstShiftDate !== 'string') sr.firstShiftDate = '';
+    if (!Array.isArray(sr.groups)) sr.groups = [];
+    if (!Array.isArray(sr.transferRequests)) sr.transferRequests = [];
+    while (sr.groups.length < cnt) {
+      const idx = sr.groups.length;
+      sr.groups.push({ id: 'sh_' + (idx + 1), name: SHIFT_ORDINAL_NAMES[idx] || ('الخفارة ' + (idx + 1)), members: [] });
+    }
+    if (sr.groups.length > cnt) {
+      sr.groups = sr.groups.slice(0, cnt);
+    }
+    // Keep member names synced to existing station operators
+    const validOps = new Set((state.operators || []).map(x => normObs(x)).filter(Boolean));
+    sr.groups.forEach((g, idx) => {
+      if (!g.id) g.id = 'sh_' + (idx + 1);
+      if (!g.name) g.name = SHIFT_ORDINAL_NAMES[idx] || ('الخفارة ' + (idx + 1));
+      if (!Array.isArray(g.members)) g.members = [];
+      g.members = g.members.filter(m => validOps.has(normObs(m)));
+    });
+    return sr;
+  }
+
+  function getTodayShiftGroupIndex(sr) {
+    if (!sr || !sr.firstShiftDate || !sr.groups.length) return -1;
+    const m = String(sr.firstShiftDate).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return -1;
+    const anchor = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const diff = Math.round((today.getTime() - anchor.getTime()) / 86400000);
+    const n = sr.groups.length;
+    return ((diff % n) + n) % n;
+  }
+
+  function getNextDateForShiftIndex(sr, idx) {
+    if (!sr || !sr.firstShiftDate || !sr.groups.length) return '';
+    const curIdx = getTodayShiftGroupIndex(sr);
+    if (curIdx < 0) return '';
+    const n = sr.groups.length;
+    const addDays = ((idx - curIdx) % n + n) % n;
+    const now = new Date();
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + addDays);
+    const p2 = v => String(v).padStart(2, '0');
+    return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+  }
+
+  function findObserverShiftGroup(sr, obsName) {
+    const key = normObs(obsName);
+    if (!sr || !key) return null;
+    return sr.groups.find(g => (g.members || []).some(m => normObs(m) === key)) || null;
+  }
+
+  // Returns pending transfer requests targeting the current observer's shift group (or all if Supervisor)
+  function gpGetMyPendingShiftTransfers() {
+    const sr = ensureShiftRoster();
+    if (!sr || !sr.transferRequests.length) return [];
+    const myName = gpGetCurrentObserverName();
+    const myKey = normObs(myName);
+    const isSup = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    return sr.transferRequests.filter(tr => {
+      if (!tr || tr.status !== 'pending') return false;
+      if (normObs(tr.observerName) === myKey) return false; // requester doesn't approve own request
+      if (isSup) return true;
+      const targetGrp = sr.groups.find(g => g.id === tr.toShiftId);
+      if (!targetGrp) return false;
+      // Target group members approve/reject
+      return (targetGrp.members || []).some(m => normObs(m) === myKey);
+    });
+  }
+  window.gpGetMyPendingShiftTransfers = gpGetMyPendingShiftTransfers;
+
+  function gpDecideShiftTransfer(reqId, decision) {
+    const sr = ensureShiftRoster();
+    if (!sr) return;
+    const idx = sr.transferRequests.findIndex(r => r && r.id === reqId);
+    if (idx < 0) return;
+    const req = sr.transferRequests[idx];
+    const myName = gpGetCurrentObserverName() || 'مراقب';
+
+    if (decision === 'reject') {
+      // Strict Item #13: If ANY member rejects -> immediately cancel all notifications, delete request so it never hangs, observer stays in original shift
+      sr.transferRequests.splice(idx, 1);
+      saveState(true);
+      if (typeof window.gpPurgeShiftTransferNotifs === 'function') {
+        window.gpPurgeShiftTransferNotifs(reqId);
+      }
+      if (typeof showToast === 'function') showToast(`تم رفض طلب انتقال ${req.observerName} وحذفه من النظام`);
+      renderShiftRosterUI();
+      renderLoadObserversSelector();
+      return;
+    }
+
+    if (decision === 'approve') {
+      // Move observer from old group to target group
+      const obsKey = normObs(req.observerName);
+      sr.groups.forEach(g => {
+        g.members = (g.members || []).filter(m => normObs(m) !== obsKey);
+      });
+      const targetGrp = sr.groups.find(g => g.id === req.toShiftId);
+      if (targetGrp) targetGrp.members.push(req.observerName);
+      sr.transferRequests.splice(idx, 1);
+      saveState(true);
+      if (typeof window.gpPurgeShiftTransferNotifs === 'function') {
+        window.gpPurgeShiftTransferNotifs(reqId);
+      }
+      if (typeof window.gpEmitCloudEvent === 'function') {
+        window.gpEmitCloudEvent(
+          'config',
+          'تمت الموافقة على انتقال خفارة',
+          `انتقل المراقب ${req.observerName} إلى ${req.toShiftName || 'الخفارة الجديدة'} (بموافقة ${myName})`
+        );
+      }
+      if (typeof showToast === 'function') showToast(`تمت الموافقة على انتقال ${req.observerName} إلى ${req.toShiftName} ✓`);
+      renderShiftRosterUI();
+      renderLoadObserversSelector();
+    }
+  }
+  window.gpDecideShiftTransfer = gpDecideShiftTransfer;
+
+  function openShiftTransferModal() {
+    const sr = ensureShiftRoster();
+    if (!sr) return;
+    const myName = gpGetCurrentObserverName();
+    if (!myName) {
+      if (typeof showToast === 'function') showToast('يرجى تحديد اسم المراقب أولاً');
+      return;
+    }
+    const curGrp = findObserverShiftGroup(sr, myName);
+    const isSup = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    const optsHtml = sr.groups.map(g =>
+      `<option value="${escapeHtml(g.id)}" ${curGrp && curGrp.id === g.id ? 'disabled' : ''}>${escapeHtml(g.name)}${curGrp && curGrp.id === g.id ? ' (خفارتك الحالية)' : ''}</option>`
+    ).join('');
+    const bodyHtml = `
+      <div style="text-align:right;display:flex;flex-direction:column;gap:10px;margin-top:6px;">
+        <div style="font-size:0.82rem;color:var(--muted);">المراقب: <strong style="color:var(--ink);">${escapeHtml(myName)}</strong>${curGrp ? ` (${escapeHtml(curGrp.name)})` : ''}</div>
+        <div class="field" style="margin:0;">
+          <label style="font-size:0.8rem;font-weight:800;margin-bottom:4px;display:block;">اختر الخفارة المطلوب الانتقال إليها</label>
+          <select id="gpShiftTransferTargetSel" class="select">${optsHtml}</select>
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;">
+          ${isSup ? 'بصفتك مشرف المحطة سيتم تنفيذ الانتقال فوراً.' : 'سيُرسل إشعار بموافقة مراقبي المجموعة التي ترغب بالانتقال إليها؛ وفي حال رفض أي منهم يُلغى الطلب تلقائياً.'}
+        </div>
+      </div>`;
+    if (typeof openConfirmModal !== 'function') return;
+    openConfirmModal('طلب انتقال إلى خفارة أخرى', '', [
+      {
+        label: isSup ? 'نقل فوري ✓' : 'إرسال طلب الانتقال',
+        className: 'btn-primary',
+        onClick: () => {
+          const toId = (document.getElementById('gpShiftTransferTargetSel') || {}).value || '';
+          const targetGrp = sr.groups.find(g => g.id === toId);
+          if (!targetGrp || (curGrp && curGrp.id === toId)) {
+            showToast('اختر خفارة مختلفة عن خفارتك الحالية');
+            return;
+          }
+          // Direct move if Supervisor OR if target shift group currently has 0 members
+          if (isSup || !targetGrp.members || targetGrp.members.length === 0) {
+            const k = normObs(myName);
+            sr.groups.forEach(g => { g.members = (g.members || []).filter(m => normObs(m) !== k); });
+            targetGrp.members.push(myName);
+            saveState(true);
+            renderShiftRosterUI();
+            renderLoadObserversSelector();
+            showToast(`تم نقلك إلى ${targetGrp.name} بنجاح ✓`);
+            return;
+          }
+          // Replace any previous pending request by same observer
+          const myKey = normObs(myName);
+          sr.transferRequests = sr.transferRequests.filter(r => normObs(r.observerName) !== myKey);
+          const reqId = 'shtr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          sr.transferRequests.push({
+            id: reqId,
+            observerName: myName,
+            fromShiftId: curGrp ? curGrp.id : '',
+            fromShiftName: curGrp ? curGrp.name : 'غير مصنّف',
+            toShiftId: targetGrp.id,
+            toShiftName: targetGrp.name,
+            requestedAt: Date.now(),
+            status: 'pending'
+          });
+          saveState(true);
+          if (typeof window.gpEmitCloudEvent === 'function') {
+            window.gpEmitCloudEvent(
+              'shift_transfer',
+              `طلب انتقال خفارة — ${myName}`,
+              `يطلب ${myName} الانتقال إلى ${targetGrp.name} (بانتظار موافقة مراقبي المجموعة)`,
+              { reqId }
+            );
+          }
+          renderShiftRosterUI();
+          showToast(`تم إرسال طلب الانتقال إلى مراقبي ${targetGrp.name}`);
+        }
+      },
+      { label: 'إلغاء', className: 'btn-soft' }
+    ]);
+    const msgEl = document.getElementById('confirmModalMsg');
+    if (msgEl) msgEl.innerHTML = bodyHtml;
+  }
+
+  function renderShiftRosterUI() {
+    const listEl = document.getElementById('gpShiftGroupsList');
+    const cntSel = document.getElementById('gpShiftCountSelect');
+    const dateInp = document.getElementById('gpFirstShiftDateInput');
+    const pendBox = document.getElementById('gpShiftTransferPendingBox');
+    if (!listEl) return;
+    const sr = ensureShiftRoster();
+    if (!sr) return;
+
+    if (cntSel && String(cntSel.value) !== String(sr.shiftCount)) cntSel.value = String(sr.shiftCount);
+    if (dateInp && dateInp.value !== (sr.firstShiftDate || '')) dateInp.value = sr.firstShiftDate || '';
+
+    const todayIdx = getTodayShiftGroupIndex(sr);
+    const allOps = (state.operators || []).map(x => String(x || '').trim()).filter(Boolean);
+    const isSup = !!(typeof window.gpIsCurrentObserverSupervisor === 'function' && window.gpIsCurrentObserverSupervisor());
+    const myTransfers = gpGetMyPendingShiftTransfers();
+
+    if (pendBox) {
+      if (myTransfers.length > 0) {
+        pendBox.innerHTML = myTransfers.map(tr => `
+          <div class="gp-shift-group-card" style="border-color:#f59e0b;background:rgba(245,158,11,0.09);margin-bottom:10px;">
+            <div style="font-weight:800;font-size:0.83rem;margin-bottom:4px;">طلب انتقال إلى ${escapeHtml(tr.toShiftName)}</div>
+            <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">المراقب <strong>${escapeHtml(tr.observerName)}</strong> يطلب الانضمام إلى ${escapeHtml(tr.toShiftName)}.</div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-good btn-sm" data-sr-dec="approve" data-sr-id="${escapeHtml(tr.id)}" style="flex:1;">موافقة ✓</button>
+              <button type="button" class="btn btn-bad btn-sm" data-sr-dec="reject" data-sr-id="${escapeHtml(tr.id)}" style="flex:1;">رفض ✕</button>
+            </div>
+          </div>
+        `).join('');
+        pendBox.querySelectorAll('[data-sr-dec]').forEach(b => {
+          b.addEventListener('click', () => gpDecideShiftTransfer(b.getAttribute('data-sr-id'), b.getAttribute('data-sr-dec')));
+        });
+      } else {
+        pendBox.innerHTML = '';
+      }
+    }
+
+    // Build shift group cards
+    listEl.innerHTML = sr.groups.map((g, idx) => {
+      const isToday = (idx === todayIdx);
+      const nextDate = getNextDateForShiftIndex(sr, idx);
+      const membersHtml = (g.members && g.members.length)
+        ? g.members.map(m => `
+            <span class="gp-shift-member-chip">
+              <span>${escapeHtml(m)}</span>
+              <button type="button" data-sr-rem-grp="${escapeHtml(g.id)}" data-sr-rem-mem="${escapeHtml(m)}" style="border:none;background:transparent;color:#dc2626;font-weight:900;cursor:pointer;padding:0 2px;font-size:0.85rem;" title="إزالة من الخفارة">×</button>
+            </span>`).join('')
+        : '<span style="font-size:0.75rem;color:var(--muted);">لم يُضف مراقبون بعد</span>';
+
+      const assignedSet = new Set();
+      sr.groups.forEach(x => (x.members || []).forEach(m => assignedSet.add(normObs(m))));
+      const unassignedOps = allOps.filter(o => !assignedSet.has(normObs(o)));
+      const selectableOps = isSup ? allOps.filter(o => !(g.members || []).some(m => normObs(m) === normObs(o))) : unassignedOps;
+      const addOpts = selectableOps.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+
+      return `
+        <div class="gp-shift-group-card ${isToday ? 'is-today' : ''}">
+          <div class="gp-shift-group-head">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong style="font-size:0.88rem;">${idx + 1}. ${escapeHtml(g.name)}</strong>
+              ${isToday ? '<span class="tag-pill tag-done" style="font-size:0.68rem;">خفارة اليوم ✓</span>' : (nextDate ? `<span class="num" style="font-size:0.72rem;color:var(--muted);">الدور القادم: ${escapeHtml(nextDate)}</span>` : '')}
+            </div>
+            <div style="display:flex;gap:4px;">
+              ${idx > 0 ? `<button type="button" class="btn btn-soft btn-sm" data-sr-move="${idx}" data-sr-dir="-1" style="min-height:28px;padding:2px 8px;">↑</button>` : ''}
+              ${idx < sr.groups.length - 1 ? `<button type="button" class="btn btn-soft btn-sm" data-sr-move="${idx}" data-sr-dir="1" style="min-height:28px;padding:2px 8px;">↓</button>` : ''}
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">${membersHtml}</div>
+          ${selectableOps.length > 0 ? `
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select class="select" data-sr-add-sel="${escapeHtml(g.id)}" style="flex:1;min-height:34px;font-size:0.8rem;">
+                <option value="">+ إضافة مراقب إلى ${escapeHtml(g.name)}...</option>
+                ${addOpts}
+              </select>
+            </div>` : ''}
+        </div>`;
+    }).join('');
+
+    /* === [MOD-177.2 START] Mark Shift Roster Dirty & Show Save Button on Any Edit === */
+    // Move shift group order
+    listEl.querySelectorAll('[data-sr-move]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (typeof window._gpSnapshotShiftBeforeEdit === 'function') window._gpSnapshotShiftBeforeEdit();
+        const idx = parseInt(btn.getAttribute('data-sr-move'), 10);
+        const dir = parseInt(btn.getAttribute('data-sr-dir'), 10);
+        const swap = idx + dir;
+        if (swap < 0 || swap >= sr.groups.length) return;
+        const tmp = sr.groups[idx];
+        sr.groups[idx] = sr.groups[swap];
+        sr.groups[swap] = tmp;
+        if (typeof window._gpMarkShiftRosterDirty === 'function') window._gpMarkShiftRosterDirty();
+        renderShiftRosterUI();
+        renderLoadObserversSelector();
+      });
+    });
+
+    // Add observer to shift group
+    listEl.querySelectorAll('[data-sr-add-sel]').forEach(sel => {
+      sel.addEventListener('change', () => {
+        const obs = sel.value;
+        const gid = sel.getAttribute('data-sr-add-sel');
+        if (!obs) return;
+        if (typeof window._gpSnapshotShiftBeforeEdit === 'function') window._gpSnapshotShiftBeforeEdit();
+        const obsKey = normObs(obs);
+        sr.groups.forEach(g => { g.members = (g.members || []).filter(m => normObs(m) !== obsKey); });
+        const target = sr.groups.find(g => g.id === gid);
+        if (target) target.members.push(obs);
+        if (typeof window._gpMarkShiftRosterDirty === 'function') window._gpMarkShiftRosterDirty();
+        renderShiftRosterUI();
+        renderLoadObserversSelector();
+      });
+    });
+
+    // Remove observer from shift group
+    listEl.querySelectorAll('[data-sr-rem-grp]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (typeof window._gpSnapshotShiftBeforeEdit === 'function') window._gpSnapshotShiftBeforeEdit();
+        const gid = btn.getAttribute('data-sr-rem-grp');
+        const mem = btn.getAttribute('data-sr-rem-mem');
+        const target = sr.groups.find(g => g.id === gid);
+        if (!target) return;
+        target.members = (target.members || []).filter(m => normObs(m) !== normObs(mem));
+        if (typeof window._gpMarkShiftRosterDirty === 'function') window._gpMarkShiftRosterDirty();
+        renderShiftRosterUI();
+        renderLoadObserversSelector();
+      });
+    });
+    /* === [MOD-177.2 END] === */
+  }
+  window.gpRenderShiftRosterUI = renderShiftRosterUI;
+
+  // [MOD-176.9 + MOD-176.11 + MOD-176.14] Active Duty Observers for Loads Table (Local-Only Selection)
+  function gpGetDefaultDutyOperators() {
+    const allOps = (typeof state !== 'undefined' && Array.isArray(state.operators))
+      ? state.operators.map(x => String(x || '').trim()).filter(Boolean)
+      : [];
+    if (!allOps.length) return [];
+    const myName = gpGetCurrentObserverName();
+    const myMatch = allOps.find(o => normObs(o) === normObs(myName)) || myName;
+    const sr = ensureShiftRoster();
+    if (sr && myMatch) {
+      const myGrp = findObserverShiftGroup(sr, myMatch);
+      if (myGrp && Array.isArray(myGrp.members) && myGrp.members.length > 0) {
+        const list = [myMatch];
+        myGrp.members.forEach(m => {
+          if (normObs(m) !== normObs(myMatch)) list.push(m);
+        });
+        return list;
+      }
+    }
+    return myMatch ? [myMatch] : [allOps[0]];
+  }
+
+  function gpGetActiveLoadOperators() {
+    const allOps = (typeof state !== 'undefined' && Array.isArray(state.operators))
+      ? state.operators.map(x => String(x || '').trim()).filter(Boolean)
+      : [];
+    if (!allOps.length) return [];
+    const validMap = new Map(allOps.map(o => [normObs(o), o]));
+    if (typeof state !== 'undefined' && Array.isArray(state.selectedLoadOperators) && state.selectedLoadOperators.length > 0) {
+      const cleaned = state.selectedLoadOperators.map(x => validMap.get(normObs(x))).filter(Boolean);
+      if (cleaned.length > 0) return Array.from(new Set(cleaned));
+    }
+    return gpGetDefaultDutyOperators();
+  }
+  window.gpGetActiveLoadOperators = gpGetActiveLoadOperators;
+
+  function renderLoadObserversSelector() {
+    const wrap = document.getElementById('gpLoadObserversPills');
+    const card = document.getElementById('gpLoadObserversSelectorCard');
+    if (!wrap || !card) return;
+    const allOps = (typeof state !== 'undefined' && Array.isArray(state.operators))
+      ? state.operators.map(x => String(x || '').trim()).filter(Boolean)
+      : [];
+    if (!allOps.length) {
+      card.style.display = 'none';
+      return;
+    }
+    card.style.display = '';
+    const activeList = gpGetActiveLoadOperators();
+    const activeSet = new Set(activeList.map(normObs));
+    const myKey = normObs(gpGetCurrentObserverName());
+    const hint = document.getElementById('gpLoadObsHintBadge');
+    if (hint) hint.textContent = `مُدرج في الجدول: ${activeList.length}`;
+
+    wrap.innerHTML = allOps.map(op => {
+      const isAct = activeSet.has(normObs(op));
+      const isSelf = myKey && normObs(op) === myKey;
+      return `<button type="button" class="gp-obs-pick-pill ${isAct ? 'active' : ''} ${isSelf ? 'is-self' : ''}" data-load-obs-pick="${escapeHtml(op)}">${isAct ? '✓ ' : ''}${escapeHtml(op)}</button>`;
+    }).join('');
+
+    wrap.querySelectorAll('[data-load-obs-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const chosen = btn.getAttribute('data-load-obs-pick');
+        const cur = gpGetActiveLoadOperators().slice();
+        const k = normObs(chosen);
+        const idx = cur.findIndex(x => normObs(x) === k);
+        if (idx >= 0) {
+          if (cur.length <= 1) {
+            if (typeof showToast === 'function') showToast('يجب اختيار مراقب واحد على الأقل لجدول الأحمال');
+            return;
+          }
+          cur.splice(idx, 1);
+        } else {
+          cur.push(chosen);
+        }
+        state.selectedLoadOperators = cur;
+        saveState(true);
+        renderLoadObserversSelector();
+      });
+    });
+  }
+  window.gpRenderLoadObserversSelector = renderLoadObserversSelector;
+
+  // Bind controls & hook view switches cleanly
+  function initV176() {
+    /* === [MOD-177.2 START] Shift Roster Dirty Tracking, Save Button & Discard Support === */
+    let _shiftRosterDirty = false;
+    let _shiftRosterBackup = null;
+
+    function _gpSnapshotShiftBeforeEdit() {
+      if (!_shiftRosterDirty && typeof state !== 'undefined' && state && state.shiftRoster) {
+        try { _shiftRosterBackup = JSON.parse(JSON.stringify(state.shiftRoster)); } catch (e) {}
+      }
+    }
+    window._gpSnapshotShiftBeforeEdit = _gpSnapshotShiftBeforeEdit;
+
+    function _gpSetShiftSaveRowVisible(show) {
+      const row = document.getElementById('gpShiftRosterSaveRow');
+      if (row) row.style.display = show ? 'flex' : 'none';
+    }
+
+    function _gpMarkShiftRosterDirty() {
+      _shiftRosterDirty = true;
+      _gpSetShiftSaveRowVisible(true);
+      if (typeof markSettingsDirty === 'function') {
+        if (typeof settingsDraft !== 'undefined' && !settingsDraft && typeof initSettingsDraft === 'function') {
+          try { initSettingsDraft(); } catch (e) {}
+        }
+        markSettingsDirty(true);
+      }
+    }
+    window._gpMarkShiftRosterDirty = _gpMarkShiftRosterDirty;
+
+    function _gpCommitShiftRosterSave(silentToast) {
+      _shiftRosterDirty = false;
+      _shiftRosterBackup = null;
+      _gpSetShiftSaveRowVisible(false);
+      saveState(true);
+      renderShiftRosterUI();
+      renderLoadObserversSelector();
+      if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+      if (!silentToast && typeof showToast === 'function') showToast('تم حفظ تعديلات خفارات المراقبون بنجاح ✓');
+    }
+    window._gpCommitShiftRosterSave = _gpCommitShiftRosterSave;
+
+    function _gpDiscardShiftRosterEdit() {
+      if (_shiftRosterBackup && typeof state !== 'undefined' && state) {
+        state.shiftRoster = JSON.parse(JSON.stringify(_shiftRosterBackup));
+      }
+      _shiftRosterDirty = false;
+      _shiftRosterBackup = null;
+      _gpSetShiftSaveRowVisible(false);
+      renderShiftRosterUI();
+      renderLoadObserversSelector();
+      if (typeof settingsExternalDirty !== 'undefined') {
+        try { settingsExternalDirty = false; } catch (e) {}
+      }
+      if (typeof markSettingsDirty === 'function') markSettingsDirty(false);
+      if (typeof showToast === 'function') showToast('تم التراجع عن تعديلات خفارات المراقبون');
+    }
+    window._gpDiscardShiftRosterEdit = _gpDiscardShiftRosterEdit;
+
+    const saveSrBtn = document.getElementById('gpSaveShiftRosterBtn');
+    if (saveSrBtn && !saveSrBtn.dataset.v177Bound) {
+      saveSrBtn.dataset.v177Bound = '1';
+      saveSrBtn.addEventListener('click', () => {
+        _gpCommitShiftRosterSave(false);
+        if (typeof settingsExternalDirty !== 'undefined') {
+          try { settingsExternalDirty = false; } catch (e) {}
+        }
+        if (typeof markSettingsDirty === 'function') markSettingsDirty(false);
+      });
+    }
+    const discSrBtn = document.getElementById('gpDiscardShiftRosterBtn');
+    if (discSrBtn && !discSrBtn.dataset.v177Bound) {
+      discSrBtn.dataset.v177Bound = '1';
+      discSrBtn.addEventListener('click', _gpDiscardShiftRosterEdit);
+    }
+
+    // Hook main Settings Save & Discard buttons so saving/discarding from top/floating bar also commits/reverts shift roster cleanly
+    const mainSaveBtn = document.getElementById('saveSettingsBtn');
+    if (mainSaveBtn && !mainSaveBtn.dataset.v177SrHook) {
+      mainSaveBtn.dataset.v177SrHook = '1';
+      mainSaveBtn.addEventListener('click', () => {
+        if (_shiftRosterDirty) _gpCommitShiftRosterSave(true);
+      });
+    }
+    const floatSaveBtn = document.getElementById('gpFloatingSaveBtn');
+    if (floatSaveBtn && !floatSaveBtn.dataset.v177SrHook) {
+      floatSaveBtn.dataset.v177SrHook = '1';
+      floatSaveBtn.addEventListener('click', () => {
+        if (_shiftRosterDirty) _gpCommitShiftRosterSave(true);
+      });
+    }
+    const mainDiscBtn = document.getElementById('discardSettingsBtn');
+    if (mainDiscBtn && !mainDiscBtn.dataset.v177SrHook) {
+      mainDiscBtn.dataset.v177SrHook = '1';
+      mainDiscBtn.addEventListener('click', () => {
+        if (_shiftRosterDirty) _gpDiscardShiftRosterEdit();
+      });
+    }
+
+    const cntSel = document.getElementById('gpShiftCountSelect');
+    if (cntSel && !cntSel.dataset.v176Bound) {
+      cntSel.dataset.v176Bound = '1';
+      cntSel.addEventListener('change', () => {
+        const sr = ensureShiftRoster();
+        if (!sr) return;
+        _gpSnapshotShiftBeforeEdit();
+        sr.shiftCount = Math.max(2, Math.min(6, parseInt(cntSel.value, 10) || 4));
+        ensureShiftRoster();
+        _gpMarkShiftRosterDirty();
+        renderShiftRosterUI();
+        renderLoadObserversSelector();
+      });
+    }
+    const dateInp = document.getElementById('gpFirstShiftDateInput');
+    if (dateInp && !dateInp.dataset.v176Bound) {
+      dateInp.dataset.v176Bound = '1';
+      dateInp.addEventListener('change', () => {
+        const sr = ensureShiftRoster();
+        if (!sr) return;
+        _gpSnapshotShiftBeforeEdit();
+        sr.firstShiftDate = String(dateInp.value || '').trim();
+        _gpMarkShiftRosterDirty();
+        renderShiftRosterUI();
+      });
+    }
+    /* === [MOD-177.2 END] === */
+    const trBtn = document.getElementById('gpRequestShiftTransferBtn');
+    if (trBtn && !trBtn.dataset.v176Bound) {
+      trBtn.dataset.v176Bound = '1';
+      trBtn.addEventListener('click', openShiftTransferModal);
+    }
+
+    // Hook Cloud Sync toggle change for pure visual pill sync
+    const syncTg = document.getElementById('gpCloudSyncEnabledToggle');
+    if (syncTg && !syncTg.dataset.v176VisBound) {
+      syncTg.dataset.v176VisBound = '1';
+      syncTg.addEventListener('change', () => {
+        const pill = document.getElementById('gpCloudSyncToggleStateText');
+        if (pill) {
+          pill.textContent = syncTg.checked ? 'مفعّلة' : 'متوقفة';
+          pill.classList.toggle('is-on', !!syncTg.checked);
+        }
+      });
+    }
+
+    // Hook renderLoadsUI & renderSettingsUI cleanly
+    if (typeof window.renderLoadsUI === 'function' && !window.renderLoadsUI._v176Wrapped) {
+      const origRL = window.renderLoadsUI;
+      window.renderLoadsUI = function () {
+        const r = origRL.apply(this, arguments);
+        try { renderLoadObserversSelector(); } catch (e) {}
+        return r;
+      };
+      window.renderLoadsUI._v176Wrapped = true;
+    }
+    if (typeof window.renderSettingsUI === 'function' && !window.renderSettingsUI._v176Wrapped) {
+      const origRS = window.renderSettingsUI;
+      window.renderSettingsUI = function () {
+        const r = origRS.apply(this, arguments);
+        try { renderShiftRosterUI(); } catch (e) {}
+        try { gpSyncCloudToggleVisual(); } catch (e) {}
+        return r;
+      };
+      window.renderSettingsUI._v176Wrapped = true;
+    }
+
+    // Initial render & cleanup
+    setTimeout(() => {
+      try { gpSyncCloudToggleVisual(); } catch (e) {}
+      try { renderShiftRosterUI(); } catch (e) {}
+      try { renderLoadObserversSelector(); } catch (e) {}
+      try { gpClearStaleIncompleteReminder(); } catch (e) {}
+    }, 350);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initV176);
+  } else {
+    initV176();
+  }
+})();
+/* === [MOD-176.4..9 END] === */
+
+
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
 </script>
 
