@@ -10557,7 +10557,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.3</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.4</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12189,7 +12189,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.3</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.4</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13118,6 +13118,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-201.1: Fixed duplicate overlapping VELOQ footer logo in bottom-left of all printed A4 records by hiding redundant .a4-veloq-fixed-footer in native @media print (leaving single #gpPrintVeloqFooter)
  * - MOD-202.1: Restored guaranteed 4-sided A4 PDF margins (11mm top, 10mm left/right, 14mm bottom) inside .a4-page-shell and native @media print with zero edge clipping and zero blank 2nd page
  * - MOD-203.1: Named all exported PDF/CSV record files dynamically after each record's type, station name, active filter/category, and selected period/date across Android, iOS, and Desktop without altering any report layout or app behavior
+ * - MOD-204.1: Unified Android PDF export with the executive multi-page A4 renderer used on iPhone across all 7 exported records (Ops Summary, Cut & Restore, Daily Schedule, Faults & Maintenance, Loads History, Feeder Compensation, Daily Notes), guaranteeing repeated navy-gold table headers and section continuation bars on every new page, crisp rounded borders, safe bottom clearance above the VELOQ footer logo and page numbers, zero overlap, and zero blank trailing pages.
+ * - MOD-204.2: Hardened standalone HTML fallback CSS in gpBuildStandaloneReportHtml with uniform @page margins and unclipped thead repetition for desktop browser printing.
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13449,7 +13451,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.3';
+const APP_VERSION = 'GridPulse v20.4';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -15579,7 +15581,8 @@ ${embeddedTajawalCss}
 /* === [MOD-59.1 START] Removed duplicate Tajawal @import (already loaded via <link> above) === */ /* === [MOD-59.1 END] === */
 /* [MOD-87.1 + MOD-87.3 + MOD-87.4 START] Zero-URL Official A4 Layout & Enhanced Circular Watermark */
 /* === [MOD-199.5 + MOD-202.1 START] Zero-Blank-Second-Page A4 Layout with Guaranteed 4-Sided Margins === */
-@page { size: A4 portrait; margin: 0mm !important; }
+/* [MOD-204.2] Uniform 4-sided @page margins on every printed page for fallback/desktop print */
+@page { size: A4 portrait; margin: 11mm 10mm 16mm 10mm !important; }
 * { box-sizing: border-box; }
 html, body {
   width: 100%;
@@ -15615,7 +15618,7 @@ html, body {
 .a4-page-shell {
   width: 100%;
   box-sizing: border-box;
-  padding: 11mm 10mm 14mm 10mm !important;
+  padding: 0 !important;
   margin: 0;
   position: relative;
   background: transparent;
@@ -15741,23 +15744,25 @@ html, body {
 }
 .a4-kpi strong { display: block; font-size: 15px; font-weight: 800; color: #0F1D3A; margin-top: 2px; }
 /* [MOD-120.1 START] Luxury Rounded-Corner Executive A4 Table with Larger Prominent Bold Typography */
+/* [MOD-204.2] Unclipped table wrapper so Chromium repeats thead cleanly across page breaks */
 .a4-table-wrap {
   width: 100%;
-  border: 2px solid #0F1D3A;
-  border-radius: 13px;
-  overflow: hidden;
-  box-shadow: 0 3px 10px rgba(15, 29, 58, 0.08);
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
   margin-bottom: 10px;
-  background: #FFFFFF;
+  background: transparent;
 }
 .a4-table {
   width: 100%;
-  border: none;
-  border-collapse: separate;
+  border: 2px solid #0F1D3A;
+  border-collapse: collapse;
   border-spacing: 0;
   table-layout: fixed;
   font-size: 12.6px;
   line-height: 1.48;
+  background: #FFFFFF;
 }
 .a4-table thead { display: table-header-group; }
 .a4-table tr { page-break-inside: avoid; break-inside: avoid; }
@@ -15868,6 +15873,32 @@ function gpAppendDateIfMissing(rawName) {
 }
 /* === [MOD-203.1 END] === */
 
+/* === [MOD-204.1 START] Unified Paginated A4 HTML Wrapper (Android <-> iPhone Identical Executive Output) === */
+async function gpBuildUnifiedPaginatedA4Html(jobTitle, modeClass) {
+  try {
+    if (typeof gpRenderSheetToA4Canvases === 'function') {
+      const rendered = await gpRenderSheetToA4Canvases(modeClass || 'print-mode-cut');
+      if (rendered && Array.isArray(rendered.pageDataUrls) && rendered.pageDataUrls.length) {
+        const pagesHtml = rendered.pageDataUrls.map((url, idx) => {
+          const isLast = idx === rendered.pageDataUrls.length - 1;
+          return `<div class="gp-pdf-page${isLast ? ' is-last' : ''}"><img src="${url}" alt="Page ${idx + 1}"></div>`;
+        }).join('');
+        return `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(jobTitle || 'GridPulse')}</title><style>
+@page { size: A4 portrait; margin: 0mm !important; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 210mm; margin: 0 !important; padding: 0 !important; background: #FFFFFF; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gp-pdf-page { width: 210mm; height: 296.4mm; overflow: hidden; page-break-after: always; break-after: page; display: block; background: #FFFFFF; }
+.gp-pdf-page.is-last { page-break-after: auto; break-after: auto; }
+.gp-pdf-page img { width: 210mm; height: 296.4mm; display: block; object-fit: contain; }
+</style></head><body>${pagesHtml}</body></html>`;
+      }
+    }
+  } catch (e) {}
+  return gpBuildStandaloneReportHtml(jobTitle);
+}
+/* === [MOD-204.1 END] === */
+
 function gpTriggerPrint(modeClass, jobName) {
   const cleanup = () => document.body.classList.remove(modeClass);
   const runNativePrint = () => {
@@ -15877,7 +15908,7 @@ function gpTriggerPrint(modeClass, jobName) {
     setTimeout(cleanup, 8000);
   };
   if (window.AndroidPrint && typeof window.AndroidPrint.print === 'function') {
-    /* [MOD-54.1 START] Logs Export Limited to Share PDF File via Android Native Share Sheet */
+    /* [MOD-54.1 + MOD-204.1 START] Unified Executive A4 PDF Export via Android Native Share Sheet */
     if (modeClass === 'print-mode-faults' || modeClass === 'print-mode-cut' || modeClass === 'print-mode-loads-history') {
       openConfirmModal(
         'تصدير السجل (PDF)',
@@ -15886,17 +15917,18 @@ function gpTriggerPrint(modeClass, jobName) {
           {
             label: 'مشاركة الملف (PDF)',
             className: 'btn-primary',
-            onClick: () => {
-              const docHtml = gpBuildStandaloneReportHtml(jobName || 'GridPulse_Report');
+            onClick: async () => {
               const baseName = gpAppendDateIfMissing(jobName || 'GridPulse_Report'); /* [MOD-203.1] */
-              cleanup();
               if (typeof window.AndroidPrint.shareHtmlAsPdf === 'function') {
                 showToast('جاري تجهيز ملف PDF وفتح خيارات المشاركة...');
                 try {
+                  const docHtml = await gpBuildUnifiedPaginatedA4Html(jobName || 'GridPulse_Report', modeClass);
+                  cleanup();
                   window.AndroidPrint.shareHtmlAsPdf(baseName, docHtml);
                   return;
                 } catch (e) {}
               }
+              cleanup();
               setTimeout(runNativePrint, 120);
             }
           },
@@ -15905,7 +15937,7 @@ function gpTriggerPrint(modeClass, jobName) {
       );
       return;
     }
-    /* [MOD-54.1 END] */
+    /* [MOD-54.1 + MOD-204.1 END] */
     runNativePrint();
   } else if (typeof gpIsIOS === 'function' && gpIsIOS()) {
     /* [MOD-119.1 START] Real Offline A4 PDF Export + Fixed iPhone Print & Fullscreen Preview Flow */
@@ -28460,7 +28492,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
   const PAGE_H = 1754;
   const PAD_X = 40;
   const PAD_TOP = 48;
-  const PAD_BOT = 64;
+  const PAD_BOT = 78; /* [MOD-204.1] Guaranteed safe clearance above VELOQ logo & page number */
   const CONTENT_W = PAGE_W - PAD_X * 2;
   const TABLE_RADIUS = 15;
   const FONT = "'Tajawal', Tahoma, Arial, sans-serif";
@@ -28618,14 +28650,45 @@ async function gpRenderSheetToA4Canvases(modeClass) {
       ctx.fillText(lblTxt, x + cardW / 2, curY + 14);
 
       ctx.fillStyle = '#0F1D3A';
-      ctx.font = '900 26px ' + FONT;
-      ctx.fillText(valTxt, x + cardW / 2, curY + 40);
+      let kpiFs = 26;
+      ctx.font = '900 ' + kpiFs + 'px ' + FONT;
+      const kpiMaxW = Math.max(40, cardW - 18);
+      while (kpiFs > 13.5 && ctx.measureText(valTxt).width > kpiMaxW) {
+        kpiFs -= 1;
+        ctx.font = '900 ' + kpiFs + 'px ' + FONT;
+      }
+      ctx.fillText(valTxt, x + cardW / 2, curY + (kpiFs < 20 ? 44 : 40));
     });
     curY += cardH + 20;
   }
 
-  // 3. Luxury Rounded-Corner Multi-Page Table Renderer (enlarged bold text, zero clipping/overlap)
-  const drawTable = (tableEl) => {
+  // 3. [MOD-204.1] Executive Multi-Page Table & Section Renderer (unified Android & iPhone, zero orphan bars, repeated headers + continuation labels)
+  const paintSectionBar = (barMeta, isContinuation) => {
+    if (!barMeta) return;
+    const barH = 42;
+    ctx.save();
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    ctx.fillStyle = barMeta.bg;
+    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = barMeta.acc;
+    ctx.fillRect(PAGE_W - PAD_X - 7, curY, 7, barH);
+    ctx.restore();
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    ctx.strokeStyle = 'rgba(15, 29, 58, 0.12)';
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    const labelTxt = isContinuation ? (barMeta.text + ' (تابع)') : barMeta.text;
+    ctx.fillStyle = barMeta.fg;
+    ctx.font = '900 20px ' + FONT;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(labelTxt, PAGE_W / 2, curY + barH / 2 + 1);
+    curY += barH + 12;
+  };
+
+  const drawTable = (tableEl, barMeta) => {
     const ths = Array.from(tableEl.querySelectorAll('thead th'));
     const trs = Array.from(tableEl.querySelectorAll('tbody tr'));
     if (!ths.length) return;
@@ -28659,19 +28722,48 @@ async function gpRenderSheetToA4Canvases(modeClass) {
     const headLineH = Math.round(headBaseSize * 1.32);
     const headerRowH = Math.max(50, headMaxLines * headLineH + cellPadY * 2);
 
-    // Pre-measure all body rows
+    // Helper: wrap text preserving explicit line breaks when pre-wrap is set
+    const wrapCellSmart = (rawText, maxW, weight, baseSize, preserveNewlines) => {
+      if (!preserveNewlines || !String(rawText || '').includes('\n')) {
+        return gpWrapTextSmart(ctx, rawText, maxW, weight, baseSize, FONT);
+      }
+      const paras = String(rawText || '').split(/\r?\n/);
+      const allLines = [];
+      let minFs = baseSize;
+      paras.forEach((p) => {
+        const clean = p.replace(/[ \t]+/g, ' ').trim();
+        if (!clean) return;
+        const wRes = gpWrapTextSmart(ctx, clean, maxW, weight, baseSize, FONT);
+        if (wRes.fontSize < minFs) minFs = wRes.fontSize;
+        wRes.lines.forEach((ln) => allLines.push(ln));
+      });
+      return { lines: allLines.length ? allLines : ['—'], fontSize: minFs };
+    };
+
+    // Pre-measure all body rows (including colspan full-width rows)
     const measuredRows = trs.map((tr) => {
       const tds = Array.from(tr.querySelectorAll('td'));
+      if (tds.length === 1 && parseInt(tds[0].getAttribute('colspan') || '1', 10) > 1) {
+        const td = tds[0];
+        const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
+        const wrapped = gpWrapTextSmart(ctx, txt, CONTENT_W - 24, '700', bodyBaseSize, FONT);
+        const lh = Math.round(wrapped.fontSize * 1.36);
+        const rowH = Math.max(46, wrapped.lines.length * lh + cellPadY * 2);
+        return { isFullSpan: true, fullCell: { lines: wrapped.lines, fontSize: wrapped.fontSize, lineH: lh }, cells: [], rowH };
+      }
       let maxH = 0;
       const cells = tds.map((td, c) => {
         const w = Math.max(22, (colWidths[c] || 80) - cellPadX * 2);
         const pillEl = td.querySelector('.a4-pill');
-        const alignRight = String(td.getAttribute('style') || '').includes('text-align:right');
+        const tdStyle = String(td.getAttribute('style') || '');
+        const alignRight = tdStyle.includes('text-align:right');
+        const preserveNl = tdStyle.includes('pre-wrap');
         const hasChips = !!td.querySelector('.a4-feeder-chip');
         const isStrong = !!td.querySelector('strong') && !hasChips;
-        const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
+        const rawTxt = preserveNl ? String(td.textContent || '').trim() : (td.textContent || '').replace(/\s+/g, ' ').trim();
+        const txt = rawTxt || '—';
         const weight = isStrong ? '800' : '700';
-        const wrapped = gpWrapTextSmart(ctx, txt, w, weight, bodyBaseSize, FONT);
+        const wrapped = wrapCellSmart(txt, w, weight, bodyBaseSize, preserveNl);
         const lh = Math.round(wrapped.fontSize * 1.36);
         const neededH = wrapped.lines.length * lh + cellPadY * 2;
         if (neededH > maxH) maxH = neededH;
@@ -28684,7 +28776,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         }
         return { lines: wrapped.lines, fontSize: wrapped.fontSize, lineH: lh, weight, alignRight, pillStyle, txt };
       });
-      return { cells, rowH: Math.max(44, maxH) };
+      return { isFullSpan: false, cells, rowH: Math.max(44, maxH) };
     });
 
     // Helper to paint one page slice of the table inside a crisp rounded-corner clipped frame
@@ -28750,50 +28842,63 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         ctx.fillStyle = (rIdx % 2 === 1) ? '#F8FAFC' : '#FFFFFF';
         ctx.fillRect(PAD_X, ry, CONTENT_W, rh);
 
-        for (let c = 0; c < rowObj.cells.length && c < colWidths.length; c++) {
-          const x = colXs[c];
-          const w = colWidths[c];
-          const cell = rowObj.cells[c];
+        if (rowObj.isFullSpan && rowObj.fullCell) {
+          const fc = rowObj.fullCell;
+          ctx.font = '700 ' + fc.fontSize + 'px ' + FONT;
+          ctx.fillStyle = '#475569';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const totalH = fc.lines.length * fc.lineH;
+          const startY = ry + (rh - totalH) / 2 + fc.lineH / 2;
+          fc.lines.forEach((ln, li) => {
+            ctx.fillText(ln, PAGE_W / 2, startY + li * fc.lineH);
+          });
+        } else {
+          for (let c = 0; c < rowObj.cells.length && c < colWidths.length; c++) {
+            const x = colXs[c];
+            const w = colWidths[c];
+            const cell = rowObj.cells[c];
 
-          if (c > 0) {
-            ctx.strokeStyle = '#CBD5E1';
-            ctx.lineWidth = 1.2;
-            ctx.beginPath();
-            ctx.moveTo(x + w, ry);
-            ctx.lineTo(x + w, ry + rh);
-            ctx.stroke();
-          }
+            if (c > 0) {
+              ctx.strokeStyle = '#CBD5E1';
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.moveTo(x + w, ry);
+              ctx.lineTo(x + w, ry + rh);
+              ctx.stroke();
+            }
 
-          if (cell.pillStyle && cell.lines.length === 1) {
-            const pFs = Math.min(cell.fontSize, 16.5);
-            ctx.font = '800 ' + pFs + 'px ' + FONT;
-            const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 22);
-            const ph = 28;
-            const px = x + (w - tw) / 2;
-            const py = ry + (rh - ph) / 2;
-            gpDrawRoundRect(ctx, px, py, tw, ph, 14);
-            ctx.fillStyle = cell.pillStyle.bg;
-            ctx.fill();
-            ctx.fillStyle = cell.pillStyle.fg;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(cell.txt, x + w / 2, ry + rh / 2 + 1);
-          } else {
-            ctx.font = cell.weight + ' ' + cell.fontSize + 'px ' + FONT;
-            ctx.fillStyle = cell.weight === '800' ? '#020617' : '#0F172A';
-            ctx.textBaseline = 'middle';
-            const totalH = cell.lines.length * cell.lineH;
-            const startY = ry + (rh - totalH) / 2 + cell.lineH / 2;
-            if (cell.alignRight) {
-              ctx.textAlign = 'right';
-              cell.lines.forEach((ln, li) => {
-                ctx.fillText(ln, x + w - cellPadX, startY + li * cell.lineH);
-              });
-            } else {
+            if (cell.pillStyle && cell.lines.length === 1) {
+              const pFs = Math.min(cell.fontSize, 16.5);
+              ctx.font = '800 ' + pFs + 'px ' + FONT;
+              const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 22);
+              const ph = 28;
+              const px = x + (w - tw) / 2;
+              const py = ry + (rh - ph) / 2;
+              gpDrawRoundRect(ctx, px, py, tw, ph, 14);
+              ctx.fillStyle = cell.pillStyle.bg;
+              ctx.fill();
+              ctx.fillStyle = cell.pillStyle.fg;
               ctx.textAlign = 'center';
-              cell.lines.forEach((ln, li) => {
-                ctx.fillText(ln, x + w / 2, startY + li * cell.lineH);
-              });
+              ctx.textBaseline = 'middle';
+              ctx.fillText(cell.txt, x + w / 2, ry + rh / 2 + 1);
+            } else {
+              ctx.font = cell.weight + ' ' + cell.fontSize + 'px ' + FONT;
+              ctx.fillStyle = cell.weight === '800' ? '#020617' : '#0F172A';
+              ctx.textBaseline = 'middle';
+              const totalH = cell.lines.length * cell.lineH;
+              const startY = ry + (rh - totalH) / 2 + cell.lineH / 2;
+              if (cell.alignRight) {
+                ctx.textAlign = 'right';
+                cell.lines.forEach((ln, li) => {
+                  ctx.fillText(ln, x + w - cellPadX, startY + li * cell.lineH);
+                });
+              } else {
+                ctx.textAlign = 'center';
+                cell.lines.forEach((ln, li) => {
+                  ctx.fillText(ln, x + w / 2, startY + li * cell.lineH);
+                });
+              }
             }
           }
         }
@@ -28821,11 +28926,17 @@ async function gpRenderSheetToA4Canvases(modeClass) {
       curY = topY + sliceH + 18;
     };
 
-    // Paginate rows cleanly into rounded table slices per page
+    // Paginate rows cleanly into rounded table slices per page (with zero orphan section bars & continuation headers)
+    const barTotalH = barMeta ? 54 : 0;
     let idx = 0;
+    let isFirstSlice = true;
     while (idx < measuredRows.length) {
-      if (curY + headerRowH + measuredRows[idx].rowH > PAGE_H - PAD_BOT) {
+      const neededForStart = (isFirstSlice ? barTotalH : (barMeta ? barTotalH : 0)) + headerRowH + measuredRows[idx].rowH;
+      if (curY + neededForStart > PAGE_H - PAD_BOT && curY > PAD_TOP + 2) {
         newPage();
+      }
+      if (barMeta) {
+        paintSectionBar(barMeta, !isFirstSlice);
       }
       const slice = [];
       let usedH = headerRowH;
@@ -28839,47 +28950,34 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         idx++;
       }
       paintTableSlice(slice);
+      isFirstSlice = false;
     }
   };
 
-  // 4. Section blocks (Ops Summary) OR direct tables
+  // 4. Section blocks (Ops Summary & Daily Notes) OR direct tables
   const secBlocks = Array.from(sheet.querySelectorAll('.a4-sec-block'));
   if (secBlocks.length) {
     secBlocks.forEach((blk) => {
       const bar = blk.querySelector('.a4-sec-bar');
+      let barMeta = null;
       if (bar) {
-        if (curY + 125 > PAGE_H - PAD_BOT) newPage();
-        const barH = 42;
         let bg = '#F1F5F9', fg = '#0F1D3A', acc = '#0F1D3A';
         if (bar.classList.contains('is-cut')) { bg = '#F0F9FF'; fg = '#0369A1'; acc = '#0284C7'; }
         else if (bar.classList.contains('is-maint')) { bg = '#FFFBEB'; fg = '#92400E'; acc = '#D97706'; }
         else if (bar.classList.contains('is-loads')) { bg = '#ECFDF5'; fg = '#065F46'; acc = '#059669'; }
-        ctx.save();
-        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
-        ctx.fillStyle = bg;
-        ctx.fill();
-        ctx.clip();
-        ctx.fillStyle = acc;
-        ctx.fillRect(PAGE_W - PAD_X - 7, curY, 7, barH);
-        ctx.restore();
-        gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
-        ctx.strokeStyle = 'rgba(15, 29, 58, 0.12)';
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-
-        ctx.fillStyle = fg;
-        ctx.font = '900 20px ' + FONT;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText((bar.textContent || '').trim(), PAGE_W / 2, curY + barH / 2 + 1);
-        curY += barH + 12;
+        barMeta = { bg, fg, acc, text: (bar.textContent || '').trim() };
       }
       const tbl = blk.querySelector('table.a4-table');
-      if (tbl) drawTable(tbl);
+      if (tbl) {
+        drawTable(tbl, barMeta);
+      } else if (barMeta) {
+        if (curY + 60 > PAGE_H - PAD_BOT) newPage();
+        paintSectionBar(barMeta, false);
+      }
     });
   } else {
     const directTables = Array.from(sheet.querySelectorAll('table.a4-table'));
-    directTables.forEach((tbl) => drawTable(tbl));
+    directTables.forEach((tbl) => drawTable(tbl, null));
   }
 
   // 5. Footer
@@ -28887,7 +28985,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
   if (footerEl) {
     const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
     const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
-    if (curY + 52 > PAGE_H - 44) newPage(); /* [MOD-199.5] Tighter bottom tolerance prevents orphan 2nd page */
+    if (curY + 62 > PAGE_H - PAD_BOT) newPage(); /* [MOD-204.1] Guaranteed safe clearance above VELOQ footer logo */
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
     if (metaTxt) {
@@ -37077,7 +37175,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.3'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.4'),
   fields: [
     {
       id: 'whatsapp',
@@ -37648,15 +37746,19 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
       ? window.gpBuildExportFileName('سجل_الملاحظات_اليومية', _dnPeriod)
       : `سجل_الملاحظات_اليومية_${getTodayIso()}`; /* [MOD-203.1] */
 
-    if (mode === 'save' && window.AndroidPrint && typeof window.AndroidPrint.shareHtmlAsPdf === 'function' && typeof gpBuildStandaloneReportHtml === 'function') {
-      const docHtml = gpBuildStandaloneReportHtml(jobName);
+    /* [MOD-204.1] Unified Executive A4 PDF Export for Daily Notes on Android */
+    if (mode === 'save' && window.AndroidPrint && typeof window.AndroidPrint.shareHtmlAsPdf === 'function' && typeof gpBuildUnifiedPaginatedA4Html === 'function') {
       const baseName = (typeof gpAppendDateIfMissing === 'function') ? gpAppendDateIfMissing(jobName) : `${jobName}_${getTodayIso()}`;
-      document.body.classList.remove('print-mode-faults');
       if (typeof showToast === 'function') showToast('جاري تجهيز ملف PDF وفتح خيارات الحفظ والمشاركة...');
-      try {
-        window.AndroidPrint.shareHtmlAsPdf(baseName, docHtml);
-        return;
-      } catch (e) {}
+      gpBuildUnifiedPaginatedA4Html(jobName, 'print-mode-faults').then((docHtml) => {
+        document.body.classList.remove('print-mode-faults');
+        try {
+          window.AndroidPrint.shareHtmlAsPdf(baseName, docHtml);
+        } catch (e) {}
+      }).catch(() => {
+        document.body.classList.remove('print-mode-faults');
+      });
+      return;
     }
 
     if (mode === 'print' && window.AndroidPrint && typeof window.AndroidPrint.print === 'function') {
