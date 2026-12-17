@@ -283,7 +283,6 @@
 <meta name="theme-color" content="#14213D">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -10512,12 +10511,30 @@ body::-webkit-scrollbar {
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
+  /* === [MOD-200.1 START] Fix VELOQ footer logo size & bottom-left placement in native @media print === */
+  #faultsA4PrintSheet .a4-veloq-fixed-footer,
+  .a4-veloq-fixed-footer {
+    position: fixed !important;
+    left: 9mm !important;
+    bottom: 4mm !important;
+    top: auto !important;
+    right: auto !important;
+    height: 20px !important;
+    max-height: 20px !important;
+    width: auto !important;
+    max-width: 110px !important;
+    display: block !important;
+    object-fit: contain !important;
+    opacity: 1 !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+  }
+  /* === [MOD-200.1 END] === */
 }
 /* === [MOD-199.2 + MOD-199.5 END] === */
 </style>
-
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 </head>
 <body class="gp-on-home">
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 + MOD-180.1 + MOD-180.2 START] Unified Seamless Splash-to-Watermark VELOQ & Bottom Metadata -->
@@ -10546,7 +10563,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.9</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.0</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12178,7 +12195,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.9</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.0</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13100,6 +13117,10 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-199.3: Restricted Daily Notes deletion strictly to the recording observer (hid delete button for other observers and enforced JS ownership check)
  * - MOD-199.4: Reversed Maintenance bottom 24h operations list (gpFilterFaultsLast24h) to display newest operations first
  * - MOD-199.5: Fixed spurious blank 2nd page on 1-page A4 PDF exports across standalone HTML print/PDF, native print CSS, and iOS canvas PDF builder
+ * - MOD-200.1: Fixed enlarged VELOQ company logo at top of printed Faults Log by styling .a4-veloq-fixed-footer strictly in native @media print and standalone A4 CSS across all 6 reports
+ * - MOD-200.2: Upgraded Damaged Feeders Compensation Log PDF export to official A4 template (header, app logo, watermark, KPIs, styled table & footer) fixing missing header and missing data on iPhone/Android/Desktop
+ * - MOD-200.3: Upgraded Daily Notes PDF export to include official GridPulse watermark, app logo header, VELOQ footer, and unified A4 tables so all elements render cleanly across iPhone/Android/Desktop
+ * - MOD-200.4: Added permanent cloud-synced deletion registry (deletedRecordIds tombstones) across all 6 logs so deleted records (including test compensation logs) never resurrect when older devices or PC HTML files reconnect
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13431,7 +13452,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.9';
+const APP_VERSION = 'GridPulse v20.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -13477,6 +13498,7 @@ function getDefaultState() {
     cutRestoreLogs: [],
     compensationRecords: [], /* [MOD-128.5] */
     dailyNotes: [], /* [MOD-183.5] */
+    deletedRecordIds: {}, /* [MOD-200.4] Permanent tombstone map so deleted records never resurrect across devices */
     loadsDraftOwner: '', /* [MOD-184.1] */
     stationLogo: '',
     msgTemplatesVersion: 24,
@@ -13603,6 +13625,18 @@ function normalizeState(parsed) {
   if (!Array.isArray(parsed.cutRestoreLogs)) parsed.cutRestoreLogs = [];
   if (!Array.isArray(parsed.compensationRecords)) parsed.compensationRecords = []; /* [MOD-128.5] */
   if (!Array.isArray(parsed.dailyNotes)) parsed.dailyNotes = []; /* [MOD-183.5] */
+  /* === [MOD-200.4 START] Normalize & enforce deletedRecordIds tombstones across all log arrays === */
+  if (!parsed.deletedRecordIds || typeof parsed.deletedRecordIds !== 'object' || Array.isArray(parsed.deletedRecordIds)) {
+    parsed.deletedRecordIds = {};
+  } else {
+    const delMap = parsed.deletedRecordIds;
+    ['historyRecords', 'faultRecords', 'cutRestoreLogs', 'cutYearlyDutyLogs', 'compensationRecords', 'dailyNotes'].forEach(k => {
+      if (Array.isArray(parsed[k])) {
+        parsed[k] = parsed[k].filter(item => !(item && item.id && delMap[String(item.id)]));
+      }
+    });
+  }
+  /* === [MOD-200.4 END] === */
   if (typeof parsed.loadsDraftOwner !== 'string') parsed.loadsDraftOwner = ''; /* [MOD-184.1] */
   if (parsed.cutRestoreLogs.length > 500) parsed.cutRestoreLogs = parsed.cutRestoreLogs.slice(0, 500);
   if (typeof parsed.stationLogo !== 'string') parsed.stationLogo = '';
@@ -14625,6 +14659,7 @@ function gpDeleteFaultRecord(recId) {
         className: 'btn-bad',
         onClick: () => {
           gpRecordOperation('حذف عملية صيانة/عطل', `${rec.feederName} — ${rec.reason} (${rec.offTime})`);
+          if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(rec.id); /* [MOD-200.4] */
           state.faultRecords = (state.faultRecords || []).filter(x => x && x.id !== rec.id);
           const staleSheet = document.getElementById('faultsA4PrintSheet');
           if (staleSheet) staleSheet.innerHTML = '';
@@ -14868,6 +14903,7 @@ function renderHistoryUI() {
                   className: 'btn-bad',
                   onClick: () => {
                     gpRecordOperation('حذف سجل أحمال تاريخي', `تاريخ ${rec.isoDate}`);
+                    if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(rec.id); /* [MOD-200.4] */
                     state.historyRecords = (state.historyRecords || []).filter(x => x.id !== rec.id);
                     saveState(true); updateHomeAndHeader(); renderHistoryUI();
                     showToast('تم حذف السجل (يمكنك التراجع من سجل العمليات)');
@@ -14921,6 +14957,7 @@ function gpExportLoadsHistoryPdf() {
 
   sheet.innerHTML = `
     ${gpBuildHollowWatermarkHtml()}
+    ${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : ''}
     <div class="a4-content-wrap">
       ${gpBuildOfficialA4HeaderHtml('تقرير سجل بيانات الأحمال', station)}
       <div class="a4-kpis">
@@ -15544,16 +15581,20 @@ html, body {
   print-color-adjust: exact;
 }
 .a4-veloq-fixed-footer {
-  position: fixed;
-  left: 0mm;
-  bottom: 0mm;
-  height: 20px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  opacity: 1;
-  z-index: 9999;
-  pointer-events: none;
+  position: fixed !important;
+  left: 0mm !important;
+  bottom: 0mm !important;
+  top: auto !important;
+  right: auto !important;
+  height: 20px !important;
+  max-height: 20px !important;
+  width: auto !important;
+  max-width: 110px !important;
+  display: block !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
 }
 .a4-page-shell {
   width: 100%;
@@ -20831,6 +20872,7 @@ function gpExportCutYearlyPdf() {
 
   sheet.innerHTML = `
     ${gpBuildHollowWatermarkHtml()}
+    ${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : ''}
     <div class="a4-content-wrap">
       ${gpBuildOfficialA4HeaderHtml('سجل القطع والإعادة السنوي (أيام المناوبة)', station)}
       <div class="a4-table-wrap"><table class="a4-table a4-cut-9col">
@@ -21289,12 +21331,13 @@ function gpDeleteCutLogEntry(logId) {
         className: 'btn-bad',
         onClick: () => {
           gpRecordOperation('حذف عملية قطع/إعادة', `${rec.groupName} — ${rec.action} (${rec.time})`);
+          if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(rec.id); /* [MOD-200.4] */
           state.cutRestoreLogs = (state.cutRestoreLogs || []).filter(x => x && x.id !== rec.id);
           state.cutYearlyDutyLogs = (state.cutYearlyDutyLogs || []).filter(y => {
             if (!y) return false;
-            if (y.id === rec.id) return false;
-            if (y.groupId === rec.groupId && y.isoDate === rec.isoDate && y.time === rec.time && y.action === rec.action) return false;
-            return true;
+            const drop = (y.id === rec.id) || (y.groupId === rec.groupId && y.isoDate === rec.isoDate && y.time === rec.time && y.action === rec.action);
+            if (drop && y.id && typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(y.id); /* [MOD-200.4] */
+            return !drop;
           });
           gpSortCutLogsInPlace();
           gpRecomputeCutGroupStatesFromLogs();
@@ -27240,6 +27283,7 @@ function gpExportOpsSummaryA4Pdf() {
 
   sheet.innerHTML = `
     ${gpBuildHollowWatermarkHtml()}
+    ${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : ''}
     <div class="a4-content-wrap">
       ${gpBuildOfficialA4HeaderHtml('ملخص عمليات المناوبين الشامل', station)}
       <div class="a4-kpis">
@@ -29443,6 +29487,7 @@ function gpOpenFeederCompensationModal(rec, onTime, onAfterClose) {
         if (!_ownChk.allowed) { showToast(`لا يمكن إلغاء هذا التعويض؛ يعود للمراقب: ${_ownChk.owner}`); return; }
       }
       gpRecordOperation('إلغاء تعويض مغذي', `${rec.feederName || '—'}`);
+      if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(existingComp.id); /* [MOD-200.4] */
       state.compensationRecords = (state.compensationRecords || []).filter(x => x && x.id !== existingComp.id);
       saveState(true);
       updateHomeAndHeader();
@@ -29750,6 +29795,7 @@ function renderCompensationLogUI() {
           className: 'btn-bad',
           onClick: () => {
             gpRecordOperation('حذف سجل تعويض مغذي', `${r.feederName} (${r.isoDate})`);
+            if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(r.id); /* [MOD-200.4] */
             state.compensationRecords = (state.compensationRecords || []).filter(x => x && x.id !== r.id);
             saveState(true);
             updateHomeAndHeader();
@@ -29764,51 +29810,60 @@ function renderCompensationLogUI() {
   });
 }
 
+/* === [MOD-200.2 START] Official A4 Header, Watermark, KPIs & Table for Compensation Log PDF (iOS/Android/Desktop) === */
 function gpPrintCompensationLogPDF() {
   const { filtered: all, periodLabel } = gpGetFilteredCompensationRecords();
   if (!all.length) { showToast('لا توجد مغذيات معوّضة ضمن الفترة المحددة للطباعة'); return; }
   const sheet = document.getElementById('faultsA4PrintSheet');
   if (!sheet) return;
   const stName = getCleanStationName(state.stationTitle);
+  const totalMins = all.reduce((acc, r) => acc + (parseInt(r.compensationMinutes, 10) || 0), 0);
   const rowsHtml = all.map((r, i) => `
     <tr>
-      <td style="text-align:center;font-weight:700;">${i + 1}</td>
-      <td style="font-weight:800;">${escapeHtml(r.feederName)}</td>
+      <td><strong>${i + 1}</strong></td>
+      <td><strong>${escapeHtml(r.feederName)}</strong></td>
       <td>${escapeHtml(r.groupName || '—')}</td>
-      <td style="text-align:center;">${escapeHtml(r.isoDate)}</td>
-      <td style="text-align:center;">${escapeHtml(r.timeStr)}</td>
-      <td>${escapeHtml(r.maintReason || '—')} (${escapeHtml(r.maintDuration || '—')})</td>
-      <td style="font-weight:800;color:${r.compensated ? '#047857' : '#64748B'};text-align:center;">${escapeHtml(r.compensationText)}</td>
-      <td>${escapeHtml(r.notes || '—')}</td>
+      <td><strong>${escapeHtml(r.isoDate || '—')}</strong></td>
+      <td><strong>${escapeHtml(r.timeStr || '—')}</strong></td>
+      <td style="text-align:right;">${escapeHtml(r.maintReason || '—')} (${escapeHtml(r.maintDuration || '—')})</td>
+      <td><span class="a4-pill a4-pill-on">${escapeHtml(r.compensationText || '—')}</span></td>
+      <td style="text-align:right;">${escapeHtml(r.notes || '—')}</td>
     </tr>
   `).join('');
   sheet.innerHTML = `
-    <div style="font-family:'Tajawal',sans-serif;direction:rtl;padding:14px;color:#0F172A;">
-      <div style="border:2px solid #1E293B;border-radius:16px;padding:14px 18px;margin-bottom:14px;text-align:center;background:#F8FAFC;">
-        <div style="font-size:1.25rem;font-weight:900;color:#0F172A;">سجل تعويض المغذيات المتضررة بسبب الصيانة</div>
-        <div style="font-size:0.95rem;font-weight:700;color:#334155;margin-top:4px;">${escapeHtml(stName)} — ${escapeHtml(periodLabel)} — تاريخ التقرير: ${getLocalIsoDate(new Date())}</div>
+    ${gpBuildHollowWatermarkHtml()}
+    ${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : ''}
+    <div class="a4-content-wrap">
+      ${gpBuildOfficialA4HeaderHtml('سجل تعويض المغذيات المتضررة بسبب الصيانة', stName)}
+      <div class="a4-kpis">
+        <div class="a4-kpi">المغذيات المعوّضة<strong>${all.length}</strong></div>
+        <div class="a4-kpi">مجموع مدد التعويض<strong>${escapeHtml(gpFormatCompMinutes(totalMins))}</strong></div>
+        <div class="a4-kpi">الفترة المشمولة<strong>${escapeHtml(periodLabel)}</strong></div>
       </div>
-      <table style="width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid #334155;border-radius:12px;overflow:hidden;font-size:0.86rem;">
-        <thead>
-          <tr style="background:#1E293B;color:#FFFFFF;">
-            <th style="padding:8px;">#</th>
-            <th style="padding:8px;">المغذي</th>
-            <th style="padding:8px;">المجموعة</th>
-            <th style="padding:8px;">التاريخ</th>
-            <th style="padding:8px;">الوقت</th>
-            <th style="padding:8px;">الصيانة ومدتها</th>
-            <th style="padding:8px;">التعويض</th>
-            <th style="padding:8px;">ملاحظات</th>
-          </tr>
-        </thead>
+      <div class="a4-table-wrap"><table class="a4-table">
+        <thead><tr>
+          <th style="width:5%;">#</th>
+          <th style="width:15%;">المغذي</th>
+          <th style="width:10%;">المجموعة</th>
+          <th style="width:11%;">التاريخ</th>
+          <th style="width:9%;">الوقت</th>
+          <th style="width:20%;">الصيانة ومدتها</th>
+          <th style="width:12%;">التعويض</th>
+          <th style="width:18%;">ملاحظات</th>
+        </tr></thead>
         <tbody>${rowsHtml}</tbody>
-      </table>
+      </table></div>
+      <div class="a4-footer">
+        <div class="a4-footer-meta">النطاق: ${escapeHtml(periodLabel)} — تاريخ التقرير: ${getLocalIsoDate(new Date())}</div>
+        <div class="a4-footer-ops">مراقبو المحطة: ${escapeHtml((state.operators || []).filter(Boolean).join(' — ') || '—')}</div>
+      </div>
     </div>
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-cut', 'print-mode-loads-history');
   document.body.classList.add('print-mode-faults');
   gpTriggerPrint('print-mode-faults', `تعويض_المغذيات_${getLocalIsoDate(new Date())}`);
 }
+/* === [MOD-200.2 END] === */
 
 (function bindCompViewEventsV128() {
   const tabs = document.getElementById('compModeTabs');
@@ -30848,7 +30903,43 @@ window._gpAdminBlocked = false;
     } catch (e) { return ''; }
   }
 
-  function mergeLogArrays(localArr, remoteArr) {
+  /* === [MOD-200.4 START] Permanent Tombstone Registry & Resurrection-Proof Log Sync === */
+  window.gpMarkRecordDeleted = function (id) {
+    const cleanId = String(id || '').trim();
+    if (!cleanId || !state) return;
+    if (!state.deletedRecordIds || typeof state.deletedRecordIds !== 'object' || Array.isArray(state.deletedRecordIds)) {
+      state.deletedRecordIds = {};
+    }
+    state.deletedRecordIds[cleanId] = Date.now();
+    const keys = Object.keys(state.deletedRecordIds);
+    if (keys.length > 1500) {
+      const cutoff = Date.now() - 365 * 24 * 60 * 60 * 1000;
+      keys.forEach(k => {
+        if (Number(state.deletedRecordIds[k] || 0) < cutoff) delete state.deletedRecordIds[k];
+      });
+    }
+  };
+
+  function mergeDeletedIds(localMap, remoteMap) {
+    const out = {};
+    const addFrom = (src) => {
+      if (!src || typeof src !== 'object' || Array.isArray(src)) return;
+      Object.keys(src).forEach(k => {
+        const ts = Number(src[k] || 1);
+        if (!out[k] || ts > out[k]) out[k] = ts;
+      });
+    };
+    addFrom(remoteMap);
+    addFrom(localMap);
+    return out;
+  }
+
+  function isRecordTombstoned(item, delMap) {
+    if (!item || typeof item !== 'object' || !delMap) return false;
+    return !!(item.id && delMap[String(item.id)]);
+  }
+
+  function mergeLogArrays(localArr, remoteArr, delMap) {
     const a = Array.isArray(localArr) ? localArr : [];
     const b = Array.isArray(remoteArr) ? remoteArr : [];
     const seen = new Map();
@@ -30859,13 +30950,17 @@ window._gpAdminBlocked = false;
       if (item.timestamp && item.feeder) return 'tsf:' + item.timestamp + ':' + item.feeder;
       try { return 'j:' + JSON.stringify(item); } catch (e) { return Math.random().toString(36); }
     };
-    b.forEach(item => seen.set(keyOf(item), item));
+    b.forEach(item => {
+      if (!isRecordTombstoned(item, delMap)) seen.set(keyOf(item), item);
+    });
     a.forEach(item => {
+      if (isRecordTombstoned(item, delMap)) return;
       const k = keyOf(item);
       if (!seen.has(k)) seen.set(k, item);
     });
     return Array.from(seen.values());
   }
+  /* === [MOD-200.4 END] === */
 
   function refreshAllAppViewsAfterSync() {
     try { if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader(); } catch (e) {}
@@ -30900,13 +30995,32 @@ window._gpAdminBlocked = false;
       if (state && Object.prototype.hasOwnProperty.call(state, k)) preservedLocal[k] = state[k];
     });
     const mergedRaw = Object.assign({}, preservedLocal, remotePayload);
+    /* === [MOD-200.4 START] Always union-merge tombstones and strip deleted records on remote apply === */
+    const localDelMap = (state && state.deletedRecordIds && typeof state.deletedRecordIds === 'object') ? state.deletedRecordIds : {};
+    const remoteDelMap = (remotePayload.deletedRecordIds && typeof remotePayload.deletedRecordIds === 'object') ? remotePayload.deletedRecordIds : {};
+    const mergedDelMap = mergeDeletedIds(localDelMap, remoteDelMap);
+    mergedRaw.deletedRecordIds = mergedDelMap;
+    let _localHadMissingTombstones = false;
+    Object.keys(localDelMap).forEach(k => { if (!remoteDelMap[k]) _localHadMissingTombstones = true; });
     if (unionLogs && state) {
       UNION_LOG_KEYS.forEach(k => {
         if (Array.isArray(state[k]) || Array.isArray(remotePayload[k])) {
-          mergedRaw[k] = mergeLogArrays(state[k], remotePayload[k]);
+          mergedRaw[k] = mergeLogArrays(state[k], remotePayload[k], mergedDelMap);
+        }
+      });
+    } else {
+      UNION_LOG_KEYS.forEach(k => {
+        if (Array.isArray(mergedRaw[k])) {
+          const beforeLen = mergedRaw[k].length;
+          mergedRaw[k] = mergedRaw[k].filter(item => !isRecordTombstoned(item, mergedDelMap));
+          if (mergedRaw[k].length !== beforeLen) _localHadMissingTombstones = true;
         }
       });
     }
+    if (_localHadMissingTombstones) {
+      cfg.pendingPush = true;
+    }
+    /* === [MOD-200.4 END] === */
     const norm = (typeof normalizeState === 'function') ? normalizeState(mergedRaw) : mergedRaw;
     if (!norm) return false;
     LOCAL_ONLY_KEYS.forEach(k => {
@@ -30989,9 +31103,11 @@ window._gpAdminBlocked = false;
         if (remoteMeta && remoteMeta.deviceId !== cfg.deviceId && Number(remoteMeta.updatedAt || 0) > Number(cfg.lastAppliedSyncTs || 0)) {
           const remotePayload = await fetchJson(ep.payload).catch(() => null);
           if (remotePayload) {
+            /* [MOD-200.4] Union-merge deletedRecordIds before merging logs on push */
+            state.deletedRecordIds = mergeDeletedIds(state.deletedRecordIds, remotePayload.deletedRecordIds);
             UNION_LOG_KEYS.forEach(k => {
               if (Array.isArray(remotePayload[k])) {
-                state[k] = mergeLogArrays(state[k], remotePayload[k]);
+                state[k] = mergeLogArrays(state[k], remotePayload[k], state.deletedRecordIds);
               }
             });
           }
@@ -36910,7 +37026,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.9'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.0'),
   fields: [
     {
       id: 'whatsapp',
@@ -37406,56 +37522,61 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
     const sortedDates = Array.from(groups.keys()).sort((a, b) => b.localeCompare(a));
     const periodTxt = customPeriodLabel || getActivePeriodLabel();
 
-    const dayAccents = [
-      { border: '#0F1D3A', bg: '#EFF6FF', badge: '#1D4ED8', headBg: 'linear-gradient(180deg,#0F1D3A 0%,#1B2F56 100%)' },
-      { border: '#065F46', bg: '#ECFDF5', badge: '#047857', headBg: 'linear-gradient(180deg,#064E3B 0%,#065F46 100%)' },
-      { border: '#7C2D12', bg: '#FFF7ED', badge: '#C2410C', headBg: 'linear-gradient(180deg,#7C2D12 0%,#9A3412 100%)' },
-      { border: '#4C1D95', bg: '#F5F3FF', badge: '#6D28D9', headBg: 'linear-gradient(180deg,#4C1D95 0%,#5B21B6 100%)' }
-    ];
-
+    /* === [MOD-200.3 START] Official A4 Watermark, App Logo Header, VELOQ Footer & Unified Tables for Daily Notes === */
     const dayCardsHtml = sortedDates.map((iso, idx) => {
-      const accent = dayAccents[idx % dayAccents.length];
       const items = groups.get(iso).slice().reverse();
-      const rows = items.map((it, nIdx) => {
-        const meta = [it.time, it.observer].filter(Boolean).join(' — ');
-        return `
-          <div style="display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-bottom:${nIdx < items.length - 1 ? '1px solid #E2E8F0' : 'none'};background:${nIdx % 2 === 1 ? '#F8FAFC' : '#FFFFFF'};">
-            <span style="display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;background:${accent.bg};color:${accent.badge};border:1px solid ${accent.border}33;font-size:11px;font-weight:900;flex-shrink:0;margin-top:1px;">${nIdx + 1}</span>
-            <div style="flex:1;min-width:0;">
-              <div style="font-size:13px;font-weight:800;color:#0F172A;line-height:1.6;white-space:pre-wrap;word-break:break-word;">• ${esc(it.text)}</div>
-              ${meta ? `<div style="font-size:10.5px;font-weight:700;color:#64748B;margin-top:2px;">${esc(meta)}</div>` : ''}
-            </div>
-          </div>`;
-      }).join('');
-
+      const barCls = idx % 3 === 1 ? 'is-loads' : (idx % 3 === 2 ? 'is-maint' : 'is-cut');
+      const rows = items.map((it, nIdx) => `
+        <tr>
+          <td><strong>${nIdx + 1}</strong></td>
+          <td><strong>${esc(it.time || '—')}</strong></td>
+          <td><strong>${esc(it.observer || '—')}</strong></td>
+          <td style="text-align:right;white-space:pre-wrap;">${esc(it.text || '—')}</td>
+        </tr>`).join('');
       return `
-        <div style="page-break-inside:avoid;break-inside:avoid;border:2px solid ${accent.border};border-radius:13px;overflow:hidden;margin-bottom:13px;box-shadow:0 3px 10px rgba(15,29,58,0.07);background:#FFFFFF;">
-          <div style="background:${accent.headBg};color:#FFFFFF;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:2.5px solid #C69749;">
-            <div style="font-size:13.5px;font-weight:900;letter-spacing:0.2px;">${esc(formatDayHeading(iso))}</div>
-            <span style="background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.34);color:#FFFFFF;padding:2px 10px;border-radius:999px;font-size:11px;font-weight:800;">${items.length} ${items.length === 1 ? 'نقطة' : 'نقاط'}</span>
-          </div>
-          <div>${rows}</div>
+        <div class="a4-sec-block">
+          <div class="a4-sec-bar ${barCls}">${esc(formatDayHeading(iso))} — (${items.length} ${items.length === 1 ? 'نقطة' : 'نقاط'})</div>
+          <div class="a4-table-wrap"><table class="a4-table">
+            <thead><tr>
+              <th style="width:6%;">#</th>
+              <th style="width:12%;">الوقت</th>
+              <th style="width:20%;">المراقب</th>
+              <th style="width:62%;">نص الملاحظة</th>
+            </tr></thead>
+            <tbody>${rows}</tbody>
+          </table></div>
         </div>`;
     }).join('');
 
+    const wmHtml = (typeof gpBuildHollowWatermarkHtml === 'function') ? gpBuildHollowWatermarkHtml() : '';
+    const veloqHtml = (typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI)
+      ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : '';
     const headerHtml = (typeof gpBuildOfficialA4HeaderHtml === 'function')
       ? gpBuildOfficialA4HeaderHtml('تقرير الملاحظات اليومية للمحطة', station)
       : `<div style="text-align:center;font-weight:900;font-size:18px;margin-bottom:12px;">تقرير الملاحظات اليومية — ${esc(station)}</div>`;
 
-    const footerHtml = (typeof gpBuildOfficialA4FooterHtml === 'function')
-      ? gpBuildOfficialA4FooterHtml()
-      : `<div class="a4-footer"><span>تاريخ الإصدار: ${getTodayIso()}</span></div>`;
+    const opsStr = (state && Array.isArray(state.operators)) ? state.operators.filter(Boolean).join(' — ') : '';
+    const footerHtml = `
+      <div class="a4-footer">
+        <div class="a4-footer-meta">النطاق: ${esc(periodTxt)} — تاريخ الإصدار: ${getTodayIso()}</div>
+        <div class="a4-footer-ops">مراقبو المحطة: ${esc(opsStr || '—')}</div>
+      </div>`;
 
     return `
-      ${headerHtml}
-      <div class="a4-kpis">
-        <div class="a4-kpi">الفترة المشمولة<strong>${esc(periodTxt)}</strong></div>
-        <div class="a4-kpi">عدد الأيام<strong>${sortedDates.length}</strong></div>
-        <div class="a4-kpi">إجمالي الملاحظات<strong>${notesList.length}</strong></div>
+      ${wmHtml}
+      ${veloqHtml}
+      <div class="a4-content-wrap">
+        ${headerHtml}
+        <div class="a4-kpis">
+          <div class="a4-kpi">الفترة المشمولة<strong>${esc(periodTxt)}</strong></div>
+          <div class="a4-kpi">عدد الأيام<strong>${sortedDates.length}</strong></div>
+          <div class="a4-kpi">إجمالي الملاحظات<strong>${notesList.length}</strong></div>
+        </div>
+        ${dayCardsHtml}
+        ${footerHtml}
       </div>
-      ${dayCardsHtml}
-      ${footerHtml}
     `;
+    /* === [MOD-200.3 END] === */
   }
 
   function exportDailyNotesPdf(notesList, mode, customPeriodLabel) {
@@ -37686,6 +37807,7 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
         return;
       }
       const doDel = () => {
+        if (typeof window.gpMarkRecordDeleted === 'function') window.gpMarkRecordDeleted(id); /* [MOD-200.4] */
         state.dailyNotes = ensureNotesArray().filter(x => x && x.id !== id);
         if (typeof saveState === 'function') saveState(true);
         if (typeof updateHomeAndHeader === 'function') updateHomeAndHeader();
@@ -38000,7 +38122,12 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
 })();
 /* === [MOD-199.2 END] === */
 </script>
-
-<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
+</script>
 </body>
 </html>
