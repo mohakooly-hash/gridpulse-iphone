@@ -10511,6 +10511,13 @@ body::-webkit-scrollbar {
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
+  /* [MOD-202.1] Uniform 4-sided A4 margins in native print across all records */
+  body.print-mode-faults #faultsA4PrintSheet,
+  body.print-mode-cut #faultsA4PrintSheet,
+  body.print-mode-loads-history #faultsA4PrintSheet {
+    box-sizing: border-box !important;
+    padding: 11mm 10mm 14mm 10mm !important;
+  }
   /* === [MOD-201.1 START] Prevent duplicate overlapping VELOQ footer logo in native @media print (#gpPrintVeloqFooter already renders it cleanly) === */
   #faultsA4PrintSheet .a4-veloq-fixed-footer,
   .a4-veloq-fixed-footer {
@@ -10550,7 +10557,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.1</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.3</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12182,7 +12189,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.1</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.3</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13109,6 +13116,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-200.3: Upgraded Daily Notes PDF export to include official GridPulse watermark, app logo header, VELOQ footer, and unified A4 tables so all elements render cleanly across iPhone/Android/Desktop
  * - MOD-200.4: Added permanent cloud-synced deletion registry (deletedRecordIds tombstones) across all 6 logs so deleted records (including test compensation logs) never resurrect when older devices or PC HTML files reconnect
  * - MOD-201.1: Fixed duplicate overlapping VELOQ footer logo in bottom-left of all printed A4 records by hiding redundant .a4-veloq-fixed-footer in native @media print (leaving single #gpPrintVeloqFooter)
+ * - MOD-202.1: Restored guaranteed 4-sided A4 PDF margins (11mm top, 10mm left/right, 14mm bottom) inside .a4-page-shell and native @media print with zero edge clipping and zero blank 2nd page
+ * - MOD-203.1: Named all exported PDF/CSV record files dynamically after each record's type, station name, active filter/category, and selected period/date across Android, iOS, and Desktop without altering any report layout or app behavior
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13440,7 +13449,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.1';
+const APP_VERSION = 'GridPulse v20.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -14781,7 +14790,17 @@ function exportFaultsA4Pdf() {
   /* [MOD-120.1 END] */
   document.body.classList.remove('print-mode-table');
   document.body.classList.add('print-mode-faults');
-  gpTriggerPrint('print-mode-faults', 'GridPulse_Faults_Report');
+  /* [MOD-203.1] Descriptive filename for Faults & Maintenance PDF */
+  const _fltMode = window.__gpFaultsPeriodMode || 'month';
+  const _fltToday = getLocalIsoDate(new Date());
+  const _fltPeriodTxt = _fltMode === 'last24h' ? `آخر_24_ساعة_${_fltToday}`
+    : _fltMode === 'day' ? ((document.getElementById('faultFilterDay') || {}).value || _fltToday)
+    : _fltMode === 'month' ? (monthFilter ? `شهر_${monthFilter}` : `كامل_السجل_${_fltToday}`)
+    : _fltMode === 'year' ? `سنة_${_fltToday.slice(0, 4)}`
+    : _fltMode === 'range' ? `من_${(document.getElementById('faultFilterFrom') || {}).value || ''}_إلى_${(document.getElementById('faultFilterTo') || {}).value || ''}`
+    : _fltToday;
+  const _fltCatPart = (catFilter && catFilter !== 'ALL') ? catFilter : '';
+  gpTriggerPrint('print-mode-faults', gpBuildExportFileName('سجل_الأعطال_والصيانة', _fltPeriodTxt, _fltCatPart));
 }
 
 /* === 6-Month Loads History === */
@@ -14965,7 +14984,16 @@ function gpExportLoadsHistoryPdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults', 'print-mode-cut');
   document.body.classList.add('print-mode-loads-history');
-  gpTriggerPrint('print-mode-loads-history', 'GridPulse_سجل_الأحمال_A4');
+  /* [MOD-203.1] Descriptive filename for Loads History PDF */
+  const _hMode = window.__gpHistoryPeriodMode || 'all';
+  const _hToday = getLocalIsoDate(new Date());
+  const _hPeriodTxt = _hMode === 'last24h' ? `آخر_24_ساعة_${_hToday}`
+    : _hMode === 'day' ? (filterDate || _hToday)
+    : _hMode === 'month' ? `شهر_${(document.getElementById('historyMonthFilter') || {}).value || _hToday.slice(0, 7)}`
+    : _hMode === 'year' ? `سنة_${_hToday.slice(0, 4)}`
+    : _hMode === 'range' ? `من_${(document.getElementById('historyFromFilter') || {}).value || ''}_إلى_${(document.getElementById('historyToFilter') || {}).value || ''}`
+    : `كامل_السجل_${_hToday}`;
+  gpTriggerPrint('print-mode-loads-history', gpBuildExportFileName('سجل_الأحمال', _hPeriodTxt));
 }
 /* === [MOD-52.2 END] === */
 
@@ -15550,8 +15578,8 @@ function gpBuildStandaloneReportHtml(jobTitle) {
 ${embeddedTajawalCss}
 /* === [MOD-59.1 START] Removed duplicate Tajawal @import (already loaded via <link> above) === */ /* === [MOD-59.1 END] === */
 /* [MOD-87.1 + MOD-87.3 + MOD-87.4 START] Zero-URL Official A4 Layout & Enhanced Circular Watermark */
-/* === [MOD-199.5 START] Zero-Blank-Second-Page Native @page A4 Layout === */
-@page { size: A4 portrait; margin: 10mm 9mm 12mm 9mm !important; }
+/* === [MOD-199.5 + MOD-202.1 START] Zero-Blank-Second-Page A4 Layout with Guaranteed 4-Sided Margins === */
+@page { size: A4 portrait; margin: 0mm !important; }
 * { box-sizing: border-box; }
 html, body {
   width: 100%;
@@ -15570,8 +15598,8 @@ html, body {
 }
 .a4-veloq-fixed-footer {
   position: fixed !important;
-  left: 0mm !important;
-  bottom: 0mm !important;
+  left: 10mm !important;
+  bottom: 5mm !important;
   top: auto !important;
   right: auto !important;
   height: 20px !important;
@@ -15586,7 +15614,8 @@ html, body {
 }
 .a4-page-shell {
   width: 100%;
-  padding: 0 0 8mm 0;
+  box-sizing: border-box;
+  padding: 11mm 10mm 14mm 10mm !important;
   margin: 0;
   position: relative;
   background: transparent;
@@ -15594,7 +15623,7 @@ html, body {
   break-after: avoid;
 }
 .a4-page-shell > *:last-child { margin-bottom: 0 !important; }
-/* === [MOD-199.5 END] === */
+/* === [MOD-199.5 + MOD-202.1 END] === */
 .a4-watermark-logo {
   position: fixed;
   top: 50%;
@@ -15813,6 +15842,32 @@ ${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? 
 }
 /* === [MOD-56.1 + MOD-56.2 END] === */
 
+/* === [MOD-203.1 START] Descriptive Export Filename Builder Matching Each Record's Details === */
+window.gpBuildExportFileName = function (reportTitle, periodText, extraDetail) {
+  const cleanPart = (v) => String(v || '')
+    .replace(/[\\/:*?"<>|]+/g, '-')
+    .replace(/[()\[\]،,]+/g, ' ')
+    .replace(/[—–]+/g, '_')
+    .replace(/\s+/g, '_')
+    .replace(/_+/g, '_')
+    .replace(/^[_-]+|[_-]+$/g, '');
+  const st = (typeof getCleanStationName === 'function' && state) ? getCleanStationName(state.stationTitle) : '';
+  const parts = [cleanPart(reportTitle), cleanPart(extraDetail), cleanPart(st), cleanPart(periodText)].filter(Boolean);
+  let name = parts.join('_') || 'تقرير_GridPulse';
+  const todayIso = (typeof getLocalIsoDate === 'function') ? getLocalIsoDate(new Date()) : new Date().toISOString().slice(0, 10);
+  if (!/\d{4}-\d{2}/.test(name)) name += '_' + todayIso;
+  if (name.length > 110) name = name.slice(0, 110).replace(/[_-]+$/, '');
+  return name;
+};
+
+function gpAppendDateIfMissing(rawName) {
+  const s = String(rawName || 'GridPulse_Report').trim();
+  if (/\d{4}-\d{2}/.test(s)) return s;
+  const todayIso = (typeof getLocalIsoDate === 'function') ? getLocalIsoDate(new Date()) : new Date().toISOString().slice(0, 10);
+  return s + '_' + todayIso;
+}
+/* === [MOD-203.1 END] === */
+
 function gpTriggerPrint(modeClass, jobName) {
   const cleanup = () => document.body.classList.remove(modeClass);
   const runNativePrint = () => {
@@ -15833,7 +15888,7 @@ function gpTriggerPrint(modeClass, jobName) {
             className: 'btn-primary',
             onClick: () => {
               const docHtml = gpBuildStandaloneReportHtml(jobName || 'GridPulse_Report');
-              const baseName = (jobName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10);
+              const baseName = gpAppendDateIfMissing(jobName || 'GridPulse_Report'); /* [MOD-203.1] */
               cleanup();
               if (typeof window.AndroidPrint.shareHtmlAsPdf === 'function') {
                 showToast('جاري تجهيز ملف PDF وفتح خيارات المشاركة...');
@@ -15854,7 +15909,7 @@ function gpTriggerPrint(modeClass, jobName) {
     runNativePrint();
   } else if (typeof gpIsIOS === 'function' && gpIsIOS()) {
     /* [MOD-119.1 START] Real Offline A4 PDF Export + Fixed iPhone Print & Fullscreen Preview Flow */
-    const safeName = (jobName || 'GridPulse_Report') + '_' + new Date().toISOString().slice(0, 10);
+    const safeName = gpAppendDateIfMissing(jobName || 'GridPulse_Report'); /* [MOD-203.1] */
     const docHtml = (modeClass === 'print-mode-table')
       ? gpBuildTablePrintHtml(safeName)
       : gpBuildStandaloneReportHtml(jobName || 'GridPulse_Report');
@@ -15905,7 +15960,7 @@ function gpTriggerPrint(modeClass, jobName) {
     );
     /* [MOD-119.1 END] */
   } else {
-    gpRunSyncWindowPrint(modeClass);
+    gpRunSyncWindowPrint(modeClass, jobName); /* [MOD-203.1] */
   }
 }
 
@@ -20875,7 +20930,7 @@ function gpExportCutYearlyPdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults');
   document.body.classList.add('print-mode-cut');
-  gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_السنوي_A4');
+  gpTriggerPrint('print-mode-cut', gpBuildExportFileName('سجل_القطع_والإعادة', rangeLabel)); /* [MOD-203.1] */
 }
 /* === [MOD-46.3 END] === */
 
@@ -21990,7 +22045,7 @@ function exportCutRestoreA4Pdf() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-faults');
   document.body.classList.add('print-mode-cut');
-  gpTriggerPrint('print-mode-cut', 'GridPulse_سجلات_القطع_والإعادة_A4');
+  gpTriggerPrint('print-mode-cut', gpBuildExportFileName('جدول_القطع_والإعادة_اليومي', shiftLabelPdf)); /* [MOD-203.1] */
 }
 
 // Wire all v21 events safely on boot
@@ -27289,7 +27344,7 @@ function gpExportOpsSummaryA4Pdf() {
 
   document.body.classList.remove('print-mode-table', 'print-mode-faults', 'print-mode-loads-history');
   document.body.classList.add('print-mode-cut');
-  gpTriggerPrint('print-mode-cut', `GridPulse_ملخص_العمليات_${fromIso}_${toIso}`);
+  gpTriggerPrint('print-mode-cut', gpBuildExportFileName('ملخص_العمليات', label || `${fromIso}_إلى_${toIso}`)); /* [MOD-203.1] */
 }
 
 (function bindOpsSummaryEvents() {
@@ -27706,8 +27761,11 @@ function gpExportOpsSummaryCsv() {
     showToast('لا توجد بيانات ضمن الفترة المحددة لتصديرها');
     return;
   }
-  const tag = fromIso && toIso ? `${fromIso}_to_${toIso}` : 'All';
-  gpDownloadCsvExcel(`GridPulse_OpsSummary_${tag}.csv`, rows);
+  const tag = fromIso && toIso ? `${fromIso}_إلى_${toIso}` : 'كامل_السجل';
+  const _opsCsvName = (typeof gpBuildExportFileName === 'function')
+    ? `${gpBuildExportFileName('ملخص_العمليات', (typeof label !== 'undefined' && label) ? label : tag)}.csv`
+    : `ملخص_العمليات_${tag}.csv`;
+  gpDownloadCsvExcel(_opsCsvName, rows); /* [MOD-203.1] */
 }
 
 (function bindMod98Events() {
@@ -27827,12 +27885,17 @@ img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radi
 </style></head><body><img src="${dataUrl}" alt="${escapeHtml(jobTitle || 'جدول الأحمال')}"></body></html>`;
 }
 
-function gpRunSyncWindowPrint(modeClass) {
+function gpRunSyncWindowPrint(modeClass, jobName) {
   let cleaned = false;
+  const prevTitle = document.title;
+  if (jobName && typeof jobName === 'string') {
+    try { document.title = gpAppendDateIfMissing(jobName); } catch (e) {} /* [MOD-203.1] */
+  }
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
     document.body.classList.remove(modeClass);
+    try { document.title = prevTitle; } catch (e) {}
     window.removeEventListener('afterprint', cleanup);
   };
   document.body.classList.add(modeClass);
@@ -29849,7 +29912,7 @@ function gpPrintCompensationLogPDF() {
   `;
   document.body.classList.remove('print-mode-table', 'print-mode-cut', 'print-mode-loads-history');
   document.body.classList.add('print-mode-faults');
-  gpTriggerPrint('print-mode-faults', `تعويض_المغذيات_${getLocalIsoDate(new Date())}`);
+  gpTriggerPrint('print-mode-faults', gpBuildExportFileName('سجل_تعويض_المغذيات', periodLabel)); /* [MOD-203.1] */
 }
 /* === [MOD-200.2 END] === */
 
@@ -37014,7 +37077,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.1'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.3'),
   fields: [
     {
       id: 'whatsapp',
@@ -37580,11 +37643,14 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
     sheet.innerHTML = buildDailyNotesA4SheetHtml(notesList, customPeriodLabel);
     document.body.classList.remove('print-mode-table', 'print-mode-cut', 'print-mode-loads-history');
     document.body.classList.add('print-mode-faults');
-    const jobName = 'GridPulse_Daily_Notes';
+    const _dnPeriod = customPeriodLabel || getActivePeriodLabel();
+    const jobName = (typeof window.gpBuildExportFileName === 'function')
+      ? window.gpBuildExportFileName('سجل_الملاحظات_اليومية', _dnPeriod)
+      : `سجل_الملاحظات_اليومية_${getTodayIso()}`; /* [MOD-203.1] */
 
     if (mode === 'save' && window.AndroidPrint && typeof window.AndroidPrint.shareHtmlAsPdf === 'function' && typeof gpBuildStandaloneReportHtml === 'function') {
       const docHtml = gpBuildStandaloneReportHtml(jobName);
-      const baseName = `${jobName}_${getTodayIso()}`;
+      const baseName = (typeof gpAppendDateIfMissing === 'function') ? gpAppendDateIfMissing(jobName) : `${jobName}_${getTodayIso()}`;
       document.body.classList.remove('print-mode-faults');
       if (typeof showToast === 'function') showToast('جاري تجهيز ملف PDF وفتح خيارات الحفظ والمشاركة...');
       try {
