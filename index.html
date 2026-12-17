@@ -1512,7 +1512,7 @@ input[type="month"]::-webkit-date-and-time-value {
     position: absolute;
     top: 0; left: 0; right: 0;
     width: 100% !important;
-    min-height: 288mm !important;
+    min-height: 0 !important; /* [MOD-199.5] Prevent blank 2nd page */
     height: auto !important;
     box-sizing: border-box;
     padding: 10mm 9mm;
@@ -10487,6 +10487,34 @@ body::-webkit-scrollbar {
 }
 /* === [MOD-197.2 END] === */
 </style>
+<style id="gpMod199Style">
+/* === [MOD-199.2 + MOD-199.5 START] Responsive Period Tabs Across All Records + Print Blank-Page Guard === */
+.gp-rec-period-tabs {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+}
+.gp-rec-period-tabs .gp-ops-mode-btn {
+  flex: 1 1 auto;
+  min-width: 72px;
+  white-space: nowrap;
+  padding: 7px 8px;
+  font-size: 0.78rem;
+}
+@media print {
+  html, body,
+  body.print-mode-faults #faultsA4PrintSheet,
+  body.print-mode-cut #faultsA4PrintSheet,
+  body.print-mode-loads-history #faultsA4PrintSheet {
+    min-height: 0 !important;
+    height: auto !important;
+    margin-bottom: 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+}
+/* === [MOD-199.2 + MOD-199.5 END] === */
+</style>
 
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
@@ -10518,7 +10546,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v19.8</span>
+  <span id="gpFooterAppVersion">© GridPulse v19.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -10842,10 +10870,13 @@ body::-webkit-scrollbar {
         </div>
       </div>
 
-      <div class="gp-ops-mode-tabs" id="dailyNotesModeTabs" style="margin-bottom:10px;">
+      <div class="gp-ops-mode-tabs gp-rec-period-tabs" id="dailyNotesModeTabs" style="margin-bottom:10px;">
         <button type="button" class="gp-ops-mode-btn active" data-dn-mode="all">الكل</button>
-        <button type="button" class="gp-ops-mode-btn" data-dn-mode="today">اليوم</button>
-        <button type="button" class="gp-ops-mode-btn" data-dn-mode="range">كشف فترة (من — إلى)</button>
+        <button type="button" class="gp-ops-mode-btn" data-dn-mode="last24h">آخر 24 ساعة</button>
+        <button type="button" class="gp-ops-mode-btn" data-dn-mode="today">يومي</button>
+        <button type="button" class="gp-ops-mode-btn" data-dn-mode="month">شهري</button>
+        <button type="button" class="gp-ops-mode-btn" data-dn-mode="year">سنوي</button>
+        <button type="button" class="gp-ops-mode-btn" data-dn-mode="range">من — إلى</button>
       </div>
 
       <div id="dailyNotesRangeWrap" style="display:none;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
@@ -10878,15 +10909,38 @@ body::-webkit-scrollbar {
           <button type="button" class="btn btn-soft btn-sm" id="printCompLogBtn">طباعة / PDF</button>
         </div>
       </div>
+      <!-- [MOD-199.1 + MOD-199.2 START] Compensated-only log + full period filters (24h/day/month/year/range) -->
       <p style="font-size:0.81rem;color:var(--muted);margin:0 0 12px;line-height:1.55;">
-        يوثّق هذا السجل حالات تعويض أو عدم تعويض المغذيات التي تضررت بسبب الصيانة أثناء عمل مجموعتها التشغيلية.
+        يوثّق هذا السجل المغذيات المتضررة التي تم تعويضها فعلياً بسبب الصيانة أثناء عمل مجموعتها التشغيلية.
       </p>
       <div class="gp-comp-stats-grid" id="compStatsGrid"></div>
-      <div class="gp-filter-bar-v128" id="compFilterBar">
-        <button type="button" class="gp-filter-chip-v128 active" data-comp-filter="all">الكل</button>
-        <button type="button" class="gp-filter-chip-v128" data-comp-filter="yes">تم التعويض</button>
-        <button type="button" class="gp-filter-chip-v128" data-comp-filter="no">بدون تعويض</button>
+      <div class="gp-ops-mode-tabs gp-rec-period-tabs" id="compModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="gp-ops-mode-btn active" data-comp-mode="all">الكل</button>
+        <button type="button" class="gp-ops-mode-btn" data-comp-mode="last24h">آخر 24 ساعة</button>
+        <button type="button" class="gp-ops-mode-btn" data-comp-mode="day">يومي</button>
+        <button type="button" class="gp-ops-mode-btn" data-comp-mode="month">شهري</button>
+        <button type="button" class="gp-ops-mode-btn" data-comp-mode="year">سنوي</button>
+        <button type="button" class="gp-ops-mode-btn" data-comp-mode="range">من — إلى</button>
       </div>
+      <div id="compDayWrap" class="field" style="display:none;margin-bottom:10px;">
+        <label for="compFilterDay">تاريخ اليوم</label>
+        <input type="text" readonly inputmode="none" id="compFilterDay" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="اختر اليوم" placeholder="اختر التاريخ">
+      </div>
+      <div id="compMonthWrap" class="field" style="display:none;margin-bottom:10px;">
+        <label for="compFilterMonth">اختر الشهر</label>
+        <input type="text" readonly inputmode="none" id="compFilterMonth" class="input num gp-date-picker-field" data-gp-picker="month" data-picker-title="اختر الشهر" placeholder="اختر الشهر">
+      </div>
+      <div id="compRangeWrap" class="form-row-2 stack-xs" style="display:none;margin-bottom:10px;">
+        <div class="field" style="margin:0;">
+          <label for="compFilterFrom">من تاريخ</label>
+          <input type="text" readonly inputmode="none" id="compFilterFrom" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="من تاريخ" placeholder="من تاريخ">
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="compFilterTo">إلى تاريخ</label>
+          <input type="text" readonly inputmode="none" id="compFilterTo" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="إلى تاريخ" placeholder="إلى تاريخ">
+        </div>
+      </div>
+      <!-- [MOD-199.1 + MOD-199.2 END] -->
       <div class="field" style="margin-bottom:12px;">
         <input type="text" id="compSearchInput" class="input" placeholder="ابحث باسم المغذي أو المجموعة أو التاريخ أو السبب...">
       </div>
@@ -10909,7 +10963,8 @@ body::-webkit-scrollbar {
         </div>
       </div>
 
-      <div class="gp-ops-mode-tabs" id="opsSummaryModeTabs">
+      <div class="gp-ops-mode-tabs gp-rec-period-tabs" id="opsSummaryModeTabs">
+        <button type="button" class="gp-ops-mode-btn" data-ops-mode="last24h">آخر 24 ساعة</button>
         <button type="button" class="gp-ops-mode-btn active" data-ops-mode="day">يومي</button>
         <button type="button" class="gp-ops-mode-btn" data-ops-mode="month">شهري</button>
         <button type="button" class="gp-ops-mode-btn" data-ops-mode="year">سنوي</button>
@@ -11256,6 +11311,14 @@ body::-webkit-scrollbar {
         <span class="res-badge num" id="faultsLogCountBadge">0 سجل</span>
       </div>
 
+      <!-- [MOD-199.2 START] Full Period Tabs (24h/Day/Month/Year/Range) in Faults & Maintenance Log -->
+      <div class="gp-ops-mode-tabs gp-rec-period-tabs" id="faultsModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="gp-ops-mode-btn" data-flt-mode="last24h">آخر 24 ساعة</button>
+        <button type="button" class="gp-ops-mode-btn" data-flt-mode="day">يومي</button>
+        <button type="button" class="gp-ops-mode-btn active" data-flt-mode="month">شهري</button>
+        <button type="button" class="gp-ops-mode-btn" data-flt-mode="year">سنوي</button>
+        <button type="button" class="gp-ops-mode-btn" data-flt-mode="range">من — إلى</button>
+      </div>
       <div class="form-row-2" style="margin-bottom:10px;">
         <div class="field" style="margin-bottom:0;">
           <label for="faultFilterCat">التصنيف</label>
@@ -11267,11 +11330,26 @@ body::-webkit-scrollbar {
             <option value="صيانة المحطات والقابلوات">صيانة المحطات والقابلوات</option>
           </select>
         </div>
-        <div class="field" style="margin-bottom:0;">
+        <div class="field" id="faultFilterMonthWrap" style="margin-bottom:0;">
           <label for="faultFilterMonth">الشهر</label>
           <input type="text" readonly inputmode="none" id="faultFilterMonth" class="input num gp-date-picker-field" data-gp-picker="month" data-picker-title="اختر الشهر" placeholder="اختر الشهر">
         </div>
+        <div class="field" id="faultFilterDayWrap" style="display:none;margin-bottom:0;">
+          <label for="faultFilterDay">تاريخ اليوم</label>
+          <input type="text" readonly inputmode="none" id="faultFilterDay" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="اختر اليوم" placeholder="اختر التاريخ">
+        </div>
       </div>
+      <div id="faultFilterRangeWrap" class="form-row-2 stack-xs" style="display:none;margin-bottom:10px;">
+        <div class="field" style="margin:0;">
+          <label for="faultFilterFrom">من تاريخ</label>
+          <input type="text" readonly inputmode="none" id="faultFilterFrom" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="من تاريخ" placeholder="من تاريخ">
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="faultFilterTo">إلى تاريخ</label>
+          <input type="text" readonly inputmode="none" id="faultFilterTo" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="إلى تاريخ" placeholder="إلى تاريخ">
+        </div>
+      </div>
+      <!-- [MOD-199.2 END] -->
       <!-- [MOD-98.3 START] Instant Live Search in Faults & Maintenance Log -->
       <div class="field" style="margin-bottom:10px;">
         <input type="search" id="faultFilterSearch" class="input" placeholder="بحث سريع باسم المغذي، القائم بالعمل، القطاع أو السبب..." autocomplete="off">
@@ -11305,7 +11383,8 @@ body::-webkit-scrollbar {
       </div>
       <div class="field" style="margin-bottom:8px;">
         <label>نطاق التاريخ</label>
-        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:6px;">
+          <button type="button" class="cut-prog-btn" data-cy-mode="last24h">آخر 24 ساعة</button>
           <button type="button" class="cut-prog-btn active" data-cy-mode="year">سنة كاملة</button>
           <button type="button" class="cut-prog-btn" data-cy-mode="month">شهر محدد</button>
           <button type="button" class="cut-prog-btn" data-cy-mode="day">يوم محدد</button>
@@ -12015,10 +12094,34 @@ body::-webkit-scrollbar {
         <h2 class="card-title"><span>سجل بيانات الأحمال (آخر 6 أشهر)</span></h2>
         <span class="res-badge num" id="historyCountBadge">0 سجل</span>
       </div>
-      <div class="inline-add-row" style="margin-bottom:11px;">
+      <!-- [MOD-199.2 START] Full Period Tabs (All/24h/Day/Month/Year/Range) in Loads History -->
+      <div class="gp-ops-mode-tabs gp-rec-period-tabs" id="historyModeTabs" style="margin-bottom:10px;">
+        <button type="button" class="gp-ops-mode-btn active" data-hist-mode="all">الكل</button>
+        <button type="button" class="gp-ops-mode-btn" data-hist-mode="last24h">آخر 24 ساعة</button>
+        <button type="button" class="gp-ops-mode-btn" data-hist-mode="day">يومي</button>
+        <button type="button" class="gp-ops-mode-btn" data-hist-mode="month">شهري</button>
+        <button type="button" class="gp-ops-mode-btn" data-hist-mode="year">سنوي</button>
+        <button type="button" class="gp-ops-mode-btn" data-hist-mode="range">من — إلى</button>
+      </div>
+      <div id="historyDayWrap" class="inline-add-row" style="display:none;margin-bottom:11px;">
         <input type="text" readonly inputmode="none" id="historyDateFilter" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="اختر تاريخ سجل الأحمال" placeholder="اختر التاريخ">
         <button type="button" class="btn btn-soft btn-sm" id="clearHistoryFilterBtn">عرض الكل</button>
       </div>
+      <div id="historyMonthWrap" class="field" style="display:none;margin-bottom:11px;">
+        <label for="historyMonthFilter">اختر الشهر</label>
+        <input type="text" readonly inputmode="none" id="historyMonthFilter" class="input num gp-date-picker-field" data-gp-picker="month" data-picker-title="اختر الشهر" placeholder="اختر الشهر">
+      </div>
+      <div id="historyRangeWrap" class="form-row-2 stack-xs" style="display:none;margin-bottom:11px;">
+        <div class="field" style="margin:0;">
+          <label for="historyFromFilter">من تاريخ</label>
+          <input type="text" readonly inputmode="none" id="historyFromFilter" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="من تاريخ" placeholder="من تاريخ">
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="historyToFilter">إلى تاريخ</label>
+          <input type="text" readonly inputmode="none" id="historyToFilter" class="input num gp-date-picker-field" data-gp-picker="date" data-picker-title="إلى تاريخ" placeholder="إلى تاريخ">
+        </div>
+      </div>
+      <!-- [MOD-199.2 END] -->
       <!-- [MOD-52.2 START] Visible Export Loads History Log (A4 PDF / File) Button -->
       <button type="button" class="btn btn-primary" id="exportLoadsHistoryPdfBtn" style="width:100%;margin-bottom:12px;">
         <span>تصدير سجل الأحمال (PDF)</span>
@@ -12075,7 +12178,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.8</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v19.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -12992,6 +13095,11 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-191.2: Immediately stop/cancel loads reminder alarms for ALL operators when Loads table is cleared; restrict active loads draft reminders strictly to the draft owner only.
  * - MOD-192.1: Fixed VELOQ footer logo visibility across all exported A4 PDFs and print paths (replaced tfoot flex with proven position:fixed in gpBuildStandaloneReportHtml, fixed @media print specificity override for #gpPrintVeloqFooter, and enlarged canvas PDF stamp to 36px height).
  * - MOD-193.1: Fixed First-Run Setup Wizard (.gp-wiz-card) contrast bug where undefined --card/--surface-2 CSS variables forced a white card background in dark mode; now uses --surface/--surface2 with explicit dark/light contrast rules.
+ * - MOD-199.1: Filtered Damaged Feeders Compensation Log & its PDF export strictly to compensated feeders only (removed uncompensated items from display and export)
+ * - MOD-199.2: Added Last 24 Hours (آخر 24 ساعة) period filter alongside Daily/Monthly/Yearly/From-To across Ops Summary and all Records Hub logs (live view, preview, PDF & CSV)
+ * - MOD-199.3: Restricted Daily Notes deletion strictly to the recording observer (hid delete button for other observers and enforced JS ownership check)
+ * - MOD-199.4: Reversed Maintenance bottom 24h operations list (gpFilterFaultsLast24h) to display newest operations first
+ * - MOD-199.5: Fixed spurious blank 2nd page on 1-page A4 PDF exports across standalone HTML print/PDF, native print CSS, and iOS canvas PDF builder
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13323,7 +13431,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v19.8';
+const APP_VERSION = 'GridPulse v19.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -14173,14 +14281,54 @@ function renderMaintenanceUI() {
   /* [MOD-79.1] */ try { renderMaintShiftLogUI(); } catch (e) {}
 }
 
+/* === [MOD-199.2 START] Faults Log 5-Mode Period Filtering (24h/Day/Month/Year/Range) === */
+window.__gpFaultsPeriodMode = window.__gpFaultsPeriodMode || 'month';
 function getFilteredFaults() {
-  const cat = document.getElementById('faultFilterCat').value;
-  const month = document.getElementById('faultFilterMonth').value;
+  const mode = window.__gpFaultsPeriodMode || 'month';
+  const cat = (document.getElementById('faultFilterCat') || {}).value || 'ALL';
+  const monthEl = document.getElementById('faultFilterMonth');
+  const dayEl = document.getElementById('faultFilterDay');
+  const fromEl = document.getElementById('faultFilterFrom');
+  const toEl = document.getElementById('faultFilterTo');
+  const todayIso = getLocalIsoDate(new Date());
+  if (dayEl && !dayEl.value) dayEl.value = todayIso;
+  if (fromEl && !fromEl.value) fromEl.value = gpAddDaysIso(todayIso, -7);
+  if (toEl && !toEl.value) toEl.value = todayIso;
+
+  document.querySelectorAll('#faultsModeTabs [data-flt-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.fltMode === mode);
+  });
+  const mWrap = document.getElementById('faultFilterMonthWrap');
+  const dWrap = document.getElementById('faultFilterDayWrap');
+  const rWrap = document.getElementById('faultFilterRangeWrap');
+  if (mWrap) mWrap.style.display = mode === 'month' ? '' : 'none';
+  if (dWrap) dWrap.style.display = mode === 'day' ? '' : 'none';
+  if (rWrap) rWrap.style.display = mode === 'range' ? '' : 'none';
+
   const qEl = document.getElementById('faultFilterSearch');
   const q = qEl ? String(qEl.value || '').trim().toLowerCase() : '';
   let list = pruneOldFaults(state.faultRecords || []);
   if (cat && cat !== 'ALL') list = list.filter(r => (cat === 'صيانة المحطات والقابلوات' || cat === 'صيانة داخل المحطة') ? (r.category === 'صيانة المحطات والقابلوات' || r.category === 'صيانة داخل المحطة' || r.category === 'صيانة المحطات') : (r.category === cat)); /* [MOD-103.5] */
-  if (month) list = list.filter(r => (r.isoDate || '').startsWith(month));
+  const monthVal = monthEl ? String(monthEl.value || '').trim() : '';
+  if (mode === 'month') {
+    if (monthVal) list = list.filter(r => (r.isoDate || '').startsWith(monthVal));
+  } else if (mode === 'last24h') {
+    const nowMs = Date.now();
+    list = list.filter(r => {
+      if (!r) return false;
+      if (r.status === 'pending') return true;
+      const ts = gpGetFaultRecordTs(r);
+      return ts > 0 && (nowMs - ts) <= 86400000;
+    });
+  } else {
+    list = list.filter(r => gpMatchRecordPeriod(r, mode, {
+      dayVal: dayEl ? dayEl.value : todayIso,
+      monthVal,
+      fromVal: fromEl ? fromEl.value : '',
+      toVal: toEl ? toEl.value : '',
+      timeKeys: ['offTime']
+    }));
+  }
   if (q) {
     list = list.filter(r => {
       const hay = `${r.feederName || ''} ${r.technician || ''} ${r.sectorName || ''} ${r.reason || ''} ${r.notes || ''} ${r.category || ''} ${r.isoDate || ''}`.toLowerCase();
@@ -14189,6 +14337,7 @@ function getFilteredFaults() {
   }
   return list;
 }
+/* === [MOD-199.2 END] === */
 
 /* === [MOD-78.1 START] 08:00->08:00 Shift-Day Maintenance Log + 48h Edit & Delete Synced Across Logs & PDFs === */
 const GP_MAINT_EDIT_MAX_MS = 30 * 24 * 60 * 60 * 1000; /* [MOD-96.1] 30 Days */
@@ -14214,12 +14363,16 @@ function gpFilterFaultsLast24h(arr) {
     const ts = gpGetFaultRecordTs(r);
     return ts > 0 && (nowMs - ts) <= WIN_24H;
   });
+  /* === [MOD-199.4 START] Display newest maintenance operations first in 24h bottom list === */
   return filtered.sort((a, b) => {
     const da = String(a.isoDate || '');
     const db = String(b.isoDate || '');
-    if (da !== db) return da.localeCompare(db);
-    return gpCutTimeToMins(a.offTime) - gpCutTimeToMins(b.offTime);
+    if (da !== db) return db.localeCompare(da);
+    const diffMins = gpCutTimeToMins(b.offTime) - gpCutTimeToMins(a.offTime);
+    if (diffMins !== 0) return diffMins;
+    return gpGetFaultRecordTs(b) - gpGetFaultRecordTs(a);
   });
+  /* === [MOD-199.4 END] === */
 }
 
 function renderMaintShiftLogUI() {
@@ -14637,11 +14790,47 @@ function recordPrintedHistorySnapshot(skipOpsLog) {
   saveState(true); updateHomeAndHeader();
 }
 
+/* === [MOD-199.2 START] Unified Loads History Period Filtering (All/24h/Day/Month/Year/Range) === */
+window.__gpHistoryPeriodMode = window.__gpHistoryPeriodMode || 'all';
+function gpGetFilteredLoadsHistory() {
+  const mode = window.__gpHistoryPeriodMode || 'all';
+  const todayIso = getLocalIsoDate(new Date());
+  const dInp = document.getElementById('historyDateFilter');
+  const mInp = document.getElementById('historyMonthFilter');
+  const fInp = document.getElementById('historyFromFilter');
+  const tInp = document.getElementById('historyToFilter');
+  if (mInp && !mInp.value) mInp.value = todayIso.slice(0, 7);
+  if (fInp && !fInp.value) fInp.value = gpAddDaysIso(todayIso, -7);
+  if (tInp && !tInp.value) tInp.value = todayIso;
+
+  document.querySelectorAll('#historyModeTabs [data-hist-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.histMode === mode);
+  });
+  const dW = document.getElementById('historyDayWrap');
+  const mW = document.getElementById('historyMonthWrap');
+  const rW = document.getElementById('historyRangeWrap');
+  if (dW) dW.style.display = mode === 'day' ? 'flex' : 'none';
+  if (mW) mW.style.display = mode === 'month' ? '' : 'none';
+  if (rW) rW.style.display = mode === 'range' ? '' : 'none';
+
+  const all = pruneOldHistory(state.historyRecords || []);
+  const filterDate = dInp ? dInp.value : '';
+  const filtered = all.filter(r => {
+    if (mode === 'all') return true;
+    if (mode === 'day') return filterDate ? (r.isoDate === filterDate) : (r.isoDate === todayIso);
+    return gpMatchRecordPeriod(r, mode, {
+      dayVal: filterDate || todayIso,
+      monthVal: mInp ? mInp.value : todayIso.slice(0, 7),
+      fromVal: fInp ? fInp.value : '',
+      toVal: tInp ? tInp.value : '',
+      timeKeys: ['timeStr']
+    });
+  });
+  return { all, filtered, filterDate, mode };
+}
 function renderHistoryUI() {
   const list = document.getElementById('historyListContainer');
-  const filterDate = document.getElementById('historyDateFilter').value;
-  const all = pruneOldHistory(state.historyRecords || []);
-  const filtered = filterDate ? all.filter(r => r.isoDate === filterDate) : all;
+  const { filtered, filterDate } = gpGetFilteredLoadsHistory();
   document.getElementById('historyCountBadge').textContent = `${filtered.length} سجل`;
   list.innerHTML = '';
   if (filtered.length === 0) {
@@ -14698,9 +14887,7 @@ function renderHistoryUI() {
 
 /* === [MOD-52.2 START] Export Loads History Log (A4 PDF & Organized Folder) === */
 function gpExportLoadsHistoryPdf() {
-  const filterDate = (document.getElementById('historyDateFilter') || {}).value || '';
-  const all = pruneOldHistory(state.historyRecords || []);
-  const filtered = filterDate ? all.filter(r => r.isoDate === filterDate) : all;
+  const { filtered, filterDate } = gpGetFilteredLoadsHistory();
   if (!filtered.length) { showToast('لا توجد سجلات أحمال لتصديرها'); return; }
   const sheet = document.getElementById('faultsA4PrintSheet');
   if (!sheet) return;
@@ -15338,47 +15525,47 @@ function gpBuildStandaloneReportHtml(jobTitle) {
 ${embeddedTajawalCss}
 /* === [MOD-59.1 START] Removed duplicate Tajawal @import (already loaded via <link> above) === */ /* === [MOD-59.1 END] === */
 /* [MOD-87.1 + MOD-87.3 + MOD-87.4 START] Zero-URL Official A4 Layout & Enhanced Circular Watermark */
-@page { size: A4 portrait; margin: 0mm !important; }
+/* === [MOD-199.5 START] Zero-Blank-Second-Page Native @page A4 Layout === */
+@page { size: A4 portrait; margin: 10mm 9mm 12mm 9mm !important; }
 * { box-sizing: border-box; }
 html, body {
   width: 100%;
   max-width: 100%;
-  height: auto;
-  margin: 0;
-  padding: 0;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
   background: #FFFFFF;
   color: #0F172A;
   font-family: 'Tajawal', Tahoma, Arial, sans-serif;
   direction: rtl;
-  overflow-x: hidden;
+  overflow: visible;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-/* [MOD-91.1 START] Enterprise Multi-Page A4 Layout (Guaranteed Top/Bottom Margin on Every Page, Zero Clipping) */
-.a4-master-frame {
-  width: 100%;
-  border-collapse: collapse;
-  border: 0;
-  margin: 0;
-  padding: 0;
+.a4-veloq-fixed-footer {
+  position: fixed;
+  left: 0mm;
+  bottom: 0mm;
+  height: 20px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  opacity: 1;
+  z-index: 9999;
+  pointer-events: none;
 }
-.a4-master-frame > thead > tr > td,
-.a4-master-frame > tfoot > tr > td,
-.a4-master-frame > tbody > tr > td {
-  border: 0;
-  padding: 0;
-}
-.a4-master-frame > thead { display: table-header-group; }
-.a4-master-frame > tfoot { display: table-footer-group; }
-.a4-page-margin-top { height: 11mm; width: 100%; }
-.a4-page-margin-bot { height: 13mm; width: 100%; }
-.a4-veloq-fixed-footer { position: fixed; left: 10mm; bottom: 4.5mm; height: 22px; width: auto; display: block; object-fit: contain; opacity: 1; z-index: 9999; pointer-events: none; }
 .a4-page-shell {
   width: 100%;
-  padding: 0 9mm;
+  padding: 0 0 8mm 0;
+  margin: 0;
   position: relative;
   background: transparent;
+  page-break-after: avoid;
+  break-after: avoid;
 }
+.a4-page-shell > *:last-child { margin-bottom: 0 !important; }
+/* === [MOD-199.5 END] === */
 .a4-watermark-logo {
   position: fixed;
   top: 50%;
@@ -15591,11 +15778,8 @@ html, body {
 }
 </style></head><body>
 ${gpBuildHollowWatermarkHtml()}
-<table class="a4-master-frame">
-  <thead><tr><td><div class="a4-page-margin-top"></div></td></tr></thead>
-  <tfoot><tr><td><div class="a4-page-margin-bot"></div></td></tr></tfoot>
-  <tbody><tr><td><div class="a4-page-shell">${inner.replace(/<img class="a4-watermark-logo"[^>]*>/g, '')}</div></td></tr></tbody>
-</table>
+${typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' && GP_VELOQ_FOOTER_LOGO_URI ? `<img class="a4-veloq-fixed-footer" src="${GP_VELOQ_FOOTER_LOGO_URI}" alt="VELOQ">` : ''}
+<div class="a4-page-shell">${inner.replace(/<img class="a4-watermark-logo"[^>]*>/g, '').replace(/<img class="a4-veloq-fixed-footer"[^>]*>/g, '')}</div>
 </body></html>`;
 }
 /* === [MOD-56.1 + MOD-56.2 END] === */
@@ -20421,13 +20605,28 @@ function gpGetFilteredCutYearlyLogs() {
   const fTo = (document.getElementById('cutYearlyFilterTo') || {}).value || '';
 
   let rangeLabel = 'سنة كاملة';
-  if (mode === 'month' && fMonth) rangeLabel = `شهر ${fMonth}`;
+  if (mode === 'last24h') rangeLabel = 'آخر 24 ساعة';
+  else if (mode === 'month' && fMonth) rangeLabel = `شهر ${fMonth}`;
   else if (mode === 'day' && fDay) rangeLabel = `تاريخ ${fDay}`;
   else if (mode === 'range' && (fFrom || fTo)) rangeLabel = `من ${fFrom || 'البداية'} إلى ${fTo || 'الآن'}`;
 
-  const logs = (state.cutYearlyDutyLogs || []).filter(r => {
+  const mergedCutSrc = [];
+  const seenCy = new Set();
+  [].concat(state.cutYearlyDutyLogs || [], mode === 'last24h' ? (state.cutRestoreLogs || []) : []).forEach(r => {
+    if (!r || r.groupId === 'ALL_RESET') return;
+    const sig = `${r.isoDate}|${r.time}|${r.groupId}|${r.action}`;
+    if (seenCy.has(sig)) return;
+    seenCy.add(sig);
+    mergedCutSrc.push(r);
+  });
+
+  const logs = mergedCutSrc.filter(r => {
     if (fGrp !== 'ALL' && r.groupId !== fGrp) return false;
     const dStr = r.isoDate || '';
+    if (mode === 'last24h') {
+      const ts = gpGetRecordTsGeneric(r, ['time']);
+      return ts > 0 && (Date.now() - ts) <= 86400000;
+    }
     if (mode === 'month' && fMonth) return dStr.startsWith(fMonth);
     if (mode === 'day' && fDay) return dStr === fDay;
     if (mode === 'range') {
@@ -26677,8 +26876,13 @@ function gpGetOpsSummaryDateBounds() {
   if (fInp && !fInp.value) fInp.value = gpAddDaysIso(todayIso, -7);
   if (tInp && !tInp.value) tInp.value = todayIso;
 
-  let fromIso = todayIso, toIso = todayIso, label = `اليوم: ${todayIso}`;
-  if (mode === 'day') {
+  let fromIso = todayIso, toIso = todayIso, label = `اليوم: ${todayIso}`, sinceMs = 0;
+  if (mode === 'last24h') {
+    sinceMs = Date.now() - 86400000;
+    fromIso = getLocalIsoDate(new Date(sinceMs));
+    toIso = todayIso;
+    label = 'آخر 24 ساعة';
+  } else if (mode === 'day') {
     const chosen = (dInp && dInp.value) ? dInp.value : todayIso;
     fromIso = chosen;
     toIso = chosen;
@@ -26701,11 +26905,15 @@ function gpGetOpsSummaryDateBounds() {
     if (fromIso > toIso) { const tmp = fromIso; fromIso = toIso; toIso = tmp; }
     label = `الفترة: من ${fromIso} إلى ${toIso}`;
   }
-  return { mode, fromIso, toIso, label };
+  return { mode, fromIso, toIso, label, sinceMs };
 }
 
-function gpCollectAllOperatorOperations(fromIso, toIso) {
-  const inRange = (iso) => {
+function gpCollectAllOperatorOperations(fromIso, toIso, sinceMs) {
+  const inRange = (iso, rec, timeKeys) => {
+    if (sinceMs && sinceMs > 0 && rec) {
+      const ts = gpGetRecordTsGeneric(rec, timeKeys);
+      return ts >= sinceMs;
+    }
     const s = String(iso || '').slice(0, 10);
     if (!s) return false;
     if (fromIso && s < fromIso) return false;
@@ -26718,7 +26926,7 @@ function gpCollectAllOperatorOperations(fromIso, toIso) {
   const cutRaw = [];
   let cutOnCnt = 0, cutOffCnt = 0;
   [].concat(state.cutRestoreLogs || [], state.cutYearlyDutyLogs || []).forEach(r => {
-    if (!r || r.groupId === 'ALL_RESET' || !inRange(r.isoDate)) return;
+    if (!r || r.groupId === 'ALL_RESET' || !inRange(r.isoDate, r, ['time'])) return;
     const sig = `${r.isoDate}|${r.time}|${r.groupId}|${r.action}`;
     if (seenCut.has(sig)) return;
     seenCut.add(sig);
@@ -26731,7 +26939,7 @@ function gpCollectAllOperatorOperations(fromIso, toIso) {
   // 2. Maintenance & Faults (completely isolated list)
   let maintCnt = 0, tripCnt = 0, dangerCnt = 0;
   const faultsSorted = (state.faultRecords || [])
-    .filter(f => f && inRange(f.isoDate))
+    .filter(f => f && inRange(f.isoDate, f, ['offTime']))
     .slice()
     .sort((a, b) => {
       const dc = String(a.isoDate || '').localeCompare(String(b.isoDate || ''));
@@ -26747,7 +26955,7 @@ function gpCollectAllOperatorOperations(fromIso, toIso) {
   // 3. Loads History Readings (completely isolated list)
   let peakTotalLoad = 0;
   const loadsSorted = (state.historyRecords || [])
-    .filter(h => h && inRange(h.isoDate))
+    .filter(h => h && inRange(h.isoDate, h, ['timeStr']))
     .slice()
     .sort((a, b) => {
       const dc = String(a.isoDate || '').localeCompare(String(b.isoDate || ''));
@@ -26781,7 +26989,7 @@ function gpCollectAllOperatorOperations(fromIso, toIso) {
 function renderOpsSummaryUI() {
   const card = document.getElementById('opsSummaryCard');
   if (!card) return;
-  const { mode, fromIso, toIso } = gpGetOpsSummaryDateBounds();
+  const { mode, fromIso, toIso, label, sinceMs } = gpGetOpsSummaryDateBounds();
 
   document.querySelectorAll('[data-ops-mode]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.opsMode === mode);
@@ -26793,7 +27001,7 @@ function renderOpsSummaryUI() {
   if (mWrap) mWrap.style.display = mode === 'month' ? '' : 'none';
   if (rWrap) rWrap.style.display = mode === 'range' ? '' : 'none';
 
-  const { cutSorted, faultsSorted, loadsSorted, stats } = gpCollectAllOperatorOperations(fromIso, toIso);
+  const { cutSorted, faultsSorted, loadsSorted, stats } = gpCollectAllOperatorOperations(fromIso, toIso, sinceMs);
 
   const kpiGrid = document.getElementById('opsSumKpiGrid');
   if (kpiGrid) {
@@ -26801,7 +27009,7 @@ function renderOpsSummaryUI() {
       <div class="gp-ops-kpi-box">
         <div class="gp-ops-kpi-lbl">إجمالي العمليات</div>
         <div class="gp-ops-kpi-val num">${stats.total}</div>
-        <div class="gp-ops-kpi-sub num">${escapeHtml(fromIso)}${fromIso !== toIso ? ' ← ' + escapeHtml(toIso) : ''}</div>
+        <div class="gp-ops-kpi-sub num">${mode === 'last24h' ? 'آخر 24 ساعة' : (escapeHtml(fromIso) + (fromIso !== toIso ? ' ← ' + escapeHtml(toIso) : ''))}</div>
       </div>
       <div class="gp-ops-kpi-box">
         <div class="gp-ops-kpi-lbl">القطع والإعادة</div>
@@ -26942,8 +27150,8 @@ function renderOpsSummaryUI() {
 }
 
 function gpExportOpsSummaryA4Pdf() {
-  const { fromIso, toIso, label } = gpGetOpsSummaryDateBounds();
-  const { cutSorted, faultsSorted, loadsSorted, stats } = gpCollectAllOperatorOperations(fromIso, toIso);
+  const { fromIso, toIso, label, sinceMs } = gpGetOpsSummaryDateBounds();
+  const { cutSorted, faultsSorted, loadsSorted, stats } = gpCollectAllOperatorOperations(fromIso, toIso, sinceMs);
   if (stats.total === 0) {
     showToast('لا توجد عمليات ضمن الفترة المحددة لتصديرها');
     return;
@@ -27449,16 +27657,17 @@ function gpExportOpsSummaryCsv() {
   const bounds = typeof gpGetOpsSummaryDateBounds === 'function' ? gpGetOpsSummaryDateBounds() : null;
   const fromIso = bounds ? bounds.fromIso : '';
   const toIso = bounds ? bounds.toIso : '';
-  const inRange = (iso) => (!fromIso || iso >= fromIso) && (!toIso || iso <= toIso);
+  const sinceMs = bounds ? (bounds.sinceMs || 0) : 0;
+  const inRange = (iso, rec, timeKeys) => sinceMs > 0 ? (gpGetRecordTsGeneric(rec, timeKeys) >= sinceMs) : ((!fromIso || iso >= fromIso) && (!toIso || iso <= toIso));
 
   const rows = [['القسم', 'التاريخ', 'الوقت / الإطفاء', 'الإعادة / المدة', 'العنصر / المجموعة', 'التفاصيل / السبب', 'المسؤول / القطاع', 'ملاحظات']];
-  (state.cutRestoreLogs || []).filter(r => r && r.groupId !== 'ALL_RESET' && inRange(r.isoDate || '')).forEach(r => {
+  (state.cutRestoreLogs || []).filter(r => r && r.groupId !== 'ALL_RESET' && inRange(r.isoDate || '', r, ['time'])).forEach(r => {
     rows.push(['القطع والإعادة', r.isoDate || '', r.time || '', '', r.groupName || '', r.action || '', '', '']);
   });
-  (state.faultRecords || []).filter(r => r && inRange(r.isoDate || '')).forEach(r => {
+  (state.faultRecords || []).filter(r => r && inRange(r.isoDate || '', r, ['offTime'])).forEach(r => {
     rows.push(['الصيانة والأعطال', r.isoDate || '', r.offTime || '', `${r.onTime || 'معلّق'} (${r.duration || '—'})`, r.feederName || '', `${r.category || ''}: ${r.reason || ''}`, `${r.technician || '—'} / ${r.sectorName || '—'}`, r.notes || '']);
   });
-  (state.historyRecords || []).filter(r => r && inRange(r.isoDate || '')).forEach(r => {
+  (state.historyRecords || []).filter(r => r && inRange(r.isoDate || '', r, ['timeStr'])).forEach(r => {
     rows.push(['سجل الأحمال', r.isoDate || '', r.timeStr || '', '', getCleanStationName(r.stationTitle || state.stationTitle), `مجموع الأحمال: ${r.totalLoad || 0} A`, r.operatorName || '', '']);
   });
   if (rows.length <= 1) {
@@ -28583,7 +28792,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
   if (footerEl) {
     const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
     const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
-    if (curY + 66 > PAGE_H - PAD_BOT) newPage();
+    if (curY + 52 > PAGE_H - 44) newPage(); /* [MOD-199.5] Tighter bottom tolerance prevents orphan 2nd page */
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
     if (metaTxt) {
@@ -29387,36 +29596,119 @@ function gpOpenManualCompensationModal() {
   });
 }
 
-let activeCompFilter = 'all';
-function renderCompensationLogUI() {
-  const listEl = document.getElementById('compLogListContainer');
-  const statsEl = document.getElementById('compStatsGrid');
-  if (!listEl) return;
-  const all = Array.isArray(state.compensationRecords) ? state.compensationRecords : [];
-  const compYes = all.filter(r => r && r.compensated);
-  const compNo = all.filter(r => r && !r.compensated);
-  const totalMins = compYes.reduce((acc, r) => acc + (parseInt(r.compensationMinutes, 10) || 0), 0);
-
-  if (statsEl) {
-    statsEl.innerHTML = `
-      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num">${all.length}</div><div class="gp-comp-stat-lbl">إجمالي الحالات</div></div>
-      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num" style="color:#10B981;">${compYes.length}</div><div class="gp-comp-stat-lbl">تم التعويض</div></div>
-      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num" style="color:var(--muted);">${compNo.length}</div><div class="gp-comp-stat-lbl">بدون تعويض</div></div>
-      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num" style="color:#F59E0B;">${totalMins > 0 ? gpFormatCompMinutes(totalMins) : '0 د'}</div><div class="gp-comp-stat-lbl">مجموع التعويض</div></div>
-    `;
+/* === [MOD-199.1 + MOD-199.2 START] Compensated-Only Filter + Period Filter (24h/Day/Month/Year/Range) === */
+let activeCompFilter = 'yes';
+window.__gpCompPeriodMode = window.__gpCompPeriodMode || 'all';
+function gpGetRecordTsGeneric(r, timeKeys) {
+  if (!r) return 0;
+  if (Number.isFinite(Number(r.timestamp)) && Number(r.timestamp) > 1000000000000) return Number(r.timestamp);
+  const iso = String(r.isoDate || '').slice(0, 10);
+  const mD = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!mD) return 0;
+  let hh = 12, mm = 0;
+  const keys = Array.isArray(timeKeys) ? timeKeys : ['time', 'offTime', 'timeStr', 'compStartTime'];
+  for (let i = 0; i < keys.length; i++) {
+    const v = String(r[keys[i]] || '').trim();
+    const mT = v.match(/^(\d{1,2}):(\d{2})/);
+    if (mT) { hh = Number(mT[1]); mm = Number(mT[2]); break; }
   }
+  return new Date(Number(mD[1]), Number(mD[2]) - 1, Number(mD[3]), hh, mm, 0).getTime();
+}
+function gpMatchRecordPeriod(r, mode, opts) {
+  if (!r) return false;
+  if (!mode || mode === 'all') return true;
+  const iso = String(r.isoDate || '').slice(0, 10);
+  const now = new Date();
+  const todayIso = getLocalIsoDate(now);
+  if (mode === 'last24h') {
+    const ts = gpGetRecordTsGeneric(r, opts && opts.timeKeys);
+    return ts > 0 && (Date.now() - ts) <= 86400000;
+  }
+  if (mode === 'day' || mode === 'today') {
+    const target = (opts && opts.dayVal) || todayIso;
+    return iso === target;
+  }
+  if (mode === 'month') {
+    const ym = (opts && opts.monthVal) || todayIso.slice(0, 7);
+    return iso.startsWith(ym);
+  }
+  if (mode === 'year') {
+    const yr = String(now.getFullYear());
+    return iso.startsWith(yr);
+  }
+  if (mode === 'range') {
+    let f = (opts && opts.fromVal) || '';
+    let t = (opts && opts.toVal) || '';
+    if (f && t && f > t) { const tmp = f; f = t; t = tmp; }
+    if (f && iso < f) return false;
+    if (t && iso > t) return false;
+    return true;
+  }
+  return true;
+}
+function gpGetFilteredCompensationRecords() {
+  const mode = window.__gpCompPeriodMode || 'all';
+  const now = new Date();
+  const todayIso = getLocalIsoDate(now);
+  const dInp = document.getElementById('compFilterDay');
+  const mInp = document.getElementById('compFilterMonth');
+  const fInp = document.getElementById('compFilterFrom');
+  const tInp = document.getElementById('compFilterTo');
+  if (dInp && !dInp.value) dInp.value = todayIso;
+  if (mInp && !mInp.value) mInp.value = todayIso.slice(0, 7);
+  if (fInp && !fInp.value) fInp.value = gpAddDaysIso(todayIso, -7);
+  if (tInp && !tInp.value) tInp.value = todayIso;
+
+  const opts = {
+    dayVal: dInp ? dInp.value : todayIso,
+    monthVal: mInp ? mInp.value : todayIso.slice(0, 7),
+    fromVal: fInp ? fInp.value : '',
+    toVal: tInp ? tInp.value : '',
+    timeKeys: ['compStartTime', 'timeStr', 'time']
+  };
+  let periodLabel = 'جميع الفترات';
+  if (mode === 'last24h') periodLabel = 'آخر 24 ساعة';
+  else if (mode === 'day') periodLabel = 'اليوم: ' + opts.dayVal;
+  else if (mode === 'month') periodLabel = 'شهر: ' + opts.monthVal;
+  else if (mode === 'year') periodLabel = 'السنة: ' + now.getFullYear();
+  else if (mode === 'range') periodLabel = `من ${opts.fromVal || '...'} إلى ${opts.toVal || '...'}`;
 
   const q = ((document.getElementById('compSearchInput') || {}).value || '').trim().toLowerCase();
-  const filtered = all.filter(r => {
-    if (!r) return false;
-    if (activeCompFilter === 'yes' && !r.compensated) return false;
-    if (activeCompFilter === 'no' && r.compensated) return false;
+  const compOnly = (Array.isArray(state.compensationRecords) ? state.compensationRecords : [])
+    .filter(r => r && r.compensated);
+  const filtered = compOnly.filter(r => {
+    if (!gpMatchRecordPeriod(r, mode, opts)) return false;
     if (q) {
       const hay = `${r.feederName} ${r.groupName} ${r.maintReason} ${r.isoDate} ${r.compensationText} ${r.notes || ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
+  return { compOnly, filtered, periodLabel, mode };
+}
+function renderCompensationLogUI() {
+  const listEl = document.getElementById('compLogListContainer');
+  const statsEl = document.getElementById('compStatsGrid');
+  if (!listEl) return;
+  const { filtered, mode } = gpGetFilteredCompensationRecords();
+  document.querySelectorAll('#compModeTabs [data-comp-mode]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.compMode === mode);
+  });
+  const dW = document.getElementById('compDayWrap');
+  const mW = document.getElementById('compMonthWrap');
+  const rW = document.getElementById('compRangeWrap');
+  if (dW) dW.style.display = mode === 'day' ? '' : 'none';
+  if (mW) mW.style.display = mode === 'month' ? '' : 'none';
+  if (rW) rW.style.display = mode === 'range' ? '' : 'none';
+
+  const totalMins = filtered.reduce((acc, r) => acc + (parseInt(r.compensationMinutes, 10) || 0), 0);
+
+  if (statsEl) {
+    statsEl.innerHTML = `
+      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num" style="color:#10B981;">${filtered.length}</div><div class="gp-comp-stat-lbl">المغذيات المعوّضة</div></div>
+      <div class="gp-comp-stat-box"><div class="gp-comp-stat-val num" style="color:#F59E0B;">${totalMins > 0 ? gpFormatCompMinutes(totalMins) : '0 د'}</div><div class="gp-comp-stat-lbl">مجموع مدة التعويض</div></div>
+    `;
+  }
 
   listEl.innerHTML = '';
   if (filtered.length === 0) {
@@ -29473,8 +29765,8 @@ function renderCompensationLogUI() {
 }
 
 function gpPrintCompensationLogPDF() {
-  const all = Array.isArray(state.compensationRecords) ? state.compensationRecords : [];
-  if (!all.length) { showToast('لا توجد سجلات تعويض للطباعة'); return; }
+  const { filtered: all, periodLabel } = gpGetFilteredCompensationRecords();
+  if (!all.length) { showToast('لا توجد مغذيات معوّضة ضمن الفترة المحددة للطباعة'); return; }
   const sheet = document.getElementById('faultsA4PrintSheet');
   if (!sheet) return;
   const stName = getCleanStationName(state.stationTitle);
@@ -29494,7 +29786,7 @@ function gpPrintCompensationLogPDF() {
     <div style="font-family:'Tajawal',sans-serif;direction:rtl;padding:14px;color:#0F172A;">
       <div style="border:2px solid #1E293B;border-radius:16px;padding:14px 18px;margin-bottom:14px;text-align:center;background:#F8FAFC;">
         <div style="font-size:1.25rem;font-weight:900;color:#0F172A;">سجل تعويض المغذيات المتضررة بسبب الصيانة</div>
-        <div style="font-size:0.95rem;font-weight:700;color:#334155;margin-top:4px;">${escapeHtml(stName)} — تاريخ التقرير: ${getLocalIsoDate(new Date())}</div>
+        <div style="font-size:0.95rem;font-weight:700;color:#334155;margin-top:4px;">${escapeHtml(stName)} — ${escapeHtml(periodLabel)} — تاريخ التقرير: ${getLocalIsoDate(new Date())}</div>
       </div>
       <table style="width:100%;border-collapse:separate;border-spacing:0;border:1.5px solid #334155;border-radius:12px;overflow:hidden;font-size:0.86rem;">
         <thead>
@@ -29519,17 +29811,23 @@ function gpPrintCompensationLogPDF() {
 }
 
 (function bindCompViewEventsV128() {
-  const bar = document.getElementById('compFilterBar');
-  if (bar && !bar.dataset.gpBound) {
-    bar.dataset.gpBound = '1';
-    bar.querySelectorAll('[data-comp-filter]').forEach(btn => {
+  const tabs = document.getElementById('compModeTabs');
+  if (tabs && !tabs.dataset.gpBound) {
+    tabs.dataset.gpBound = '1';
+    tabs.querySelectorAll('[data-comp-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeCompFilter = btn.dataset.compFilter || 'all';
-        bar.querySelectorAll('[data-comp-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        window.__gpCompPeriodMode = btn.dataset.compMode || 'all';
         renderCompensationLogUI();
       });
     });
   }
+  ['compFilterDay', 'compFilterMonth', 'compFilterFrom', 'compFilterTo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.gpBound) {
+      el.dataset.gpBound = '1';
+      el.addEventListener('change', renderCompensationLogUI);
+    }
+  });
   const sInp = document.getElementById('compSearchInput');
   if (sInp && !sInp.dataset.gpBound) {
     sInp.dataset.gpBound = '1';
@@ -36612,7 +36910,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.8'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v19.9'),
   fields: [
     {
       id: 'whatsapp',
@@ -37025,6 +37323,18 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
     return String(iso || 'بدون تاريخ');
   }
 
+  /* === [MOD-199.3 START] Strict Observer-Only Deletion Permission for Daily Notes === */
+  function gpNormObsName(s) {
+    return String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  }
+  function gpCanDeleteDailyNote(note) {
+    if (!note) return false;
+    const owner = gpNormObsName(note.observer);
+    if (!owner) return true;
+    const cur = gpNormObsName(typeof window.gpGetCurrentObserverName === 'function' ? window.gpGetCurrentObserverName() : '');
+    return !!cur && cur === owner;
+  }
+  /* === [MOD-199.3 END] === */
   function ensureNotesArray() {
     if (typeof state === 'object' && state) {
       if (!Array.isArray(state.dailyNotes)) state.dailyNotes = [];
@@ -37045,7 +37355,13 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
 
     return all.filter(n => {
       const iso = String(n.isoDate || '').trim();
+      if (_dnMode === 'last24h') {
+        const ts = typeof gpGetRecordTsGeneric === 'function' ? gpGetRecordTsGeneric(n, ['time']) : Number(n.timestamp || 0);
+        if (!(ts > 0 && (Date.now() - ts) <= 86400000)) return false;
+      }
       if (_dnMode === 'today' && iso !== today) return false;
+      if (_dnMode === 'month' && !iso.startsWith(today.slice(0, 7))) return false;
+      if (_dnMode === 'year' && !iso.startsWith(today.slice(0, 4))) return false;
       if (_dnMode === 'range') {
         if (fromIso && iso < fromIso) return false;
         if (toIso && iso > toIso) return false;
@@ -37064,7 +37380,10 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
   }
 
   function getActivePeriodLabel() {
+    if (_dnMode === 'last24h') return 'آخر 24 ساعة';
     if (_dnMode === 'today') return formatDayHeading(getTodayIso());
+    if (_dnMode === 'month') return 'شهر ' + getTodayIso().slice(0, 7);
+    if (_dnMode === 'year') return 'سنة ' + getTodayIso().slice(0, 4);
     if (_dnMode === 'range') {
       const f = (document.getElementById('dailyNotesFromInp') || {}).value || '';
       const t = (document.getElementById('dailyNotesToInp') || {}).value || '';
@@ -37239,7 +37558,7 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
             </div>
             <div class="gp-dn-actions">
               <button type="button" class="btn btn-soft btn-sm" data-dn-edit="${esc(it.id)}">تعديل</button>
-              <button type="button" class="btn btn-bad btn-sm" data-dn-del="${esc(it.id)}">×</button>
+              ${gpCanDeleteDailyNote(it) ? `<button type="button" class="btn btn-bad btn-sm" data-dn-del="${esc(it.id)}">×</button>` : ''}
             </div>
           </li>`;
       }).join('');
@@ -37359,6 +37678,13 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
     if (delBtn) {
       e.preventDefault();
       const id = delBtn.getAttribute('data-dn-del');
+      const targetNote = ensureNotesArray().find(x => x && x.id === id);
+      if (!targetNote) return;
+      /* [MOD-199.3] Strictly block deleting another observer's note */
+      if (!gpCanDeleteDailyNote(targetNote)) {
+        if (typeof showToast === 'function') showToast(`لا تملك صلاحية حذف هذه الملاحظة؛ مسجّلة باسم المراقب: ${targetNote.observer}`);
+        return;
+      }
       const doDel = () => {
         state.dailyNotes = ensureNotesArray().filter(x => x && x.id !== id);
         if (typeof saveState === 'function') saveState(true);
@@ -37624,6 +37950,56 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
 
 
 <div id="gpPrintVeloqFooter" class="gp-print-veloq-footer" aria-hidden="true"><img src="data:image/png;base64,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" alt="VELOQ"></div>
+
+<script id="gpMod199PeriodBindScript">
+/* === [MOD-199.2 START] Bind Last-24h / Day / Month / Year / Range Tabs for Faults & Loads History === */
+(function bindMod199RecordPeriodTabs() {
+  const fltTabs = document.getElementById('faultsModeTabs');
+  if (fltTabs && !fltTabs.dataset.gpBound) {
+    fltTabs.dataset.gpBound = '1';
+    fltTabs.querySelectorAll('[data-flt-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.__gpFaultsPeriodMode = btn.dataset.fltMode || 'month';
+        if (typeof renderFaultsLogUI === 'function') renderFaultsLogUI();
+      });
+    });
+  }
+  ['faultFilterDay', 'faultFilterFrom', 'faultFilterTo'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.gpBound) {
+      el.dataset.gpBound = '1';
+      el.addEventListener('change', () => { if (typeof renderFaultsLogUI === 'function') renderFaultsLogUI(); });
+    }
+  });
+
+  const histTabs = document.getElementById('historyModeTabs');
+  if (histTabs && !histTabs.dataset.gpBound) {
+    histTabs.dataset.gpBound = '1';
+    histTabs.querySelectorAll('[data-hist-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        window.__gpHistoryPeriodMode = btn.dataset.histMode || 'all';
+        if (typeof renderHistoryUI === 'function') renderHistoryUI();
+      });
+    });
+  }
+  ['historyMonthFilter', 'historyFromFilter', 'historyToFilter'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.dataset.gpBound) {
+      el.dataset.gpBound = '1';
+      el.addEventListener('change', () => { if (typeof renderHistoryUI === 'function') renderHistoryUI(); });
+    }
+  });
+  const clrHistBtn = document.getElementById('clearHistoryFilterBtn');
+  if (clrHistBtn && !clrHistBtn.dataset.gpMod199) {
+    clrHistBtn.dataset.gpMod199 = '1';
+    clrHistBtn.addEventListener('click', () => {
+      window.__gpHistoryPeriodMode = 'all';
+      if (typeof renderHistoryUI === 'function') renderHistoryUI();
+    });
+  }
+})();
+/* === [MOD-199.2 END] === */
+</script>
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}</script>
 </body>
