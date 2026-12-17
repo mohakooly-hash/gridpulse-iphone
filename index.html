@@ -10527,6 +10527,62 @@ body::-webkit-scrollbar {
 }
 /* === [MOD-199.2 + MOD-199.5 END] === */
 </style>
+<style>
+/* === [MOD-205.1 START] Unified Desktop Standalone Paginated A4 Print Styles === */
+@media print {
+  body.gp-unified-a4-print {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  body.gp-unified-a4-print > *:not(#faultsA4PrintSheet) {
+    display: none !important;
+  }
+  body.gp-unified-a4-print #gpPrintVeloqFooter {
+    display: none !important;
+  }
+  body.gp-unified-a4-print #faultsA4PrintSheet {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #FFFFFF !important;
+    overflow: visible !important;
+  }
+  body.gp-unified-a4-print .gp-unified-print-wrap {
+    width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+  }
+  body.gp-unified-a4-print .gp-unified-print-page {
+    width: 210mm !important;
+    height: 296.2mm !important;
+    overflow: hidden !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #FFFFFF !important;
+  }
+  body.gp-unified-a4-print .gp-unified-print-page.is-last {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+  body.gp-unified-a4-print .gp-unified-print-page img {
+    width: 210mm !important;
+    height: 296.2mm !important;
+    display: block !important;
+    object-fit: contain !important;
+  }
+}
+/* === [MOD-205.1 END] === */
+</style>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 </head>
@@ -10557,7 +10613,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.4</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.5</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12189,7 +12245,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.4</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.5</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13120,6 +13176,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-203.1: Named all exported PDF/CSV record files dynamically after each record's type, station name, active filter/category, and selected period/date across Android, iOS, and Desktop without altering any report layout or app behavior
  * - MOD-204.1: Unified Android PDF export with the executive multi-page A4 renderer used on iPhone across all 7 exported records (Ops Summary, Cut & Restore, Daily Schedule, Faults & Maintenance, Loads History, Feeder Compensation, Daily Notes), guaranteeing repeated navy-gold table headers and section continuation bars on every new page, crisp rounded borders, safe bottom clearance above the VELOQ footer logo and page numbers, zero overlap, and zero blank trailing pages.
  * - MOD-204.2: Hardened standalone HTML fallback CSS in gpBuildStandaloneReportHtml with uniform @page margins and unclipped thead repetition for desktop browser printing.
+ * - MOD-205.1: Rebuilt the unified A4 PDF pagination architecture across all 3 platforms (iPhone, Android, and Standalone Desktop HTML) for all 7 exported records: moved station operators and period/date into a dedicated Top Metadata Bar directly under the official header, established protected page header zones on every page (full official header on page 1 + crisp continuation header strip on pages 2+) and a fixed protected page footer zone separated by a horizontal divider line above the VELOQ logo and page counter, expanded 4-sided paper margins so tables never crowd page edges, guaranteed automatic multi-page table splitting with repeated navy-gold column headers and section continuation bars, and fixed overflow:visible in Android/Desktop paginated HTML print wrappers.
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13451,7 +13508,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.4';
+const APP_VERSION = 'GridPulse v20.5';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -15873,7 +15930,7 @@ function gpAppendDateIfMissing(rawName) {
 }
 /* === [MOD-203.1 END] === */
 
-/* === [MOD-204.1 START] Unified Paginated A4 HTML Wrapper (Android <-> iPhone Identical Executive Output) === */
+/* === [MOD-204.1 + MOD-205.1 START] Unified Paginated A4 HTML Wrapper (iPhone + Android + Desktop Identical Output) === */
 async function gpBuildUnifiedPaginatedA4Html(jobTitle, modeClass) {
   try {
     if (typeof gpRenderSheetToA4Canvases === 'function') {
@@ -15887,17 +15944,17 @@ async function gpBuildUnifiedPaginatedA4Html(jobTitle, modeClass) {
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${escapeHtml(jobTitle || 'GridPulse')}</title><style>
 @page { size: A4 portrait; margin: 0mm !important; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { width: 210mm; margin: 0 !important; padding: 0 !important; background: #FFFFFF; overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.gp-pdf-page { width: 210mm; height: 296.4mm; overflow: hidden; page-break-after: always; break-after: page; display: block; background: #FFFFFF; }
+html, body { width: 210mm; height: auto !important; margin: 0 !important; padding: 0 !important; background: #FFFFFF; overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.gp-pdf-page { width: 210mm; height: 296.2mm; overflow: hidden; page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; display: flex; align-items: center; justify-content: center; background: #FFFFFF; }
 .gp-pdf-page.is-last { page-break-after: auto; break-after: auto; }
-.gp-pdf-page img { width: 210mm; height: 296.4mm; display: block; object-fit: contain; }
+.gp-pdf-page img { width: 210mm; height: 296.2mm; display: block; object-fit: contain; }
 </style></head><body>${pagesHtml}</body></html>`;
       }
     }
   } catch (e) {}
   return gpBuildStandaloneReportHtml(jobTitle);
 }
-/* === [MOD-204.1 END] === */
+/* === [MOD-204.1 + MOD-205.1 END] === */
 
 function gpTriggerPrint(modeClass, jobName) {
   const cleanup = () => document.body.classList.remove(modeClass);
@@ -27917,31 +27974,54 @@ img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radi
 </style></head><body><img src="${dataUrl}" alt="${escapeHtml(jobTitle || 'جدول الأحمال')}"></body></html>`;
 }
 
-function gpRunSyncWindowPrint(modeClass, jobName) {
+/* === [MOD-205.1 START] Unified Desktop Standalone Print Using Identical Paginated A4 Pages === */
+async function gpRunSyncWindowPrint(modeClass, jobName) {
   let cleaned = false;
   const prevTitle = document.title;
+  const sheet = document.getElementById('faultsA4PrintSheet');
+  const prevSheetHtml = sheet ? sheet.innerHTML : '';
   if (jobName && typeof jobName === 'string') {
     try { document.title = gpAppendDateIfMissing(jobName); } catch (e) {} /* [MOD-203.1] */
   }
+  let usedUnifiedPages = false;
+  try {
+    if (sheet && modeClass !== 'print-mode-table' && typeof gpRenderSheetToA4Canvases === 'function') {
+      const rendered = await gpRenderSheetToA4Canvases(modeClass || 'print-mode-cut');
+      if (rendered && Array.isArray(rendered.pageDataUrls) && rendered.pageDataUrls.length) {
+        const pagesHtml = rendered.pageDataUrls.map((url, idx) => {
+          const isLast = idx === rendered.pageDataUrls.length - 1;
+          return `<div class="gp-unified-print-page${isLast ? ' is-last' : ''}"><img src="${url}" alt="Page ${idx + 1}"></div>`;
+        }).join('');
+        sheet.innerHTML = `<div class="gp-unified-print-wrap">${pagesHtml}</div>`;
+        usedUnifiedPages = true;
+      }
+    }
+  } catch (e) {}
+
   const cleanup = () => {
     if (cleaned) return;
     cleaned = true;
-    document.body.classList.remove(modeClass);
+    document.body.classList.remove(modeClass, 'gp-unified-a4-print');
+    if (usedUnifiedPages && sheet) {
+      try { sheet.innerHTML = prevSheetHtml; } catch (e) {}
+    }
     try { document.title = prevTitle; } catch (e) {}
     window.removeEventListener('afterprint', cleanup);
   };
   document.body.classList.add(modeClass);
+  if (usedUnifiedPages) document.body.classList.add('gp-unified-a4-print');
   window.addEventListener('afterprint', cleanup, { once: true });
-  try {
-    window.print();
-  } catch (e) {
-    cleanup();
-    showToast('الطباعة غير مدعومة داخل هذا العارض — استخدم «مشاركة الملف» أو «معاينة التقرير»');
-    return false;
-  }
-  setTimeout(cleanup, 15000);
-  return true;
+  setTimeout(() => {
+    try {
+      window.print();
+    } catch (e) {
+      cleanup();
+      return;
+    }
+    setTimeout(cleanup, 15000);
+  }, 60);
 }
+/* === [MOD-205.1 END] === */
 
 /* [MOD-147.6] Removed shadowed duplicate function gpOpenIosReportPreview(jobName, docHtml, modeClass) (12 lines) */
 
@@ -28487,14 +28567,16 @@ function gpWrapTextSmart(ctx, text, maxWidth, fontWeight, baseFontSize, fontFami
   return { lines: lines.length ? lines : ['—'], fontSize: fs };
 }
 
+/* === [MOD-205.1 START] Unified Executive A4 Multi-Page Engine (Protected Header & Footer Zones, Top Operators/Period Bar, Crisp Paper Margins, Auto Table Continuation) === */
 async function gpRenderSheetToA4Canvases(modeClass) {
   const PAGE_W = 1240;
   const PAGE_H = 1754;
-  const PAD_X = 40;
-  const PAD_TOP = 48;
-  const PAD_BOT = 78; /* [MOD-204.1] Guaranteed safe clearance above VELOQ logo & page number */
+  const PAD_X = 64;             // ~10.8mm left/right margins — generous framing, never crowded to paper edges
+  const PAD_TOP = 60;           // ~10.2mm top margin
+  const FOOTER_LINE_Y = PAGE_H - 104; // Fixed horizontal footer divider line (1650px)
+  const SAFE_BOTTOM_Y = FOOTER_LINE_Y - 26; // Hard content ceiling (1624px) — zero overlap with footer line or VELOQ logo
   const CONTENT_W = PAGE_W - PAD_X * 2;
-  const TABLE_RADIUS = 15;
+  const TABLE_RADIUS = 14;
   const FONT = "'Tajawal', Tahoma, Arial, sans-serif";
 
   try {
@@ -28512,25 +28594,29 @@ async function gpRenderSheetToA4Canvases(modeClass) {
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
     if (srcCanvas && srcCanvas.width > 0 && srcCanvas.height > 0) {
-      const maxW = PAGE_W - 64;
-      const maxH = PAGE_H - 88;
+      const maxW = PAGE_W - PAD_X * 2;
+      const maxH = FOOTER_LINE_Y - PAD_TOP - 28;
       const scale = Math.min(maxW / srcCanvas.width, maxH / srcCanvas.height);
       const dw = srcCanvas.width * scale;
       const dh = srcCanvas.height * scale;
-      ctx.drawImage(srcCanvas, (PAGE_W - dw) / 2, (PAGE_H - dh) / 2, dw, dh);
+      ctx.drawImage(srcCanvas, (PAGE_W - dw) / 2, PAD_TOP + (maxH - dh) / 2, dw, dh);
     }
     try {
+      ctx.fillStyle = '#CBD5E1';
+      ctx.fillRect(PAD_X, FOOTER_LINE_Y, CONTENT_W, 1.8);
+      ctx.fillStyle = '#C69749';
+      ctx.fillRect(PAGE_W - PAD_X - 74, FOOTER_LINE_Y, 74, 2.2);
       const _vImgTbl = await gpLoadImgAsync(typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' ? GP_VELOQ_FOOTER_LOGO_URI : '');
       if (_vImgTbl && _vImgTbl.naturalWidth > 0) {
-        const vH = 36;
+        const vH = 34;
         const vW = Math.round(vH * (_vImgTbl.naturalWidth / _vImgTbl.naturalHeight));
         ctx.save();
         ctx.globalAlpha = 1;
-        ctx.drawImage(_vImgTbl, PAD_X, PAGE_H - 16 - vH, vW, vH);
+        ctx.drawImage(_vImgTbl, PAD_X, FOOTER_LINE_Y + 18, vW, vH);
         ctx.restore();
       }
     } catch (e) {}
-    return { canvases: [cv], pageDataUrls: [cv.toDataURL('image/jpeg', 0.93)] };
+    return { canvases: [cv], pageDataUrls: [cv.toDataURL('image/jpeg', 0.94)] };
   }
 
   const sheet = document.getElementById('faultsA4PrintSheet');
@@ -28541,12 +28627,67 @@ async function gpRenderSheetToA4Canvases(modeClass) {
     : (sheet.querySelector('.a4-logo')?.getAttribute('src') || '');
   const logoImg = await gpLoadImgAsync(logoSrc);
 
+  // Extract header & metadata upfront so Page 1 AND Continuation Pages (2+) share protected headers
+  const hdr = sheet.querySelector('.a4-header');
+  const rightLines = hdr
+    ? Array.from(hdr.querySelectorAll('.a4-hdr-right > div')).map((d) => (d.textContent || '').trim()).filter(Boolean)
+    : [];
+  const stationTxt = hdr ? (hdr.querySelector('.a4-hdr-station')?.textContent || '').trim() : '';
+  const docTitleTxt = hdr ? (hdr.querySelector('.a4-hdr-doc-title')?.textContent || '').trim() : '';
+
+  // Extract Operators & Period/Date from .a4-footer to elevate them into the Top Metadata Bar
+  const footerEl = sheet.querySelector('.a4-footer');
+  const topPeriodTxt = footerEl ? (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim() : '';
+  const topOpsTxt = footerEl ? (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim() : '';
+
   const canvases = [];
   let cv = null;
   let ctx = null;
   let curY = PAD_TOP;
+  let pageContentStartY = PAD_TOP;
 
-  const newPage = () => {
+  // Protected Continuation Page Header (drawn automatically on Page 2, 3, ...)
+  const drawContinuationHeader = () => {
+    const topY = PAD_TOP;
+    const stripH = 54;
+    if (logoImg) {
+      const lW = 46;
+      const ratio = (logoImg.naturalWidth && logoImg.naturalHeight) ? (logoImg.naturalHeight / logoImg.naturalWidth) : 0.95;
+      const lH = Math.min(46, Math.round(lW * ratio));
+      ctx.drawImage(logoImg, PAD_X, topY + Math.round((stripH - lH) / 2), lW, lH);
+    }
+
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#0F1D3A';
+    ctx.font = '900 20px ' + FONT;
+    const titleCombined = [stationTxt, docTitleTxt].filter(Boolean).join(' — ');
+    ctx.fillText(titleCombined || 'GridPulse', PAGE_W - PAD_X, topY + 22);
+
+    if (topPeriodTxt || topOpsTxt) {
+      const subLine = [topOpsTxt, topPeriodTxt].filter(Boolean).join('   |   ');
+      let sFs = 14.5;
+      ctx.font = '700 ' + sFs + 'px ' + FONT;
+      const maxSubW = CONTENT_W - 70;
+      while (sFs > 11.5 && ctx.measureText(subLine).width > maxSubW) {
+        sFs -= 0.5;
+        ctx.font = '700 ' + sFs + 'px ' + FONT;
+      }
+      ctx.fillStyle = '#475569';
+      ctx.fillText(subLine, PAGE_W - PAD_X, topY + 44);
+    }
+
+    const ruleY = topY + stripH + 6;
+    ctx.fillStyle = '#0F1D3A';
+    ctx.fillRect(PAD_X, ruleY, CONTENT_W, 2.5);
+    ctx.fillStyle = '#C69749';
+    ctx.fillRect(PAD_X, ruleY + 2.5, CONTENT_W, 1.5);
+
+    curY = ruleY + 22;
+    pageContentStartY = curY;
+  };
+
+  const newPage = (isFirstPage) => {
     cv = document.createElement('canvas');
     cv.width = PAGE_W;
     cv.height = PAGE_H;
@@ -28556,70 +28697,132 @@ async function gpRenderSheetToA4Canvases(modeClass) {
     ctx.fillRect(0, 0, PAGE_W, PAGE_H);
     if (logoImg) {
       ctx.save();
-      ctx.globalAlpha = 0.08;
-      const wmSize = 440;
+      ctx.globalAlpha = 0.075;
+      const wmSize = 420;
       ctx.drawImage(logoImg, (PAGE_W - wmSize) / 2, (PAGE_H - wmSize) / 2, wmSize, wmSize);
       ctx.restore();
     }
     canvases.push(cv);
     curY = PAD_TOP;
+    pageContentStartY = PAD_TOP;
+    if (!isFirstPage) {
+      drawContinuationHeader();
+    }
   };
 
-  newPage();
+  newPage(true);
 
-  // 1. Official Header
-  const hdr = sheet.querySelector('.a4-header');
+  // 1. Official Full Header (Page 1 Protected Header Zone)
   if (hdr) {
-    const rightLines = Array.from(hdr.querySelectorAll('.a4-hdr-right > div')).map((d) => (d.textContent || '').trim()).filter(Boolean);
-    const stationTxt = (hdr.querySelector('.a4-hdr-station')?.textContent || '').trim();
-    const docTitleTxt = (hdr.querySelector('.a4-hdr-doc-title')?.textContent || '').trim();
-
     const hdrTop = curY;
     ctx.fillStyle = '#0F1D3A';
-    ctx.font = '800 18.5px ' + FONT;
+    ctx.font = '800 17.5px ' + FONT;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'top';
     let ry = hdrTop + 4;
     rightLines.forEach((ln) => {
       ctx.fillText(ln, PAGE_W - PAD_X, ry);
-      ry += 27;
+      ry += 25;
     });
 
     ctx.textAlign = 'center';
     ctx.fillStyle = '#0F1D3A';
-    ctx.font = '900 33px ' + FONT;
-    ctx.fillText(stationTxt, PAGE_W / 2, hdrTop + 5);
+    ctx.font = '900 31px ' + FONT;
+    ctx.fillText(stationTxt, PAGE_W / 2, hdrTop + 4);
     if (docTitleTxt) {
       ctx.fillStyle = '#334155';
-      ctx.font = '800 21px ' + FONT;
-      ctx.fillText(docTitleTxt, PAGE_W / 2, hdrTop + 49);
+      ctx.font = '800 19.5px ' + FONT;
+      ctx.fillText(docTitleTxt, PAGE_W / 2, hdrTop + 46);
     }
 
-    /* [MOD-186.1] Prominent tight-cropped A4 record header logo */
     if (logoImg) {
-      const lW = 118;
+      const lW = 108;
       const ratio = (logoImg.naturalWidth && logoImg.naturalHeight) ? (logoImg.naturalHeight / logoImg.naturalWidth) : 0.95;
       const lH = Math.round(lW * ratio);
-      const lY = Math.max(hdrTop - 10, hdrTop + Math.round((86 - lH) / 2));
+      const lY = Math.max(hdrTop - 6, hdrTop + Math.round((82 - lH) / 2));
       ctx.drawImage(logoImg, PAD_X, lY, lW, lH);
-      curY = Math.max(hdrTop + 104, lY + lH + 10);
+      curY = Math.max(hdrTop + 96, lY + lH + 8);
     } else {
-      curY = hdrTop + 94;
+      curY = hdrTop + 90;
     }
-    // Dual-tone executive navy + subtle gold header rule
+    // Dual-tone executive navy + gold header rule
     ctx.fillStyle = '#0F1D3A';
-    ctx.fillRect(PAD_X, curY, CONTENT_W, 3.5);
+    ctx.fillRect(PAD_X, curY, CONTENT_W, 3.2);
     ctx.fillStyle = '#C69749';
-    ctx.fillRect(PAD_X, curY + 3.5, CONTENT_W, 2);
-    curY += 20;
+    ctx.fillRect(PAD_X, curY + 3.2, CONTENT_W, 2);
+    curY += 16;
   }
 
-  // 2. KPI Cards (rounded executive cards)
+  // 1b. [MOD-205.1] Dedicated Top Metadata Bar (Station Operators + Period/Date elevated right below header)
+  if (topOpsTxt || topPeriodTxt) {
+    ctx.font = '900 17px ' + FONT;
+    const opsW = topOpsTxt ? ctx.measureText(topOpsTxt).width : 0;
+    ctx.font = '700 15.5px ' + FONT;
+    const perW = topPeriodTxt ? ctx.measureText(topPeriodTxt).width : 0;
+    const singleLineFits = (opsW + perW + 64) <= CONTENT_W;
+    const barH = singleLineFits ? 46 : 68;
+
+    ctx.save();
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    ctx.fillStyle = '#F8FAFC';
+    ctx.fill();
+    ctx.clip();
+    ctx.fillStyle = '#0F1D3A';
+    ctx.fillRect(PAGE_W - PAD_X - 6, curY, 6, barH);
+    ctx.restore();
+
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    ctx.strokeStyle = '#CBD5E1';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    if (singleLineFits) {
+      ctx.textBaseline = 'middle';
+      if (topOpsTxt) {
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0F1D3A';
+        ctx.font = '900 17px ' + FONT;
+        ctx.fillText(topOpsTxt, PAGE_W - PAD_X - 18, curY + barH / 2 + 1);
+      }
+      if (topPeriodTxt) {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#334155';
+        ctx.font = '700 15.5px ' + FONT;
+        ctx.fillText(topPeriodTxt, PAD_X + 16, curY + barH / 2 + 1);
+      }
+    } else {
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      if (topOpsTxt) {
+        let oFs = 16.5;
+        ctx.font = '900 ' + oFs + 'px ' + FONT;
+        while (oFs > 13 && ctx.measureText(topOpsTxt).width > CONTENT_W - 36) {
+          oFs -= 0.5;
+          ctx.font = '900 ' + oFs + 'px ' + FONT;
+        }
+        ctx.fillStyle = '#0F1D3A';
+        ctx.fillText(topOpsTxt, PAGE_W - PAD_X - 18, curY + 22);
+      }
+      if (topPeriodTxt) {
+        let pFs = 15;
+        ctx.font = '700 ' + pFs + 'px ' + FONT;
+        while (pFs > 12 && ctx.measureText(topPeriodTxt).width > CONTENT_W - 36) {
+          pFs -= 0.5;
+          ctx.font = '700 ' + pFs + 'px ' + FONT;
+        }
+        ctx.fillStyle = '#475569';
+        ctx.fillText(topPeriodTxt, PAGE_W - PAD_X - 18, curY + 48);
+      }
+    }
+    curY += barH + 16;
+  }
+
+  // 2. KPI Cards (rounded executive cards with auto-shrinking values)
   const kpiNodes = Array.from(sheet.querySelectorAll('.a4-kpis > .a4-kpi'));
   if (kpiNodes.length) {
     const gap = 14;
     const cardW = (CONTENT_W - gap * (kpiNodes.length - 1)) / kpiNodes.length;
-    const cardH = 78;
+    const cardH = 74;
     kpiNodes.forEach((node, idx) => {
       const strongEl = node.querySelector('strong');
       const valTxt = strongEl ? (strongEl.textContent || '').trim() : '';
@@ -28630,62 +28833,64 @@ async function gpRenderSheetToA4Canvases(modeClass) {
 
       const x = PAGE_W - PAD_X - cardW - idx * (cardW + gap);
       ctx.save();
-      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 12);
+      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 11);
       ctx.fillStyle = '#F8FAFC';
       ctx.fill();
       ctx.clip();
       ctx.fillStyle = '#C69749';
-      ctx.fillRect(x, curY, cardW, 5);
+      ctx.fillRect(x, curY, cardW, 4.5);
       ctx.restore();
 
-      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 12);
-      ctx.lineWidth = 1.6;
+      gpDrawRoundRect(ctx, x, curY, cardW, cardH, 11);
+      ctx.lineWidth = 1.5;
       ctx.strokeStyle = '#CBD5E1';
       ctx.stroke();
 
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillStyle = '#334155';
-      ctx.font = '800 17.5px ' + FONT;
-      ctx.fillText(lblTxt, x + cardW / 2, curY + 14);
+      ctx.font = '800 16.5px ' + FONT;
+      ctx.fillText(lblTxt, x + cardW / 2, curY + 13);
 
       ctx.fillStyle = '#0F1D3A';
-      let kpiFs = 26;
+      let kpiFs = 24;
       ctx.font = '900 ' + kpiFs + 'px ' + FONT;
       const kpiMaxW = Math.max(40, cardW - 18);
-      while (kpiFs > 13.5 && ctx.measureText(valTxt).width > kpiMaxW) {
+      while (kpiFs > 13 && ctx.measureText(valTxt).width > kpiMaxW) {
         kpiFs -= 1;
         ctx.font = '900 ' + kpiFs + 'px ' + FONT;
       }
-      ctx.fillText(valTxt, x + cardW / 2, curY + (kpiFs < 20 ? 44 : 40));
+      ctx.fillText(valTxt, x + cardW / 2, curY + (kpiFs < 19 ? 42 : 38));
     });
-    curY += cardH + 20;
+    curY += cardH + 18;
   }
 
-  // 3. [MOD-204.1] Executive Multi-Page Table & Section Renderer (unified Android & iPhone, zero orphan bars, repeated headers + continuation labels)
+  pageContentStartY = curY;
+
+  // 3. Executive Multi-Page Table & Section Renderer (Strict Protected Footer Boundary, Repeated Headers + Continuation Bars)
   const paintSectionBar = (barMeta, isContinuation) => {
     if (!barMeta) return;
-    const barH = 42;
+    const barH = 40;
     ctx.save();
-    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 9);
     ctx.fillStyle = barMeta.bg;
     ctx.fill();
     ctx.clip();
     ctx.fillStyle = barMeta.acc;
     ctx.fillRect(PAGE_W - PAD_X - 7, curY, 7, barH);
     ctx.restore();
-    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 10);
+    gpDrawRoundRect(ctx, PAD_X, curY, CONTENT_W, barH, 9);
     ctx.strokeStyle = 'rgba(15, 29, 58, 0.12)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
     const labelTxt = isContinuation ? (barMeta.text + ' (تابع)') : barMeta.text;
     ctx.fillStyle = barMeta.fg;
-    ctx.font = '900 20px ' + FONT;
+    ctx.font = '900 19px ' + FONT;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(labelTxt, PAGE_W / 2, curY + barH / 2 + 1);
-    curY += barH + 12;
+    curY += barH + 10;
   };
 
   const drawTable = (tableEl, barMeta) => {
@@ -28708,21 +28913,20 @@ async function gpRenderSheetToA4Canvases(modeClass) {
       colXs.push(rx);
     }
 
-    const headBaseSize = isCut9 ? 17.5 : 18.5;
-    const bodyBaseSize = isCut9 ? 17.5 : 18.5;
-    const cellPadX = isCut9 ? 6 : 8;
-    const cellPadY = 11;
+    const headBaseSize = isCut9 ? 16.5 : 17.5;
+    const bodyBaseSize = isCut9 ? 16.5 : 17.5;
+    const cellPadX = isCut9 ? 5 : 8;
+    const cellPadY = 10;
 
     // Pre-measure header row
     const headCells = ths.map((th, c) => {
-      const w = Math.max(22, colWidths[c] - cellPadX * 2);
+      const w = Math.max(20, colWidths[c] - cellPadX * 2);
       return gpWrapTextSmart(ctx, th.textContent || '', w, '900', headBaseSize, FONT);
     });
     const headMaxLines = headCells.reduce((m, c) => Math.max(m, c.lines.length), 1);
     const headLineH = Math.round(headBaseSize * 1.32);
-    const headerRowH = Math.max(50, headMaxLines * headLineH + cellPadY * 2);
+    const headerRowH = Math.max(48, headMaxLines * headLineH + cellPadY * 2);
 
-    // Helper: wrap text preserving explicit line breaks when pre-wrap is set
     const wrapCellSmart = (rawText, maxW, weight, baseSize, preserveNewlines) => {
       if (!preserveNewlines || !String(rawText || '').includes('\n')) {
         return gpWrapTextSmart(ctx, rawText, maxW, weight, baseSize, FONT);
@@ -28740,7 +28944,6 @@ async function gpRenderSheetToA4Canvases(modeClass) {
       return { lines: allLines.length ? allLines : ['—'], fontSize: minFs };
     };
 
-    // Pre-measure all body rows (including colspan full-width rows)
     const measuredRows = trs.map((tr) => {
       const tds = Array.from(tr.querySelectorAll('td'));
       if (tds.length === 1 && parseInt(tds[0].getAttribute('colspan') || '1', 10) > 1) {
@@ -28748,12 +28951,12 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         const txt = (td.textContent || '').replace(/\s+/g, ' ').trim() || '—';
         const wrapped = gpWrapTextSmart(ctx, txt, CONTENT_W - 24, '700', bodyBaseSize, FONT);
         const lh = Math.round(wrapped.fontSize * 1.36);
-        const rowH = Math.max(46, wrapped.lines.length * lh + cellPadY * 2);
+        const rowH = Math.max(44, wrapped.lines.length * lh + cellPadY * 2);
         return { isFullSpan: true, fullCell: { lines: wrapped.lines, fontSize: wrapped.fontSize, lineH: lh }, cells: [], rowH };
       }
       let maxH = 0;
       const cells = tds.map((td, c) => {
-        const w = Math.max(22, (colWidths[c] || 80) - cellPadX * 2);
+        const w = Math.max(20, (colWidths[c] || 80) - cellPadX * 2);
         const pillEl = td.querySelector('.a4-pill');
         const tdStyle = String(td.getAttribute('style') || '');
         const alignRight = tdStyle.includes('text-align:right');
@@ -28776,37 +28979,32 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         }
         return { lines: wrapped.lines, fontSize: wrapped.fontSize, lineH: lh, weight, alignRight, pillStyle, txt };
       });
-      return { isFullSpan: false, cells, rowH: Math.max(44, maxH) };
+      return { isFullSpan: false, cells, rowH: Math.max(42, maxH) };
     });
 
-    // Helper to paint one page slice of the table inside a crisp rounded-corner clipped frame
     const paintTableSlice = (sliceRows) => {
       const sliceH = headerRowH + sliceRows.reduce((s, r) => s + r.rowH, 0);
       const topY = curY;
 
-      // Subtle executive drop shadow under rounded table frame
       ctx.save();
-      ctx.shadowColor = 'rgba(15, 29, 58, 0.10)';
-      ctx.shadowBlur = 12;
-      ctx.shadowOffsetY = 4;
+      ctx.shadowColor = 'rgba(15, 29, 58, 0.08)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 3;
       gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
       ctx.fillStyle = '#FFFFFF';
       ctx.fill();
       ctx.restore();
 
-      // Clip interior cleanly to rounded corners so header & last row corners are razor-smooth
       ctx.save();
       gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
       ctx.clip();
 
-      // Header gradient background
       const grad = ctx.createLinearGradient(0, topY, 0, topY + headerRowH);
       grad.addColorStop(0, '#0F1D3A');
       grad.addColorStop(1, '#1B2F56');
       ctx.fillStyle = grad;
       ctx.fillRect(PAD_X, topY, CONTENT_W, headerRowH);
 
-      // Header vertical dividers & bold text
       for (let c = 0; c < ths.length; c++) {
         const x = colXs[c];
         const w = colWidths[c];
@@ -28831,11 +29029,9 @@ async function gpRenderSheetToA4Canvases(modeClass) {
         });
       }
 
-      // Luxury gold accent divider under table header
       ctx.fillStyle = '#C69749';
       ctx.fillRect(PAD_X, topY + headerRowH - 3, CONTENT_W, 3);
 
-      // Body rows
       let ry = topY + headerRowH;
       sliceRows.forEach((rowObj, rIdx) => {
         const rh = rowObj.rowH;
@@ -28869,13 +29065,13 @@ async function gpRenderSheetToA4Canvases(modeClass) {
             }
 
             if (cell.pillStyle && cell.lines.length === 1) {
-              const pFs = Math.min(cell.fontSize, 16.5);
+              const pFs = Math.min(cell.fontSize, 15.5);
               ctx.font = '800 ' + pFs + 'px ' + FONT;
-              const tw = Math.min(w - 10, ctx.measureText(cell.txt).width + 22);
-              const ph = 28;
+              const tw = Math.min(w - 8, ctx.measureText(cell.txt).width + 20);
+              const ph = 26;
               const px = x + (w - tw) / 2;
               const py = ry + (rh - ph) / 2;
-              gpDrawRoundRect(ctx, px, py, tw, ph, 14);
+              gpDrawRoundRect(ctx, px, py, tw, ph, 13);
               ctx.fillStyle = cell.pillStyle.bg;
               ctx.fill();
               ctx.fillStyle = cell.pillStyle.fg;
@@ -28903,7 +29099,6 @@ async function gpRenderSheetToA4Canvases(modeClass) {
           }
         }
 
-        // Row bottom divider (skip on very last row of slice so rounded outer frame stays crisp)
         if (rIdx < sliceRows.length - 1) {
           ctx.strokeStyle = '#CBD5E1';
           ctx.lineWidth = 1.2;
@@ -28917,30 +29112,28 @@ async function gpRenderSheetToA4Canvases(modeClass) {
 
       ctx.restore();
 
-      // Crisp rounded navy outer border
       gpDrawRoundRect(ctx, PAD_X, topY, CONTENT_W, sliceH, TABLE_RADIUS);
       ctx.strokeStyle = '#0F1D3A';
-      ctx.lineWidth = 2.4;
+      ctx.lineWidth = 2.2;
       ctx.stroke();
 
       curY = topY + sliceH + 18;
     };
 
-    // Paginate rows cleanly into rounded table slices per page (with zero orphan section bars & continuation headers)
-    const barTotalH = barMeta ? 54 : 0;
+    const barTotalH = barMeta ? 50 : 0;
     let idx = 0;
     let isFirstSlice = true;
     while (idx < measuredRows.length) {
-      const neededForStart = (isFirstSlice ? barTotalH : (barMeta ? barTotalH : 0)) + headerRowH + measuredRows[idx].rowH;
-      if (curY + neededForStart > PAGE_H - PAD_BOT && curY > PAD_TOP + 2) {
-        newPage();
+      const neededForStart = barTotalH + headerRowH + measuredRows[idx].rowH;
+      if (curY + neededForStart > SAFE_BOTTOM_Y && curY > pageContentStartY + 2) {
+        newPage(false);
       }
       if (barMeta) {
         paintSectionBar(barMeta, !isFirstSlice);
       }
       const slice = [];
       let usedH = headerRowH;
-      while (idx < measuredRows.length && curY + usedH + measuredRows[idx].rowH <= PAGE_H - PAD_BOT) {
+      while (idx < measuredRows.length && curY + usedH + measuredRows[idx].rowH <= SAFE_BOTTOM_Y) {
         slice.push(measuredRows[idx]);
         usedH += measuredRows[idx].rowH;
         idx++;
@@ -28971,7 +29164,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
       if (tbl) {
         drawTable(tbl, barMeta);
       } else if (barMeta) {
-        if (curY + 60 > PAGE_H - PAD_BOT) newPage();
+        if (curY + 56 > SAFE_BOTTOM_Y && curY > pageContentStartY + 2) newPage(false);
         paintSectionBar(barMeta, false);
       }
     });
@@ -28980,52 +29173,52 @@ async function gpRenderSheetToA4Canvases(modeClass) {
     directTables.forEach((tbl) => drawTable(tbl, null));
   }
 
-  // 5. Footer
-  const footerEl = sheet.querySelector('.a4-footer');
-  if (footerEl) {
-    const metaTxt = (footerEl.querySelector('.a4-footer-meta')?.textContent || '').trim();
-    const opsTxt = (footerEl.querySelector('.a4-footer-ops')?.textContent || '').trim();
-    if (curY + 62 > PAGE_H - PAD_BOT) newPage(); /* [MOD-204.1] Guaranteed safe clearance above VELOQ footer logo */
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'top';
-    if (metaTxt) {
-      ctx.fillStyle = '#475569';
-      ctx.font = '700 17px ' + FONT;
-      ctx.fillText(metaTxt, PAGE_W - PAD_X, curY + 4);
-      curY += 28;
-    }
-    if (opsTxt) {
-      ctx.fillStyle = '#020617';
-      ctx.font = '900 21px ' + FONT;
-      ctx.fillText(opsTxt, PAGE_W - PAD_X, curY + 4);
-      curY += 30;
-    }
-  }
-
-  // 6. Stamp page numbers + [MOD-190.1] small high-contrast VELOQ logo in bottom-left of every page
+  // 5. Protected Page Footer Zone on EVERY page (Horizontal Divider Line + VELOQ Logo + Page Counter + Station Caption)
   const veloqFooterImg = await gpLoadImgAsync(typeof GP_VELOQ_FOOTER_LOGO_URI !== 'undefined' ? GP_VELOQ_FOOTER_LOGO_URI : '');
   const totalPages = canvases.length;
   canvases.forEach((pageCv, pIdx) => {
     const pCtx = pageCv.getContext('2d');
     pCtx.direction = 'rtl';
-    pCtx.fillStyle = '#475569';
-    pCtx.font = '800 16px ' + FONT;
-    pCtx.textAlign = 'center';
-    pCtx.textBaseline = 'bottom';
-    pCtx.fillText(`صفحة ${pIdx + 1} من ${totalPages}`, PAGE_W / 2, PAGE_H - 22);
+
+    // Crisp horizontal footer separator line with subtle gold accents
+    pCtx.fillStyle = '#CBD5E1';
+    pCtx.fillRect(PAD_X, FOOTER_LINE_Y, CONTENT_W, 1.8);
+    pCtx.fillStyle = '#C69749';
+    pCtx.fillRect(PAGE_W - PAD_X - 74, FOOTER_LINE_Y, 74, 2.2);
+
+    const footerMidY = FOOTER_LINE_Y + 36;
+
+    // Left: Single VELOQ logo strictly inside the protected footer zone
     if (veloqFooterImg && veloqFooterImg.naturalWidth > 0) {
-      const vH = 36;
+      const vH = 34;
       const vW = Math.round(vH * (veloqFooterImg.naturalWidth / veloqFooterImg.naturalHeight));
       pCtx.save();
       pCtx.globalAlpha = 1;
-      pCtx.drawImage(veloqFooterImg, PAD_X, PAGE_H - 16 - vH, vW, vH);
+      pCtx.drawImage(veloqFooterImg, PAD_X, Math.round(footerMidY - vH / 2), vW, vH);
       pCtx.restore();
+    }
+
+    // Center: Page counter
+    pCtx.fillStyle = '#334155';
+    pCtx.font = '800 16px ' + FONT;
+    pCtx.textAlign = 'center';
+    pCtx.textBaseline = 'middle';
+    pCtx.fillText(`صفحة ${pIdx + 1} من ${totalPages}`, PAGE_W / 2, footerMidY);
+
+    // Right: Subtle station caption
+    if (stationTxt) {
+      pCtx.fillStyle = '#64748B';
+      pCtx.font = '700 14.5px ' + FONT;
+      pCtx.textAlign = 'right';
+      pCtx.textBaseline = 'middle';
+      pCtx.fillText(stationTxt, PAGE_W - PAD_X, footerMidY);
     }
   });
 
-  const pageDataUrls = canvases.map((c) => c.toDataURL('image/jpeg', 0.93));
+  const pageDataUrls = canvases.map((c) => c.toDataURL('image/jpeg', 0.94));
   return { canvases, pageDataUrls };
 }
+/* === [MOD-205.1 END] === */
 /* === [MOD-120.1 END] === */
 
 /* === [MOD-121.1 START] Duplicate Phone Guard, Edit Technician Modal, Mandatory First-Run Wizard, Crash-Proof Persistence & Per-Shift Backup Reminder === */
@@ -37175,7 +37368,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.4'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.5'),
   fields: [
     {
       id: 'whatsapp',
