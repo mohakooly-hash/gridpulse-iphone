@@ -10613,7 +10613,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.7</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.8</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12245,7 +12245,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.7</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.8</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13179,6 +13179,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-205.1: Rebuilt the unified A4 PDF pagination architecture across all 3 platforms (iPhone, Android, and Standalone Desktop HTML) for all 7 exported records: moved station operators and period/date into a dedicated Top Metadata Bar directly under the official header, established protected page header zones on every page (full official header on page 1 + crisp continuation header strip on pages 2+) and a fixed protected page footer zone separated by a horizontal divider line above the VELOQ logo and page counter, expanded 4-sided paper margins so tables never crowd page edges, guaranteed automatic multi-page table splitting with repeated navy-gold column headers and section continuation bars, and fixed overflow:visible in Android/Desktop paginated HTML print wrappers.
  * - MOD-206.1: Added Android in-app APK update downloader with live notification-bar and modal progress plus automatic PackageInstaller launch on completion (with seamless browser fallback).
  * - MOD-207.1: Synced Android build.gradle versionName & monotonic versionCode automatically from APP_VERSION inside patch_widgets.py so every Android APK carries the exact current release version without reverting to older version numbers.
+ * - MOD-208.1: Simplified Android full-screen overlay alarm to a single 'موافق' button only (no extra buttons, no background task auto-apply, no forced app launch).
+ * - MOD-208.2: Eliminated duplicate alarms on app reopen after overlay acknowledgment via persistent SharedPreferences -> localStorage alarm-handled sync across all categories and removing the 2.5s past-trigger re-schedule loop in gpScheduleAllBackgroundAlarms().
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13510,7 +13512,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.7';
+const APP_VERSION = 'GridPulse v20.8';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -21025,40 +21027,160 @@ function gpExportCutYearlyPdf() {
 }
 /* === [MOD-46.3 END] === */
 
-/* === [MOD-81.6 START] Native Android Overlay Approval Auto-Apply Bridge === */
-function gpProcessNativeApprovedCutAlarm() {
-  if (!window.AndroidPrint || typeof window.AndroidPrint.consumePendingApprovedCutAlarm !== 'function') return false;
-  let raw = '';
-  try { raw = window.AndroidPrint.consumePendingApprovedCutAlarm() || ''; } catch (e) { return false; }
-  if (!raw) return false;
-  let payload = null;
-  try { payload = JSON.parse(raw); } catch (e) { return false; }
-  if (!payload || payload.category !== 'cut_restore') return false;
-  const _curP = CUT_PROGRAMS[state.cutProgram || ''] || null;
-  if (!_curP || !_curP.onMin || !_curP.offMin) return false; /* [MOD-83.3] */
-  const approvedAt = Number(payload.approvedAt || Date.now());
-  if (Date.now() - approvedAt > 6 * 3600000) return false;
+/* === [MOD-208.1 + MOD-208.2 START] Persistent Overlay Acknowledgment Bridge (No Auto-Apply, Zero Duplicate Alarms) === */
+const GP_HANDLED_ALARMS_LS_KEY = 'gp_handled_alarms_v208';
 
-  const buckets = gpBuildCutEventBuckets(false);
-  if (!buckets.length) return false;
-
-  const txt = `${payload.title || ''} ${payload.body || ''}`;
-  const mTime = txt.match(/(\d{2}:\d{2})/);
-  let target = null;
-  if (mTime) {
-    target = buckets.find(b => b.timeStr === mTime[1]) || null;
+function gpLoadHandledAlarmsStore() {
+  try {
+    const raw = localStorage.getItem(GP_HANDLED_ALARMS_LS_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    const cutoff = Date.now() - 12 * 3600000;
+    return Array.isArray(arr) ? arr.filter(x => x && Number(x.ts || 0) >= cutoff) : [];
+  } catch (e) {
+    return [];
   }
-  if (!target) {
-    const now = Date.now();
-    target = buckets.find(b => Math.abs(b.nextTs - approvedAt) <= 35 * 60000 || Math.abs(b.nextTs - now) <= 35 * 60000) || buckets[0];
-  }
-  if (!target) return false;
-  const bKey = target.timeStr + '_' + target.nextTs;
-  if (gpDismissedCutBuckets[bKey]) return true;
-  gpApplyCutAlertBucket(target);
-  return true;
 }
-/* === [MOD-81.6 END] === */
+
+function gpSaveHandledAlarmsStore(list) {
+  try {
+    const cutoff = Date.now() - 12 * 3600000;
+    const clean = (Array.isArray(list) ? list : []).filter(x => x && Number(x.ts || 0) >= cutoff).slice(-60);
+    localStorage.setItem(GP_HANDLED_ALARMS_LS_KEY, JSON.stringify(clean));
+  } catch (e) {}
+}
+
+function gpMarkAlarmHandledPersistent(category, timeStr, bucketKey, ts) {
+  const nowTs = Number(ts || Date.now());
+  const list = gpLoadHandledAlarmsStore();
+  const cat = String(category || '');
+  const tStr = String(timeStr || '');
+  const bKey = String(bucketKey || '');
+  const exists = list.some(x =>
+    x.category === cat &&
+    ((bKey && x.bucketKey === bKey) || (tStr && x.timeStr === tStr && Math.abs(Number(x.ts || 0) - nowTs) <= 45 * 60000))
+  );
+  if (!exists) {
+    list.push({ category: cat, timeStr: tStr, bucketKey: bKey, ts: nowTs });
+    gpSaveHandledAlarmsStore(list);
+  }
+  if (bKey) gpDismissedCutBuckets[bKey] = true;
+}
+
+function gpIsCutBucketHandledPersistent(bucket) {
+  if (!bucket) return false;
+  const bKey = bucket.timeStr + '_' + bucket.nextTs;
+  if (gpDismissedCutBuckets[bKey]) return true;
+  const list = gpLoadHandledAlarmsStore();
+  for (let i = 0; i < list.length; i++) {
+    const x = list[i];
+    if (!x || x.category !== 'cut_restore') continue;
+    if (x.bucketKey && x.bucketKey === bKey) {
+      gpDismissedCutBuckets[bKey] = true;
+      return true;
+    }
+    if (x.timeStr && x.timeStr === bucket.timeStr && Math.abs(Number(x.ts || 0) - bucket.nextTs) <= 45 * 60000) {
+      gpDismissedCutBuckets[bKey] = true;
+      return true;
+    }
+    if (!x.timeStr && Math.abs(Number(x.ts || 0) - bucket.nextTs) <= 30 * 60000) {
+      gpDismissedCutBuckets[bKey] = true;
+      return true;
+    }
+  }
+  return false;
+}
+
+function gpIsFingerprintHandledRecently(nowDate) {
+  const refTs = (nowDate instanceof Date ? nowDate.getTime() : Date.now());
+  const list = gpLoadHandledAlarmsStore();
+  return list.some(x => x && x.category === 'fingerprint_alarm' && Math.abs(refTs - Number(x.ts || 0)) <= 10 * 60000);
+}
+
+function gpProcessNativeApprovedCutAlarm() {
+  /* [MOD-208.1 + MOD-208.2] Consume overlay acknowledgments ONLY to silence & prevent duplicate popups (never auto-apply tasks). */
+  let consumedAny = false;
+  const items = [];
+
+  if (window.AndroidPrint && typeof window.AndroidPrint.consumeHandledOverlayAlarms === 'function') {
+    try {
+      const rawArr = window.AndroidPrint.consumeHandledOverlayAlarms() || '';
+      if (rawArr) {
+        const parsed = JSON.parse(rawArr);
+        if (Array.isArray(parsed)) parsed.forEach(it => { if (it) items.push(it); });
+      }
+    } catch (e) {}
+  }
+
+  // Drain legacy key if present from an older overlay build without auto-applying any task
+  if (window.AndroidPrint && typeof window.AndroidPrint.consumePendingApprovedCutAlarm === 'function') {
+    try {
+      const legacyRaw = window.AndroidPrint.consumePendingApprovedCutAlarm() || '';
+      if (legacyRaw) {
+        const legacyObj = JSON.parse(legacyRaw);
+        if (legacyObj) {
+          items.push({
+            category: legacyObj.category || 'cut_restore',
+            title: legacyObj.title || '',
+            body: legacyObj.body || '',
+            handledAt: legacyObj.approvedAt || Date.now()
+          });
+        }
+      }
+    } catch (e) {}
+  }
+
+  if (!items.length) return false;
+
+  const buckets = (typeof gpBuildCutEventBuckets === 'function') ? gpBuildCutEventBuckets(false) : [];
+  items.forEach(item => {
+    const cat = String(item.category || 'cut_restore');
+    const handledAt = Number(item.handledAt || item.approvedAt || Date.now());
+    if (Date.now() - handledAt > 12 * 3600000) return;
+    consumedAny = true;
+
+    const txt = `${item.title || ''} ${item.body || ''}`;
+    const mTime = txt.match(/(\d{2}:\d{2})/);
+    const timeStr = mTime ? mTime[1] : '';
+
+    if (cat === 'cut_restore') {
+      let target = null;
+      if (timeStr) target = buckets.find(b => b.timeStr === timeStr) || null;
+      if (!target) {
+        target = buckets.find(b => Math.abs(b.nextTs - handledAt) <= 35 * 60000) || null;
+      }
+      const bKey = target ? (target.timeStr + '_' + target.nextTs) : '';
+      gpMarkAlarmHandledPersistent('cut_restore', target ? target.timeStr : timeStr, bKey, handledAt);
+      try { gpStopCutChime(); } catch (e) {}
+      const cutModal = document.getElementById('cutAutoFullAlertModal');
+      if (cutModal && cutModal.classList.contains('open')) cutModal.classList.remove('open');
+      gpActiveCutAlertBucket = null;
+    } else if (cat === 'fingerprint_alarm') {
+      gpMarkAlarmHandledPersistent('fingerprint_alarm', timeStr, '', handledAt);
+      try {
+        const d = new Date(handledAt);
+        const stamp = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}_${d.getHours()}:${d.getMinutes()}`;
+        localStorage.setItem('gp_fp_last_fired_v175', stamp);
+      } catch (e) {}
+      const fpOv = document.getElementById('gpFingerprintOverlay');
+      if (fpOv && (fpOv.classList.contains('open') || fpOv.style.display === 'flex')) {
+        fpOv.classList.remove('open');
+        fpOv.style.display = 'none';
+      }
+    } else {
+      gpMarkAlarmHandledPersistent(cat, timeStr, '', handledAt);
+    }
+  });
+
+  if (consumedAny) {
+    try {
+      if (window.AndroidPrint && typeof window.AndroidPrint.stopActiveAlarm === 'function') {
+        window.AndroidPrint.stopActiveAlarm();
+      }
+    } catch (e) {}
+  }
+  return consumedAny;
+}
+/* === [MOD-208.1 + MOD-208.2 END] === */
 
 function gpApplyCutAlertBucket(bucket) {
   if (!bucket) return;
@@ -21118,7 +21240,7 @@ function gpCheckDueCutAutoAlerts() {
   const now = Date.now();
   for (const b of buckets) {
     const key = b.timeStr + '_' + b.nextTs;
-    if (gpDismissedCutBuckets[key]) continue;
+    if (gpDismissedCutBuckets[key] || (typeof gpIsCutBucketHandledPersistent === 'function' && gpIsCutBucketHandledPersistent(b))) continue; /* [MOD-208.2] */
     if (now >= b.triggerAt && now <= b.nextTs + 20 * 60000) {
       gpOpenFullCutAlert(b);
       break;
@@ -21272,7 +21394,9 @@ function gpScheduleAllBackgroundAlarms() {
     const title = b.isAlternating ? `GridPulse — تبديل التناوب (${b.timeStr})` : `GridPulse — موعد التشغيل (${b.timeStr})`;
     const body = `${gpFormatBucketActionText(b)} (الموعد: ${b.timeStr})`;
     const trigAt = b.nextTs - leadMs;
-    const fireAt = trigAt > Date.now() + 2000 ? trigAt : (b.nextTs > Date.now() - 60000 ? Date.now() + 2500 : 0);
+    /* [MOD-208.2] Never re-schedule an already-triggered or overlay-acknowledged alarm 2.5s after opening the app */
+    const alreadyHandled208 = (typeof gpIsCutBucketHandledPersistent === 'function' && gpIsCutBucketHandledPersistent(b));
+    const fireAt = (!alreadyHandled208 && trigAt > Date.now() + 2000) ? trigAt : 0;
     if (fireAt > 0) {
       window.AndroidPrint.scheduleAlarm(idxCode++, fireAt, 'cut_restore', title, body, true);
     }
@@ -36120,7 +36244,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v20.7';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v20.8';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -36340,7 +36464,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '20.7';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '20.8';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -36536,7 +36660,9 @@ window._gpAdminBlocked = false;
 
   function checkFpClockTick() {
     if (!loadFpEnabled()) return;
+    try { if (typeof gpProcessNativeApprovedCutAlarm === 'function') gpProcessNativeApprovedCutAlarm(); } catch (e) {} /* [MOD-208.2] */
     const now = new Date();
+    if (typeof gpIsFingerprintHandledRecently === 'function' && gpIsFingerprintHandledRecently(now)) return; /* [MOD-208.2] */
     const h = now.getHours();
     const m = now.getMinutes();
     const matched = FP_SLOTS.find(s => s.trigH === h && s.trigM === m);
@@ -37491,7 +37617,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.7'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.8'),
   fields: [
     {
       id: 'whatsapp',
