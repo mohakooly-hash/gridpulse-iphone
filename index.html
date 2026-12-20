@@ -10613,7 +10613,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.5</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.6</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12245,7 +12245,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.5</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.6</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13177,6 +13177,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-204.1: Unified Android PDF export with the executive multi-page A4 renderer used on iPhone across all 7 exported records (Ops Summary, Cut & Restore, Daily Schedule, Faults & Maintenance, Loads History, Feeder Compensation, Daily Notes), guaranteeing repeated navy-gold table headers and section continuation bars on every new page, crisp rounded borders, safe bottom clearance above the VELOQ footer logo and page numbers, zero overlap, and zero blank trailing pages.
  * - MOD-204.2: Hardened standalone HTML fallback CSS in gpBuildStandaloneReportHtml with uniform @page margins and unclipped thead repetition for desktop browser printing.
  * - MOD-205.1: Rebuilt the unified A4 PDF pagination architecture across all 3 platforms (iPhone, Android, and Standalone Desktop HTML) for all 7 exported records: moved station operators and period/date into a dedicated Top Metadata Bar directly under the official header, established protected page header zones on every page (full official header on page 1 + crisp continuation header strip on pages 2+) and a fixed protected page footer zone separated by a horizontal divider line above the VELOQ logo and page counter, expanded 4-sided paper margins so tables never crowd page edges, guaranteed automatic multi-page table splitting with repeated navy-gold column headers and section continuation bars, and fixed overflow:visible in Android/Desktop paginated HTML print wrappers.
+ * - MOD-206.1: Added Android in-app APK update downloader with live notification-bar and modal progress plus automatic PackageInstaller launch on completion (with seamless browser fallback).
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
  * - MOD-197.2: Completely hid vertical/horizontal scrollbars (especially left RTL iOS scrollbar) via internal body scroll container + global scrollbar hiding while preserving modal scroll lock and A4 print
@@ -13508,7 +13509,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.5';
+const APP_VERSION = 'GridPulse v20.6';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -36167,36 +36168,157 @@ window._gpAdminBlocked = false;
         </div>
         ${notesTxt ? `<div style="padding:11px 12px;border-radius:12px;background:rgba(14,165,233,0.08);border:1px solid rgba(14,165,233,0.28);font-size:0.86rem;line-height:1.65;color:var(--ink);margin-bottom:12px;white-space:pre-line;">${esc(notesTxt)}</div>` : ''}
         ${isMandatory ? `<div style="padding:9px 11px;border-radius:10px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);font-size:0.8rem;font-weight:800;color:var(--ink);line-height:1.5;margin-bottom:12px;">هذا التحديث إجباري لضمان استقرار المزامنة وعمل التطبيق بشكل صحيح.</div>` : ''}
-        <div style="font-size:0.77rem;color:var(--muted);line-height:1.55;margin-bottom:14px;">بعد اكتمال التنزيل، اضغط على الملف في إشعارات الهاتف ثم اختر «تحديث»؛ ستبقى جميع بيانات المحطة وسجلاتها محفوظة بالكامل.</div>
+        <div id="gpAppUpdateHintTxt" style="font-size:0.77rem;color:var(--muted);line-height:1.55;margin-bottom:12px;">${(window.AndroidPrint && typeof window.AndroidPrint.startInAppUpdate === 'function') ? 'سيتم تنزيل التحديث مباشرة داخل التطبيق مع متابعة التقدم في شريط الإشعارات، ثم فتح شاشة التثبيت تلقائياً؛ ستبقى جميع بيانات المحطة وسجلاتها محفوظة بالكامل.' : 'بعد اكتمال التنزيل، اضغط على الملف في إشعارات الهاتف ثم اختر «تحديث»؛ ستبقى جميع بيانات المحطة وسجلاتها محفوظة بالكامل.'}</div>
+        <div id="gpAppUpdateProgressWrap" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:rgba(14,165,233,0.09);border:1px solid rgba(14,165,233,0.28);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:0.8rem;font-weight:800;color:var(--ink);">
+            <span id="gpAppUpdateStatusTxt">جارٍ بدء التنزيل...</span>
+            <span id="gpAppUpdatePctTxt" class="num" style="color:#0ea5e9;">0%</span>
+          </div>
+          <div style="width:100%;height:7px;border-radius:999px;background:rgba(148,163,184,0.25);overflow:hidden;">
+            <div id="gpAppUpdateBarFill" style="width:0%;height:100%;border-radius:999px;background:linear-gradient(90deg,#0ea5e9,#10b981);transition:width 0.28s ease;"></div>
+          </div>
+        </div>
         <div style="display:flex;flex-direction:column;gap:8px;">
           <button type="button" class="btn btn-primary" id="gpAppUpdateGoBtn" style="width:100%;min-height:44px;font-size:0.92rem;font-weight:900;">تحميل التحديث الآن</button>
+          <button type="button" class="btn btn-soft" id="gpAppUpdateBrowserBtn" style="display:none;width:100%;min-height:38px;font-size:0.82rem;font-weight:800;">فتح رابط التحميل في المتصفح</button>
           ${isMandatory ? '' : '<button type="button" class="btn btn-soft" id="gpAppUpdateLaterBtn" style="width:100%;min-height:40px;font-size:0.85rem;font-weight:800;">لاحقاً</button>'}
         </div>
       </div>
     `;
     document.body.appendChild(ov);
 
+    /* === [MOD-206.1 START] In-App Android APK Downloader + Auto-Installer with Browser Fallback === */
     const goBtn = ov.querySelector('#gpAppUpdateGoBtn');
+    const browserBtn = ov.querySelector('#gpAppUpdateBrowserBtn');
+    const progWrap = ov.querySelector('#gpAppUpdateProgressWrap');
+    const statusTxt = ov.querySelector('#gpAppUpdateStatusTxt');
+    const pctTxt = ov.querySelector('#gpAppUpdatePctTxt');
+    const barFill = ov.querySelector('#gpAppUpdateBarFill');
+    let _updPollTimer = null;
+
+    const _stopUpdPoll = () => {
+      if (_updPollTimer) { clearInterval(_updPollTimer); _updPollTimer = null; }
+    };
+
+    const _openInBrowser = (url) => {
+      try {
+        const opened = window.open(url, '_blank', 'noopener');
+        if (!opened) window.location.href = url;
+      } catch (e) {
+        try { window.location.href = url; } catch (_) {}
+      }
+    };
+
+    if (browserBtn) {
+      browserBtn.addEventListener('click', () => {
+        const targetUrl = String(info.apkUrl || '').trim();
+        if (/^https?:\/\//i.test(targetUrl)) _openInBrowser(targetUrl);
+      });
+    }
+
+    const _startProgressPolling = () => {
+      _stopUpdPoll();
+      _updPollTimer = setInterval(() => {
+        if (!document.body.contains(ov)) { _stopUpdPoll(); return; }
+        try {
+          if (!window.AndroidPrint || typeof window.AndroidPrint.getInAppUpdateStatus !== 'function') {
+            _stopUpdPoll();
+            return;
+          }
+          const raw = window.AndroidPrint.getInAppUpdateStatus();
+          if (!raw) return;
+          const st = JSON.parse(raw);
+          const code = String(st.status || 'IDLE').toUpperCase();
+          const pct = Math.max(0, Math.min(100, Number(st.progress || 0)));
+          if (progWrap) progWrap.style.display = 'block';
+          if (barFill) barFill.style.width = pct + '%';
+          if (pctTxt) pctTxt.textContent = pct + '%';
+
+          if (code === 'PENDING') {
+            if (statusTxt) statusTxt.textContent = 'جارٍ تجهيز التنزيل...';
+          } else if (code === 'RUNNING') {
+            if (statusTxt) statusTxt.textContent = 'جارٍ تنزيل التحديث...';
+          } else if (code === 'SUCCESSFUL') {
+            _stopUpdPoll();
+            if (barFill) barFill.style.width = '100%';
+            if (pctTxt) pctTxt.textContent = '100%';
+            if (statusTxt) {
+              statusTxt.textContent = st.canInstall === false
+                ? 'اكتمل التنزيل — فعّل السماح بالتثبيت ثم اضغط «تثبيت التحديث الآن»'
+                : 'اكتمل التنزيل — جارٍ فتح شاشة التثبيت...';
+            }
+            if (goBtn) {
+              goBtn.disabled = false;
+              goBtn.dataset.readyInstall = '1';
+              goBtn.textContent = 'تثبيت التحديث الآن';
+            }
+          } else if (code === 'FAILED') {
+            _stopUpdPoll();
+            if (statusTxt) statusTxt.textContent = 'تعذر إكمال التنزيل المباشر — يمكنك إعادة المحاولة أو التحميل عبر المتصفح.';
+            if (goBtn) {
+              goBtn.disabled = false;
+              goBtn.dataset.readyInstall = '0';
+              goBtn.textContent = 'إعادة محاولة التنزيل';
+            }
+            if (browserBtn) browserBtn.style.display = 'block';
+          }
+        } catch (_) {}
+      }, 650);
+    };
+
     if (goBtn) {
       goBtn.addEventListener('click', () => {
         const targetUrl = String(info.apkUrl || '').trim();
         if (!/^https?:\/\//i.test(targetUrl)) return;
+        const hasNative = !!(window.AndroidPrint && typeof window.AndroidPrint.startInAppUpdate === 'function');
+        if (!hasNative) {
+          _openInBrowser(targetUrl);
+          return;
+        }
         try {
-          const opened = window.open(targetUrl, '_blank', 'noopener');
-          if (!opened) window.location.href = targetUrl;
+          if (goBtn.dataset.readyInstall === '1' && typeof window.AndroidPrint.installDownloadedUpdate === 'function') {
+            const instRes = String(window.AndroidPrint.installDownloadedUpdate() || '');
+            if (instRes === 'PERM_REQUIRED') {
+              if (typeof showToast === 'function') showToast('فعّل «السماح من هذا المصدر» ثم عد واضغط «تثبيت التحديث الآن»');
+              return;
+            }
+            if (instRes === 'INSTALLING') return;
+          }
+          goBtn.disabled = true;
+          goBtn.textContent = 'جارٍ تنزيل التحديث...';
+          if (browserBtn) browserBtn.style.display = 'none';
+          if (progWrap) progWrap.style.display = 'block';
+          if (statusTxt) statusTxt.textContent = 'جارٍ بدء التنزيل...';
+          if (pctTxt) pctTxt.textContent = '0%';
+          if (barFill) barFill.style.width = '0%';
+
+          const startRes = String(window.AndroidPrint.startInAppUpdate(targetUrl, verLabel) || '');
+          if (startRes === 'STARTED' || startRes === 'ALREADY_RUNNING') {
+            _startProgressPolling();
+          } else {
+            goBtn.disabled = false;
+            goBtn.textContent = 'تحميل التحديث الآن';
+            if (progWrap) progWrap.style.display = 'none';
+            _openInBrowser(targetUrl);
+          }
         } catch (e) {
-          try { window.location.href = targetUrl; } catch (_) {}
+          goBtn.disabled = false;
+          goBtn.textContent = 'تحميل التحديث الآن';
+          if (progWrap) progWrap.style.display = 'none';
+          _openInBrowser(targetUrl);
         }
       });
     }
     const laterBtn = ov.querySelector('#gpAppUpdateLaterBtn');
     if (laterBtn) {
       laterBtn.addEventListener('click', () => {
+        _stopUpdPoll();
         try { sessionStorage.setItem(DISMISS_KEY, String(info.latestVersion)); } catch (e) {}
         ov.classList.remove('open');
         setTimeout(() => { try { ov.remove(); } catch (e) {} }, 140);
       });
     }
+    /* === [MOD-206.1 END] === */
   }
 
   async function checkForAppUpdate(force) {
@@ -37368,7 +37490,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.5'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.6'),
   fields: [
     {
       id: 'whatsapp',
