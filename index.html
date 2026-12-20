@@ -10613,7 +10613,7 @@ body::-webkit-scrollbar {
       </div>
     </div>
   </div>
-  <span id="gpFooterAppVersion">© GridPulse v20.8</span>
+  <span id="gpFooterAppVersion">© GridPulse v20.9</span>
 </div>
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 END] -->
 
@@ -12245,7 +12245,7 @@ body::-webkit-scrollbar {
     <div class="card">
       <div class="card-head">
         <h2 class="card-title"><span>دليل الاستخدام السريع وسيناريوهات التشغيل</span></h2>
-        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.8</span>
+        <span class="res-badge" id="supportAppVersionBadge">GridPulse v20.9</span>
       </div>
       <div class="field" style="margin-bottom:12px;">
         <input type="search" id="guideSearchInput" class="input" placeholder="ابحث في الدليل (مثال: 33kV، المناوب، التناوب، PDF، نسخة احتياطية...)">
@@ -13180,6 +13180,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-206.1: Added Android in-app APK update downloader with live notification-bar and modal progress plus automatic PackageInstaller launch on completion (with seamless browser fallback).
  * - MOD-207.1: Synced Android build.gradle versionName & monotonic versionCode automatically from APP_VERSION inside patch_widgets.py so every Android APK carries the exact current release version without reverting to older version numbers.
  * - MOD-208.1: Simplified Android full-screen overlay alarm to a single 'موافق' button only (no extra buttons, no background task auto-apply, no forced app launch).
+ * - MOD-209.2: Fixed custom ringtone selection & playback across all alert categories (live SharedPreferences discovery + MediaPlayer/Ringtone dual-engine + in-app native ringtone playback + instant alarm reschedule on pick).
+ * - MOD-209.1: Fixed synced Cut & Restore program change leaving other observers' alarms stuck on old program (automatic background alarm reschedule, transient state reset, Cut/Restore UI & widget sync on remote apply).
  * - MOD-208.2: Eliminated duplicate alarms on app reopen after overlay acknowledgment via persistent SharedPreferences -> localStorage alarm-handled sync across all categories and removing the 2.5s past-trigger re-schedule loop in gpScheduleAllBackgroundAlarms().
  * - MOD-198.1: Patched Android APK launcher icons (all mipmap densities + adaptive ic_launcher_foreground + round icons) in patch_widgets.py using the official opaque navy-gold GridPulse GP logo
  * - MOD-197.1: Fixed iPhone topbar blurriness by removing backdrop-filter/will-change compositing artifacts on .topbar and switching apple-mobile-web-app-status-bar-style to black
@@ -13512,7 +13514,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v20.8';
+const APP_VERSION = 'GridPulse v20.9';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -15371,6 +15373,9 @@ window.gpOnRingtonePicked = function(title) {
     if (!settingsDraft) initSettingsDraft();
     markSettingsDirty();
   }
+  /* [MOD-209.2] Refresh scheduled reminder/alarms immediately after ringtone change */
+  try { if (typeof gpSyncReminderState === 'function') gpSyncReminderState(); } catch (e) {}
+  try { if (typeof gpScheduleAllBackgroundAlarms === 'function') gpScheduleAllBackgroundAlarms(); } catch (e) {}
   showToast('تم اختيار نغمة الإشعار: ' + (title || 'مخصصة') + ' (اضغط حفظ لتثبيت الإعدادات)');
 };
 
@@ -20313,6 +20318,21 @@ window.gpOnRingtonePickedFor = function(category, title) {
   const lbl = document.getElementById('rtLabel_' + category);
   if (lbl && title) lbl.textContent = title;
   /* [MOD-176.4] Ringtone selection persists immediately on device — do not mark settingsDirty */
+  /* [MOD-209.2 START] Immediately refresh scheduled alarms for the updated ringtone category */
+  try {
+    if (category === 'incomplete') {
+      if (typeof gpSyncReminderState === 'function') gpSyncReminderState();
+    } else if (category === 'fingerprint_alarm') {
+      if (typeof window.gpScheduleNativeFpAlarms === 'function') window.gpScheduleNativeFpAlarms();
+    } else if (category === 'periodic_repeat') {
+      if (typeof gpSchedulePeriodicRepeatAlarms === 'function') gpSchedulePeriodicRepeatAlarms();
+    } else if (category === 'loads_window') {
+      if (typeof gpScheduleCustomLoadAlarms === 'function') gpScheduleCustomLoadAlarms();
+    } else {
+      if (typeof gpScheduleAllBackgroundAlarms === 'function') gpScheduleAllBackgroundAlarms();
+    }
+  } catch (e) {}
+  /* [MOD-209.2 END] */
   showToast(`تم اختيار النغمة: ${title || 'مخصصة'}`);
 };
 
@@ -20722,6 +20742,14 @@ function gpPlayCutChime() {
 
 function gpStopCutChime() {
   if (gpCutChimeTimer) { clearInterval(gpCutChimeTimer); gpCutChimeTimer = null; }
+  /* [MOD-209.2] Stop native custom ringtone if active */
+  try {
+    if (window.AndroidPrint && typeof window.AndroidPrint.stopCategoryRingtone === 'function') {
+      window.AndroidPrint.stopCategoryRingtone();
+    } else if (window.AndroidPrint && typeof window.AndroidPrint.stopActiveRingtone === 'function') {
+      window.AndroidPrint.stopActiveRingtone();
+    }
+  } catch (e) {}
 }
 
 function gpOpenFullCutAlert(bucket) {
@@ -20735,8 +20763,19 @@ function gpOpenFullCutAlert(bucket) {
   document.getElementById('cutFullAlertBody').textContent = gpFormatBucketActionText(bucket);
   modal.classList.add('open');
   gpStopCutChime();
-  gpPlayCutChime();
-  gpCutChimeTimer = setInterval(gpPlayCutChime, 3200);
+  /* [MOD-209.2 START] Use user's chosen phone ringtone for Cut/Restore inside Android APK */
+  let usedNativeRt = false;
+  try {
+    if (window.AndroidPrint && typeof window.AndroidPrint.playCategoryRingtone === 'function') {
+      window.AndroidPrint.playCategoryRingtone('cut_restore', true);
+      usedNativeRt = true;
+    }
+  } catch (e) {}
+  if (!usedNativeRt) {
+    gpPlayCutChime();
+    gpCutChimeTimer = setInterval(gpPlayCutChime, 3200);
+  }
+  /* [MOD-209.2 END] */
 }
 
 /* === [MOD-46.3 START] 1-Year Shift-Duty-Only Cut & Restore Log Engine === */
@@ -21089,6 +21128,31 @@ function gpIsCutBucketHandledPersistent(bucket) {
   }
   return false;
 }
+
+/* === [MOD-209.1 START] Reset Transient Cut/Restore Alert State on Program Switch (Local or Synced) === */
+function gpResetCutAlarmTransientState(clearPersistentCutHandled) {
+  try { window.__gpCutDraft = {}; } catch (e) {}
+  try {
+    if (typeof gpDismissedCutBuckets === 'object' && gpDismissedCutBuckets) {
+      Object.keys(gpDismissedCutBuckets).forEach(k => { delete gpDismissedCutBuckets[k]; });
+    }
+  } catch (e) {}
+  try {
+    gpActiveCutAlertBucket = null;
+    if (typeof gpStopCutChime === 'function') gpStopCutChime();
+    const am = document.getElementById('cutAutoFullAlertModal');
+    if (am) am.classList.remove('open');
+  } catch (e) {}
+  if (clearPersistentCutHandled) {
+    try {
+      const list = gpLoadHandledAlarmsStore();
+      const kept = list.filter(x => x && x.category !== 'cut_restore');
+      gpSaveHandledAlarmsStore(kept);
+    } catch (e) {}
+  }
+}
+window.gpResetCutAlarmTransientState = gpResetCutAlarmTransientState;
+/* === [MOD-209.1 END] === */
 
 function gpIsFingerprintHandledRecently(nowDate) {
   const refTs = (nowDate instanceof Date ? nowDate.getTime() : Date.now());
@@ -21895,11 +21959,26 @@ function gpOpenChangeCutProgramModal() {
       const nextKey = btn.dataset.chgProg;
       const nextProg = CUT_PROGRAMS[nextKey];
       if (!nextProg) return;
+      const prevKey = state.cutProgram || '';
       gpRecordOperation('تغيير برنامج التشغيل للعمليات القادمة', nextProg.label);
       state.cutProgram = nextKey;
+      /* [MOD-209.1 START] Keep activator metadata, transient alert state, and cloud sync consistent on program change */
+      state.cutProgramActivatedBy = (typeof window.gpGetCurrentObserverName === 'function') ? window.gpGetCurrentObserverName() : '';
+      state.cutProgramActivatedAt = Date.now();
+      try {
+        if (nextKey && nextKey !== 'no_prog' && nextKey !== 'continuous') {
+          localStorage.setItem('gp_cut_prog_activator_v1', String(nextKey) + '|' + String(state.cutProgramActivatedAt));
+        } else {
+          localStorage.removeItem('gp_cut_prog_activator_v1');
+        }
+      } catch (e) {}
       state.cutPendingSchedules = {};
-      window.__gpCutDraft = {};
+      gpResetCutAlarmTransientState(prevKey !== nextKey);
       saveState(true);
+      if (typeof window.gpEmitCloudEvent === 'function') {
+        window.gpEmitCloudEvent('cut', 'تغيير برنامج القطع والإعادة', `البرنامج: ${nextProg.label}`);
+      }
+      /* [MOD-209.1 END] */
       gpScheduleAllBackgroundAlarms();
       gpSyncWidgetData();
       renderCutRestoreUI();
@@ -22340,6 +22419,7 @@ function gpInitV21Events() {
   /* === [MOD-83.3 START] Pure Manual Mode Isolation on Program Selection === */
   document.querySelectorAll('.cut-prog-btn').forEach(btn => {
     btn.addEventListener('click', () => {
+      const prevP = state.cutProgram || '';
       const nextP = btn.dataset.cutprog;
       const _pLabel176 = (CUT_PROGRAMS[nextP] || {}).label || nextP;
       gpRecordOperation('تغيير برنامج القطع والإعادة', _pLabel176);
@@ -22353,13 +22433,12 @@ function gpInitV21Events() {
           localStorage.removeItem('gp_cut_prog_activator_v1');
         }
       } catch (e) {}
-      if (nextP === 'no_prog' || nextP === 'continuous') {
+      /* [MOD-209.1 START] Clear old program pending schedules & transient alert state whenever program changes */
+      if (prevP !== nextP || nextP === 'no_prog' || nextP === 'continuous') {
         state.cutPendingSchedules = {};
-        window.__gpCutDraft = {};
-        gpStopCutChime();
-        const am = document.getElementById('cutAutoFullAlertModal');
-        if (am) am.classList.remove('open');
+        gpResetCutAlarmTransientState(prevP !== nextP);
       }
+      /* [MOD-209.1 END] */
       saveState(true);
       if (typeof window.gpEmitCloudEvent === 'function') {
         window.gpEmitCloudEvent('cut', 'تفعيل برنامج قطع وإعادة', `البرنامج: ${_pLabel176}`);
@@ -23463,6 +23542,19 @@ function gpInitV30Events() {
   const pTestRt = document.getElementById('testPeriodicRingtoneBtn');
   if (pTestRt) {
     pTestRt.addEventListener('click', () => {
+      /* [MOD-209.2 START] Preview the actual selected custom ringtone for periodic_repeat */
+      if (window.AndroidPrint && typeof window.AndroidPrint.playCategoryRingtone === 'function') {
+        try {
+          window.AndroidPrint.playCategoryRingtone('periodic_repeat', false);
+          clearTimeout(window._gpPeriodicRtPreviewTimer);
+          window._gpPeriodicRtPreviewTimer = setTimeout(() => {
+            try { if (window.AndroidPrint && window.AndroidPrint.stopCategoryRingtone) window.AndroidPrint.stopCategoryRingtone(); } catch (e) {}
+          }, 5000);
+          showToast('جارٍ تجربة نغمة المنبّه الدوري المحددة...');
+          return;
+        } catch (e) {}
+      }
+      /* [MOD-209.2 END] */
       if (window.AndroidPrint && typeof window.AndroidPrint.testNotificationFor === 'function') {
         window.AndroidPrint.testNotificationFor('periodic_repeat');
       } else {
@@ -31439,6 +31531,7 @@ window._gpAdminBlocked = false;
     try { if (typeof renderHistoryUI === 'function') renderHistoryUI(); } catch (e) {}
     try { if (typeof renderOpsLogUI === 'function') renderOpsLogUI(); } catch (e) {}
     try { if (typeof renderEmergencyUI === 'function') renderEmergencyUI(); } catch (e) {}
+    try { if (typeof renderCutRestoreUI === 'function') renderCutRestoreUI(); } catch (e) {} /* [MOD-209.1] */
     try { if (typeof renderCut24hTimeline === 'function') renderCut24hTimeline(); } catch (e) {}
     try { if (typeof renderCompensationLogUI === 'function') renderCompensationLogUI(); } catch (e) {} /* [MOD-154.16] */
     try { if (typeof renderGroupTimesUI === 'function') renderGroupTimesUI(); } catch (e) {}
@@ -31499,6 +31592,18 @@ window._gpAdminBlocked = false;
       try { const wiz = document.getElementById('gpFirstRunWizard'); if (wiz) wiz.classList.remove('open'); } catch (e) {}
     }
 
+    /* [MOD-209.1 START] Capture prior Cut & Restore state before applying remote payload */
+    const _prevCutProg209 = String((state && state.cutProgram) || '');
+    const _prevCutPend209 = (() => { try { return JSON.stringify((state && state.cutPendingSchedules) || {}); } catch (e) { return ''; } })();
+    const _prevCutLogsSig209 = (() => {
+      try {
+        const arr = Array.isArray(state && state.cutRestoreLogs) ? state.cutRestoreLogs : [];
+        const head = arr[0] ? String(arr[0].id || arr[0].time || arr[0].date || '') : '';
+        return arr.length + '|' + head;
+      } catch (e) { return ''; }
+    })();
+    /* [MOD-209.1 END] */
+
     /* [MOD-165.2] Prevent remote payload application from firing local notification diffing */
     _applyingRemote = true;
     window._gpApplyingRemote = true;
@@ -31518,6 +31623,29 @@ window._gpAdminBlocked = false;
     cfg.lastSyncAt = Date.now();
     cfg.lastSyncBy = (meta && meta.updatedBy) ? String(meta.updatedBy) : 'مراقب آخر';
     saveCfg();
+
+    /* [MOD-209.1 START] Reschedule background alarms & widgets whenever synced Cut & Restore program/schedules/logs change */
+    try {
+      const _nextCutProg209 = String((state && state.cutProgram) || '');
+      const _nextCutPend209 = (() => { try { return JSON.stringify((state && state.cutPendingSchedules) || {}); } catch (e) { return ''; } })();
+      const _nextCutLogsSig209 = (() => {
+        try {
+          const arr = Array.isArray(state && state.cutRestoreLogs) ? state.cutRestoreLogs : [];
+          const head = arr[0] ? String(arr[0].id || arr[0].time || arr[0].date || '') : '';
+          return arr.length + '|' + head;
+        } catch (e) { return ''; }
+      })();
+      const _progChanged209 = (_prevCutProg209 !== _nextCutProg209);
+      const _cutStateChanged209 = _progChanged209 || (_prevCutPend209 !== _nextCutPend209) || (_prevCutLogsSig209 !== _nextCutLogsSig209);
+      if (_progChanged209 && typeof window.gpResetCutAlarmTransientState === 'function') {
+        window.gpResetCutAlarmTransientState(true);
+      }
+      if (_cutStateChanged209) {
+        if (typeof gpScheduleAllBackgroundAlarms === 'function') gpScheduleAllBackgroundAlarms();
+        if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
+      }
+    } catch (e) {}
+    /* [MOD-209.1 END] */
 
     refreshAllAppViewsAfterSync();
     updateSyncUI('synced');
@@ -36244,7 +36372,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v20.8';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v20.9';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -36464,7 +36592,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '20.8';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '20.9';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -36596,11 +36724,18 @@ window._gpAdminBlocked = false;
     } catch (e) {}
   }
 
+  window.gpScheduleNativeFpAlarms = scheduleNativeFpAlarms; /* [MOD-209.2] */
+
   function stopFpRinging() {
     if (_fpAudioTimer) { clearInterval(_fpAudioTimer); _fpAudioTimer = null; }
     if (_fpAutoStopTimer) { clearTimeout(_fpAutoStopTimer); _fpAutoStopTimer = null; }
     try { if (navigator.vibrate) navigator.vibrate(0); } catch (e) {}
     try {
+      if (window.AndroidPrint && typeof window.AndroidPrint.stopCategoryRingtone === 'function') {
+        window.AndroidPrint.stopCategoryRingtone();
+      } else if (window.AndroidPrint && typeof window.AndroidPrint.stopActiveRingtone === 'function') {
+        window.AndroidPrint.stopActiveRingtone();
+      }
       if (window.AndroidPrint && typeof window.AndroidPrint.stopActiveAlarm === 'function') {
         window.AndroidPrint.stopActiveAlarm();
       }
@@ -36618,8 +36753,19 @@ window._gpAdminBlocked = false;
     }
     ov.style.display = 'flex'; ov.classList.add('open');
     stopFpRinging();
-    playFpChimeOnce();
-    _fpAudioTimer = setInterval(playFpChimeOnce, 2600);
+    /* [MOD-209.2 START] Use user's chosen phone ringtone for Fingerprint alarm inside Android APK */
+    let usedNativeFpRt = false;
+    try {
+      if (window.AndroidPrint && typeof window.AndroidPrint.playCategoryRingtone === 'function') {
+        window.AndroidPrint.playCategoryRingtone('fingerprint_alarm', true);
+        usedNativeFpRt = true;
+      }
+    } catch (e) {}
+    if (!usedNativeFpRt) {
+      playFpChimeOnce();
+      _fpAudioTimer = setInterval(playFpChimeOnce, 2600);
+    }
+    /* [MOD-209.2 END] */
     _fpAutoStopTimer = setTimeout(stopFpRinging, 60000);
 
     // Also send device notification
@@ -37617,7 +37763,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.8'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v20.9'),
   fields: [
     {
       id: 'whatsapp',
