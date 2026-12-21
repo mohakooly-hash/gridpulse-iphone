@@ -11608,23 +11608,81 @@ body::-webkit-scrollbar {
     </div>
     </div>
     <div class="gp-dual-panel-wrap" id="gpDualSyncPanel">
-      <!-- [MOD-134.2 START] Cloud Sync Settings Card for Multi-Observer Real-Time Sync -->
-      <div class="card" id="gpCloudSyncSettingsCard">
-        <div class="card-head">
-          <h2 class="card-title"><span>الحساب والمزامنة</span></h2>
+      <!-- [MOD-134.2 + MOD-230.1 START] Compact Streamlined Account & Sync Card -->
+      <div class="card" id="gpCloudSyncSettingsCard" style="padding:12px;">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h2 class="card-title" style="font-size:0.95rem;"><span>الحساب والمزامنة</span></h2>
           <span class="tag-pill" id="gpCloudSyncStatusBadge">غير مفعّلة</span>
         </div>
-        <p style="font-size:0.79rem;color:var(--muted);margin:0 0 12px;line-height:1.55;">
-          يعرض بيانات حسابك المسجّل في المحطة ويتيح مزامنة الأحمال وأعمال الصيانة وحالات المغذيات وسجل التعويضات تلقائياً بين مراقبي المحطة.
-        </p>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <strong style="font-size:0.86rem;">تفعيل المزامنة التلقائية</strong>
-          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;"><span id="gpCloudSyncToggleStateText" class="gp-sync-toggle-status">متوقفة</span><label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label></div>
+
+        <!-- Compact Identity (Plain Text) + Sync Toggle Strip -->
+        <div style="padding:9px 11px;border-radius:12px;border:1px solid var(--border);background:var(--surface2, rgba(148,163,184,0.08));margin-bottom:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:7px;border-bottom:1px solid var(--border);">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;font-weight:700;color:var(--muted);flex-shrink:0;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>المراقب</span>
+            </span>
+            <span id="gpCloudSyncObserverText230" style="font-size:0.86rem;font-weight:900;color:var(--ink);text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">—</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;">
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:0.83rem;font-weight:800;color:var(--ink);">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span>المزامنة</span>
+            </span>
+            <div style="display:flex;align-items:center;gap:7px;flex-shrink:0;">
+              <span id="gpCloudSyncToggleStateText" class="gp-sync-toggle-status">متوقفة</span>
+              <label class="switch-wrap"><input type="checkbox" id="gpCloudSyncEnabledToggle"><span class="switch-track"></span></label>
+            </div>
+          </div>
         </div>
-        <!-- [MOD-144.3 + MOD-224.2 START] Account & Sync Fields Container -->
-        <div id="gpCloudSyncFieldsWrap">
-        <!-- Hidden legacy technical fields kept for seamless background sync compatibility -->
-        <div class="field" style="display:none !important;" aria-hidden="true">
+
+        <!-- Tight Symmetrical 2x2 Action Grid -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" class="btn btn-primary btn-sm" id="gpCloudSyncSaveTestBtn" style="min-height:38px;padding:0 8px;font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            <span>فحص المزامنة</span>
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="gpChangePinToggleBtn224" style="min-height:38px;padding:0 8px;font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>تغيير الرقم السري</span>
+          </button>
+          <a id="gpForgotPinAccountBtn224" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm" style="min-height:38px;padding:0 8px;font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span>نسيان الرمز</span>
+          </a>
+          <button type="button" class="btn btn-bad btn-sm" id="gpCloudSyncLocalWipeBtn" style="min-height:38px;padding:0 8px;font-size:0.8rem;font-weight:800;display:flex;align-items:center;justify-content:center;gap:5px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
+
+        <!-- Expandable Change PIN Form (Old PIN + New PIN x2) -->
+        <div id="gpChangePinPanel224" style="display:none;margin-top:8px;padding:10px;border-radius:12px;border:1.5px solid var(--accent, #2563EB);background:var(--surface, #fff);">
+          <div style="font-size:0.82rem;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+            <span>تغيير الرقم السري للحساب</span>
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="gpOldPinInput224" style="font-size:0.76rem;">الرمز السري القديم</label>
+            <input type="password" inputmode="numeric" maxlength="12" id="gpOldPinInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;min-height:38px;" placeholder="أدخل الرمز القديم">
+          </div>
+          <div class="field" style="margin-bottom:6px;">
+            <label for="gpNewPinInput224" style="font-size:0.76rem;">الرمز السري الجديد (4 أرقام على الأقل)</label>
+            <input type="password" inputmode="numeric" maxlength="12" id="gpNewPinInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;min-height:38px;" placeholder="أدخل الرمز الجديد">
+          </div>
+          <div class="field" style="margin-bottom:8px;">
+            <label for="gpNewPinConfirmInput224" style="font-size:0.76rem;">تأكيد الرمز السري الجديد</label>
+            <input type="password" inputmode="numeric" maxlength="12" id="gpNewPinConfirmInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;min-height:38px;" placeholder="أعد إدخال الرمز الجديد">
+          </div>
+          <div id="gpChangePinMsg224" style="display:none;margin-bottom:8px;padding:7px 9px;border-radius:9px;font-size:0.76rem;font-weight:800;text-align:center;line-height:1.45;"></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <button type="button" class="btn btn-primary btn-sm" id="gpSaveNewPinBtn224" style="min-height:38px;font-weight:800;">حفظ الرمز الجديد</button>
+            <button type="button" class="btn btn-soft btn-sm" id="gpCancelNewPinBtn224" style="min-height:38px;font-weight:800;">إلغاء</button>
+          </div>
+        </div>
+
+        <!-- Hidden legacy technical elements kept strictly for full background sync compatibility -->
+        <div id="gpCloudSyncFieldsWrap" style="display:none !important;" aria-hidden="true">
           <input type="text" id="gpCloudSyncUrlInput" class="input" dir="ltr" value="GP1-31a31">
           <a id="gpCloudSyncRequestWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">طلب الرابط</a>
           <input type="text" id="gpCloudSyncCodeInput" class="input" dir="ltr">
@@ -11633,83 +11691,18 @@ body::-webkit-scrollbar {
           <datalist id="gpCloudSyncObserversDatalist"></datalist>
           <input type="password" inputmode="numeric" maxlength="8" id="gpCloudSyncPinInput" class="input num" dir="ltr">
           <a id="gpCloudSyncForgotPinWaBtn" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer">نسيت الرمز</a>
+          <div id="gpCloudSyncCodeField"></div>
+          <input type="text" id="gpCloudSyncStationNameInput" class="input" readonly disabled>
+          <div id="gpCloudSyncStationHint"></div>
+          <input type="text" id="gpCloudSyncObserverDisplay224" class="input" readonly disabled>
+          <div id="gpCloudSyncStateText"></div>
+          <div id="gpCloudSyncMetaText"></div>
+          <span id="gpCloudSyncPendingBadge"></span>
+          <button type="button" id="gpCloudSyncNowBtn"></button>
+          <button type="button" id="gpCloudSyncPushInitBtn"></button>
         </div>
-        <div class="field" id="gpCloudSyncCodeField" style="display:none !important;" aria-hidden="true"></div>
-
-        <!-- Read-Only Account Identity Box (Station Name + Logged-In Observer Name) -->
-        <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px;padding:12px;border-radius:14px;border:1px solid var(--border);background:var(--surface2, rgba(148,163,184,0.08));">
-          <div class="field" style="margin:0;">
-            <label for="gpCloudSyncStationNameInput" style="font-size:0.78rem;color:var(--muted);">اسم المحطة (للعرض فقط)</label>
-            <input type="text" id="gpCloudSyncStationNameInput" class="input" readonly disabled style="text-align:center;font-weight:800;opacity:0.92;cursor:default;pointer-events:none;" placeholder="يظهر اسم المحطة تلقائياً">
-            <div id="gpCloudSyncStationHint" style="display:none;margin-top:5px;padding:6px 9px;border-radius:9px;font-size:0.73rem;font-weight:800;line-height:1.45;"></div>
-          </div>
-          <div class="field" style="margin:0;">
-            <label for="gpCloudSyncObserverDisplay224" style="font-size:0.78rem;color:var(--muted);">اسم المراقب (للعرض فقط)</label>
-            <input type="text" id="gpCloudSyncObserverDisplay224" class="input" readonly disabled style="text-align:center;font-weight:800;opacity:0.92;cursor:default;pointer-events:none;" placeholder="يظهر اسم المراقب المسجّل تلقائياً">
-          </div>
-        </div>
-
-        <!-- Account Security Actions: Change PIN + Forgot PIN -->
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
-          <button type="button" class="btn btn-soft btn-sm" id="gpChangePinToggleBtn224" style="min-height:42px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-            <span>تغيير الرقم السري</span>
-          </button>
-          <a id="gpForgotPinAccountBtn224" href="https://wa.me/mrat9" target="_blank" rel="noopener noreferrer" class="btn btn-soft btn-sm" style="min-height:42px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-            <span>نسيان الرقم السري</span>
-          </a>
-        </div>
-
-        <!-- Expandable Change PIN Form (Old PIN + New PIN x2) -->
-        <div id="gpChangePinPanel224" style="display:none;margin-bottom:12px;padding:12px;border-radius:14px;border:1.5px solid var(--accent, #2563EB);background:var(--surface, #fff);">
-          <div style="font-size:0.84rem;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:6px;">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
-            <span>تغيير الرقم السري للحساب</span>
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label for="gpOldPinInput224">الرمز السري القديم</label>
-            <input type="password" inputmode="numeric" maxlength="12" id="gpOldPinInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="أدخل الرمز القديم">
-          </div>
-          <div class="field" style="margin-bottom:8px;">
-            <label for="gpNewPinInput224">الرمز السري الجديد (4 أرقام على الأقل)</label>
-            <input type="password" inputmode="numeric" maxlength="12" id="gpNewPinInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="أدخل الرمز الجديد">
-          </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label for="gpNewPinConfirmInput224">تأكيد الرمز السري الجديد</label>
-            <input type="password" inputmode="numeric" maxlength="12" id="gpNewPinConfirmInput224" class="input num" dir="ltr" autocomplete="off" style="text-align:center;font-weight:800;letter-spacing:3px;" placeholder="أعد إدخال الرمز الجديد">
-          </div>
-          <div id="gpChangePinMsg224" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:10px;font-size:0.78rem;font-weight:800;text-align:center;line-height:1.45;"></div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-            <button type="button" class="btn btn-primary btn-sm" id="gpSaveNewPinBtn224" style="min-height:40px;font-weight:800;">حفظ الرمز الجديد</button>
-            <button type="button" class="btn btn-soft btn-sm" id="gpCancelNewPinBtn224" style="min-height:40px;font-weight:800;">إلغاء</button>
-          </div>
-        </div>
-
-        <div class="gp-sync-status-box">
-          <div>
-            <div style="font-weight:800;" id="gpCloudSyncStateText">المزامنة متوقفة حالياً</div>
-            <div class="gp-sync-meta-line" id="gpCloudSyncMetaText">لم تتم أي مزامنة بعد</div>
-          </div>
-          <span class="tag-pill num" id="gpCloudSyncPendingBadge" style="display:none;background:rgba(245,158,11,0.16);color:#D97706;">تعديلات بانتظار الشبكة</span>
-        </div>
-        <button type="button" class="btn btn-primary" id="gpCloudSyncSaveTestBtn" style="width:100%;min-height:42px;">فحص الاتصال وتحديث المزامنة</button>
-        <div class="gp-sync-actions-row">
-          <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncNowBtn" style="min-height:40px;">مزامنة الآن (سحب وإرسال)</button>
-          <button type="button" class="btn btn-soft btn-sm" id="gpCloudSyncPushInitBtn" style="min-height:40px;">رفع بياناتي الحالية للسحابة</button>
-        </div>
-        <!-- [MOD-214.3] Clean Logout Button -->
-        <button type="button" class="btn btn-bad btn-sm" id="gpCloudSyncLocalWipeBtn" style="width:100%;min-height:42px;margin-top:10px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-          <span>تسجيل الخروج</span>
-        </button>
-        <div style="font-size:0.72rem;color:var(--muted);margin-top:4px;line-height:1.45;text-align:center;">
-          يسجّل خروجك ويعيدك إلى شاشة الدخول دون أي تأثير على بيانات المحطة.
-        </div>
-        </div>
-        <!-- [MOD-144.3 + MOD-224.2 END] -->
       </div>
-      <!-- [MOD-134.2 END] -->
+      <!-- [MOD-134.2 + MOD-230.1 END] -->
     </div>
     <!-- [MOD-135.4 END] -->
 
@@ -13255,6 +13248,7 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-213.2: Added automatic observer & shift metadata stamping (createdBy, shiftName, shiftOperators, shiftDutyDate) onto every newly recorded operation across Faults/Maintenance, Loads History, Cut & Restore, Feeder Compensation, and Daily Notes.
  * - MOD-213.1: Bound Loads Table observer selection strictly to the logged-in observer's own shift group (all teammates in that shift checked by default unless manually unchecked, and zero observers from other shifts shown or allowed).
  * - MOD-212.2: Enforced strict shift-day isolation (08:00 AM–08:00 AM next day) across the Loads Table observer selector, Loads Table canvas, and all 7 exported A4 PDF reports so ONLY the active shift day's observers appear and observers from other shifts are completely excluded.
+ * - MOD-230.1: Streamlined the Account & Sync window (#gpCloudSyncSettingsCard) into a compact, tightly-aligned layout limited strictly to: plain-text Observer Name (not an input field), Sync toggle, and a symmetrical 2x2 action grid (فحص المزامنة, تغيير الرقم السري, نسيان الرمز, تسجيل الخروج) with expandable Change PIN panel, keeping legacy technical inputs hidden for full background compatibility.
  * - MOD-229.1: Fixed critical iPhone PWA startup crash where Service Worker registration <script> was injected before the first </body> inside a JS export template string instead of the final </body>, splitting the main script block; added mandatory JS syntax verification on the final iPhone PWA index.html.
  * - MOD-229.2: Restored exact <head> CSS stylesheet cascade order (reversing MOD-227.6 plain <style> reordering) so the base stylesheet stays before all MOD override stylesheets across all platforms.
  * - MOD-228.1: Visibility-gated the 5 purely visual/non-critical background timers (digital clock tick, Neon Clock widget preview, Settings dual-tile subtitles, Home header refresher, and periodic update check) to pause work while hidden and refresh immediately on return, leaving 100% of Cut & Restore alarms, shift/attendance alerts, native notifications, and live sync untouched.
@@ -13609,7 +13603,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v22.9';
+const APP_VERSION = 'GridPulse v23.0';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -36387,7 +36381,7 @@ window._gpAdminBlocked = false;
     const wrap = document.getElementById('gpCloudSyncFieldsWrap');
     if (!tg || !wrap) return;
     const isOn = !!tg.checked;
-    wrap.style.display = isOn ? 'block' : 'none';
+    wrap.style.display = 'none'; /* [MOD-230.1] Keep legacy hidden container hidden */
     wrap.querySelectorAll('input, select, button').forEach(el => {
       el.disabled = !isOn;
     });
@@ -37610,7 +37604,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v22.9';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v23.0';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -37830,7 +37824,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '22.9';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '23.0';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -39519,7 +39513,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v22.9'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v23.0'),
   fields: [
     {
       id: 'whatsapp',
@@ -40958,6 +40952,8 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
       obsDisp.disabled = true;
       obsDisp.setAttribute('tabindex', '-1');
     }
+    const obsTxt230 = document.getElementById('gpCloudSyncObserverText230'); /* [MOD-230.1] */
+    if (obsTxt230) obsTxt230.textContent = obsName || '—';
 
     // Update Forgot PIN WhatsApp link with current station & observer details
     const forgotBtn = document.getElementById('gpForgotPinAccountBtn224');
