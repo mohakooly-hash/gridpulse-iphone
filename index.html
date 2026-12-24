@@ -283,7 +283,7 @@
 <meta name="theme-color" content="#14213D">
 <title>GridPulse — أحمال المحطات الثانوية</title>
 <link id="dynamicFavicon" rel="icon" type="image/png" href="">
-<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link id="dynamicAppleIcon" rel="apple-touch-icon" href="">
 <script>
 /* === [MOD-27.1 START] Early Boot Theme, Luxury Gold Default & Font Scale === */
 (function() {
@@ -10595,13 +10595,14 @@ body::-webkit-scrollbar {
 </style>
 
 <style id="gpMod218ObsColStyle">
-/* === [MOD-218.1 START] Narrow 90-Degree Rotated Observers Column in Operations Summary === */
+/* === [MOD-218.1 + MOD-231.4 START] Narrow 90-Degree Rotated Observers Column in Operations Summary === */
 .a4-table.a4-has-obs-col td.a4-obs-vcell {
-  background: #F8FAFC !important;
+  background: #E0F2FE !important;
   vertical-align: middle !important;
   text-align: center !important;
   padding: 3px 2px !important;
-  border-right: 1.4px solid #94A3B8 !important;
+  border-right: 1.5px solid #64748B !important;
+  box-shadow: inset 3px 0 0 #0284C7 !important;
   overflow: hidden !important;
 }
 .a4-obs-vtxt {
@@ -10612,7 +10613,7 @@ body::-webkit-scrollbar {
   font-size: 7.2pt;
   font-weight: 800;
   line-height: 1.22;
-  color: #0F1D3A;
+  color: #0C4A6E;
   white-space: normal;
   word-break: break-word;
   text-align: center;
@@ -10620,7 +10621,159 @@ body::-webkit-scrollbar {
 }
 /* === [MOD-218.1 END] === */
 </style>
-  <link rel="manifest" href="./manifest.json">
+
+<style id="gpMod232LeadPickerStyle">
+/* === [MOD-232.1 START] Branded In-App Lead-Time Picker Button & Modal === */
+.gp-lead-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 112px;
+  min-height: 40px;
+  padding: 6px 11px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line, rgba(148,163,184,0.32));
+  background: var(--card, #0f172a);
+  color: var(--ink, #f8fafc);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.12s ease, background 0.16s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.gp-lead-picker-btn:hover,
+.gp-lead-picker-btn:focus-visible {
+  border-color: var(--accent, #0ea5e9);
+  outline: none;
+}
+.gp-lead-picker-btn:active {
+  transform: scale(0.98);
+}
+.gp-lead-picker-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--accent, #0ea5e9);
+}
+.gp-lead-picker-btn .gp-lead-chev {
+  color: var(--muted, #94a3b8);
+  width: 14px;
+  height: 14px;
+}
+#gpCutLeadPickerModal {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+#gpCutLeadPickerModal.open {
+  display: flex;
+}
+.gp-lead-modal-card {
+  width: 100%;
+  max-width: 360px;
+  background: var(--bg-elev, var(--card, #0f172a));
+  color: var(--ink, #f8fafc);
+  border: 1.5px solid var(--line, rgba(148,163,184,0.28));
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  padding: 16px;
+  overflow: hidden;
+}
+.gp-lead-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--line, rgba(148,163,184,0.22));
+}
+.gp-lead-modal-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: var(--ink, #f8fafc);
+}
+.gp-lead-modal-title svg {
+  width: 19px;
+  height: 19px;
+  color: var(--accent, #0ea5e9);
+  flex-shrink: 0;
+}
+.gp-lead-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid var(--line, rgba(148,163,184,0.28));
+  background: transparent;
+  color: var(--muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.gp-lead-modal-close:hover {
+  color: var(--ink, #f8fafc);
+  border-color: var(--accent, #0ea5e9);
+}
+.gp-lead-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.gp-lead-opt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--line, rgba(148,163,184,0.24));
+  background: var(--surface, rgba(148,163,184,0.08));
+  color: var(--ink, #f8fafc);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+}
+.gp-lead-opt-btn:hover {
+  border-color: var(--accent, #0ea5e9);
+}
+.gp-lead-opt-btn:active {
+  transform: scale(0.98);
+}
+.gp-lead-opt-btn.is-selected {
+  border-color: var(--accent, #0ea5e9);
+  background: rgba(14, 165, 233, 0.16);
+  color: var(--ink, #f8fafc);
+}
+.gp-lead-opt-check {
+  width: 16px;
+  height: 16px;
+  color: var(--accent, #0ea5e9);
+  opacity: 0;
+  flex-shrink: 0;
+}
+.gp-lead-opt-btn.is-selected .gp-lead-opt-check {
+  opacity: 1;
+}
+/* === [MOD-232.1 END] === */
+</style>
 </head>
 <body class="gp-on-home">
 <!-- [MOD-106.1 + MOD-106.2 + MOD-106.3 + MOD-180.1 + MOD-180.2 START] Unified Seamless Splash-to-Watermark VELOQ & Bottom Metadata -->
@@ -11266,14 +11419,21 @@ body::-webkit-scrollbar {
           <span>تغيير برنامج التشغيل (للعمليات القادمة)</span>
         </button>
       </div>
+      <!-- [MOD-232.1 START] Branded In-App Lead-Time Selection Trigger (No Manual Typing) -->
       <div class="field" style="margin-top:12px;margin-bottom:0;">
-        <label for="cutLeadMinutesInput">التنبيه المسبق قبل موعد التبديل (بالدقائق)</label>
+        <label for="cutLeadPickerBtn" id="cutLeadMinutesLabel">التنبيه المسبق قبل موعد التبديل</label>
         <div class="cut-lead-controls">
-          <input type="number" min="1" max="60" id="cutLeadMinutesInput" class="input num cut-lead-num-inp" value="5">
+          <input type="hidden" id="cutLeadMinutesInput" value="5">
+          <button type="button" id="cutLeadPickerBtn" class="gp-lead-picker-btn" aria-haspopup="dialog" aria-controls="gpCutLeadPickerModal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span id="cutLeadPickerText" class="num">5 دقائق</span>
+            <svg class="gp-lead-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
           <button type="button" class="btn btn-soft btn-sm" id="cutRescheduleAlertsBtn" style="flex:1;">تحديث التنبيهات</button>
           <button type="button" class="btn btn-bad btn-sm" id="cutResetTimesBtn" style="flex:1.25;">إنهاء العملية وتصفير الأوقات</button>
         </div>
       </div>
+      <!-- [MOD-232.1 END] -->
     </div>
 
     <div class="card gp-cut-control-card" id="cutControlCard">
@@ -11729,31 +11889,53 @@ body::-webkit-scrollbar {
 
     <!-- Pane 1: التنبيهات والنغمات (Req 6, 7, 8, 17, 23) -->
     <div id="spane-alerts" class="settings-pane">
+      <!-- [MOD-231.3 START] Single Unified Overlay Permission Card for All Alerts -->
+      <div class="card" id="gpUnifiedOverlayPermCard" style="padding:12px 14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:10px;background:rgba(14,165,233,0.14);color:var(--accent,#0284c7);flex-shrink:0;">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="12" rx="2"/>
+                <path d="M7 20h10"/>
+                <path d="M9 16v4"/>
+                <path d="M15 16v4"/>
+              </svg>
+            </span>
+            <div style="min-width:0;">
+              <div style="font-size:0.86rem;font-weight:800;color:var(--ink);line-height:1.3;">صلاحية التراكب فوق التطبيقات</div>
+              <div style="font-size:0.74rem;color:var(--muted);line-height:1.45;margin-top:2px;">تُفعّل مرة واحدة لظهور جميع المنبّهات بملء الشاشة فوق التطبيقات الأخرى.</div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="gpOverlayPermBtn" style="min-height:36px;padding:6px 12px;white-space:nowrap;">تفعيل الصلاحية</button>
+        </div>
+      </div>
+      <!-- [MOD-231.3 END] -->
 <!-- [MOD-67.1 START] Relocated Cut & Restore Program Alerts Card into Alerts Pane -->
-          <!-- [MOD-38.3 START] Dedicated Cut & Restore Program Alerts Settings -->
+          <!-- [MOD-38.3 + MOD-231.2 START] Dedicated Cut & Restore Program Alerts Settings with Master Switch -->
     <div class="card" id="cutAlertsSettingsCard">
       <div class="card-head">
         <h2 class="card-title"><span>تنبيهات برنامج التشغيل (القطع والإعادة)</span></h2>
-        <span class="tag-pill tag-done">تلقائي</span>
+        <label class="switch-wrap" aria-label="تفعيل أو إيقاف تنبيهات برنامج التشغيل بالكامل">
+          <input type="checkbox" id="cutAutoAlertEnabledInp" checked>
+          <span class="switch-track"></span>
+        </label>
       </div>
-      <p style="font-size:0.8rem;color:var(--muted);margin:0 0 10px;line-height:1.55;">
-        ينبّهك التطبيق قبل كل إعادة أو إطفاء أو تبديل تناوب بين المجاميع بالدقائق المحددة، ويبقى التنبيه ظاهراً حتى توافق وتُدوّن العملية بالوقت المجدول.
-      </p>
-      <div class="widget-toggles-list" style="margin-bottom:10px;">
-        <label class="widget-toggle-row"><input type="checkbox" id="cutAutoAlertEnabledInp" checked> <span>تفعيل تنبيهات القطع والإعادة التلقائية</span></label>
-          <div style="font-size:0.75rem;color:var(--muted);margin:2px 0 6px;line-height:1.45;">تفعيل أو إيقاف التنبيهات والمنبهات خاص بجهازك فقط ولا يُطبّق على بقية المراقبين، بينما تستمر الإشعارات الفورية بالوصول للجميع.</div>
-        <label class="widget-toggle-row"><input type="checkbox" id="cutAutoAlternateEnabledInp" checked> <span>اكتشاف التناوب التلقائي (إطفاء مجموعة وإعادة أخرى)</span></label>
-        <label class="widget-toggle-row"><input type="checkbox" id="cutFullScreenAlertEnabledInp" checked> <span>إظهار نافذة تنبيه مستمرة ملء الشاشة حتى الموافقة</span></label>
+      <div id="cutAlertsSubControls" style="transition:opacity .18s ease;">
+        <p style="font-size:0.8rem;color:var(--muted);margin:0 0 8px;line-height:1.55;">
+          ينبّهك التطبيق قبل كل إعادة أو إطفاء أو تبديل تناوب بين المجاميع بالدقائق المحددة، ويبقى التنبيه ظاهراً حتى توافق وتُدوّن العملية بالوقت المجدول.
+        </p>
+        <div style="font-size:0.75rem;color:var(--muted);margin:0 0 10px;line-height:1.45;">تفعيل أو إيقاف التنبيهات والمنبهات خاص بجهازك فقط ولا يُطبّق على بقية المراقبين، بينما تستمر الإشعارات الفورية بالوصول للجميع.</div>
+        <div class="widget-toggles-list" style="margin-bottom:10px;">
+          <label class="widget-toggle-row"><input type="checkbox" id="cutAutoAlternateEnabledInp" checked> <span>اكتشاف التناوب التلقائي (إطفاء مجموعة وإعادة أخرى)</span></label>
+          <label class="widget-toggle-row"><input type="checkbox" id="cutFullScreenAlertEnabledInp" checked> <span>إظهار نافذة تنبيه مستمرة ملء الشاشة حتى الموافقة</span></label>
+        </div>
+        <div class="actions-grid" style="margin-top:0;">
+          <button type="button" class="btn btn-soft btn-sm" id="cutPickSoundBtn">نغمة تنبيه التشغيل</button>
+          <button type="button" class="btn btn-primary btn-sm" id="cutTestAlertBtn">تجربة التنبيه الآن</button>
+        </div>
       </div>
-      <div class="actions-grid" style="margin-top:0;">
-        <button type="button" class="btn btn-soft btn-sm" id="cutPickSoundBtn">نغمة تنبيه التشغيل</button>
-        <button type="button" class="btn btn-primary btn-sm" id="cutTestAlertBtn">تجربة التنبيه الآن</button>
-      </div>
-      <!-- [MOD-72.1 START] 1-Tap Android Overlay & Full-Screen Alarm Permission Button -->
-      <button type="button" class="btn btn-soft btn-sm" id="gpOverlayPermBtn" style="width:100%;margin-top:8px;">تفعيل صلاحية التراكب فوق الشاشة (لظهور المنبّه بملء الشاشة)</button>
-      <!-- [MOD-72.1 END] -->
     </div>
-    <!-- [MOD-38.3 END] -->
+    <!-- [MOD-38.3 + MOD-231.2 END] -->
 <!-- [MOD-67.1 END] -->
       <div class="card" id="notifSettingsCard">
         <div class="card-head">
@@ -11830,7 +12012,6 @@ body::-webkit-scrollbar {
         <div class="gp-fp-actions-row">
           <button type="button" class="btn btn-soft btn-sm" id="fpTestAlarmBtn">تجربة تنبيه البصمة الآن</button>
           <button type="button" class="btn btn-soft btn-sm" data-pick-rt="fingerprint_alarm">نغمة البصمة</button>
-          <button type="button" class="btn btn-soft btn-sm" id="fpOverlayPermBtn">صلاحية التراكب فوق التطبيقات</button>
         </div>
       </div>
       <!-- [MOD-170.1 END] -->
@@ -13248,6 +13429,11 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-213.2: Added automatic observer & shift metadata stamping (createdBy, shiftName, shiftOperators, shiftDutyDate) onto every newly recorded operation across Faults/Maintenance, Loads History, Cut & Restore, Feeder Compensation, and Daily Notes.
  * - MOD-213.1: Bound Loads Table observer selection strictly to the logged-in observer's own shift group (all teammates in that shift checked by default unless manually unchecked, and zero observers from other shifts shown or allowed).
  * - MOD-212.2: Enforced strict shift-day isolation (08:00 AM–08:00 AM next day) across the Loads Table observer selector, Loads Table canvas, and all 7 exported A4 PDF reports so ONLY the active shift day's observers appear and observers from other shifts are completely excluded.
+ * - MOD-232.1: Replaced manual numeric lead-time input (#cutLeadMinutesInput) in Cut & Restore view with a branded in-app GridPulse selection menu (#cutLeadPickerBtn + #gpCutLeadPickerModal) supporting dark/light themes and instant alarm rescheduling.
+ * - MOD-231.1: Fixed Operating Program Cut & Restore alarm linkage between co-observers of the same shift (shiftRoster co-member & today-duty check in gpShouldFireCutAlarmLocally, plus full activation/group-time diffing & post-shift-sync rescheduling in applyRemoteState).
+ * - MOD-231.2: Added a master ON/OFF switch in the header of the Operating Program Alerts card (#cutAlertsSettingsCard) matching all other alert cards, with visual sub-control dimming and instant native alarm cancellation when turned OFF.
+ * - MOD-231.3: Removed repeated Overlay Permission buttons from individual alert cards and placed a single unified Overlay Permission card at the top of Alerts Settings.
+ * - MOD-231.4: Styled the 90-degree rotated shift observers column in exported A4 records with high-contrast alternating soft shading, deep matching ink, and a subtle inner accent edge to clearly separate shifts without altering table dimensions.
  * - MOD-230.1: Streamlined the Account & Sync window (#gpCloudSyncSettingsCard) into a compact, tightly-aligned layout limited strictly to: plain-text Observer Name (not an input field), Sync toggle, and a symmetrical 2x2 action grid (فحص المزامنة, تغيير الرقم السري, نسيان الرمز, تسجيل الخروج) with expandable Change PIN panel, keeping legacy technical inputs hidden for full background compatibility.
  * - MOD-229.1: Fixed critical iPhone PWA startup crash where Service Worker registration <script> was injected before the first </body> inside a JS export template string instead of the final </body>, splitting the main script block; added mandatory JS syntax verification on the final iPhone PWA index.html.
  * - MOD-229.2: Restored exact <head> CSS stylesheet cascade order (reversing MOD-227.6 plain <style> reordering) so the base stylesheet stays before all MOD override stylesheets across all platforms.
@@ -13603,7 +13789,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v23.0';
+const APP_VERSION = 'GridPulse v23.2';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -15796,11 +15982,12 @@ html, body {
   print-color-adjust: exact;
 }
 .a4-table.a4-has-obs-col td.a4-obs-vcell {
-  background: #F8FAFC !important;
+  background: #E0F2FE !important;
   vertical-align: middle !important;
   text-align: center !important;
   padding: 3px 2px !important;
-  border-right: 1.4px solid #94A3B8 !important;
+  border-right: 1.5px solid #64748B !important;
+  box-shadow: inset 3px 0 0 #0284C7 !important;
   overflow: hidden !important;
 }
 .a4-obs-vtxt {
@@ -15811,7 +15998,7 @@ html, body {
   font-size: 7.2pt;
   font-weight: 800;
   line-height: 1.22;
-  color: #0F1D3A;
+  color: #0C4A6E;
   white-space: normal;
   word-break: keep-all;
   text-align: center;
@@ -20540,7 +20727,13 @@ function gpRefreshAllAlertSettings() {
     const _ce = document.getElementById('cutAutoAlertEnabledInp');
     const _exp = localStorage.getItem('gp_cut_alarm_explicit_v1');
     if (_exp === '0') { state.cutAutoAlertEnabled = false; state.cutAutoAlertExplicit = false; }
-    if (_ce) _ce.checked = (state.cutAutoAlertEnabled !== false && _exp !== '0');
+    const _cutOn231 = (state.cutAutoAlertEnabled !== false && _exp !== '0');
+    if (_ce) _ce.checked = _cutOn231;
+    const _sub231 = document.getElementById('cutAlertsSubControls');
+    if (_sub231) {
+      _sub231.style.opacity = _cutOn231 ? '1' : '0.48';
+      _sub231.style.pointerEvents = _cutOn231 ? 'auto' : 'none';
+    }
   } catch (e) {}
   const cats = ['incomplete', 'cut_restore', 'loads_window', 'shift_wakeup', 'periodic_repeat', 'fingerprint_alarm']; /* [MOD-176.6] */
   cats.forEach(cat => {
@@ -22197,7 +22390,9 @@ function renderCutRestoreUI() {
   const badge = document.getElementById('cutActiveProgBadge');
   if (badge) badge.textContent = hasProgram ? prog.label : 'لم يُختر برنامج';
   const leadInp = document.getElementById('cutLeadMinutesInput');
-  if (leadInp) leadInp.value = String(state.cutLeadMinutes || 5);
+  const _leadVal232 = Math.max(1, Math.min(60, parseInt(state.cutLeadMinutes || 5, 10) || 5));
+  if (leadInp) leadInp.value = String(_leadVal232);
+  if (typeof window.gpSyncCutLeadPickerUI === 'function') window.gpSyncCutLeadPickerUI(_leadVal232); /* [MOD-232.1] */
 
   document.querySelectorAll('.cut-prog-btn').forEach(btn => {
     btn.classList.toggle('active', hasProgram && btn.dataset.cutprog === progKey);
@@ -22251,12 +22446,12 @@ function renderCutRestoreUI() {
       helperBar.innerHTML = '';
     }
   }
-  const _leadWrap = document.getElementById('cutLeadMinutesInput');
+  const _leadWrap = document.getElementById('cutLeadPickerBtn') || document.getElementById('cutLeadMinutesInput');
   const _reschBtn = document.getElementById('cutRescheduleAlertsBtn');
   if (_leadWrap) _leadWrap.style.display = isAutoProg ? '' : 'none';
   if (_reschBtn) _reschBtn.style.display = isAutoProg ? '' : 'none';
-  const _leadLbl = document.querySelector('label[for="cutLeadMinutesInput"]');
-  if (_leadLbl) _leadLbl.textContent = isAutoProg ? 'التنبيه المسبق قبل موعد التبديل (بالدقائق)' : 'إدارة الجلسة الحالية'; /* [MOD-85.1] */
+  const _leadLbl = document.getElementById('cutLeadMinutesLabel') || document.querySelector('label[for="cutLeadMinutesInput"]');
+  if (_leadLbl) _leadLbl.textContent = isAutoProg ? 'التنبيه المسبق قبل موعد التبديل' : 'إدارة الجلسة الحالية'; /* [MOD-85.1 + MOD-232.1] */
 
   try { gpDetectAlternatingGroups(); } catch (e) {}
   try { renderCut24hTimeline(); } catch (e) {}
@@ -23840,11 +24035,21 @@ function gpInitV30Events() {
       state.cutAutoAlertEnabled = false;
       state.cutAutoAlertExplicit = false;
     }
-    cAutoEl.checked = (state.cutAutoAlertEnabled !== false && _initCutExp !== '0');
+    const _applyCutSubVisual231 = (onFlag) => {
+      const subEl = document.getElementById('cutAlertsSubControls');
+      if (subEl) {
+        subEl.style.opacity = onFlag ? '1' : '0.48';
+        subEl.style.pointerEvents = onFlag ? 'auto' : 'none';
+      }
+    };
+    const _initOn231 = (state.cutAutoAlertEnabled !== false && _initCutExp !== '0');
+    cAutoEl.checked = _initOn231;
+    _applyCutSubVisual231(_initOn231);
     cAutoEl.addEventListener('change', () => {
       const isOn = !!cAutoEl.checked;
+      _applyCutSubVisual231(isOn);
       state.cutAutoAlertEnabled = isOn;
-      state.cutAutoAlertExplicit = isOn; /* [MOD-176.5 + MOD-183.3] Explicit local opt-in/opt-out */
+      state.cutAutoAlertExplicit = isOn; /* [MOD-176.5 + MOD-183.3 + MOD-231.2] Explicit local opt-in/opt-out */
       try { localStorage.setItem('gp_cut_alarm_explicit_v1', isOn ? '1' : '0'); } catch (e) {}
       if (!isOn) {
         try { if (typeof gpStopCutChime === 'function') gpStopCutChime(); } catch (e) {}
@@ -29965,13 +30170,23 @@ async function gpRenderSheetToA4Canvases(modeClass) {
           runY += rowObj.rowH;
         });
 
+        /* === [MOD-231.4 START] Distinct High-Contrast Shift Shading & Accent Edge for 90°-Rotated Observers Column === */
+        const obsShiftPalette231 = [
+          { bg: '#E0F2FE', ink: '#0C4A6E', accent: '#0284C7' },
+          { bg: '#FEF3C7', ink: '#78350F', accent: '#D97706' }
+        ];
         pageRuns.forEach((run, rI) => {
-          ctx.fillStyle = (rI % 2 === 0) ? '#F8FAFC' : '#F1F5F9';
+          const pal231 = obsShiftPalette231[rI % obsShiftPalette231.length];
+          ctx.fillStyle = pal231.bg;
           ctx.fillRect(obsX, run.topY, obsW, run.h);
 
+          // Subtle 3px inner edge accent strip (zero width expansion) to clearly distinguish consecutive shifts
+          ctx.fillStyle = pal231.accent;
+          ctx.fillRect(obsX, run.topY, 3, run.h);
+
           // Vertical separator between regular columns and observers column
-          ctx.strokeStyle = '#94A3B8';
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 1.5;
           ctx.beginPath();
           ctx.moveTo(obsRightEdge, run.topY);
           ctx.lineTo(obsRightEdge, run.topY + run.h);
@@ -29979,13 +30194,14 @@ async function gpRenderSheetToA4Canvases(modeClass) {
 
           // Horizontal divider between day observer blocks
           if (rI < pageRuns.length - 1) {
-            ctx.strokeStyle = '#94A3B8';
-            ctx.lineWidth = 1.4;
+            ctx.strokeStyle = '#64748B';
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(obsX, run.topY + run.h);
             ctx.lineTo(obsRightEdge, run.topY + run.h);
             ctx.stroke();
           }
+          /* === [MOD-231.4 END] === */
 
           // Rotated 90° (-Math.PI/2) centered auto-fitted Arabic text
           const txt = String(run.text || '—').trim() || '—';
@@ -30039,7 +30255,7 @@ async function gpRenderSheetToA4Canvases(modeClass) {
           ctx.rotate(-Math.PI / 2);
           ctx.direction = 'rtl';
           ctx.font = '800 ' + bestFs + 'px ' + FONT;
-          ctx.fillStyle = '#0F1D3A';
+          ctx.fillStyle = pal231.ink; /* [MOD-231.4] High-contrast shift-matched ink */
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           const totalStackH = bestLines.length * finalLh;
@@ -32667,9 +32883,20 @@ window._gpAdminBlocked = false;
       try { const wiz = document.getElementById('gpFirstRunWizard'); if (wiz) wiz.classList.remove('open'); } catch (e) {}
     }
 
-    /* [MOD-209.1 START] Capture prior Cut & Restore state before applying remote payload */
+    /* [MOD-209.1 + MOD-231.1 START] Capture prior Cut & Restore state before applying remote payload */
     const _prevCutProg209 = String((state && state.cutProgram) || '');
+    const _prevCutAct231 = String((state && state.cutProgramActivatedBy) || '') + '|' + String((state && state.cutProgramActivatedAt) || 0);
     const _prevCutPend209 = (() => { try { return JSON.stringify((state && state.cutPendingSchedules) || {}); } catch (e) { return ''; } })();
+    const _prevCutGrp231 = (() => {
+      try {
+        return JSON.stringify({
+          s: (state && state.cutGroupStates) || {},
+          t: (state && state.cutGroupTimes) || {},
+          gt: (state && state.groupTimes) || {}
+        });
+      } catch (e) { return ''; }
+    })();
+    const _prevRosterTs231 = Number((state && state.shiftRoster && state.shiftRoster.updatedAt) || 0);
     const _prevCutLogsSig209 = (() => {
       try {
         const arr = Array.isArray(state && state.cutRestoreLogs) ? state.cutRestoreLogs : [];
@@ -32677,7 +32904,7 @@ window._gpAdminBlocked = false;
         return arr.length + '|' + head;
       } catch (e) { return ''; }
     })();
-    /* [MOD-209.1 END] */
+    /* [MOD-209.1 + MOD-231.1 END] */
 
     /* [MOD-165.2] Prevent remote payload application from firing local notification diffing */
     _applyingRemote = true;
@@ -32699,10 +32926,27 @@ window._gpAdminBlocked = false;
     cfg.lastSyncBy = (meta && meta.updatedBy) ? String(meta.updatedBy) : 'مراقب آخر';
     saveCfg();
 
-    /* [MOD-209.1 START] Reschedule background alarms & widgets whenever synced Cut & Restore program/schedules/logs change */
+    /* === [MOD-212.1 START] Sync shiftRoster FIRST so same-shift alarm linkage uses normalized roster === */
+    try {
+      if (typeof window.gpSyncShiftAfterRemote === 'function') window.gpSyncShiftAfterRemote();
+    } catch (e) {}
+    /* === [MOD-212.1 END] === */
+
+    /* [MOD-209.1 + MOD-231.1 START] Reschedule background alarms & widgets whenever synced Cut & Restore program/activation/schedules/logs/roster change */
     try {
       const _nextCutProg209 = String((state && state.cutProgram) || '');
+      const _nextCutAct231 = String((state && state.cutProgramActivatedBy) || '') + '|' + String((state && state.cutProgramActivatedAt) || 0);
       const _nextCutPend209 = (() => { try { return JSON.stringify((state && state.cutPendingSchedules) || {}); } catch (e) { return ''; } })();
+      const _nextCutGrp231 = (() => {
+        try {
+          return JSON.stringify({
+            s: (state && state.cutGroupStates) || {},
+            t: (state && state.cutGroupTimes) || {},
+            gt: (state && state.groupTimes) || {}
+          });
+        } catch (e) { return ''; }
+      })();
+      const _nextRosterTs231 = Number((state && state.shiftRoster && state.shiftRoster.updatedAt) || 0);
       const _nextCutLogsSig209 = (() => {
         try {
           const arr = Array.isArray(state && state.cutRestoreLogs) ? state.cutRestoreLogs : [];
@@ -32711,8 +32955,9 @@ window._gpAdminBlocked = false;
         } catch (e) { return ''; }
       })();
       const _progChanged209 = (_prevCutProg209 !== _nextCutProg209);
-      const _cutStateChanged209 = _progChanged209 || (_prevCutPend209 !== _nextCutPend209) || (_prevCutLogsSig209 !== _nextCutLogsSig209);
-      if (_progChanged209 && typeof window.gpResetCutAlarmTransientState === 'function') {
+      const _actChanged231 = (_prevCutAct231 !== _nextCutAct231);
+      const _cutStateChanged209 = _progChanged209 || _actChanged231 || (_prevCutPend209 !== _nextCutPend209) || (_prevCutGrp231 !== _nextCutGrp231) || (_prevCutLogsSig209 !== _nextCutLogsSig209) || (_prevRosterTs231 !== _nextRosterTs231);
+      if ((_progChanged209 || _actChanged231) && typeof window.gpResetCutAlarmTransientState === 'function') {
         window.gpResetCutAlarmTransientState(true);
       }
       if (_cutStateChanged209) {
@@ -32720,13 +32965,7 @@ window._gpAdminBlocked = false;
         if (typeof gpSyncWidgetData === 'function') gpSyncWidgetData();
       }
     } catch (e) {}
-    /* [MOD-209.1 END] */
-
-    /* === [MOD-212.1 START] Sync shiftRoster & strictly re-filter load observers to today's active shift === */
-    try {
-      if (typeof window.gpSyncShiftAfterRemote === 'function') window.gpSyncShiftAfterRemote();
-    } catch (e) {}
-    /* === [MOD-212.1 END] === */
+    /* [MOD-209.1 + MOD-231.1 END] */
     refreshAllAppViewsAfterSync();
     updateSyncUI('synced');
     if (typeof showToast === 'function') {
@@ -37604,7 +37843,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v23.0';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v23.2';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -37824,7 +38063,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '23.0';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '23.2';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -38160,8 +38399,7 @@ window._gpAdminBlocked = false;
       .replace(/\s+/g, ' ');
   }
 
-  // [MOD-176.5] Selective Local Cut/Restore Alarm Guard:
-  // Only the observer who activated the active program OR an observer who explicitly enabled Cut/Restore alerts gets alarmed.
+  /* === [MOD-176.5 + MOD-231.1 START] Local Cut/Restore Alarm Guard with Same-Shift Co-Observer Linkage === */
   function gpShouldFireCutAlarmLocally() {
     if (typeof state === 'undefined' || !state) return false;
     const progKey = state.cutProgram || '';
@@ -38176,7 +38414,7 @@ window._gpAdminBlocked = false;
     if (storedExp === '1') explicitOn = true;
     if (explicitOn) return true;
 
-    // Check if THIS device/observer activated the currently active program
+    // 1. Check if THIS device/observer activated the currently active program
     let isLocalActivator = false;
     try {
       const actTag = localStorage.getItem('gp_cut_prog_activator_v1') || '';
@@ -38185,9 +38423,44 @@ window._gpAdminBlocked = false;
     const myName = normObs(gpGetCurrentObserverName());
     const actBy = normObs(state.cutProgramActivatedBy || '');
     if (myName && actBy && myName === actBy) isLocalActivator = true;
+    if (isLocalActivator) return true;
 
-    return isLocalActivator;
+    // 2. [MOD-231.1] Same-Shift Co-Observer Linkage:
+    // If this observer has Cut/Restore alerts enabled locally (not OFF) AND shares the same shift
+    // as the activator OR belongs to today's active duty shift, fire alarms seamlessly on their device too.
+    try {
+      const sr = (typeof ensureShiftRoster === 'function') ? ensureShiftRoster() : (state.shiftRoster || null);
+      const rawGroups = sr && sr.groups ? (Array.isArray(sr.groups) ? sr.groups : Object.values(sr.groups)) : [];
+      const hasAnyMembers = rawGroups.some(g => {
+        const mems = g && g.members ? (Array.isArray(g.members) ? g.members : Object.values(g.members)) : [];
+        return mems.some(m => normObs(m));
+      });
+      if (!hasAnyMembers) {
+        // No shift roster configured yet — respect local ON state
+        return state.cutAutoAlertEnabled !== false;
+      }
+      if (myName) {
+        // 2a. Direct co-observer match: both myName and actBy belong to the same shift group
+        if (actBy) {
+          const sameShift = rawGroups.some(g => {
+            const mems = g && g.members ? (Array.isArray(g.members) ? g.members : Object.values(g.members)) : [];
+            const normMems = mems.map(m => normObs(m)).filter(Boolean);
+            return normMems.includes(myName) && normMems.includes(actBy);
+          });
+          if (sameShift) return true;
+        }
+        // 2b. Today's active shift match: myName is on duty today
+        const todayIdx = (typeof getTodayShiftGroupIndex === 'function') ? getTodayShiftGroupIndex(sr) : -1;
+        if (todayIdx >= 0 && rawGroups[todayIdx]) {
+          const tMems = rawGroups[todayIdx].members ? (Array.isArray(rawGroups[todayIdx].members) ? rawGroups[todayIdx].members : Object.values(rawGroups[todayIdx].members)) : [];
+          if (tMems.some(m => normObs(m) === myName)) return true;
+        }
+      }
+    } catch (e) {}
+
+    return false;
   }
+  /* === [MOD-176.5 + MOD-231.1 END] === */
   window.gpShouldFireCutAlarmLocally = gpShouldFireCutAlarmLocally;
 
   // [MOD-176.7] Pure UI Sync for Cloud Sync Toggle Visual (never modifies sync networking)
@@ -39513,7 +39786,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v23.0'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v23.2'),
   fields: [
     {
       id: 'whatsapp',
@@ -41228,6 +41501,122 @@ try { gpSyncVeloqSupportTheme(); } catch (e) {}
 })();
 /* === [MOD-224.2 END] === */
 </script>
+
+
+<!-- [MOD-232.1 START] Branded In-App Cut & Restore Lead-Time Picker Modal -->
+<div id="gpCutLeadPickerModal" role="dialog" aria-modal="true" aria-labelledby="gpCutLeadModalTitle">
+  <div class="gp-lead-modal-card">
+    <div class="gp-lead-modal-head">
+      <h3 class="gp-lead-modal-title" id="gpCutLeadModalTitle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <span>التنبيه المسبق قبل موعد الحدث</span>
+      </h3>
+      <button type="button" class="gp-lead-modal-close" id="gpCutLeadModalCloseBtn" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="gp-lead-options-grid" id="gpCutLeadOptionsGrid"></div>
+  </div>
+</div>
+<script>
+/* === [MOD-232.1 START] Branded In-App Lead-Time Picker Controller === */
+(function initCutLeadPicker232() {
+  const PRESETS = [1, 2, 3, 5, 10, 15, 20, 30, 45, 60];
+
+  function formatLeadArabic(mins) {
+    const m = Math.max(1, Math.min(60, parseInt(mins, 10) || 5));
+    if (m === 1) return 'دقيقة واحدة';
+    if (m === 2) return 'دقيقتان';
+    if (m >= 3 && m <= 10) return m + ' دقائق';
+    return m + ' دقيقة';
+  }
+
+  function syncLeadPickerUI(mins) {
+    const m = Math.max(1, Math.min(60, parseInt(mins, 10) || 5));
+    const txtEl = document.getElementById('cutLeadPickerText');
+    const hidEl = document.getElementById('cutLeadMinutesInput');
+    if (txtEl) txtEl.textContent = formatLeadArabic(m);
+    if (hidEl) hidEl.value = String(m);
+  }
+  window.gpSyncCutLeadPickerUI = syncLeadPickerUI;
+
+  function renderOptions(currentVal) {
+    const grid = document.getElementById('gpCutLeadOptionsGrid');
+    if (!grid) return;
+    const cur = Math.max(1, Math.min(60, parseInt(currentVal, 10) || 5));
+    grid.innerHTML = '';
+    PRESETS.forEach((val) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gp-lead-opt-btn' + (val === cur ? ' is-selected' : '');
+      btn.dataset.leadMin = String(val);
+      btn.innerHTML =
+        '<span>' + formatLeadArabic(val) + '</span>' +
+        '<svg class="gp-lead-opt-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+      btn.addEventListener('click', () => {
+        if (typeof state !== 'undefined' && state) {
+          state.cutLeadMinutes = val;
+        }
+        syncLeadPickerUI(val);
+        try { if (typeof saveState === 'function') saveState(true); } catch (e) {}
+        try { if (typeof gpScheduleAllBackgroundAlarms === 'function') gpScheduleAllBackgroundAlarms(); } catch (e) {}
+        try { if (typeof renderCut24hTimeline === 'function') renderCut24hTimeline(); } catch (e) {}
+        closeModal();
+        try {
+          if (typeof showToast === 'function') {
+            showToast('تم ضبط التنبيه المسبق على ' + formatLeadArabic(val) + ' قبل الموعد');
+          }
+        } catch (e) {}
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function openModal() {
+    const modal = document.getElementById('gpCutLeadPickerModal');
+    if (!modal) return;
+    const cur = (typeof state !== 'undefined' && state && state.cutLeadMinutes) ? state.cutLeadMinutes : 5;
+    renderOptions(cur);
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('gpCutLeadPickerModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function bindEvents() {
+    const trig = document.getElementById('cutLeadPickerBtn');
+    const closeBtn = document.getElementById('gpCutLeadModalCloseBtn');
+    const modal = document.getElementById('gpCutLeadPickerModal');
+    if (trig && !trig.dataset.gpLeadBound) {
+      trig.dataset.gpLeadBound = '1';
+      trig.addEventListener('click', openModal);
+    }
+    if (closeBtn && !closeBtn.dataset.gpLeadBound) {
+      closeBtn.dataset.gpLeadBound = '1';
+      closeBtn.addEventListener('click', closeModal);
+    }
+    if (modal && !modal.dataset.gpLeadBound) {
+      modal.dataset.gpLeadBound = '1';
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+    const initVal = (typeof state !== 'undefined' && state && state.cutLeadMinutes) ? state.cutLeadMinutes : 5;
+    syncLeadPickerUI(initVal);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(bindEvents, 80));
+  } else {
+    setTimeout(bindEvents, 80);
+  }
+})();
+/* === [MOD-232.1 END] === */
+</script>
+<!-- [MOD-232.1 END] -->
 
 <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
 </body>
