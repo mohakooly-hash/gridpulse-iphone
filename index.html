@@ -10623,7 +10623,7 @@ body::-webkit-scrollbar {
 </style>
 
 <style id="gpMod232LeadPickerStyle">
-/* === [MOD-232.1 START] Branded In-App Lead-Time Picker Button & Modal === */
+/* === [MOD-232.1 + MOD-233.1 START] Branded In-App Lead-Time Picker Button & Modal (Full Light & Dark Contrast) === */
 .gp-lead-picker-btn {
   display: inline-flex;
   align-items: center;
@@ -10633,9 +10633,9 @@ body::-webkit-scrollbar {
   min-height: 40px;
   padding: 6px 11px;
   border-radius: 12px;
-  border: 1.5px solid var(--line, rgba(148,163,184,0.32));
-  background: var(--card, #0f172a);
-  color: var(--ink, #f8fafc);
+  border: 1.5px solid var(--line, #CBD5E1);
+  background: linear-gradient(160deg, var(--surface, #FFFFFF) 0%, var(--surface2, #E6ECF6) 100%);
+  color: var(--ink, #0F172A);
   font-family: inherit;
   font-size: 0.84rem;
   font-weight: 800;
@@ -10644,9 +10644,14 @@ body::-webkit-scrollbar {
   white-space: nowrap;
   flex-shrink: 0;
 }
+:root[data-theme="dark"] .gp-lead-picker-btn {
+  background: linear-gradient(160deg, #1E2738 0%, #131926 100%);
+  color: #F1F5F9;
+  border-color: rgba(148, 163, 184, 0.34);
+}
 .gp-lead-picker-btn:hover,
 .gp-lead-picker-btn:focus-visible {
-  border-color: var(--accent, #0ea5e9);
+  border-color: var(--accent, #0284C7);
   outline: none;
 }
 .gp-lead-picker-btn:active {
@@ -10656,12 +10661,15 @@ body::-webkit-scrollbar {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  color: var(--accent, #0ea5e9);
+  color: var(--accent, #0284C7);
 }
 .gp-lead-picker-btn .gp-lead-chev {
-  color: var(--muted, #94a3b8);
+  color: var(--muted, #475569);
   width: 14px;
   height: 14px;
+}
+:root[data-theme="dark"] .gp-lead-picker-btn .gp-lead-chev {
+  color: #94A3B8;
 }
 #gpCutLeadPickerModal {
   position: fixed;
@@ -10671,7 +10679,7 @@ body::-webkit-scrollbar {
   align-items: center;
   justify-content: center;
   padding: 18px;
-  background: rgba(2, 6, 23, 0.72);
+  background: rgba(2, 6, 23, 0.68);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
@@ -10681,13 +10689,19 @@ body::-webkit-scrollbar {
 .gp-lead-modal-card {
   width: 100%;
   max-width: 360px;
-  background: var(--bg-elev, var(--card, #0f172a));
-  color: var(--ink, #f8fafc);
-  border: 1.5px solid var(--line, rgba(148,163,184,0.28));
+  background: var(--surface, #FFFFFF);
+  color: var(--ink, #0F172A);
+  border: 1.5px solid var(--line, #CBD5E1);
   border-radius: 20px;
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.32);
   padding: 16px;
   overflow: hidden;
+}
+:root[data-theme="dark"] .gp-lead-modal-card {
+  background: #0F172A;
+  color: #F8FAFC;
+  border-color: rgba(148, 163, 184, 0.28);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.55);
 }
 .gp-lead-modal-head {
   display: flex;
@@ -10696,7 +10710,7 @@ body::-webkit-scrollbar {
   gap: 10px;
   padding-bottom: 12px;
   margin-bottom: 12px;
-  border-bottom: 1px solid var(--line, rgba(148,163,184,0.22));
+  border-bottom: 1px solid var(--line, #CBD5E1);
 }
 .gp-lead-modal-title {
   display: flex;
@@ -10705,29 +10719,36 @@ body::-webkit-scrollbar {
   margin: 0;
   font-size: 0.96rem;
   font-weight: 900;
-  color: var(--ink, #f8fafc);
+  color: var(--ink, #0F172A);
+}
+:root[data-theme="dark"] .gp-lead-modal-title {
+  color: #F8FAFC;
 }
 .gp-lead-modal-title svg {
   width: 19px;
   height: 19px;
-  color: var(--accent, #0ea5e9);
+  color: var(--accent, #0284C7);
   flex-shrink: 0;
 }
 .gp-lead-modal-close {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  border: 1px solid var(--line, rgba(148,163,184,0.28));
-  background: transparent;
-  color: var(--muted, #94a3b8);
+  border: 1px solid var(--line, #CBD5E1);
+  background: var(--surface2, #E6ECF6);
+  color: var(--ink, #0F172A);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
 }
+:root[data-theme="dark"] .gp-lead-modal-close {
+  background: rgba(148, 163, 184, 0.14);
+  color: #E2E8F0;
+  border-color: rgba(148, 163, 184, 0.28);
+}
 .gp-lead-modal-close:hover {
-  color: var(--ink, #f8fafc);
-  border-color: var(--accent, #0ea5e9);
+  border-color: var(--accent, #0284C7);
 }
 .gp-lead-options-grid {
   display: grid;
@@ -10742,37 +10763,46 @@ body::-webkit-scrollbar {
   min-height: 44px;
   padding: 8px 12px;
   border-radius: 13px;
-  border: 1.5px solid var(--line, rgba(148,163,184,0.24));
-  background: var(--surface, rgba(148,163,184,0.08));
-  color: var(--ink, #f8fafc);
+  border: 1.5px solid var(--line, #CBD5E1);
+  background: var(--surface2, #F1F5F9);
+  color: var(--ink, #0F172A);
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 800;
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
 }
+:root[data-theme="dark"] .gp-lead-opt-btn {
+  background: rgba(30, 41, 59, 0.85);
+  color: #F1F5F9;
+  border-color: rgba(148, 163, 184, 0.28);
+}
 .gp-lead-opt-btn:hover {
-  border-color: var(--accent, #0ea5e9);
+  border-color: var(--accent, #0284C7);
 }
 .gp-lead-opt-btn:active {
   transform: scale(0.98);
 }
 .gp-lead-opt-btn.is-selected {
-  border-color: var(--accent, #0ea5e9);
+  border-color: var(--accent, #0284C7);
   background: rgba(14, 165, 233, 0.16);
-  color: var(--ink, #f8fafc);
+  color: var(--ink, #0F172A);
+}
+:root[data-theme="dark"] .gp-lead-opt-btn.is-selected {
+  background: rgba(14, 165, 233, 0.22);
+  color: #F8FAFC;
 }
 .gp-lead-opt-check {
   width: 16px;
   height: 16px;
-  color: var(--accent, #0ea5e9);
+  color: var(--accent, #0284C7);
   opacity: 0;
   flex-shrink: 0;
 }
 .gp-lead-opt-btn.is-selected .gp-lead-opt-check {
   opacity: 1;
 }
-/* === [MOD-232.1 END] === */
+/* === [MOD-232.1 + MOD-233.1 END] === */
 </style>
 </head>
 <body class="gp-on-home">
@@ -13429,6 +13459,8 @@ MODIFICATION REGISTRY - GridPulse (v11)
  * - MOD-213.2: Added automatic observer & shift metadata stamping (createdBy, shiftName, shiftOperators, shiftDutyDate) onto every newly recorded operation across Faults/Maintenance, Loads History, Cut & Restore, Feeder Compensation, and Daily Notes.
  * - MOD-213.1: Bound Loads Table observer selection strictly to the logged-in observer's own shift group (all teammates in that shift checked by default unless manually unchecked, and zero observers from other shifts shown or allowed).
  * - MOD-212.2: Enforced strict shift-day isolation (08:00 AM–08:00 AM next day) across the Loads Table observer selector, Loads Table canvas, and all 7 exported A4 PDF reports so ONLY the active shift day's observers appear and observers from other shifts are completely excluded.
+ * - MOD-233.1: Fixed light-mode contrast for the Cut & Restore lead-time picker button (#cutLeadPickerBtn) and its modal (#gpCutLeadPickerModal) by using GridPulse's real --surface/--surface2/--ink tokens and .btn-soft styling.
+ * - MOD-233.2: Scoped Cut & Restore program button listeners strictly to .cut-prog-btn[data-cutprog] with CUT_PROGRAMS validation so selecting export ranges (e.g. Last 24h) or widget styles never emits false 'undefined' program notifications or clears state.cutProgram.
  * - MOD-232.1: Replaced manual numeric lead-time input (#cutLeadMinutesInput) in Cut & Restore view with a branded in-app GridPulse selection menu (#cutLeadPickerBtn + #gpCutLeadPickerModal) supporting dark/light themes and instant alarm rescheduling.
  * - MOD-231.1: Fixed Operating Program Cut & Restore alarm linkage between co-observers of the same shift (shiftRoster co-member & today-duty check in gpShouldFireCutAlarmLocally, plus full activation/group-time diffing & post-shift-sync rescheduling in applyRemoteState).
  * - MOD-231.2: Added a master ON/OFF switch in the header of the Operating Program Alerts card (#cutAlertsSettingsCard) matching all other alert cards, with visual sub-control dimming and instant native alarm cancellation when turned OFF.
@@ -13789,7 +13821,7 @@ const LEGACY_THEME_MAP_123 = {
   'neon-day': 'royal-blue'
 };
 /* === [MOD-123.2 END] === */
-const APP_VERSION = 'GridPulse v23.2';
+const APP_VERSION = 'GridPulse v23.3';
 const DEFAULT_MSG_TEMPLATES = {
   maint: 'الساعة {time} تم إطفاء مغذي {feeder} حسب تبليغ الفني {tech} لغرض {reason}',
   trip: 'الساعة {time} حدث فصل (Trip) على مغذي {feeder} بسبب {reason} وتم وضع علامة على المغذي وإبلاغ صيانة {sector}',
@@ -22394,7 +22426,8 @@ function renderCutRestoreUI() {
   if (leadInp) leadInp.value = String(_leadVal232);
   if (typeof window.gpSyncCutLeadPickerUI === 'function') window.gpSyncCutLeadPickerUI(_leadVal232); /* [MOD-232.1] */
 
-  document.querySelectorAll('.cut-prog-btn').forEach(btn => {
+  /* [MOD-233.2] Scope strictly to program buttons with data-cutprog so export range & widget buttons are never affected */
+  document.querySelectorAll('.cut-prog-btn[data-cutprog]').forEach(btn => {
     btn.classList.toggle('active', hasProgram && btn.dataset.cutprog === progKey);
   });
 
@@ -22813,11 +22846,12 @@ function gpInitV21Events() {
   }
 
   // Cut & Restore program buttons & PDF export (Req 4)
-  /* === [MOD-83.3 START] Pure Manual Mode Isolation on Program Selection === */
-  document.querySelectorAll('.cut-prog-btn').forEach(btn => {
+  /* === [MOD-83.3 + MOD-233.2 START] Pure Manual Mode Isolation on Program Selection (Strict [data-cutprog] Scope) === */
+  document.querySelectorAll('.cut-prog-btn[data-cutprog]').forEach(btn => {
     btn.addEventListener('click', () => {
       const prevP = state.cutProgram || '';
       const nextP = btn.dataset.cutprog;
+      if (!nextP || !CUT_PROGRAMS[nextP]) return; /* [MOD-233.2] Guard against non-program buttons */
       const _pLabel176 = (CUT_PROGRAMS[nextP] || {}).label || nextP;
       gpRecordOperation('تغيير برنامج القطع والإعادة', _pLabel176);
       state.cutProgram = nextP;
@@ -37843,7 +37877,7 @@ window._gpAdminBlocked = false;
     if (document.getElementById('gpAppUpdateModal')) return;
     const isMandatory = !!info.mandatory;
     const verLabel = 'v' + String(info.latestVersion).replace(/^v/i, '').trim();
-    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v23.2';
+    const curLabel = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : 'GridPulse v23.3';
     const notesTxt = String(info.notes || '').trim();
     const esc = (typeof escapeHtml === 'function')
       ? escapeHtml
@@ -38063,7 +38097,7 @@ window._gpAdminBlocked = false;
       const latest = String(data.latestVersion || '').trim();
       const apkUrl = String(data.apkUrl || '').trim();
       if (!latest || !/^https?:\/\//i.test(apkUrl)) return;
-      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '23.2';
+      const cur = (typeof APP_VERSION === 'string' && APP_VERSION) ? APP_VERSION : '23.3';
       if (_compareVer(latest, cur) <= 0) return;
       if (!data.mandatory) {
         try {
@@ -39786,7 +39820,7 @@ function gpSyncBrandLogosTheme() {
 
 /* === [MOD-178.3 START] VELOQ Support Window v4 Controller Integrated with GridPulse Theme === */
 const VELOQ_SUPPORT_CONFIG = {
-  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v23.2'),
+  appVersion: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'GridPulse v23.3'),
   fields: [
     {
       id: 'whatsapp',
